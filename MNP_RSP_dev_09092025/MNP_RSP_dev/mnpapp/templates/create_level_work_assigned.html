@@ -1,0 +1,245 @@
+{% extends 'base1.html' %}
+{% block content %}
+{% load static %}
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.10/js/select2.min.js"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.10/css/select2.min.css" rel="stylesheet" />
+
+<style>
+    input[type=checkbox] {
+          zoom: 1.4;
+        }
+    h3.report_heading {
+     position: relative;
+     padding-bottom: 10px;
+     font-weight: 600;
+     color: #262626 !important;
+     text-transform: uppercase;
+     font-size: 18px;
+     /* margin-left: 2rem; */
+     text-align: center;
+   }
+
+   .report_heading::after {
+     position: absolute;
+     content: "";
+     background: #C20E39;
+     height: 3px;
+     width: 64px;
+     left: 0;
+     right: 0;
+     bottom: 0;
+     margin: 0 auto;
+   }
+   div.dataTables_wrapper {
+width:100% !important;
+}
+ </style>
+ <style>
+    html,
+   body {
+     overflow-x: clip !important;
+     position: relative;
+   }
+    .select2-selection__rendered {
+     line-height: 31px !important;
+   }
+
+   .select2-container .select2-selection--single {
+     height: 35px !important;
+
+   }
+
+   .select2-selection__arrow {
+     height: 34px !important;
+
+   }
+</style>
+<body>
+    <br>
+    <br>
+    <br>
+    <center>
+        <h3 class="report_heading">Workflow Level Wise</h3>
+    </center>
+
+    <br>
+    <div class="container" id="container1">
+        {% if messages %}
+        {% for message in messages %}
+        {% if message.tags == 'success' %}
+        <div class="alert alert-success">
+            <strong>Success </strong>{{ message }}
+        </div>
+        {% elif message.tags == 'error' %}
+        <div class="alert alert-danger">
+            <strong>Error </strong>{{ message }}
+        </div>
+        {% elif message.tags == 'info' %}
+        <div class="alert alert-info">
+            <strong>Info </strong>{{ message }}
+        </div>
+        {% else %}
+
+        {% endif %}
+
+
+        {% endfor %}
+        {% endif %}
+    </div>
+
+    <form method="POST">
+        {% csrf_token %}
+        <div class="container">
+            <input type="hidden" name="activity_id"  id="activity_id" value="">
+
+            <div class="row mt-2"> 
+                <div class="col-6 ">
+                    <label for="workflow_type" class="lbl-caption">User Level</label><span style="color:red;font-weight:bold;">*</span>
+                    <select  required class="smartsearch_keyword" class="form-control" style="width: 100%;" name="workflow_type" id="workflow_type" style="width:100%;">
+                        <option selected disabled hidden value="">Select User Level</option>
+                        {% for i in designation %}
+                            <option value="{{i.MAV_userlvlcode}}">{{i.MAV_userlvlname}}</option>
+                        {% endfor %}
+                    </select>
+
+                </div>
+                
+            </div>
+            <h4 style="margin-top: 20px;"> Rights:</h4>
+            <div class="row mt-3"> 
+                <div class="col-3 "><input type="checkbox" name="approve" value="approve" id="approve"><label for="approve" style="margin-left: 5px;font-weight: bold;"> Approve</label></div>
+                <div class="col-3 "><input type="checkbox" name="reject" value="reject" id="reject"><label for="reject" style="margin-left: 5px;font-weight: bold;"> Reject</label></div>
+                <div class="col-3 "><input type="checkbox" name="intforward" value="intforward" id="intforward"><label for="intforward" style="margin-left: 5px;font-weight: bold;"> Internal Forward</label></div>
+                <div class="col-3 "><input type="checkbox" name="extforward" value="extforward" id="extforward"><label for="extforward" style="margin-left: 5px;font-weight: bold;"> External Forward</label></div>
+            </div>
+            <div class="row mt-2"> 
+                <div class="col-3 "><input type="checkbox" name="revert" value="revert" id="revert"><label for="revert" style="margin-left: 5px;font-weight: bold;"> Revert</label></div>
+                <div class="col-3 "><input type="checkbox" name="finalize" value="finalize" id="finalize"><label for="finalize" style="margin-left: 5px;font-weight: bold;"> Finalize</label></div>
+                <div class="col-3 "><input type="checkbox" name="sanction" value="sanction" id="sanction"><label for="sanction" style="margin-left: 5px;font-weight: bold;"> Sanction</label></div>
+                <div class="col-3 "><input type="checkbox" name="vetting" value="vetting" id="vetting"><label for="vetting" style="margin-left: 5px;font-weight: bold;"> Vetting</label></div>
+            </div>
+            <div class="row mt-2"> 
+                <div class="col-3 "><input type="checkbox" name="drafting" value="drafting" id="drafting"><label for="drafting" style="margin-left: 5px;font-weight: bold;"> Drafting</label></div>
+                <div class="col-3 "><input type="checkbox" name="comment" value="comment" id="comment"><label for="comment" style="margin-left: 5px;font-weight: bold;"> Comment</label></div>
+                <div class="col-3 "><input type="checkbox" name="revise" value="revise" id="revise"><label for="revise" style="margin-left: 5px;font-weight: bold;"> Revise</label></div>
+            </div>
+            <div style="border: 1px solid #ccc; border-left: 5px solid #3498db; background-color: #f9f9f9; padding: 16px; border-radius: 6px; margin: 20px 0; font-family: Arial, sans-serif; color: #333;">
+  <strong style="display: block; margin-bottom: 8px; font-size: 16px; color: #2c3e50;">Note:</strong>
+  <span style="font-size: 14px; line-height: 1.5;">
+    Here, <em>Vetting</em> means the user can send the record to <strong>Accounts</strong> for vetting.
+    The <strong>Accounts Officer</strong> has <strong>Vetted</strong> selected by default,
+    so there's no need to manually select vetting for the Accounts Officer.
+  </span>
+</div>
+
+            <div class="row">
+                <div class="col-12" style="text-align: center;">
+                    <input type="submit" name="submit" value="Create/Update" class="btn btn-success">
+                    <input type="button" style="margin-top: 10px;" onclick="window.location.href = /create_level_work_assigned/"  name="submit" value="Reset" class="btn btn-secondary">
+                </div>
+            </div>
+
+            <div class="row mt-5">
+                <table class="table table-striped table-bordered table-sm" style="width :100%;" id="main-table">
+                    
+                    <thead style="background-color: #0066cc;white-space: nowrap;font-size: 1rem; color:white;text-align: center;">
+                      <tr>
+                        <th>User Level</th>
+                        <th style="width:50%">Rights</th>
+                        <th>Action</th>
+                      </tr>
+                    </thead> 
+                    <tbody>
+                        {% for i in data %}
+                        <tr>
+                            <td>{{i.MAV_userlvlname}}</td>
+                             <td>{{i.access_right}}</td>
+                            <td style="text-align: center;">
+                                <input type="button"   onclick="fun_edit('{{i.MAV_userlvlcode}}')" value="Edit" class="btn btn-warning">
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                    </table>
+            </div>
+           
+        </div>
+    </form>
+ 
+    <script>
+         
+        $('#workflow_type').select2({
+            placeholder: "Select User Level",
+        });
+        $('#main-table').DataTable();
+        
+        function fun_edit(id)
+        {
+            let data = {
+                id : id,
+                ajax_type :'edit'
+            }
+            $.ajax({
+                method: "GET",
+                url: "{% url 'create_level_work_assigned' %}",
+                dataType: 'json',
+                data: data,
+                success: function (response) {
+                   console.log(response)
+                   $('#workflow_type').val(response[0].MAV_userlvlcode).trigger('change');
+                  
+                   document.getElementById('approve').checked = response[0].approve;
+                   document.getElementById('reject').checked = response[0].reject;
+                   document.getElementById('intforward').checked = response[0].intforward;
+                   document.getElementById('extforward').checked = response[0].extforward;
+                   document.getElementById('revert').checked = response[0].revert;
+                   document.getElementById('finalize').checked = response[0].finalize;
+                   document.getElementById('sanction').checked = response[0].sanction;
+                   document.getElementById('vetting').checked = response[0].vetting;
+                   document.getElementById('drafting').checked = response[0].drafting;
+                   document.getElementById('comment').checked = response[0].comment;
+                   document.getElementById('revise').checked = response[0].revise;
+                },
+                error: function(err)
+                {
+                    alert('Some error exists, Contact Admin.')
+                }
+            });
+
+        }
+
+        function fun_delete(id)
+        {
+            if(confirm('Are You Sure To Detete'))
+        {
+            let data = {
+                id : id,
+                ajax_type :'delete'
+            }
+            $.ajax({
+                method: "GET",
+                url: "{% url 'create_user_work_assigned' %}",
+                dataType: 'json',
+                data: data,
+                success: function (response) {
+                   alert('Successfully Deleted');
+                   window.location.reload();
+                   
+                },
+                error: function(err)
+                {
+                    alert('Some error exists, Contact Admin.')
+                }
+            });
+        }
+
+        }
+
+       
+       
+    </script>
+</body>
+
+{% endblock %}

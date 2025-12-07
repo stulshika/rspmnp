@@ -1,0 +1,313 @@
+
+{% extends 'base1.html' %}
+{% load static %}
+{% block header %}
+<head></head>
+  <style>
+   table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+table, th, td {
+  border: 1px solid black;
+}
+
+th, td {
+  padding: 8px;
+}
+
+th {
+  background-color: #f2f2f2;
+}
+
+h1 {
+  text-align: center;
+}
+
+form {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+#submitBtn {
+  margin-top: 10px;
+}
+
+#proposalData td[colspan="12"] {
+  text-align: center;
+}
+          .heading{
+      color: green;
+    }
+    .radio-container {
+      margin-bottom: 10px;
+    }
+    
+    .radio-container label {
+      margin-right: 10px;
+    }
+    
+    /* CSS colors for radio buttons */
+    .radio-red {
+      color: red;
+    }
+    
+    .radio-blue {
+      color: blue;
+    }
+    
+    .radio-green {
+      color: rgb(211, 5, 60);
+    }
+    
+    .radio-yellow {
+      color: rgb(235, 142, 11);
+    }
+    
+    .radio-purple {
+      color: purple;
+    }
+    
+    /* CSS styles for tables */
+    table {
+      border-collapse: collapse;
+      width: 100%;
+    }
+    
+    th, td {
+      padding: 8px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+    
+    th {
+      background-color: #f2f2f2;
+    }
+   
+    .row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.col-left {
+  flex: 1;
+  margin-right: 10px;
+}
+
+.col-right {
+  flex: 1;
+  margin-left: 10px;
+}
+
+.col-center {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}  
+.row {
+    margin-bottom: -5px; /* Adjust the value as needed */
+  }
+
+  </style>
+
+
+</head>
+{% endblock header %}
+{% block content %}
+
+<section class="home-section">
+    <center>
+      <h2 class="heading" style="margin-top:120px"><b>Zonal Level Proposals</b></h2>
+      <br>
+       
+      <form id="proposalForm" style="margin-left:7%">
+        <div class="row">
+          <div class="col-left">
+            <div class="radio-blue">
+              <input type="checkbox" id="approvedByCME" name="proposals" value="approvedByCME">
+              <label for="approvedByCME">Proposals Approved by CME (Keep)</label>
+            </div>
+          </div>
+          <div class="col-right">
+            <div class="radio-yellow">
+              <input type="checkbox" id="notApprovedByCMEKeep" name="proposals" value="notApprovedByCMEKeep">
+              <label for="notApprovedByCMEKeep">Proposals not Approved by CME (Keep)</label>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-center">
+            <div class="radio-red">
+              <input type="checkbox" id="allProposals" name="proposals" value="all">
+              <label for="allProposals">All Proposals</label>
+            </div>
+          
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-left">
+            <div class="radio-purple">
+              <input type="checkbox" id="notApprovedByCMEReturn" name="proposals" value="notApprovedByCMEReturn">
+              <label for="notApprovedByCMEReturn">Proposals not Approved by CME (Return)</label>
+            </div>
+          </div>
+          <div class="col-right">
+            <div class="radio-blue">
+              <input type="checkbox" id="approvedByCME" name="proposals" value="approvedByCME">
+              <label for="approvedByCME">Proposals Approved by CME (Keep)</label>
+            </div>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-info btn" id="submitBtn" >Submit</button><br>
+      </form>
+      
+      
+      <table id="proposalTable" style="margin-left:5%">
+        <thead>
+          <tr>
+            <th>S.No</th>
+            <th>Proposal No.</th>
+            <th>Dated</th>
+            <th>Railway</th>
+            <th>Description</th>
+            <th>Category</th>
+            <th>Allocation</th>
+            <th>Total Cost</th>
+            <th>Status</th>
+            <th>Creator</th>
+            <th>Presently With</th>
+            <th>Department</th>
+          </tr>
+        </thead>
+        <tbody id="proposalData">
+          <tr>
+            <td colspan="12">No Proposal Created</td>
+          </tr>
+        </tbody>
+      </table>
+      
+      <script src="script.js"></script>
+  </section>
+
+
+  <script>
+    document.getElementById("proposalForm").addEventListener("submit", function(event) {
+      event.preventDefault(); // Prevent form submission
+      
+      var selectedValues = [];
+      var checkboxes = document.getElementsByName("proposals");
+      
+      for (var i = 0; i < checkboxes.length; i++) {
+        if (checkboxes[i].checked) {
+          selectedValues.push(checkboxes[i].value);
+        }
+      }
+      
+      displaySelectedProposals(selectedValues);
+    });
+    
+    function displaySelectedProposals(selectedValues) {
+      var proposalData = document.getElementById("proposalData");
+      
+      // Clear existing table rows
+      while (proposalData.firstChild) {
+        proposalData.removeChild(proposalData.firstChild);
+      }
+      
+      // Dummy data (replace with actual data source)
+      // var proposals = [
+      //   {
+      //     "S.No": "1",
+      //     "Proposal No.": "PRO001",
+      //     "Dated": "2023-01-01",
+      //     "Railway": "ABC Railway",
+      //     "Description": "Lorem ipsum dolor sit amet",
+      //     "Category": "Category 1",
+      //     "Allocation": "$100,000",
+      //     "Total Cost": "$150,000",
+      //     "Status": "Approved",
+      //     "Creator": "John Doe",
+      //     "Presently With": "CME",
+      //     "Department": "Engineering"
+      //   },
+      //   // Add more proposal objects as needed
+      // ];
+      
+      if (selectedValues.includes("all") || selectedValues.length === 0) {
+        // Display all proposals
+        for (var i = 0; i < proposals.length; i++) {
+          var proposal = proposals[i];
+          addProposalRow(proposal);
+        }
+      } else {
+        // Display selected proposals
+        for (var i = 0; i < proposals.length; i++) {
+          var proposal = proposals[i];
+          var status = proposal["Status"];
+          
+          if (selectedValues.includes("approvedByCME") && status === "Approved") {
+            addProposalRow(proposal);
+          } else if (selectedValues.includes("shortlistedForDivision") && status === "Shortlisted") {
+            addProposalRow(proposal);
+          } else if (selectedValues.includes("notApprovedByCMEKeep") && status === "Not Approved (Keep)") {
+            addProposalRow(proposal);
+          } else if (selectedValues.includes("notApprovedByCMEReturn") && status === "Not Approved (Return)") {
+            addProposalRow(proposal);
+          }
+        }
+      }
+      
+      if (proposalData.childElementCount === 0) {
+        var emptyRow = document.createElement("tr");
+        var emptyCell = document.createElement("td");
+        emptyCell.setAttribute("colspan", "12");
+        emptyCell.textContent = "No proposals match the selected criteria";
+        emptyRow.appendChild(emptyCell);
+        proposalData.appendChild(emptyRow);
+      }
+    }
+    
+    function addProposalRow(proposal) {
+      var proposalData = document.getElementById("proposalData");
+      
+      var row = document.createElement("tr");
+      
+      for (var key in proposal) {
+        var cell = document.createElement("td");
+        cell.textContent = proposal[key];
+        row.appendChild(cell);
+      }
+      
+      proposalData.appendChild(row);
+    }
+
+    </script>
+
+<!-- <script>
+  $(document).ready(function() {
+          $('#proposalTable').DataTable({ });
+      });
+</script>  -->
+<script>
+  $(document).ready(function () {
+      setDataTablePlugin();
+  });
+
+  function setDataTablePlugin() {
+      $('#proposalTable').DataTable({
+          'scrollX': true,
+          "scrollY": "65vh",
+          /*"scrollCollapse": true,*/
+
+          "pagingType": "full_numbers"
+
+      });
+  }
+</script>
+
+
+  
+{% endblock content %}

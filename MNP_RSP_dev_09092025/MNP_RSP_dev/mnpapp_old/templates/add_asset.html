@@ -1,0 +1,607 @@
+{% extends 'base1.html' %}
+{% load static %}
+{% block header %}
+<style>
+  .home-section {
+    position: relative;
+    height: 100vh;
+    left: 250px;
+    top: 48px;
+    width: calc(100% - 260px);
+    transition: all 0.5s ease;
+  }
+
+  .home-section .home-content .bx-menu,
+  .home-section .home-content .text {
+    color: #11101d;
+    font-size: 35px;
+  }
+
+  .home-section .home-content .bx-menu {
+    margin: 0 0%;
+    cursor: pointer;
+  }
+
+  .home-section .home-content .text {
+    font-size: 26px;
+    font-weight: 600;
+  }
+</style>
+{% endblock header %}
+{% block content %}
+
+<body>
+  <section class="home-section">
+    <div id="div1">
+      <center>
+        <h3 class="heading">Asset Register</h3>
+
+      </center>
+      <center>
+        <div class="1" id="myDIV">
+          <div class="container">
+            <!-- <div class="card"> -->
+
+            <!-- <div class="card-header header-rmrk buttons">  -->
+            <!-- <div class="buttons"> -->
+            <div class="btn-container" style="margin-top:4%">
+
+              <button type="button" class="btn btn-success btn" style="margin-left: 79%;"
+                onclick="showasset()">Close</button>
+              <!--<button type="button" class="btn btn-warning btn" style="margin-left: -31px;">Edit</button>-->
+              <button type="button" class="btn btn-danger btn" style="margin-left: 0%;"
+                onclick="mysave()">Submit</button>
+              <!-- <button type="button" class="btn btn-info btn"  >Add Asset Details</button> -->
+            </div>
+
+          </div>
+          <!-- </div> -->
+
+          <div class="card-body">
+
+            <table class="table table-striped table-bordered table-data" id="table1" style="margin-left:14%;width:87%;">
+
+              <tr>
+                <td style="WIDTH: 152px" id="replac" name="Replacement" value="10">
+                  Category
+                </td>
+
+                <td>
+                  <form>
+                    <select id="replace" style="width:28%;">
+                      <option> Select</option>
+                      {% for i in item %}
+                      <option>{{i.MAV_ITEM_NAME}}</option>
+                      {% endfor %}
+
+                    </select>
+                  </form>
+                </td>
+              </tr>
+
+              <tr>
+                <td style="WIDTH: 152px" id="replace1" name="Replacement" value="10">
+                  Local Plant No.
+                </td>
+
+                <td>
+                  <input type="text" id="fname" name="fname" style="width: 300px;" oninput="validateInput(this)">
+                </td>
+              </tr>
+              <tr>
+                <td style="WIDTH: 152px">
+                  Cofmow compendium Item Code:
+                </td>
+
+                <td>
+                  <input type="text" id="cofcode" name="cofcode" style="width: 300px;" list="cofcodes"><datalist
+                    id="cofcodes">{%for i in cof%}<option>{{i.MAV_ITEMDETWDE }}</option>{%endfor%}</datalist>
+                </td>
+              </tr>
+
+              <tr>
+                <td style="WIDTH: 152px" id="ass" name="ass" value="10">
+                  ASSET CODE
+                </td>
+
+                <td>
+                  <input type="text" id="ass1" name="ass1" style="width: 300px;">
+                </td>
+              </tr>
+
+              <tr>
+                <td style="WIDTH: 152px" id="replace2" name="Replacement" value="10">
+                  Year of Purchase
+                </td>
+
+                <!--<td>
+                                      <input type="text" id="fname1" name="fname" style="width: 300px;" placeholder="Enter year" pattern="[0-9]{4}" maxlength="4" oninput="validateYear(this)">
+                                    </td>-->
+                <td>
+                  <select id="fname1" name="fname" style="width: 300px;" onchange="validateYear(this)">
+                    <option value="">Select year</option>
+                    <script>
+                      var currentYear = new Date().getFullYear();
+                      for (var i = currentYear; i >= currentYear - 100; i--) {
+                        document.write('<option value="' + i + '">' + i + '</option>');
+                      }
+                    </script>
+                  </select>
+                </td>
+              </tr>
+              <tr>
+                <td style="WIDTH: 152px" id="replace3" name="Replacement" value="10">
+                  Description
+                </td>
+
+                <td>
+                  <input type="text" id="fname2" name="fname" style="width: 300px;"
+                    placeholder="Description of Machine">
+                </td>
+              </tr>
+              <tr>
+                <td style="WIDTH: 152px" id="replace4" name="Replacement" value="10">
+                  Cost
+                </td>
+
+                <td>
+                  <input type="text" id="fname3" name="fname" style="width: 300px;" placeholder="Cost in Rs."
+                    oninput="validateCost(this)">
+                </td>
+              </tr>
+              <tr>
+                <td style="WIDTH: 152px" id="replace5" name="Replacement" value="10">
+                  Expected Life
+                </td>
+
+                <td>
+                  <input type="number" onkeydown="return false" max="50" min="1" class="form-control" id="demoInput"
+                    maxlength="2" name="demoInput" placeholder="Expected value in years" style="width: 300px;">
+                </td>
+              </tr>
+              <tr>
+                <td style="WIDTH: 152px" id="Indi" name="Indigenous" value="10">
+                  Division
+                </td>
+
+                <td>
+                  <select type="text" id="fname4" name="fname4" style="width: 300px;">
+                    <option value="">Select</option>{%for i in div %}<option value="{{i.location_code}}">
+                      {{i.location_code}}</option>{%endfor%}
+                  </select>
+                </td>
+              </tr>
+              <tr>
+                <td style="WIDTH: 152px" id="cofmow" name="cof" value="10">
+                  Department
+                </td>
+
+                <td>
+                  <select type="text" id="fname5" name="fname5" style="width: 300px;">
+                    <option value="">Select</option>{%for i in dept %}<option value="{{i.MACDEPTCODE}}">
+                      {{i.MAVDEPTNAME}}</option>{%endfor%}
+                  </select>
+                </td>
+              </tr>
+              <tr>
+                <td style="WIDTH: 152px" id="dep1" name="depart" value="10">
+                  Status
+                </td>
+
+                <td>
+                  <form>
+                    <select id="dep" style="width:28%;">
+                      <option> Select</option>
+                      <option>Under Commission</option>
+                      <option>Working</option>
+                      <option>Not Working</option>
+                      <option>Condemn</option>
+                      <option>Replacement Required</option>
+                    </select>
+                  </form>
+                </td>
+              </tr>
+
+
+              <tr>
+                <td style="WIDTH: 152px" id="rplc" name="rplc" value="10">
+                  Replacement
+                </td>
+
+                <td>
+                  <form>
+                    <select id="rplc1" style="width:28%;">
+                      <option> Select</option>
+                      <option>Y</option>
+                      <option>N</option>
+                    </select>
+                  </form>
+                </td>
+              </tr>
+
+
+            </table>
+      </center>
+    </div>
+
+    <!-- </div>
+                    
+                   </div>  -->
+
+    </div>
+    <br>
+    <br>
+    <div class="btn-container" style="margin-left:84%;">
+      <button type="button" class="btn btn-info bnt" onclick="showasset()" style="margin-top: 8px;">Add Asset
+        Details</button>
+    </div>
+    <div class="1">
+      <div class="table-container" style="margin-left:14%;">
+        <!-- <div class="card"> -->
+
+        <!-- </div> -->
+
+
+        <div class="card-body">
+          <!-- <div class="table-responsive col-md-12"> -->
+          <table id="myTable" class="table table-striped table-bordered table-sm">
+            <thead>
+              <tr>
+
+                <th>Sr. No.</th>
+                <th>Category</th>
+                <th>Cofmow Compendium Code</th>
+                <th>Local Plant No.</th>
+                <th>Year of Purchase</th>
+                <th>Cost</th>
+                <th>Expected Life</th>
+                <th>Division</th>
+                <th>Department</th>
+                <th>Status</th>
+                <th>Update</th>
+                <th>Deasset</th>
+
+              </tr>
+            </thead>
+            <tbody>
+              {% for data in obj%}
+
+              <tr>
+                <td>{{forloop.counter}}</td>
+                <td class="table-cell">{{data.MAV_ITEMNAME}}</td>
+                <td class="table-cell">{{data.MAV_COFCODE}}</td>
+                <td class="table-cell">{{data.MAVITEMCODE}}</td>
+                <td class="table-cell">{{data.MAIYEARPURC}}</td>
+
+                <td class="table-cell">{{data.MAICOST}}</td>
+                <td class="table-cell">{{data.MAIEXPLIFE}}</td>
+                <td class="table-cell">{{data.MAVDVSNCODE}}</td>
+                <td class="table-cell">{{data.MAVDEPTCODE_id__MAVDEPTNAME}}</td>
+                <!-- <td class="table-cell">{{data.STATUS}}</td> -->
+                <td class="table-cell">
+                  {% if data.STATUS == "Working" %}
+                  <span class="status-green">{{ data.STATUS }}</span>
+                  {% elif data.STATUS == "Under Commission" or data.STATUS == "Replacement Required" %}
+                  <span class="status-yellow">{{ data.STATUS }}</span>
+                  {% else %}
+                  <span class="status-red">{{ data.STATUS }}</span>
+                  {% endif %}
+                </td>
+                <td><button class="btn btn-primary" data-toggle="modal" data-target="#exampleModal"
+                    onclick="editview1('{{data.MAVASSTCODE}}')">Update</button></td>
+                <td><button type="button" class="btn btn-danger" disabled>Deasset</button></td>
+              </tr>
+              {% endfor %}
+            </tbody>
+
+
+            <!--modal dusre wala-->
+            <div class="modal" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+              aria-hidden="true" data-backdrop="false">
+              <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                  <div class="modal-header" style="background-color: #5490d0;">
+                    <h2 class="modal-title" id="exampleModalLabel">Asset Details</h2>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                      <span aria-hidden="true">&times;</span>
+                    </button>
+                  </div>
+                  <div class="modal-body">
+                    <form method="post">
+                      {% csrf_token %}
+                      <div class="row mt-2">
+                        <div class="col-sm-4 form-group">
+                          <label>Category :</label>
+                          <div>
+                            <select id="tso_cat" class="form-control">
+                              <option> Select</option>
+                              {% for i in item %}
+                              <option>{{i.MAV_ITEM_NAME}}</option>
+                              {% endfor %}
+
+                            </select>
+                          </div>
+                        </div>
+
+                        <div class="col-sm-8 form-group" class="form-control">
+                          <label>Local Plant No :</label>
+                          <input id="l_no" class="form-control" placeholder="" type="text">
+                        </div>
+                      </div>
+
+                      <div class="row mt-2">
+                        <div class="col-sm-4 form-group">
+                          <label>Year of Purchase :</label>
+                          <input id="y_pur" class="form-control" placeholder="Year of purchse" type="phone">
+                        </div>
+
+                        <div class="col-sm-4 form-group">
+                          <label>Cost :</label>
+                          <input id="t_cost" class="form-control" placeholder="Cost in Rs." type="text">
+                        </div>
+
+                        <div class="col-sm-4 form-group">
+                          <label>Expected life :</label>
+                          <input id="e_life" class="form-control" placeholder="Expected Values in years" type="text">
+                        </div>
+                      </div>
+
+                      <!-- <div class="row mt-2">
+                            <div class="col-sm-12 form-group"> 
+                              <label>Division :</label><span class="input-group-text"> <i class="fa fa-bed"></i> </span>
+                              <input id="d_vs" class="form-control" placeholder="" type="text">
+                            </div>
+                            <div class="col-sm-12 form-group"> 
+                              <label>Department :</label><span class="input-group-text"> <i class="fa fa-bed"></i> </span>
+                              <input id="d_mt" class="form-control" placeholder="" type="text">
+                            </div>
+                            <div class="col-sm-12 form-group"> 
+                              <label>Status :</label><span class="input-group-text"> <i class="fa fa-bed"></i> </span>
+                            </div>
+                            <select id="s_ts" class="form-control">
+                              <option> Select</option>
+                              <option>Under Commissiong</option>
+                              <option>Working</option>
+                              <option>Replacement Required</option>
+                              <option>Condemn</option>
+                              <option>De-asset</option>
+                            </select>
+                        </div> -->
+
+                      <div class="row mt-2">
+                        <div class="col-sm-4 form-group">
+                          <label>Division :</label>
+                          <input id="d_vs" class="form-control" placeholder="" type="text">
+                        </div>
+                        <div class="col-sm-4 form-group">
+                          <label>Department :</label>
+                          <input id="d_mt" class="form-control" placeholder="" type="text">
+                        </div>
+                        <div class="col-sm-4 form-group">
+                          <label>Status :</label>
+                          <select id="s_ts" class="form-control">
+                            <option> Select</option>
+                            <option>Under Commission</option>
+                            <option>Working</option>
+                            <option>Not Working</option>
+                            <option>Condemn</option>
+                            <option>Replacement Required</option>
+                          </select>
+                        </div>
+                      </div>
+
+                      <div>
+                        <input id="ids" value="0" class="form-control" placeholder="" type="hidden">
+                      </div>
+
+                    </form>
+                  </div>
+                  <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" onclick="updateview1('{{data.MAVASSTCODE}}')">Save
+                      changes</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+
+
+            <!-- </div> -->
+        </div>
+      </div>
+    </div>
+    <!--</div>
+          </div>-->
+    </center>
+    <br>
+  </section>
+  </table>
+  <div class="btn-container" style="margin-left:50%;">
+    <!-- <button type="button" class="btn btn-info bnt" onclick="showasset()" style="margin-top: 8px;">Add Asset Details</button> -->
+    <a type="button" class="btn btn-danger btn" style="margin-right:3px; margin-top: 8px;" target="_blank"
+      href="{% url 'add_asset_pdf'%}">pdf</a>
+    <a href="{% url 'add_asset_excel' %}" class="btn btn-success"
+      style="margin-right: 10px;  margin-top: 8px;">Excel</a>
+
+    <!-- <button type="button" class="btn btn-success btn" style="margin-right:5px;">Excel</button> -->
+  </div>
+</body>
+<script>
+  $(document).ready(function () {
+    $('#myTable').DataTable({
+
+
+
+    });
+  });
+</script>
+<script>
+  $(document).ready(function () {
+    $("#myDIV").hide();
+
+  });
+  function showasset() {
+    var x = document.getElementById("myDIV");
+    if (x.style.display === "none") {
+      x.style.display = "block";
+    } else {
+      x.style.display = "none";
+    }
+  }
+</script>
+<script>
+  function validateYear(input) {
+    var year = input.value;
+    var currentYear = new Date().getFullYear();
+
+    if (year < 1900 || year > currentYear) {
+      input.setCustomValidity('Please enter a valid year (yyyy)');
+    } else {
+      input.setCustomValidity('');
+    }
+  }
+</script>
+<script>
+  function validateCost(input) {
+    // Remove any non-numeric characters from the input value
+    let value = input.value.replace(/[^0-9]/g, '');
+
+    // Check if the value exceeds 100 crore (100,00,00,000)
+    if (value > 1000000000) {
+      // Truncate the value to 100 crore
+      value = '1000000000';
+    }
+
+    // Update the input value with the validated result
+    input.value = value;
+  }
+</script>
+<script>
+  function validateYear(input) {
+    var selectedValue = input.value;
+    // Add your validation logic here
+    console.log(selectedValue);
+  }
+</script>
+<script>
+  function validateInput(input) {
+    if (input.value.length > 25) {
+      input.value = input.value.slice(0, 25);
+    }
+  }
+</script>
+<script>
+  function validateInput1(input) {
+    if (input.value.length > 5) {
+      input.value = input.value.slice(0, 5);
+    }
+  }
+</script>
+<script>
+  function validateInputt(input) {
+    if (input.value.length > 3) {
+      input.value = input.value.slice(0, 3); // Truncate input to 3 characters
+    }
+  }
+</script>
+
+<!-- <script>
+  const handlePrint = () => {
+     var actContents = document.body.innerHTML;
+     document.body.innerHTML = actContents;
+     window.print();
+  }
+</script> -->
+
+
+<script>
+  function mysave() {
+    // var fname = document.getElementById('fname').value; 
+    alert('data is saved')
+    var catg = $("#replace").val()
+    var lplant = $("#fname").val()
+    var asst = $("#ass1").val()
+    var yop = $("#fname1").val()
+    var desc = $("#fname2").val()
+    var cost = $("#fname3").val()
+    var exlife = $("#demoInput").val()
+    var div = $("#fname4").val()
+    var dept = $("#fname5").val()
+    var status = $("#dep").val()
+    var replc = $("#rplc1").val()
+    var cofcode = $("#cofcode").val()
+
+
+    alert('data is saved')
+    $.ajax({
+      url: "{% url 'selectPeriod123' %}",
+      dataType: 'JSON',
+      method: "GET",
+      data: { 'catg': catg, 'lplant': lplant, 'asst': asst, 'yop': yop, 'desc': desc, 'cost': cost, 'exlife': exlife, 'div': div, 'dept': dept, 'status': status, 'replc': replc, 'cofcode': cofcode },
+      success: function (response) {
+        console.log(response)
+        window.location.reload()
+      }
+    })
+
+  }
+</script>
+
+<script>
+  function editview1(MAVASSTCODE) {
+    alert('data')
+    $.ajax({
+      url: "{% url 'editview1' %}",
+      dataType: 'JSON',
+      method: "GET",
+      data: { 'MAVASSTCODE': MAVASSTCODE },
+      success: function (response) {
+        console.log(response)
+        console.log('Its working')
+        // document.getElementById('fname1').value = response.data
+        $("#tso_cat").val(response.obj[0][1])
+        $("#l_no").val(response.obj[0][3])
+        $("#y_pur").val(response.obj[0][5])
+
+        $("#t_cost").val(response.obj[0][7])
+        $("#e_life").val(response.obj[0][16])
+        $("#d_vs").val(response.obj[0][11])
+        $("#d_mt").val(response.obj[0][10])
+        $("#s_ts").val(response.obj[0][20])
+        $("#ids").val(response.obj[0][0])
+      }
+    })
+
+  }
+</script>
+
+<script>
+  function updateview1(MAVASSTCODE) {
+
+    // var fname = document.getElementById('fname').value;
+    var catg = $("#tso_cat").val()
+    var lplant = $("#l_no").val()
+    var yop = $("#y_pur").val()
+    var cost = $("#t_cost").val()
+    var exlife = $("#e_life").val()
+    var div = $("#d_vs").val()
+    var dept = $("#d_mt").val()
+    var status = $("#s_ts").val()
+    var ids = $("#ids").val()
+    alert('update data')
+    $.ajax({
+      url: "{% url 'updateview1' %}",
+      dataType: 'JSON',
+      method: "GET",
+      data: { 'ids': ids, "catg": catg, 'lplant': lplant, 'yop': yop, 'cost': cost, 'exlife': exlife, 'div': div, 'dept': dept, 'status': status },
+      success: function (response) {
+        alert(response.success)
+        console.log(response)
+        window.location.reload()
+      }
+    })
+
+  }
+</script>
+{% endblock content %}

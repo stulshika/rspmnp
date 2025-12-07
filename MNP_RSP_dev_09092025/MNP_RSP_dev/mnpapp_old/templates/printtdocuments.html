@@ -1,0 +1,59 @@
+{% extends 'base1.html' %}
+{% load static %}
+{% block header %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+</head>
+
+
+{% endblock header %}
+{% block content %}
+
+<section class="home-section">
+    <center>        
+        <h3 class="rprt-head">Machinery & Plant Portal</h3>
+        <br>
+        
+
+    </center>
+
+    <div class="table-responsive col-md-12" style="margin-left: 12%;margin-top: 2%;width:88%">
+        <table class="table table-striped table-bordered table-hover table-data" id="table">
+            <thead>
+            <tr>
+            <th>Program Number</th>
+            <th>Railway Name</th>
+            <th>Program Type</th>
+            <th>Total Cost of Submitted Proposals</th>
+            <th>Date of Submission</th>
+            <th>No. of Proposal</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        <tr>
+            <td>1</td>
+            <td><a href="/print">Integral Coach Factory</a></td>
+            <td>R</td>
+            <td>665420</td>
+            <td>09-06-2023</td>
+            <td>18</td>
+        </tr>
+        <tr>
+            <td>2</td>
+            <td><a href="/print">Integral Factory</a></td>
+            <td>U</td>
+            <td>80000</td>
+            <td>08-06-2023</td>
+            <td>20</td>
+        </tr>
+    </tbody>
+    
+</table>
+      
+</section>
+
+{% endblock content %}

@@ -1,0 +1,242 @@
+{% extends 'base1.html' %}
+{% block content %}
+{% load static %}
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.10/js/select2.min.js"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.10/css/select2.min.css" rel="stylesheet" />
+
+<style>
+    h3.report_heading {
+     position: relative;
+     padding-bottom: 10px;
+     font-weight: 600;
+     color: #262626 !important;
+     text-transform: uppercase;
+     font-size: 18px;
+     /* margin-left: 2rem; */
+     text-align: center;
+   }
+
+   .report_heading::after {
+     position: absolute;
+     content: "";
+     background: #C20E39;
+     height: 3px;
+     width: 64px;
+     left: 0;
+     right: 0;
+     bottom: 0;
+     margin: 0 auto;
+   }
+   div.dataTables_wrapper {
+width:100% !important;
+}
+ </style>
+ <style>
+    html,
+   body {
+     overflow-x: clip !important;
+     position: relative;
+   }
+    .select2-selection__rendered {
+     line-height: 31px !important;
+   }
+
+   .select2-container .select2-selection--single {
+     height: 35px !important;
+
+   }
+
+   .select2-selection__arrow {
+     height: 34px !important;
+
+   }
+</style>
+<body>
+    <br>
+    <br>
+    <br>
+    <center>
+        <h3 class="report_heading">Workflow Activity Creation</h3>
+    </center>
+
+    <br>
+    <div class="container" id="container1">
+        {% if messages %}
+        {% for message in messages %}
+        {% if message.tags == 'success' %}
+        <div class="alert alert-success">
+            <strong>Success </strong>{{ message }}
+        </div>
+        {% elif message.tags == 'error' %}
+        <div class="alert alert-danger">
+            <strong>Error </strong>{{ message }}
+        </div>
+        {% elif message.tags == 'info' %}
+        <div class="alert alert-info">
+            <strong>Info </strong>{{ message }}
+        </div>
+        {% else %}
+
+        {% endif %}
+
+
+        {% endfor %}
+        {% endif %}
+    </div>
+
+    <form method="POST">
+        {% csrf_token %}
+        <div class="container">
+            <input type="hidden" name="activity_id"  id="activity_id" value="">
+
+            <div class="row">
+                <div class="col-6 ">
+                    <label for="activity_name" class="lbl-caption">Activity Name</label><span style="color:red;font-weight:bold;">*</span>
+                    <input type="text" placeholder="Enter Activity Name"  class="form-control" maxlength="30" required name="activity_name" autocomplete="off" id="activity_name">
+                </div>
+                <div class="col-6">
+                    <label for="module_name" class="lbl-caption">Module Name</label>
+                    <input type="text" placeholder="Enter Module Name"  class="form-control" maxlength="20" name="module_name" autocomplete="off" id="module_name">
+                </div>
+            </div>
+
+            <div class="row mt-2">
+                <div class="col-6 ">
+                    <label for="for_user" class="lbl-caption">Activity Used by</label><span style="color:red;font-weight:bold;">*</span>
+                    <select onchange="fun_select()" required class="smartsearch_keyword" class="form-control" style="width: 100%;" name="for_user[]" id="for_user" style="width:100%;">
+                        <option value="all">For All User</option>
+                        {% for i in userlvl %}
+                            <option value="{{i.MAV_userlvlcode}}">{{i.MAV_userlvlname}}</option>
+                        {% endfor %}
+                    </select>
+
+                </div>
+                <div class="col-6">
+                    <label for="can_initiate" class="lbl-caption">Can Initiate</label><span style="color:red;font-weight:bold;">*</span>
+                    <select  required class="form-control" style="width: 100%;" name="can_initiate" id="can_initiate" style="width:100%;">
+                        <option value="Yes" selected>Yes</option>
+                        <option value="No">No</option>
+                    </select>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12" style="text-align: center;">
+                    <input type="submit" name="submit" value="Create/Update" class="btn btn-success">
+                    <input type="button" style="margin-top: 10px;" onclick="window.location.href = /create_workflow_activity/"  name="submit" value="Reset" class="btn btn-secondary">
+                </div>
+            </div>
+
+            <div class="row mt-5">
+                <table class="table table-striped table-bordered table-sm" style="width :100%;" id="main-table">
+                    
+                    <thead style="background-color: #0066cc;white-space: nowrap;font-size: 1rem; color:white;text-align: center;">
+                      <tr>
+                        <th>Activity Name</th>
+                        <th>Module Name</th>
+                        <th>For User</th>
+                        <th>Can Initiate</th>
+                        <th>Action</th>
+                      </tr>
+                    </thead> 
+                    <tbody>
+                        {% for i in status %}
+                        <tr>
+                            <td>{{i.activity_name}}</td>
+                            <td>{{i.module_name}}</td>
+                            <td>
+                                {% for j in i.user %}
+                                {{j}} <br>
+                                {% endfor %}
+                                
+                            
+                            </td>
+                            <td>{{i.can_initiate}}</td>
+                            <td style="text-align: center;">
+                                <input type="button" can_initiate="{{i.can_initiate}}" for_user="{{i.for_user}}" module_name="{{i.module_name}}" onclick="fun_edit(this)" id='{{forloop.counter}}' activity_name="{{i.activity_name}}" value="Edit" class="btn btn-warning">
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                    </table>
+            </div>
+           
+        </div>
+    </form>
+   <script>
+    $(".smartsearch_keyword").select2({
+        multiple: true,
+        placeholder: "Select User Type"
+    });
+    $('#main-table').DataTable();
+    var prev_val = ['all'],edit = 0;
+
+    function fun_select()
+    {
+        let val = $('#for_user').val();
+
+        if(val.includes('all') && prev_val.includes('all'))
+        {
+            if(val.length == 1 && prev_val.length == 1)
+            {
+                val = ['all'];
+                prev_val = val;
+                return false;
+                $('#for_user').select2('val',val);
+            }
+            else if(val.length > 1 )
+            {
+                const index = val.indexOf('all');
+                    if (index > -1) { // only splice array when item is found
+                    val.splice(index, 1); // 2nd parameter means remove one item only
+                    }
+                    prev_val = val;
+                    $('#for_user').select2('val',val);
+                
+            }
+        }
+        else if(!prev_val.includes('all') && val.includes('all'))
+        {
+            val = ['all']
+            prev_val = val;
+            $('#for_user').select2('val',val);
+           
+        }
+        edit = 0;
+        prev_val = val;
+    }
+    function fun_edit(th)
+    {
+        document.getElementById('activity_name').readOnly = true;
+        edit = 1;
+        let id = th.id;
+        document.getElementById('activity_id').value = document.getElementById(id).getAttribute('activity_name');
+        document.getElementById('activity_name').value = document.getElementById(id).getAttribute('activity_name');
+        document.getElementById('module_name').value = document.getElementById(id).getAttribute('module_name');
+        document.getElementById('can_initiate').value = document.getElementById(id).getAttribute('can_initiate')
+        let for_user = document.getElementById(id).getAttribute('for_user')
+        if(for_user != 'all')
+        {
+            $('#for_user').empty();
+            let userlvl = JSON.parse('{{lvl|safe}}'), row=' <option value="all">For All User</option>';
+            for_user = for_user.split(',');
+            for(let i=0;i<userlvl.length;i++)
+            {   
+                if(for_user.includes(userlvl[i].MAV_userlvlcode))
+                    row += `<option selected value=${userlvl[i].MAV_userlvlcode}>${userlvl[i].MAV_userlvlname}</option>`;
+                else
+                    row += `<option value=${userlvl[i].MAV_userlvlcode}>${userlvl[i].MAV_userlvlname}</option>`;
+
+            }
+           
+            $('#for_user').append(row);
+        }
+        else{
+            $('#for_user').select2('val',['all']);
+        }
+    }
+   </script>
+</body>
+
+{% endblock %}

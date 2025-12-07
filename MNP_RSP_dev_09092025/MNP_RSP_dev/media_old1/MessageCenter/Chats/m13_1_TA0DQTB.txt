@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat Example</title>
+    <style>
+        #chatMessages {
+            height: 400px;
+            overflow-y: auto;
+            border: 1px solid #ccc;
+            padding: 10px;
+            scroll-behavior: smooth; /* Smooth scrolling */
+        }
+        .chat-message {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+
+<div id="chatMessages"></div>
+<button onclick="addMessageToChat('John Doe', 'Hello, how are you?')">Add Message</button>
+
+<script>
+function addMessageToChat(userName, message) {
+    const chatMessages = document.getElementById('chatMessages');
+    
+    // Create a new message element
+    const newMessage = document.createElement('div');
+    newMessage.className = 'chat-message';
+    newMessage.textContent = `${userName}: ${message}`;
+    
+    // Append the new message to the chat container
+    chatMessages.appendChild(newMessage);
+    
+    // Scroll to the bottom
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+</script>
+
+</body>
+</html>

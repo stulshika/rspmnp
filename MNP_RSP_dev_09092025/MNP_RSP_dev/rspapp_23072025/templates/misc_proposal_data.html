@@ -1,0 +1,392 @@
+{% extends 'base1.html' %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+{% block content %}
+<div class="container mt-4">
+    <!-- Toggle Switch for Edit Mode -->
+
+    <h3 style="margin-top: 120px;" class="text-center mb-4">Miscellaneous Indent for F.Y.: {{ financial_year }}</h3><br>
+    <div class="toggle-container" style="text-align: left;">
+        <label class="switch">
+            <input type="checkbox" id="editSwitch" onchange="toggleEditMode()">
+            <span class="slider round"></span>
+        </label>
+        <label for="editSwitch" class="toggle-label">Edit</label>
+    </div>
+    <div style="text-align: center;">
+        <h6 style="display: inline-block; margin-right: 100px;">
+            <strong>Proposal No:</strong> {{ proposal_id }}
+        </h6>
+        <h6 style="display: inline-block; margin-right: 100px;">
+            <strong>Created By:</strong> {{ created_by }}
+        </h6>
+        <h6 style="display: inline-block; margin-right: 100px;">
+            <strong>Total Items:</strong> {{ no_of_items }}
+        </h6>
+        <h6 style="display: inline-block;">
+            <strong>Total Cost:</strong> Rs. {{ total_cost }}
+        </h6>
+    </div>
+
+    <!-- Add Items and Close Buttons -->
+<div style="text-align: right; margin-bottom: 10px;">
+    <!-- Add Items Button -->
+    <a {% if add_btn %} href="{% url 'misc_add_item_form' financial_year=financial_year proposal_id=proposal_id %}?is_edit=false"  {% endif %}
+       class="btn btn-success" id="addItemsBtn" style="display: none;" {% if not add_btn %} disabled {% endif %} >Add Items</a>
+    
+    <!-- Close Button (Redirects to bulk_indent_proposals.html) -->
+    <a href="{% url 'misc_bulk_indent_proposals' %}" class="btn btn-danger" style="margin-left: 10px;">Close</a>
+</div>
+
+
+    <!-- Table -->
+    <div style="margin-left: 0; max-width: 250%;">
+        <table class="table table-bordered" id="proposalTable">
+            <thead>
+                <tr>
+                    <th>S No.</th>
+                    <th style="width: 450px;">Description</th>
+                    <th>Quantity</th>
+                    <th>Unit</th>
+                    <th>RS Type</th>
+                    <th>Allocation</th>
+                    <th>Cost</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if proposals %}
+                    {% for item in proposals %}
+                    <tr id="item-{{ item.id }}">
+                        <!-- <td>{{ proposal.serial_number }}</td> -->
+                        <td>{{ forloop.counter |add:start_serial_number}}</td>
+                        <td>
+                            <div style="position: relative;">
+                                <div style="
+                                    width: 450px;
+                                    display: -webkit-box;
+                                    -webkit-box-orient: vertical;
+                                    -webkit-line-clamp: 2;
+                                    overflow: hidden;
+                                    text-overflow: ellipsis;
+                                    white-space: normal;
+                                    word-wrap: break-word;
+                                    line-height: 1.5em;
+                                    max-height: 3em;
+                                    transition: max-height 0.3s ease, -webkit-line-clamp 0.3s ease;"
+                                    onmouseover="showFullDescription(this)"
+                                    onmouseout="showTruncatedDescription(this)">
+                                    {{ item.desc }}
+                                </div>
+                        
+                                <!-- Hidden div for showing full text on hover -->
+                                <div style="
+                                    display: none;
+                                    position: absolute;
+                                    top: -100%; /* Adjust this value depending on where you want the hover text to appear */
+                                    left: 0;
+                                    width: 450px;
+                                    background-color: white;
+                                    border: 1px solid #ccc;
+                                    padding: 10px;
+                                    z-index: 100;
+                                    word-wrap: break-word;
+                                    white-space: normal;
+                                    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+                                    ">
+                                    {{ item.desc }}
+                                </div>
+                            </div>
+                        </td>
+                        
+                        <td>{{ item.quantity }}</td>
+                        <td>{{ item.unit }}</td>
+                        <td>{{ item.rs_type }}</td>
+                        <td>{{ item.alloc }}</td>
+                        <td>{{ item.cost }}</td>
+                        <td>
+                            <button class="btn btn-secondary toggle-btn" data-id="{{ item.id }}" id="toggleBtn" {% if not add_btn %} disabled {% endif %}>
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                    
+                            <!-- Button Container (Initially Hidden) -->
+                            <div class="button-container" id="buttons-{{ item.id }}" style="display: none;">
+                                <a href="{% url 'misc_view_item' item_id=item.id %}" class="btn btn-info btn-sm">View</a>
+                                <a href="{% url 'misc_edit_item' item_id=item.id %}" class="btn btn-primary btn-sm">Edit</a>
+                                <button class="btn btn-danger delete-btn" data-id="{{ item.id }}">Delete</button>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr>
+                        <td colspan="8" class="text-center">No record is found</td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+
+        <!-- Pagination Controls -->
+        <div class="d-flex justify-content-between">
+            <div>
+                {% if page_obj.has_previous %}
+                    <a href="?page=1" class="btn btn-secondary">First</a>
+                    <a href="?page={{ page_obj.previous_page_number }}" class="btn btn-secondary">Previous</a>
+                {% endif %}
+            </div>
+            <div>
+                {% if page_obj.has_next %}
+                    <a href="?page={{ page_obj.next_page_number }}" class="btn btn-secondary">Next</a>
+                    <a href="?page={{ page_obj.paginator.num_pages }}" class="btn btn-secondary">Last</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    <div style="text-align: right; margin-top: 20px;"></div>
+    <button id="saveDraftBtn" class="btn btn-primary" style="display: none;" {% if not add_btn %} disabled {% endif %}> {% if revise %} Revise {% else %}Save Draft{%  endif %}</button>
+    
+    <!-- added for initiate -->
+    <button name="Bulk Indent for F.Y.-{{ financial_year }}" {% if not initiate %} disabled {% endif %}  class="btn btn-info" onclick="funWorkflowInitiate('MISC','Initiate','{{id_key}}','/misc_document_pdf','/miscproposals','{{proposal_id}}',this.name)">Initiate</button>
+
+    <!-- Finalize & Submit Button (Initially Hidden in View Mode) -->
+    <button id="saveProposalBtn" class="btn btn-success" {% if not finalize %} disabled {% endif %} style="display: none;">Finalize & Submit</button>
+    <a href="/misc_document_pdf/{{id_key}}/" target="_blank" class="btn btn-warning" >Preview</a>
+
+
+    <!-- Delete Proposal Button (Initially Hidden in View Mode) -->
+
+    <button id="deleteProposalBtn" class="btn btn-danger" style="display: none;">Delete Proposal</button>
+
+    </div>
+</div>
+
+   <!-- Workflow Initiate Ajax start-->
+   <script>
+    function funWorkflowInitiate(module, status, id, doc, url,proposal,description)
+    {
+      $.ajax({
+        url: "{% url 'workflow_application_call' %}",
+        dataType: 'JSON',
+        method: "GET",
+        data: { ajax_type: 'Initiate', module : module, status : status, id : id, doc: doc, url: url, proposal: proposal,description:description},
+        success: function (response) {
+          alert(response);
+          window.location.reload();
+        },
+        error : function(){
+          alert('Something Went Wrong, Contact Admin')
+        }
+      });
+    }
+    </script>
+    <!-- Workflow Initiate Ajax start-->
+
+<script>
+    function showFullDescription(element) {
+        const fullTextDiv = element.nextElementSibling;
+        fullTextDiv.style.display = 'block';
+    }
+    
+    function showTruncatedDescription(element) {
+        const fullTextDiv = element.nextElementSibling;
+        fullTextDiv.style.display = 'none';
+    }
+
+
+    let editMode = false;
+
+function toggleEditMode() {
+    editMode = !editMode;
+
+    // Toggle visibility of action buttons (Add Items, Save Draft, Finalize & Submit, Delete Proposal)
+    document.getElementById('addItemsBtn').style.display = editMode ? 'inline-block' : 'none';
+    document.getElementById('saveDraftBtn').style.display = editMode ? 'inline-block' : 'none';
+    document.getElementById('saveProposalBtn').style.display = editMode ? 'inline-block' : 'none';
+    document.getElementById('deleteProposalBtn').style.display = editMode ? 'inline-block' : 'none';
+}
+
+
+
+    function updateTotalCost() {
+        fetch("{% url 'misc_proposal_data_view' financial_year=financial_year proposal_id=proposal_id %}", {
+            method: 'GET',
+            headers: {'X-Requested-With': 'XMLHttpRequest'},
+        })
+        .then(response => response.json())
+        .then(data => {
+            document.querySelector("#total-cost").innerText = "Rs. " + data.total_cost;
+        });
+    }
+
+
+    $(document).on('click', '.delete-btn', function() {
+        var itemId = $(this).data('id');
+        if (confirm('Are you sure you want to delete this item?')) {
+            $.ajax({
+                url: `/delete_item/${itemId}/`,
+                type: 'POST', // Use POST method instead of DELETE
+                data: {
+                    'csrfmiddlewaretoken': '{{ csrf_token }}',
+                    'action': 'delete' // Include a delete flag
+                },
+                success: function(response) {
+                    if (response.success) {
+                        $('#item-' + itemId).remove(); // Remove the row from the table
+                        alert('Item deleted successfully!');
+                    } else {
+                        alert('Error deleting item.');
+                    }
+                }
+            });
+        }
+    });
+    updateTotalCost();
+
+
+    document.addEventListener('DOMContentLoaded', function() {
+        const toggleButtons = document.querySelectorAll('.toggle-btn');
+    
+        toggleButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const itemId = this.getAttribute('data-id');
+                const financialYear = '{{ financial_year }}'; // Assuming financial_year is available in the template context
+                const proposalId = '{{ proposal_id }}'; // Assuming proposal_id is available in the template context
+    
+                // Redirect to the add_item_form.html page in view-only mode
+                window.location.href = `/misc-add-item/${financialYear}/${proposalId}/?item_id=${itemId}&view_only=True`;
+            });
+        });
+    });
+    
+
+
+    $(document).ready(function() {
+        // Save Proposal button click event (Finalize & Submit)
+        $('#saveProposalBtn').click(function() {
+            saveProposal('final');
+        });
+    
+        // Save Draft button click event
+        $('#saveDraftBtn').click(function() {
+            saveProposal('draft');
+        });
+    
+        // Delete Proposal button click event
+        $('#deleteProposalBtn').click(function() {
+            // Ask for confirmation before deleting
+            if (confirm('Are you sure you want to delete this proposal? This action cannot be undone.')) {
+                deleteProposal();
+            }
+        });
+    
+        // Common function to save the proposal (for both draft and final)
+        function saveProposal(status) {
+            var noOfItems = $('#proposalTable tbody tr').length;
+    
+            var data = {
+                'proposal_id': '{{ proposal_id }}',
+                'financial_year': '{{ financial_year }}',
+                'no_of_items': noOfItems,
+                'status': status,  // Add status ('draft' or 'final')
+                'csrfmiddlewaretoken': '{{ csrf_token }}'
+            };
+    
+            $.ajax({
+                type: 'POST',
+                url: '{% url "misc_save_proposal" %}',  // Define the correct URL in Django
+                data: data,
+                success: function(response) {
+                    if (response.success) {
+                        alert('Proposal saved successfully as ' + status + '!');
+                    } else {
+                        alert('Error saving proposal.');
+                    }
+                },
+                error: function(xhr, status, error) {
+                    console.error(error);
+                    alert('An error occurred while saving the proposal.');
+                }
+            });
+        }
+    
+        // Function to delete the proposal
+        function deleteProposal() {
+            var data = {
+                'proposal_id': '{{ proposal_id }}',
+                'financial_year': '{{ financial_year }}',
+                'csrfmiddlewaretoken': '{{ csrf_token }}'  // CSRF token for security
+            };
+    
+            $.ajax({
+                type: 'POST',
+                url: '{% url "misc_delete_proposal" %}',  // URL for deleting the proposal in Django
+                data: data,
+                success: function(response) {
+                    if (response.success) {
+                        alert(response.msg);
+                        // Optionally redirect or reload the page after deletion
+                        if(response.type == 'D')
+                            window.location.href = '{% url "bulk_indent_proposals" %}';  // Redirect to proposals list page
+                    } else {
+                        alert('Error deleting proposal.');
+                    }
+                },
+                error: function(xhr, status, error) {
+                    console.error(error);
+                    alert('An error occurred while deleting the proposal.');
+                }
+            });
+        }
+    });
+    
+    
+    
+    updateTotalCost();
+// AJAX for saving the form data and updating the table
+function saveItemData(formData) {
+    $.ajax({
+        type: 'POST',
+        url: '{% url "misc_save_item_data" %}',  // This is the URL endpoint for saving the data
+        data: formData,
+        processData: false,
+        contentType: false,
+        success: function(response) {
+            if (response.success) {
+                // Append the new row to the table
+                let newRow = `
+                <tr id="item-${response.item_id}">
+                    <td>${response.serial_no}</td>
+                    <td>${response.desc}</td>
+                    <td>${response.quantity}</td>
+                    <td>${response.unit}</td>
+                    <td>${response.rs_type}</td>
+                    <td>${response.alloc}</td>
+                    <td>${response.cost}</td>
+                    <td>
+                        <button class="btn btn-primary edit-btn" data-id="${response.item_id}">Edit</button>
+                        <button class="btn btn-danger delete-btn" data-id="${response.item_id}">Delete</button>
+                    </td>
+                </tr>`;
+                $('#proposalTable tbody').append(newRow);
+            } else {
+                alert('Error saving data');
+            }
+        },
+        error: function(xhr, status, error) {
+            console.error(error);
+            alert('An error occurred while saving the data.');
+        }
+    });
+}
+
+// Example of form submission using AJAX
+$(document).ready(function() {
+    $('#addItemForm').submit(function(event) {
+        event.preventDefault();  // Prevent default form submission
+
+        var formData = new FormData(this);  // Get form data
+        saveItemData(formData);  // Call AJAX function to save and update the table
+    });
+});
+</script>
+{% endblock %}

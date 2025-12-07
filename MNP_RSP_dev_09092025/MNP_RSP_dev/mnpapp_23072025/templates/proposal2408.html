@@ -1,0 +1,2484 @@
+{% extends 'base1.html' %} 
+{% block content %} {% load static %}
+<style>
+    .btn-custom-orange {
+        background-color: orange;
+        color: #fff;
+        border: none;
+    }
+    #finance_year,#depart,#railway,#division{
+        width:200px;
+    }
+</style>
+<body>
+<ul class="nav nav-tabs" id="myTabs" style="margin-top: 9%;margin-left: 14%;">
+    <li class="nav-item active itpi">
+        <a class="nav-link add active" id="home-tab" data-toggle="tab" href="#home"  role="tab" aria-controls="home" aria-selected="true">Main</a>
+    </li>
+    <li class="nav-item itpi">
+        <a class="nav-link add" id="cof-tab" data-toggle="tab" href="#cof" role="tab" aria-controls="cof" aria-selected="false">Cof/Comp</a>
+    </li>
+    <li class="nav-item itpi">
+        <a class="nav-link add" id="ireps-tab" data-toggle="tab" href="#ireps" role="tab" aria-controls="ireps" aria-selected="false">IREPS M/C search</a>
+    </li>
+    <li class="nav-item itpi">
+        <a class="nav-link add" id="cost-tab"  data-toggle="tab" href="#cost" role="tab" aria-controls="cost" aria-selected="false">Cost Details</a>
+    </li> 
+    <li class="nav-item itpi">
+        <a class="nav-link add" id="just-tab" data-toggle="tab" href="#justification"   role="tab" aria-controls="justification" aria-selected="false">Justification</a>
+    </li>
+    <li class="nav-item itpi">
+        <a class="nav-link add" id="ror-tab" data-toggle="tab" href="#ror"   role="tab" aria-controls="ror" aria-selected="false">ROR</a>
+    </li>
+    <li class="nav-item itpi">
+        <a class="nav-link add" id="rorjust-tab" data-toggle="tab" href="#rorjust" role="tab" aria-controls="rorjust"   aria-selected="false">ROR-Justification</a>
+    </li>
+    <li class="nav-item itpi">
+        <a class="nav-link add" id="replacement-tab" data-toggle="tab"   href="#replacement" role="tab" aria-controls="replacement" aria-selected="false">Replacement</a>
+    </li>
+    <li class="nav-item itpi">
+        <a class="nav-link add" id="repjust-tab" data-toggle="tab" href="#repjust" role="tab" aria-controls="repjust"   aria-selected="false">Replacement Justification</a>
+    </li>
+    <li class="nav-item itpi">
+        <a class="nav-link add" id="updoc-tab" data-toggle="tab" href="#updoc" role="tab"   aria-controls="updoc" aria-selected="false">Upload Doc</a>
+    </li>
+</ul>
+<div class="tab-content" style="margin-left: 13%;">           
+    <div class="tab-pane in active cris" id="home" role="tabpanel" aria-labelledby="tab1-tab">
+        <br>
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="container-fluid">
+                <div class="card">
+                    <div class="card-header header-rmrk">Select type of proposal (Addition/Replacement),
+                        Indigenous/Imported, COFMOW Compendium Item(Yes/No)
+                    </div>
+                    <div class="card-body">
+                        <table class="table table-striped table-bordered table-data">
+                            <tr bgColor="#eaf4ff">
+                                <td style="WIDTH: 152px" id="mop" name="mop1" value="20">
+                                    Regular/Out of turn
+                                </td>
+                                <td style="WIDTH: 5px">:</td>
+                                <td>
+                                    <input  type="radio" id="mop3" name="mop3" value="R" {% if old == 'Y' %}{% if proposal.0.MAVPRSLTYPE == 'R' %}checked{% endif %}{% endif %}>
+                                    <label for="mop2">Regular</label>
+                                    <input  type="radio" id="mop3" name="mop3" value="O" {% if old == 'Y' %}{% if proposal.0.MAVPRSLTYPE == 'O' %}checked{% endif %}{% endif %}>
+                                    <label for="mop2">Out of turn</label>
+                                </td>
+                            </tr>
+                            <tr bgColor="#eaf4ff">
+                                <td style="WIDTH: 152px" id="cfy" name="cfy" value="10">
+                                    Financial Year
+                                </td>
+                                <td style="WIDTH: 5px">:</td>
+                                <td>
+                                    <select class="form-control" stylr="width:100px" name="finance_year" id="finance_year" id="cars">
+                                        <option value="">Choose the Financial Year</option>
+                                        {% for i in finyr %}
+                                        {% if old == 'Y' %}
+                                        {% if proposal.0.MAIFINYEAR == i %}
+                                            <option value={{i}} selected>{{i}}</option>
+                                        {% else %}
+                                            <option value={{i}}>{{i}}</option>
+                                        {% endif %}
+                                        {% endif %}
+                                        {%endfor%}
+                                    </select>
+                                </td>
+                            </tr>
+                            <tr bgColor="#eaf4ff">
+                                <td style="WIDTH: 152px" id="replace" name="Replacement" value="10">
+                                    Replacement/Addition MAVADDNRPLC
+                                </td>
+                                <td style="WIDTH: 5px">:</td>
+                                <td>
+                                    <input type="radio" id="rep" name="rep" value="R" {% if old == 'Y' %}{% if proposal.0.MAVADDNRPLC == 'R' %}checked{% endif %}{% endif %} onclick="replacement()">
+                                    <label for="age1">Replacement</label>
+                                    <input type="radio" id="rep" name="rep" value="A" {% if old == 'Y' %}{% if proposal.0.MAVADDNRPLC == 'A' %}checked{% endif %}{% endif %} onclick="ror()">
+                                    <label for="age1">Addition</label>
+                                </td>
+                            </tr>
+                            <tr bgColor="#eaf4ff">
+                                <td style="WIDTH: 152px" id="Indi" name="Indigenous" value="10">
+                                    Indigenous/Imported
+                                </td>
+                                <td style="WIDTH: 5px">:</td>
+                                <td>
+                                    <input type="radio" id="ind" name="ind" {% if old == 'Y' %}{% if proposal.0.MAVINDG == 'I' %}checked{% endif %}{% endif %} value="I">
+                                    <label for="age1">Indigenous</label>
+                                    <input type="radio" id="ind" name="ind" {% if old == 'Y' %}{% if proposal.0.MAVINDG == 'N' %}checked{% endif %}{% endif %} value="N">
+                                    <label for="age1">Imported</label>
+                                </td>
+                            </tr>
+                            <tr bgColor="#eaf4ff">
+                                <td style="WIDTH: 152px"  value="10">
+                                    COFMOW Compendium
+                                </td>
+                                <td style="WIDTH: 5px">:</td>
+                                <td>
+                                    <input type="radio" id="yes" name="yes" {% if old == 'Y' %}{% if proposal.0.MAVINDG == 'C' %}checked{% endif %}{% endif %} value="C" onclick="set1()">
+                                    <label id="yes1">Yes</label>
+                                    <input type="radio" id="yes" name="yes" value="N" onclick="set2()">
+                                    <label id="no1">No</label>
+                                </td>
+                            </tr>
+                            <tr bgColor="#eaf4ff">
+                                <td style="WIDTH: 152px" id="depart" name="depart" value="10">
+                                    Department
+                                </td>
+                                <td style="WIDTH: 5px">:</td>
+                                <td>
+                                    <input type="text" name="depart" id="depart" class="form-control" value="{{dept}}" readonly>
+                                </td>
+                            </tr><tr bgColor="#eaf4ff">
+                                <td style="WIDTH: 152px"  value="10">
+                                    Division
+                                </td>
+                                <td style="WIDTH: 5px">:</td>
+                                <td>
+                                    <input type="text" id="division" name="division" value="{{division}}" class="form-control" readonly>
+                                </td>
+                            </tr><tr bgColor="#eaf4ff">
+                                <td style="WIDTH: 152px"  value="10">
+                                    Railway
+                                </td>
+                                <td style="WIDTH: 5px">:</td>
+                                <td>
+                                    <input type="text" id="railway" name="railway" value="{{rly}}" class="form-control" readonly>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div class="card-footer">You can select the item from Frequently used item list, or click on
+                        Create
+                        Proposal button to select item not present in the list.</div>
+                </div>
+            </div>
+
+            
+            <br>
+            <center><button type="button" class="btn btn-success" onclick="showProposal()">Save and Continue</button><input value="0" id="page1" name="page1"></center>
+        </form>
+    </div>
+    <div class="tab-pane cris" id="cof" role="tabpanel" aria-labelledby="cof-tab">
+        <br>
+        <div id="stepsec">
+            <div class="container">
+                <div class="card">
+                    <div class="card-body">
+                        <table class="table table-striped table-bordered table-data">
+                            <tr>
+                                <th>Enter Machine ID</th>
+                                <th><input type="text" id="1fname" name="1fname" class="form-control" readonly></th>
+                                <th><button type="button" class="btn btn-success" onclick="return funccofcost()">Next</button></th>
+                            </tr>
+                        </table>
+                        <table class="table table-col">
+                            <p>Select the Machine by using any of the Selection Criteria below and type the
+                                Machine
+                                Id in
+                                the textbox shown above
+                                Search By Machine ID, Machine Name and Specification, Again Choose Machine ID
+                            </p>
+                            <tr>
+                                <th>Machine Name</th>
+                                <th><input type="text" id="macname" name="macname" class="form-control"></th>
+                                <th><button type="button" class="btn btn-primary" onclick="return showcofmowdata1(this.value)">Search</button></th>
+                            </tr>
+                            <tr>
+                                <th>Machine ID</th>
+                                <th><input type="text" id="macid" name="macid" class="form-control"></th>
+                                <th><button type="button" class="btn btn-primary" onclick="return showcofmowdata(this.value)">Search</button></th>
+                            </tr>
+                            <tr>
+                                <th>Specification No.</th>
+                                <th><input type="text" id="macspec" name="macspec" class="form-control"></th>
+                                <th><button type="button" class="btn btn-primary" onclick="return showcofmowdata2(this.value)">Search</button></th>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <br>
+        <div class="table-responsive col-md-12">
+            <table class="table table-striped table-bordered table-hover table-data" id="table_cofmow">
+                <thead>
+                    <tr>
+                        <th>Select Machine ID</th>                                
+                        <th>Machine_ID</th>
+                        <th>item_desc</th>
+                        <th>officer</th>
+                        <th>m_desc1</th>
+                        <th>m_desc2</th>
+                        <th>capacity1</th>
+                        <th>capacity2</th>
+                        <th>COST2223</th>
+                        <th>COST2324</th>
+                        <th>specification_no2324</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="tab-pane cris" id="ireps" role="tabpanel" aria-labelledby="ireps-tab">
+        <br>
+        <div id="stepsec">
+            <div class="container">
+                <div class="card">
+                    <div class="card-body">
+                        <table class="table table-striped table-bordered table-data">
+                            <tr>
+                                <th>Enter the Purchase Order Number</th>
+                                <th><input type="text" id="pono" name="pono" class="form-control" readonly></th>
+                                <th><button type="button" class="btn btn-success" onclick="return funcpo()">Next</button></th>
+                            </tr>
+                        </table>
+                        <table class="table table-col">
+                            <p>Select the Machine by using IREPS Purchase order below and type the name of the
+                                Machine
+                                in
+                                the textbox shown above
+                                Search By IREPS PO Number, Machine Name.
+                            </p>
+                            <tr>
+                                <th>Enter PO number or Machine Name</th>
+                                <th><input type="text" id="irepsmacname" name="irepsmacname" class="form-control"></th>
+                                <th><button type="button" class="btn btn-primary" onclick="return showcofmowdata3(this.value)">Search</button></th>
+                            </tr>
+                            
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <br>
+        <div class="table-responsive col-md-12">
+            <table class="table table-striped table-bordered table-hover table-data" id="table_ireps">
+                <thead>
+                    <tr>
+                        <th>Select PO NO</th>                                
+                        <th>PO Number</th>
+                        <th>PO Date</th>
+                        <th>PO Serial Number</th>
+                        <th>Item Description</th>
+                        <th>Unit</th>
+                        <th>Qty</th>
+                        <th>Rate</th>
+                        <th>Railway</th>                                
+                    </tr>
+                </thead>
+                <tbody>
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="tab-pane cris" id="cost" role="tabpanel" aria-labelledby="cost-tab">
+        
+            <div class="container">
+                <table class="table table-striped table-bordered table-data">
+                    <TR bgColor="#eaf4ff" align="left">
+                        <TD style="width: 40%;"><label id="lblitemcode" style="text-align: left;">Item Code</label>
+                        </TD>
+                        <td><input type="text" id="fname" name="fname" readonly class='form-control'></td>
+                    </TR>
+                    <TR bgColor="#eaf4ff">
+                        <TD><label id="lbldes" runat="server" Font-Names="Verdana" Width="551px"
+                                Font-Size="8pt">Description</label>
+                        </TD>
+                        <td><input type="text" id="desc" name="desc" class='form-control'></td>
+
+                    </TR>
+                    <TR bgColor="#eaf4ff">
+                        <!--  -->
+                        <TD><label id="lblshdes">Short Description</label></TD>
+
+                        <td><input type="text" id="sdesc" name="sdesc" class='form-control'></td>
+                    </TR>
+                    <br>
+                    <TR bgColor="#FBFBF8">
+                        <td>
+                            <DIV align="center" style="height: 60px;">Cost Details</FONT><BR>
+                            </DIV>
+                            <table width="100%">
+                                <tr>
+                                    <TD width="25%">
+                                        <DIV align="center">
+                                            <FONT face="Verdana" size="1">Basic Cost</label>
+                                        </DIV>
+                                    </TD>
+                                    <td> <input type="number" id="bcost" onfocus="clearValue()"
+                                            oninput="validateInput(this.value)" onblur="costcal()" value="0"
+                                            class="centered-input form-control" name="bcost" required></FONT><BR></td>
+                                </tr>
+                                <tr>
+                                    <TD width="25%">
+                                        <DIV align="center">
+                                            <FONT face="Verdana" size="1">Total Unit Cost</label>
+                                        </DIV>
+                                    </TD>
+                                    <td>
+                                        <input type="text" id="tuc" onblur="costcal()" readonly value="0"
+                                            class="centered-input form-control" name="tuc"></STRONG></FONT><BR>
+
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <TD width="25%">
+                                        <DIV align="center">
+                                            <FONT face="Verdana" size="1">Quantity</label>
+                                        </DIV>
+                                    </TD>
+                                    <td><input type="number" onfocus="clearValue1()" onblur="totalcost()"
+                                            value="1" class="centered-input form-control" id="qty" name="qty" min="1" max="999" onchange="return validateNumber()";></STRONG>
+                                        </FONT><BR>
+
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <TD width="25%">
+                                        <DIV align="center">
+                                            <FONT face="Verdana" size="1">Total Cost</label></FONT>
+                                        </DIV>
+                                    </TD>
+                                    <td><input type="text" id="tcost" class="centered-input form-control" readonly
+                                            name="tcost"></STRONG><BR></td>
+                                </tr>
+                                <tr>
+                                    <TD width="25%">
+                                        <DIV align="center">
+                                            <FONT face="Verdana" size="1">Location</label></FONT>
+                                        </DIV>
+                                    </TD>
+                                    <td><input type="text" id="locn" name="locn" class="form-control"  maxlength='50'></STRONG><BR>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <TD width="25%">
+                                        <DIV align="center">
+                                            <FONT face="Verdana" size="1">Allocation</label></FONT>
+                                        </DIV>
+                                    </TD>
+                                    <td><select  name="pro" id="pro" class="form-control">
+                                            <option value="proposal">Search</option>
+                                        </select><BR>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <TD width="25%">
+                                        <DIV align="center">
+                                            <FONT face="Verdana" size="1">Consinee</label>
+                                            </FONT>
+                                        </DIV>
+                                    </TD>
+                                    <td><input type="text" id="cnse" name="cnse" maxlength="90" class="form-control"></STRONG><BR>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <TD width="25%">
+                                        <DIV align="center">
+                                            <FONT face="Verdana" size="1">Department</label>
+                                            </FONT>
+                                        </DIV>
+                                    </TD>
+                                    <td><select  name="dept" id="dept" class="form-control">
+                                            <option value="">Search</option>
+
+                                        </select><BR>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <TD width="25%">
+                                        <DIV align="center">
+                                            <FONT face="Verdana" size="1">Category</label></FONT>
+                                        </DIV>
+                                    </TD>
+                                    <td><select name="cat" id="cat" class="form-control">
+                                            <option value="">Search</option>
+
+                                        </select><BR>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <TD width="25%">
+                                        <DIV align="center">
+                                            <FONT face="Verdana" size="1">Procuring Agency</label></FONT>
+                                        </DIV>
+                                    </TD>
+                                    <td><select name="pa" id="pa" class="form-control">
+                                            <option value="">Search</option>
+                                            <option value="COS" selected>COS</option>
+                                            <option value="COFMOW">COFMOW</option>
+                                        </select><BR>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <TD width="25%">
+                                        <DIV align="center">
+                                            <label for="GM Sanction"> GM'S Sanction </label>
+                                        </DIV>
+                                    </TD>
+                                    <td>
+                                        <input type="checkbox" id="scales" name="scales" class="form-control" checked>
+                                    </td>
+
+                                </tr>
+                            </table>
+                        </td>
+
+                        <td>
+                            <div style="height: 40px;">
+                                <FONT face="Verdana" color="#000000" size="1"><B>Erection & Commissioning
+                                        Charges
+                                        (Including Foundation and
+                                        other Charges) Divided into Mechanical, Electrical, Engineering and S &
+                                        T
+                                        Sub Estimate</B></FONT>
+                            </div>
+                            <table class="table table-striped table-inhead">
+                                <tr>
+                                    <TD>
+                                        <table class="table table-span">
+                                            <tr>
+                                                <td>
+                                                    <div>
+                                                        <FONT face="Verdana" size="1"><B>COST PARAMETERS(IN
+                                                                RUPEES)</B></FONT><BR>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <FONT face="Verdana" size="1"><B>Percentage(%)/Fixed(F)</B>
+                                                    </FONT><BR>
+                                                </td>
+                                                <td>
+                                                    <FONT face="Verdana" size="1"><B>Values</B></FONT><BR>
+                                                </td>
+                                            </tr>
+                                        </table>
+
+                                    </TD>
+                                </tr>
+                                <tr>
+                                    <TD>
+                                        <table class="table table-span">
+                                            <tr>
+                                                <td>
+                                                    <div>
+                                                        <FONT face="Verdana" size="1"><input type="checkbox"
+                                                                id="enableReadonly11"
+                                                                onchange="toggleReadonly(this.id,'fname11');updateClearValue(this);"
+                                                                name="vehicle1" value="Bike">Optional
+                                                            Accessories</FONT><BR>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <input type="number" onfocus="clearValue2()" readonly
+                                                        value="0" class="centered-input form-control" id="fname11"
+                                                        name="fname11" onblur="copyText('fname11','fname21')">
+                                                </td>
+                                                <td>
+                                                    F<input type="text" readonly value="0"
+                                                        class="centered-input pl form-control" id="fname21" name="fname21">
+                                                </td>
+                                            </tr>
+                                        </table>
+
+                                    </TD>
+                                </tr>
+                                <tr>
+                                    <TD>
+                                        <table class="table table-span">
+                                            <tr>
+                                                <td>
+                                                    <div>
+                                                        <FONT face="Verdana" size="1"><input type="checkbox"
+                                                                id="enableReadonly12"
+                                                                onchange="toggleReadonly(this.id,'fname12')"
+                                                                name="vehicle1" value="Bike">Excise
+                                                            Duty</FONT><BR>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <input type="number" onfocus="clearValue3()"
+                                                        onblur='excisedutycal()' readonly value="0"
+                                                        class="centered-input form-control" id="fname12" name="fname12">
+                                                </td>
+                                                <td>
+                                                    % <input type="text" readonly value="0"
+                                                        class="centered-input form-control" id="excsduty" name="excsduty">
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </TD>
+                                </tr>
+                                <tr>
+                                    <TD>
+                                        <table class="table table-span">
+                                            <tr>
+                                                <td>
+                                                    <div>
+                                                        <FONT face="Verdana" size="1"><input type="checkbox"
+                                                                id="enableReadonly13"
+                                                                onchange="toggleReadonly(this.id,'fname13')"
+                                                                name="vehicle1" value="Bike">CST
+                                                        </FONT><BR>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <input type="number" onfocus="clearValue4()"
+                                                        onchange='cstcal()' readonly value="0"
+                                                        class="centered-input form-control" id="fname13" name="fname13">
+                                                </td>
+                                                <td>
+                                                    % <input type="text" readonly value="0"
+                                                        class="centered-input form-control" id="cst1" name="cst1">
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </TD>
+                                </tr>
+                                <tr>
+                                    <TD>
+                                        <table class="table table-span">
+                                            <tr>
+                                                <td>
+                                                    <div>
+                                                        <FONT face="Verdana" size="1"><input type="checkbox"
+                                                                id="enableReadonly14"
+                                                                onchange="toggleReadonly(this.id,'fname14')"
+                                                                name="vehicle1" value="Bike">Freigt
+                                                        </FONT><BR>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <input type="number" onfocus="clearValue5()" readonly
+                                                        value="0" class="centered-input form-control" id="fname14"
+                                                        name="fname14" onblur="copyText('fname14','fname24')">
+                                                </td>
+                                                <td>
+                                                    F <input type="text" readonly value="0"
+                                                        class="centered-input pl form-control" id="fname24" name="fname24">
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </TD>
+                                </tr>
+                                <tr>
+                                    <TD>
+                                        <table class="table table-span">
+                                            <tr>
+                                                <td>
+                                                    <div>
+                                                        <FONT face="Verdana" size="1"><input type="checkbox"
+                                                                id="enableReadonly15"
+                                                                onchange="toggleReadonly(this.id,'fname15')"
+                                                                name="vehicle15" value="Bike">Insurance
+                                                        </FONT><BR>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <input type="number" onfocus="clearValue6()"
+                                                        onchange='inscal()' readonly value="0"
+                                                        class="centered-input form-control" id="fname15" name="fname15">
+                                                </td>
+                                                <td>
+                                                    % <input type="text" readonly value="0"
+                                                        class="centered-input form-control" id="insrnc" name="insrnc">
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </TD>
+                                </tr>
+                                <tr>
+                                    <TD>
+                                        <table class="table table-span">
+                                            <tr>
+                                                <td>
+                                                    <div>
+                                                        <FONT face="Verdana" size="1"><input type="checkbox"
+                                                                id="enableReadonly16"
+                                                                onchange="toggleReadonly(this.id,'fname16')"
+                                                                name="vehicle1" value="Bike">Contingencies
+                                                        </FONT><BR>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <input type="number" onfocus="clearValue7()"
+                                                        onchange='contingencical()' readonly value="0"
+                                                        class="centered-input form-control" id="fname16" name="fname16">
+                                                </td>
+                                                <td>
+                                                    % <input type="text" readonly value="0"
+                                                        class="centered-input form-control" id="conting5" name="conting5">
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </TD>
+                                </tr>
+                                <tr>
+                                    <TD>
+                                        <table class="table table-span">
+                                            <tr>
+                                                <td>
+                                                    <div>
+                                                        <FONT face="Verdana" size="1"><input type="checkbox"
+                                                                id="enableReadonly17"
+                                                                onchange="toggleReadonly(this.id,'fname17')"
+                                                                name="gmsntn" value="yes/no">Mech.Sub
+                                                            Estimate</FONT><BR>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <input type="number" onfocus="clearValue8()"
+                                                        onblur="copyText('fname17','fname27')" readonly
+                                                        value="0" class="centered-input form-control" id="fname17"
+                                                        name="fname17">
+                                                </td>
+                                                <td>
+                                                    F <input type="text" readonly value="0"
+                                                        class="centered-input pl form-control" id="fname27" name="fname27">
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </TD>
+                                </tr>
+                                <tr>
+                                    <TD>
+                                        <table class="table table-span">
+                                            <tr>
+                                                <td>
+                                                    <div>
+                                                        <FONT face="Verdana" size="1"><input type="checkbox"
+                                                                id="enableReadonly18"
+                                                                onchange="toggleReadonly(this.id,'fname18')"
+                                                                name="vehicle1" value="Bike">Electrical Sub
+                                                            Estimate</FONT><BR>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <input type="number" onfocus="clearValue9()"
+                                                        onblur="copyText('fname18','fname28')" readonly
+                                                        value="0" class="centered-input form-control" id="fname18"
+                                                        name="fname18">
+                                                </td>
+                                                <td>
+                                                    F <input type="text" readonly value="0"
+                                                        class="centered-input pl form-control" id="fname28" name="fname28">
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </TD>
+                                </tr>
+                                <tr>
+                                    <TD>
+                                        <table class="table table-span">
+                                            <tr>
+                                                <td>
+                                                    <div>
+                                                        <FONT face="Verdana" size="1"><input type="checkbox"
+                                                                id="enableReadonly19"
+                                                                onchange="toggleReadonly(this.id,'fname19')"
+                                                                name="vehicle1" value="Bike">Eng
+                                                            Sub
+                                                            Estimate</FONT><BR>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <input type="number" onfocus="clearValue10()"
+                                                        onblur="copyText('fname19','fname29')" readonly
+                                                        value="0" class="centered-input form-control" id="fname19"
+                                                        name="fname19">
+                                                </td>
+                                                <td>
+                                                    F <input type="text" readonly value="0"
+                                                        class="centered-input pl form-control" id="fname29" name="fname29">
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </TD>
+                                </tr>
+                                <tr>
+                                    <TD>
+                                        <table class="table table-span">
+                                            <tr>
+                                                <td>
+                                                    <div>
+                                                        <FONT face="Verdana" size="1"><input type="checkbox"
+                                                                id="enableReadonly20"
+                                                                onchange="toggleReadonly(this.id,'fname20')"
+                                                                name="vehicle1" value="Bike">S % T
+                                                            Sub
+                                                            Estimate</FONT><BR>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <input type="number" onfocus="clearValue11()"
+                                                        onblur="copyText('fname20','fname30')" readonly
+                                                        value="0" class="centered-input form-control" id="fname20"
+                                                        name="fname20">
+                                                </td>
+                                                <td>
+                                                    F <input type="text" readonly value="0"
+                                                        class="centered-input pl form-control" id="fname30" name="fname30">
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </TD>
+                                </tr>
+                                <tr>
+                                    <TD>
+                                        <table class="table table-span">
+                                            <tr>
+                                                <td>
+                                                    <div>
+                                                        <FONT face="Verdana" size="1"><input type="checkbox"
+                                                                id="enableReadonly31"
+                                                                onchange="toggleReadonly(this.id,'fname31')"
+                                                                name="vehicle1" value="Bike">Other
+                                                            Charges</FONT><BR>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <input type="number" onfocus="clearValue12()"
+                                                        onblur="copyText('fname31','fname41')" readonly
+                                                        value="0" class="centered-input form-control" id="fname31"
+                                                        name="fname31">
+                                                </td>
+                                                <td>
+                                                    F <input type="text" readonly value="0"
+                                                        class="centered-input pl form-control" id="fname41" name="fname42">
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </TD>
+                                </tr>
+                                <tr>
+                                    <TD>
+                                        <table class="table table-span">
+                                            <tr>
+                                                <td>
+                                                    <div>
+                                                        <FONT face="Verdana" size="1"><input type="checkbox"
+                                                                id="enableReadonly22"
+                                                                onchange="toggleReadonly(this.id,'fname32')"
+                                                                name="vehicle1" value="Bike">D&G
+                                                        </FONT><BR>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <input type="number" onchange='dngcal()' readonly value="0"
+                                                        onfocus="clearValue13()" class="centered-input form-control"
+                                                        id="fname32" name="fname32">
+                                                </td>
+                                                <td>
+                                                    % <input type="text" readonly value="0"
+                                                        class="centered-input form-control" id="fname42" name="fname42">
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </TD>
+                                </tr>
+                                <tr>
+                                    <TD>
+                                        <table class="table table-span">
+                                            <tr>
+                                                <td>
+                                                    <div>
+                                                        <FONT face="Verdana" size="1"><input type="checkbox"
+                                                                id="enableReadonly33"
+                                                                onchange="toggleReadonly(this.id,'fname33')"
+                                                                name="vehicle1" value="Bike">GST
+                                                        </FONT><BR>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <input type="number" onfocus="clearValue14()"
+                                                        onblur="copyText('fname33','fname43')" readonly
+                                                        value="0" class="centered-input form-control" id="fname33"
+                                                        name="fname33">
+                                                </td>
+                                                <td>
+                                                    F <input type="text" readonly value="0"
+                                                        class="centered-input pl form-control" id="fname43" name="fname43">
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </TD>
+                                </tr>
+                            </table>
+                        </td>
+                    </TR>
+                </table>
+            </div>
+        
+        <section style="text-align: center;">
+            <button type="submit" class="btn btn-success" onclick="save()">Save and Continue</button>
+            <input id="page2" name="page2" value="0">
+        </section>
+    </div>
+    <div class="tab-pane cris" id="justification" role="tabpanel" aria-labelledby="justification-tab">
+        <br><div class="container">
+            <div class="card">
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-md-12">                                
+                                <label for="sr" id="sr">Add Justification</label>                                
+                                <textarea id="justfcn" class="form-control" name="justfcn" rows="5" cols="100" maxlength='150'></textarea>
+                            </div>       
+                        <div><br>
+                        <div class="row">                                
+                            
+                            <div class="col-md ">
+                                <button type="button" class="btn btn-primary" onclick="add_justntext();">Add</button>
+                                <button type="button" class="btn btn-warning" class="right" onclick="reset_jsfn();">Reset</button>
+                                <button type="button" class="btn btn-success" class="right" onclick="return funcjustconti();">Continue</button>
+                                <input id="page3" name="page3" value="0">
+                            </div>
+                        </div> 
+                    </div>
+                    </div>
+                    </div>
+                    <br>
+                    <div class="table-responsive col-md-12">
+                        <table class="table table-striped table-bordered table-hover table-data" id="tablejstfn">
+                             <thead>
+                                <tr>
+                                    <th>Sr No.</th>
+                                    <th>Add Justification</th>
+                                    <th>Edit</th>
+                                    <th>Delete</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                
+                            </tbody>
+                        </table>
+                    </div>
+                
+            </div>
+        </div>
+    </div> 
+    <div class="tab-pane cris" id="ror" role="tabpanel" aria-labelledby="ror-tab">
+        <br>
+            <div class="container">
+                <div class="card">
+                    
+                    <div class="card-body">
+                        <h6>Return on Return (ROR)</h6>
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h6>Return on Investment(%)</h6>
+                            </div>
+                            <div class="col-md-6">
+                                <input type="text" class="form-control" id="roi" name="roi" onkeypress="return allowOnlyFloat(event)"; maxlength="6"><br><br>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h6>Please type or paste ROR details.</h6>
+                            </div>
+                            <div class="col-md-6">
+                                <textarea id="rordet" class="form-control" name="=rordet" rows="4" cols="50"></textarea>
+                            </div>
+                        </div>
+                            <button type="button" class="btn btn-success" onclick="return saveror()">Save and Continue</button>
+                            <button type="button" class="btn btn-warning" onclick="funcrorreset();">Reset</button>
+                            <input id="page4" name="page4" value="0">
+                        </center>
+                       
+                    </div>
+                </div>
+            </div>
+        
+    </div>
+    <div class="tab-pane cris" id="rorjust" role="tabpanel" aria-labelledby="rorjust-tab">
+            <center>
+                <h3 class="heading1">ROR-Justification</h3>
+            </center>
+            <div class="container">
+                <div class="card">
+                    
+                    <div class="card-body">
+                        <table class="table table-col">
+                            <p class="p1">No. of similar machines and workload:
+                            </p>
+                            <tr>
+                                <th>(a) Jobs loaded on load centre </th>
+                                <th><input name="jilc" id="jilc" type="text" class="form-control" onkeypress="return allowOnlyNumbers(event)" maxlength="4"></th>
+                            </tr>
+                            <tr>
+                                <th>(b) Workload in hours/ months</th>
+                                <th><input  name="wlih" id="wlih" type="text" class="form-control" onkeypress="return allowOnlyNumbers(event)"  maxlength="4"></th>
+                            </tr>
+                            <tr>
+                                <th>(c) Total number of similar machines in load centre</th>
+                                <th><input name="tnsm" id="tnsm" type="text"  class="form-control" onkeypress="return allowOnlyNumbers(event)"  maxlength="4"></th>
+                            </tr>
+                            <tr>
+                                <th> (d) Capacity Shortfall</th>
+                                <th><input name="cash" id="cash" type="text"  class="form-control" onkeypress="return allowOnlyNumbers(event)" maxlength="4"></th>
+                            </tr>
+                        </table>
+
+                        <br>
+                        <br>
+                        <br>
+                        <center>
+                            <button type="button" class="btn btn-success" onclick="return justfnprt2saving()">Save and Continue</button>
+                            <button type="button" class="btn btn-warning" onclick="funrorjustireset();">Reset</button>
+                            <input id="page5" name="page5" value="0">
+                        </center>
+                        <br>
+                    </div>
+                </div>
+            </div>
+        
+    </div>
+    <div class="tab-pane cris" id="replacement" role="tabpanel" aria-labelledby="replacement-tab">
+        <br>
+        <div class="container">
+            <div class="card">
+                
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-6">
+                            <label for="complno">Category</label>
+                            <select name="catg" id="catg" class="form-control">
+                                <option value="">Select Category</option>
+                                {% for s in z %}
+                                    <option value="{{s.0}}">{{s.1}}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="row">
+                            <div class="col-6">
+                                <label for="complno">Local Plant No.</label>
+                                <input type="text" class="form-control" name="localplantno" id="localplantno" maxlength="25">
+                            </div>
+                            <div class="col-6">
+                                <label>Year of Purchase</label>
+                                <input type="text" class="form-control" name="yofpurch" id="yofpurch" maxlength='4' onkeypress="return allowOnlyNumbers(event)">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-6">
+                                <h6><label for="">Description</label></h6>
+                                <input type="text" class="form-control" name="descr" id="descr" maxlength="100">
+                            </div>
+                            <div class="col-6">
+                                <label>Cost(in Rs.)</label>
+                                <input type="text" class="form-control" name="costrs" id="costrs" maxlength="12" onkeypress="return allowOnlyNumbers(event)">
+                            </div>
+                        </div>
+
+                        <div class="col-6">
+                            <label>Expected Life</label>
+                            <input type="text" class="form-control" name="explife" id="explife" maxlength="2" onkeypress="return allowOnlyNumbers(event)">
+                        </div>
+                    </div>
+                    <br>
+                    <center>
+                        <button type="button" class="btn btn-success" onclick="replacementsaving()">Save and
+                            Continue</button>
+                        
+                        <input id="page6" name="page6" value="0">
+                    </center>
+                    <br>
+                    <br>
+                    <div class="table-responsive col-md-12">
+                        <table class="table table-striped table-bordered table-hover table-data"
+                            id="table_replace">
+
+                            <thead>
+                                <tr>
+                                    <th>Proposal No.</th>
+                                    <th>Category</th>
+                                    <th>Local Plant No.</th>
+                                    <th>Year of Purchase</th>
+                                    <th>Description</th>
+                                    <th>Cost(in Rs.)</th>
+                                    <th>Expected Life</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+
+                            </tbody>
+                        </table>
+                    </div>
+                   
+                </div>
+            </div>
+        </div>
+    </div>        
+    <div class="tab-pane cris" id="repjust" role="tabpanel" aria-labelledby="repjust-tab">
+        <div id="stepsec">
+            <center>
+                <h3 class="heading1">Replacement Justification</h3>
+            </center>
+            <div class="container">
+                <div class="card">
+                    <div class="card-body">
+                        <table class="table table-col">
+                            <tr>
+                                <th>No. of shifts machines working regulary</th>
+                                <th><input type="text" id="shiftmchn" class="form-control" onkeypress="return allowOnlyNumbers(event)" name="shiftmchn" maxlength='1'></th>
+                            </tr>
+                        </table>
+                        <table class="table table-col">
+                            <p class="p1">No. of similar machines and workload
+                            </p>
+                            <tr>
+                                <th>(a) Jobs loaded on load centre </th>
+                                <th><input type="text" id="jobloaded" class="form-control" name="jobloaded" onkeypress="return allowOnlyFloat(event)" maxlength="5" class="textbox1"></th>
+                            </tr>
+                            <tr>
+                                <th>(b) Workload in hours/ months</th>
+                                <th><input type="text" id="wrkload" class="form-control" name="wrkload" onkeypress="return allowOnlyFloat(event)" maxlength="5" class="textbox1"></th>
+                            </tr>
+                            <tr>
+                                <th>(c) Total number of similar machines in load centre</th>
+                                <th><input type="text" id="simmchn" class="form-control" name="simmchn" onkeypress="return allowOnlyFloat(event)" maxlength="5" class="textbox1"></th>
+                            </tr>
+                            <tr>
+                                <th> (d) Capacity Shortfall</th>
+                                <th><input type="text" id="cpctsrtfall" class="form-control" name="'cpctsrtfall" onkeypress="return allowOnlyFloat(event)" maxlength="5" class="textbox1">
+                                </th>
+                            </tr>
+                        </table>
+                        <table class="table table-col">
+                            <p class="p1">If machine replacement sought due to frequent/ excessive breakdown :
+                            </p>
+                            <tr>
+                                <th>(a) Average number of breakdown/ month</th>
+                                <th><input type="text" class="form-control" class="textbox1" id="breakdown" onkeypress="return allowOnlyFloat(event)" maxlength="2" name="breakdown"></th>
+                            </tr>
+                            <tr>
+                                <th> (b) Average percentage of breakdown hours versus total hours per month</th>
+                                <th><input type="text" class="form-control" class="textbox1" id="perbreakdown" name="perbreakdown" onkeypress="return allowOnlyFloat(event)" maxlength="2">
+                                </th>
+                            </tr>
+                        </table>
+                        <table class="table table-col">
+                            <p class="p1">If machine replacement sought due to loss of accuracy :
+                            </p>
+                            <tr>
+                                <th>(a) Accuracy requirement of job</th>
+                                <th><input type="text" class="form-control" class="textbox1" id="accuracyrequirement"  maxlength='3' name="accuracyrequirement"></th>
+                            </tr>
+                            <tr>
+                                <th>(b) Actual capability of old machine</th>
+                                <th><input type="text" class="form-control" id="actlcpct" maxlength='5' name="actlcpct" class="textbox1"></th>
+                            </tr>
+                        </table>
+                        <br>
+                        
+                        <center>
+                            <button type="button" class="btn btn-success" onclick="return replacementjustfnsaving()">Save and Continue</button>
+                            <button type="button" class="btn btn-warning" onclick="return funcrepjustreset()">Reset</button>
+                            <input id="page7" name="page7" value="0">
+                        </center>
+                        <br>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="tab-pane cris" id="updoc" role="tabpanel" aria-labelledby="updoc-tab">
+        <br>
+        
+        <div class="container">
+            <div class="card">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <span >Title</span>
+                        </div>
+                        <div class="col-md-9">
+                            <input id="titleupload" name="titleupload" class="form-control" maxlength="100" width="30%" type="text" placeholder="Enter the Title"/><br>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-3">
+                            <span >Select the File</span>
+                        </div>
+                        <div class="col-md-6">
+                            <input id="uploadPDF" class="form-control" type="file" name="file" onchange="return checkFile(this)";/>&nbsp;
+                        </div>
+                        <div class="col-md-3">
+                            <input type="button" id="previewimg" value="Preview" class="btn btn-warning" data-toggle="modal" data-target="#previewModal"/>&emsp;
+                            <input type="button" value="Add" onclick="save_n_addpdf();" class="btn btn-primary" />
+                        </div>
+                    </div>
+                    
+                    
+                    <table id="tble">                        
+                        <h6>Note: Please save the file name with (Proposal Id_filename)</h6>
+                    </table>
+                    <hr>
+                    <div class="table-responsive col-md-12">
+                        <table class="table table-striped table-bordered table-hover table-data" id="pdf_tbl">
+
+                            <thead>
+                                <tr>
+                                    <th>Sr No.</th>
+                                    <th>Title</th>
+                                    <th>View</th>
+                                    <th>Delete</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td colspan="4" style="align:center">No data</td>
+                                    
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <center><input type="button" id="savedocdraft" value="Save Draft" class="btn btn-info" onclick="return funccheckdoc();"/>&emsp;
+                    <input type="button" value="Final Submit" onclick="return funcsubmit();" class="btn btn-success" /></center>
+                    <input id="page8" name="page8" value="0">
+                </div>
+            </div>
+        </div>    
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-6 text-left" style="margin-left: 14%;">
+        <button class="btn btn-primary" id="prevBtn">Previous</button><input type="text" id="primaryKey" name="primaryKey">
+    </div>
+    <div class="col-md-6 text-right" style="margin-left: 45%;">
+        <button class="btn btn-custom-orange" id="nextBtn">Next</button>
+    </div>
+</div>
+<!-- Modal -->
+<div class="modal fade" id="previewModal" tabindex="-1" role="dialog" aria-labelledby="previewModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="previewModalLabel">Image Preview</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <img id="previewImage" src="#" alt="Image Preview" style="max-width: 100%;">
+          <span id="iframedata"></span>
+        </div>
+      </div>
+    </div>
+</div>
+
+</body>
+
+<script>
+    var currentTabIndex = 0;
+    var globaljustId = '0';
+    $(document).ready(function () {
+        //$('#table_cofmow').DataTable();
+        $("#myTabs a").click(function(e) {                
+            currentTabIndex = $(this).parent().index();
+            if ($('#primaryKey').val() ==""){
+                e.preventDefault();
+                alert("Please enter the details in the main page...")
+                return false;
+                
+            }
+            
+        });
+        $('#cof-tab').hide();
+        $('#ireps-tab').hide();
+        $('#ror-tab').hide();
+        $('#rorjust-tab').hide();
+        $('#replacement-tab').hide();
+        $('#repjust-tab').hide();   
+
+        // Next Button Click Event
+        $("#nextBtn").on("click", function(e) {
+            var pk=$('#primaryKey').val();
+            if (pk=="")
+            {
+                alert("Please fill the Main Page and save")
+                e.preventDefault();
+                return false;
+            }
+            else
+            {
+                var oldindex=  currentTabIndex; 
+                if(currentTabIndex==0)
+                {
+                    var selectedValue = $("input[name='yes']:checked").val();
+                    if (selectedValue == undefined)
+                    {
+                        currentTabIndex=2
+                    }
+                    else if (selectedValue == 'C')
+                    {
+                        currentTabIndex=0
+                    }
+                    else if (selectedValue == 'N')
+                    {
+                        currentTabIndex=1
+                    }
+                    
+                }
+                else if(currentTabIndex==1)
+                {
+                    currentTabIndex=2
+                    
+                }
+                else if(currentTabIndex==6)
+                {
+                    currentTabIndex=8
+                    
+                }
+                else if(currentTabIndex==4)
+                {
+                    var selectedValue = $("input[name='rep']:checked").val();
+                    if (selectedValue == undefined)
+                    {
+                        currentTabIndex=8
+                    }
+                    else if (selectedValue == 'R')
+                    {
+                        currentTabIndex=6
+                    }
+                    else if (selectedValue == 'A')
+                    {
+                        currentTabIndex=4
+                    }
+                    
+                }
+                currentTabIndex = (currentTabIndex + 1) % $("#myTabs li").length;                
+                showTab(currentTabIndex,oldindex);
+            }
+        });
+
+        // Previous Button Click Event
+        $("#prevBtn").on("click", function(e) {
+            var pk=$('#primaryKey').val(); 
+            if (pk=="")
+            {
+                alert("Please fill the Main Page and save")
+                e.preventDefault();
+                return false;
+            }
+            else
+            {
+                var oldindex=  currentTabIndex;  
+                if(currentTabIndex==3)
+                {
+                    var selectedValue = $("input[name='yes']:checked").val();
+                    if (selectedValue == undefined)
+                    {
+                        currentTabIndex=1
+                    }
+                    else if (selectedValue == 'C')
+                    {
+                        currentTabIndex=2
+                    }
+                    else if (selectedValue == 'N')
+                    {
+                        currentTabIndex=3
+                    }
+                    
+                }
+                else if(currentTabIndex==2)
+                {
+                    currentTabIndex=1
+                    
+                }
+                else if(currentTabIndex==7)
+                {
+                    currentTabIndex=5
+                    
+                }
+                else if(currentTabIndex==9)
+                {
+                    var selectedValue = $("input[name='rep']:checked").val();
+                    if (selectedValue == undefined)
+                    {
+                        currentTabIndex=5
+                    }
+                    else if (selectedValue == 'R')
+                    {
+                        currentTabIndex=9
+                    }
+                    else if (selectedValue == 'A')
+                    {
+                        currentTabIndex=7
+                    }
+                    
+                }      
+                currentTabIndex = (currentTabIndex - 1 + $("#myTabs li").length) % $("#myTabs li").length;
+                a=$('#myTabs li').eq(currentTabIndex).parent().is(":hidden");
+                showTab(currentTabIndex,oldindex);
+            }
+        });
+        // Function to show the selected tab
+        function showTab(index,old) 
+        {
+            let idlink = document.querySelectorAll('.itpi')
+            idlink[index].classList.add('active');
+            idlink[old].classList.remove('active');
+            let dlink = document.querySelectorAll('.add')
+            dlink[index].classList.add('active');
+            dlink[old].classList.remove('active');
+            idlink = document.querySelectorAll('.tab-pane')
+            idlink[old].classList.remove('active');
+            idlink[old].classList.remove('in');
+            idlink[old].classList.add('fade');
+            idlink[index].classList.add('active');
+            idlink[index].classList.add('in');
+            idlink[index].classList.remove('fade');
+           
+            //$("#myTabs li").removeClass("active");
+            //$("#myTabs li").eq(index).addClass("active");
+            //$(".tab-content .tab-pane").removeClass("in active");
+            //$(".tab-content .tab-pane").eq(index).addClass("in active");
+        }
+        $('input').blur(function () {                     
+            $(this).val(
+                $.trim($(this).val())
+            );
+          });
+        $('textarea').blur(function () {                     
+        $(this).val(
+            $.trim($(this).val())
+        );
+        });
+          
+        $('#uploadPDF').change(function(event) {
+        var file = event.target.files[0];                
+        var reader = new FileReader();
+        reader.onload = function(event) {
+        var ext=file.name.split('.');
+        if (ext[1]=='jpeg' || ext[1]=='JPEG' || ext[1]=='Jpeg' || ext[1]=='JPG' || ext[1]=='jpg' || ext[1]=='Jpg'|| ext[1]=='PNG' || ext[1]=='png' || ext[1]=='Png')
+        {
+            $('#previewImage').attr('src', event.target.result);
+            $('#iframedata').hide();
+            $('#previewImage').show();
+        }
+        else{
+            $('#iframedata').html('<iframe src="'+event.target.result+'" style="width: 100%; height: 500px;"></iframe>')
+            $('#iframedata').show();
+            $('#previewImage').hide();
+        }
+            
+            //$('#previewimg').click();
+        }          
+        reader.readAsDataURL(file);
+        });
+        //hideing all tabs
+        $('#previewimg').click(function (){
+        if($('#uploadPDF').val() == '')
+        {
+            alert('Please Select the File first...');
+            $('#uploadPDF').focus();
+            return false;
+
+        }
+        });
+        $.ajax({
+            type: 'GET',
+            url: "{% url 'dropdowndata' %}",
+            dataType: 'json',
+            data: { 'insp_number': 'mark_officer_id' },
+            success: function (response) {
+                console.log(response)
+                let data = ''
+                let str = ''
+                let str1 = ''
+                for (let i = 0; i < response.activity_obj.length; i++) {
+                    data += '<option value=' + response.activity_obj[i]['MAVALCNCODE'] + '>' + response.activity_obj[i]['MAVALCN'] + '</option>'
+                }
+                $('#pro').append(data)
+                for (let i = 0; i < response.obj.length; i++) {
+                    str += '<option value=' + response.obj[i]['MACCATCODE'] + '>' + response.obj[i]['MAVCATNAME'] + '</option>'
+
+                }
+                $('#cat').append(str)
+                for (let i = 0; i < response.obj2.length; i++) {
+                    str1 += '<option value=' + response.obj2[i]['MACDEPTCODE'] + '>' + response.obj2[i]['MAVDEPTNAME'] + '</option>'
+                }
+                $('#dept').append(str1)
+
+
+            }
+        });
+    });
+    function set1() {
+        //$('#profile-tab').removeClass('disableclass');
+        //$('#contact-tab').addClass('disableclass');
+        //var activeTab = $(".nav-tabs li.active a");
+        //var tabContent = $(activeTab.attr("href"));
+        //activeTab.parent().hide(); // Hide the tab link
+        //tabContent.removeClass("in active"); // Hide the tab content
+        //$('#myTabs a[href="#cof"]').parent('li').show();
+        //$('#cof-tab').show();
+        //$('#myTabs a[href="#ireps"]').parent('li').hide();
+        //$('#ireps-tab').hide();
+        $('#cof-tab').show();
+        $('#ireps-tab').hide();
+        
+       
+    }
+    function set2() {
+        //$('#profile-tab').addClass('disableclass');
+        //$('#myTab a[href="#cof"]').parent('li').hide();
+        //$('#profile-tab').hide();
+        //$('#myTabs a[href="#ireps"]').parent('li').show();
+        //$('#ireps-tab').show();
+        $('#cof-tab').hide();
+        $('#ireps-tab').show();
+        //$('#cof').hide();
+        //$('#ireps').hide();
+        
+        //$('#contact-tab').removeClass('disableclass');
+    }
+    function replacement() {
+        $('#ror-tab').hide();
+        $('#rorjust-tab').hide();
+        $('#replacement-tab').show();
+        $('#repjust-tab').show();
+    }
+    function ror() {
+        $('#ror-tab').show();
+        $('#rorjust-tab').show();
+        $('#replacement-tab').hide();
+        $('#repjust-tab').hide();
+    }
+    function save_n_addpdf() {
+        var title=$('#titleupload').val();
+        var doc=$('#uploadPDF').val();
+        var pk=$('#primaryKey').val();
+        if (pk==''){
+            alert("Please fill the main page and submit...");
+            return false;
+        }
+        else if (title==''){
+            alert("Please enter the title of the document...");
+            $('#titleupload').focus();
+            return false;
+        }
+        else if (doc==""){
+            alert("Please select the file to upload...");
+            $('#uploadPDF').focus();
+            return false;
+        }
+        else
+        {
+            let pk = document.getElementById('primaryKey').value;
+            var data = new FormData();
+            data.append('file11', $('#uploadPDF')[0].files[0])
+            data.append('csrfmiddlewaretoken', "{{csrf_token}}");
+            data.append('pk', pk);
+            data.append('title', title);
+            data.append('op', 'savepdf');
+            alert("OL"+data)
+            $.ajax({
+                type: "POST",
+                url: "{% url 'proposal' %}",
+                dataType: 'json',
+                processData: false,
+                contentType: false,
+                mimeType: 'multipart/form-data',
+                data: data,
+                success: function (data) {
+                    let response = data.data;
+
+                    let row = '';
+                    for (let i = 0; i < response.length; i++) {
+                        a=response[i].MAVORGPDFNAME.split('/')
+                        row += `<tr id="row${response[i].id}"><td>${i + 1}</td><td>${response[i].MAVPDFNAME}</td><td><a target="_blank" href="/media/${response[i].MAVORGPDFNAME}">View</a></td><td><button class="btn btn-danger" onclick="deleteEntry_pdf(${response[i].id})"><i class="fa fa-trash" aria-hidden="true"></i></button></td></tr>`;
+
+                    }
+                    $('#pdf_tbl tbody').empty();
+                    $('#pdf_tbl tbody').append(row);
+                    alert('Data saved successfully')
+                    $('#titleupload').val('');
+                    $('#uploadPDF').val('');
+                    $('#page8').val('1');
+                }
+            });
+        }
+    }
+    function deleteEntry_pdf(id) {
+        // Remove the row from the table
+        $.ajax({
+            method: 'GET',
+            url: "{% url 'proposal' %}",
+            dataType: 'json',
+            data: { 'id': id,'op':"deletepdf" },
+
+            success: function (response) {
+
+                console.log(response);
+                if (response.status === true) {
+                    $('#row' + id).remove();
+                }
+            }
+        });
+    }
+    function add_justntext() {
+        let pk = document.getElementById('primaryKey').value;
+        let Justification = $('#justfcn').val()
+        if (pk==''){
+            alert('Please enter data in the main page...');
+            return false;
+        }
+        else if (Justification=="")
+        {
+            alert('Please enter the Justification...');
+            $('#justfcn').focus();
+            return false;
+        }
+        else
+        {
+            justndata = { 'pk': pk, 'Justification': Justification, 'globaljustId': globaljustId,'op':'addjustification' }
+            alert("Add justification to the table");
+            $.ajax({
+                method: 'GET',
+                url: "{% url 'proposal' %}",
+                dataType: 'json',
+                data: justndata,
+                success: function (data) {
+                    console.log(data)
+                    let row = '';
+                    for (let i = 0; i < data.length; i++) {
+                        row += `<tr id="row${data[i].id}"><td>${i + 1}</td><td>${data[i].MATJSFN}</td><td><button class="btn btn-primary" onclick="editEntry('${data[i].id}','${data[i].MATJSFN}')"><i class="fa fa-pen" aria-hidden="true"></i></button></td><td><button class="btn btn-danger" onclick="deleteEntry(${data[i].id})"><i class="fa fa-trash" aria-hidden="true"></i></button></td></tr>`;
+                    }
+                    $('#tablejstfn tbody').empty();
+                    $('#tablejstfn tbody').append(row);
+                    $('#justfcn').val('')
+                    $('#page3').val('1')
+                },
+                error: function (err) {
+                    alert(err)
+                }
+            });
+        }
+    }
+    function reset_jsfn() {
+        globaljustId = '0';
+        // Reset the form to its initial state
+        $('#justfcn').val('');
+
+    }
+    function editEntry(id, val) {
+        globaljustId = id;
+        $('#justfcn').val(val);
+
+    }
+    function saveror() {
+        var ror=$('#roi').val();
+        var rordet=$('#rordet').val();
+        var pk=$('#primaryKey').val();
+        if (pk =="")
+        {
+            alert("Please enter the details in the Main page...")
+            return false;
+        }
+        else if (ror=="")
+        {
+            alert("Please enter the Rate of Return Percentage..")
+            $('#roi').focus();
+            return false;
+        }
+        else if (rordet=="")
+        {
+            alert("Please enter the Rate of Return details..")
+            $('#rordet').focus();
+            return false;
+        }
+        else
+        {
+            let pk = document.getElementById('primaryKey').value;
+            let roi = $('#roi').val()
+            let rordet = $('#rordet').val()
+            rordata = { 'pk': pk, 'roi': roi, 'rordet': rordet,'op':'saveror' }
+            $.ajax({
+                method: 'GET',
+                url: "{% url 'proposal' %}",
+                dataType: 'json',
+                data: rordata,
+                success: function (response) {
+                    alert(response)
+                    alert('ROR data saved successfully !')
+                    console.log(response)
+                    $('#nextBtn').click();
+                }
+            });
+        }
+    }
+    function funcrorreset()
+    {
+        $('#rordet').val('');
+        $('#roi').val('');
+    }
+    function allowOnlyNumbers(event) {
+        // Get the input field value and the key code of the pressed key
+        var input = event.target;
+        var charCode = (event.which) ? event.which : event.keyCode;
+    
+        // Check if the pressed key is a number or a special key (e.g., backspace, delete)
+        if (charCode > 31 && (charCode < 48 || charCode > 57)) {
+          // Prevent the default behavior of the key press
+          event.preventDefault();
+        }
+      }
+      function allowOnlyFloat(event) {
+        // Get the input field value and the key code of the pressed key
+        var input = event.target;
+        var charCode = (event.which) ? event.which : event.keyCode;
+    
+        // Check if the pressed key is a number, a decimal point, or a special key (e.g., backspace, delete)
+        if ((charCode >= 48 && charCode <= 57) || charCode === 46 || charCode === 8 || charCode === 9) {
+          // Check if the entered value is a valid float
+          var currentValue = input.value;
+          if ((currentValue.indexOf('.') !== -1 && charCode === 46) || (currentValue.indexOf('.') === -1 && charCode === 46 && currentValue.length === 0)) {
+            // Prevent entering more than one decimal point
+            event.preventDefault();
+          }
+        } else {
+          // Prevent the default behavior of the key press
+          event.preventDefault();
+        }
+      }
+      function checkFile(item) {
+        var extension = $(item).val().split('.').pop().toLowerCase();
+        // Create array with the files extensions that we wish to upload
+        var validExtensions = ['jpeg', 'jpg', 'pdf','doc','docx','png'];
+        //Check file extension in the array.if -1 that means the file extension is not in the list.
+        if ($.inArray(extension, validExtensions) == -1) {
+            alert("Failed! Please upload jpg, jpeg, pdf, Doc, Docx file only.");
+            // Clear fileuload control selected file
+            $(item).replaceWith($(item).val('').clone(true));
+            //Disable Submit Button
+            //$('#submit').prop('disabled', true);
+        }
+        else {
+            // Check and restrict the file size to 32 KB.
+            if ($(item).get(0).files[0].size > (512000)) {
+                alert("Failed!! Max allowed file size is 500 kb");
+                // Clear fileuload control selected file
+                $(item).replaceWith($(item).val('').clone(true));
+                //Disable Submit Button
+                //$('#submit').prop('disabled', true);
+            }
+            else {
+                //Clear and Hide message span
+                $('#errormsg').text('').hide();
+                //Enable Submit Button
+                // $('#submit').prop('disabled', false);
+            }
+        }
+    }
+    function funccofcost()
+    {
+        
+        var fname = $('#1fname').val();
+        if (fname != "") 
+        {
+            $('#fname').val(fname);
+            var op= "takemachinedetails"
+            $.ajax({
+                method: 'GET',
+                url: "{% url 'proposal' %}",
+                dataType: 'json',
+                data: {fname,op},
+                success: function (response) {
+                    
+                    $('#desc').val(response[0].MAV_ITEMDESC.substring(0,150))
+                    $('#sdesc').val(response[0].MAV_MDESC1.substring(0,50))
+                    $('#bcost').val(response[0].MAV_SPFNNO2324)
+                    $('#nextBtn').click()
+                }
+            });
+            
+        } 
+        else 
+        {
+            
+            alert("Please Select a Enter or Select Machine Code...")
+        }
+    }
+    function justfnprt2saving() 
+    {
+        var jobloaded = $('#jilc').val()
+        var wrkload = $('#wlih').val()
+        var simmchn = $('#tnsm').val()
+        var cpctsrtfall = $('#cash').val()
+        var pk=$('#primaryKey').val();
+        if (pk =="")
+        {
+            alert("Please enter the details in the Main page...")
+            return false;
+        }
+        else if (jobloaded=="")
+        {
+            alert("Please enter the details...");
+            $('#jilc').focus()
+            return false;
+        }else if (wrkload=="")
+        {
+            alert("Please enter the details...");
+            $('#wlih').focus()
+            return false;
+        }else if (simmchn=="")
+        {
+            alert("Please enter the details...");
+            $('#tnsm').focus()
+            return false;
+        }else if (cpctsrtfall=="")
+        {
+            alert("Please enter the details...");
+            $('#cash').focus()
+            return false;
+        }
+        else
+        {
+            $.ajax({
+                method: 'GET',
+                url: "{% url 'proposal' %}",
+                dataType: 'json',
+                data: { 'pk': pk, 'jobloaded': jobloaded, 'wrkload': wrkload, 'simmchn': simmchn, 'cpctsrtfall': cpctsrtfall,'op':'rorjustsave' },
+                success: function (data) {
+                    alert(data.msg)
+                    $('#nextBtn').click();
+                }
+            });
+        }
+    }
+    function funrorjustireset()
+    {
+        $('#jilc').val('');
+        $('#wlih').val('');
+        $('#tnsm').val('');
+        $('#cash').val('');
+        
+    }
+    function replacementjustfnsaving() {
+        var pk = document.getElementById('primaryKey').value;
+        var op="replacementjusti"
+        var shiftmchn = $('#shiftmchn').val();
+        var jobloaded = $('#jobloaded').val();
+        var wrkload = $('#wrkload').val();
+        var simmchn = $('#simmchn').val();
+        var cpctsrtfall = $('#cpctsrtfall').val();
+        var breakdown = $('#breakdown').val();
+        var perbreakdown = $('#perbreakdown').val();
+        var accuracyrequirement = $('#accuracyrequirement').val();
+        var actlcpct = $('#actlcpct').val();
+        if (pk==""){
+            alert("Please fill the main page and save");
+            return false;
+        }
+        else if (shiftmchn==""){
+            alert("Please fill the details");
+            $('#shiftmchn').focus()
+            return false;
+        }else if (jobloaded==""){
+            alert("Please fill the details");
+            $('#jobloaded').focus()
+            return false;
+        }else if (wrkload==""){
+            alert("Please fill the details");
+            $('#wrkload').focus()
+            return false;
+        }else if (simmchn==""){
+            alert("Please fill the details");
+            $('#simmchn').focus()
+            return false;
+        }else if (cpctsrtfall==""){
+            alert("Please fill the details");
+            $('#cpctsrtfall').focus()
+            return false;
+        }else if (breakdown==""){
+            alert("Please fill the details");
+            $('#breakdown').focus()
+            return false;
+        }else if (perbreakdown==""){
+            alert("Please fill the details");
+            $('#perbreakdown').focus()
+            return false;
+        }else if (accuracyrequirement==""){
+            alert("Please fill the details");
+            $('#accuracyrequirement').focus()
+            return false;
+        }else if (actlcpct==""){
+            alert("Please fill the details");
+            $('#actlcpct').focus()
+            return false;
+        }
+        else
+        {            
+            $.ajax({
+                method: 'GET',
+                url: "{% url 'proposal' %}",
+                dataType: 'json',
+                data: { 'op':op,'pk': pk, 'shiftmchn': shiftmchn, 'jobloaded': jobloaded, 'wrkload': wrkload, 'simmchn': simmchn, 'cpctsrtfall': cpctsrtfall, 'breakdown': breakdown, 'perbreakdown': perbreakdown, 'accuracyrequirement': accuracyrequirement, 'actlcpct': actlcpct },
+
+                success: function (data) {
+                    alert(data.msg)
+                    $('#nextBtn').click();
+                    $('#page7').val('1');
+                }
+            });
+        }
+    }
+    function funcrepjustreset()
+      {
+        $('#shiftmchn').val('');
+        $('#jobloaded').val('');
+        $('#wrkload').val('');
+        $('#simmchn').val('');
+        $('#cpctsrtfall').val('');
+        $('#breakdown').val('');
+        $('#perbreakdown').val('');
+        $('#accuracyrequirement').val('');
+        $('#actlcpct').val('');
+      }
+      function showProposal()
+      {
+          var mop3=$('#mop3').val();
+          var pk=$('#primaryKey').val();
+          var finance_year=$('#finance_year').val();
+          var rep=$('#rep').val();
+          var ind=$('#ind').val();
+          var yes=$('#yes').val();
+          var depart=$('#depart').val();
+          if (!$('input[name="mop3"]').is(':checked'))
+          {
+              alert("Please select the option of Regular or Out of Turn");
+              $('#mop3').focus();
+              return false;
+          }
+          else if (finance_year=='')
+          {
+              alert("Please select the Financial Year");
+              $('#finance_year').focus();
+              return false;
+          } 
+          else if (!$('input[name="rep"]').is(':checked'))
+          {
+              alert("Please select the option either Replacement or Addition");
+              $('#rep').focus();
+              return false;
+          }
+          else if (!$('input[name="ind"]').is(':checked'))
+          {
+              alert("Please select the option either Indigenious or Imported");
+              $('#ind').focus();
+              return false;
+          }
+          else if (!$('input[name="yes"]').is(':checked'))
+          {
+              alert("Please select the option either Cofmow Compendium or not");
+              $('#yes').focus();
+              return false;
+          }
+          else
+          {
+          var op="mainpagesave"
+          alert(rep+','+ind+','+yes+','+depart+','+op+','+mop3+','+finance_year)
+          $.ajax({
+              type: 'GET',
+              url: "{% url 'proposal' %}",
+              dataType: 'json',
+              data: { mop3,rep,ind,yes,depart,finance_year,op,pk},
+              success: function (response) {
+                  alert("Data saved Successfully and temporary Draft ID is"+response)
+                  $('#primaryKey').val(response);
+                  $('#page1').val('1')
+                  $('#nextBtn').click();
+              }
+          });
+             
+      }
+      }
+      function showcofmowdata(val) 
+      {
+          var val=$('#macid').val();
+          if (val=="")
+          {
+              alert("Please enter some keyword to search data..");
+              $('#macid').focus();
+              return false;
+          }
+          var op='fetchcofmowdata';
+          $.ajax({
+              method: 'GET',
+              url: "{% url 'proposal' %}",
+              dataType: 'json',
+              data: { val,op },
+              success: function (response) {
+                  if (response.length==0)
+                  {
+                      alert("No data Available...")
+                  }
+                  else
+                  {
+                      let row = '';
+                      for (let i = 0; i < response.length; i++) {
+                          row += '<tr><td><input type="radio" name="mch" id="' + response[i].MAV_ITEMDETWDE + '" onclick="fetch_machineid(this.id)"></td><td>' + response[i].MAV_ITEMDETWDE + '</td><td>' + response[i].MAV_ITEMDESC + '</td><td>' + response[i].MAV_OFCR + '</td><td>' + response[i].MAV_MDESC1 + '</td><td>' + response[i].MAV_MDESC2 + '</td><td>' + response[i].MAV_CPCT1 + '</td><td>' + response[i].MAV_CPCT2 + '</td><td>' + response[i].MAD_COST2223 + '</td><td>' + response[i].MAD_COST2324 + '</td><td>' + response[i].MAV_SPFNNO2324 + '</td></tr>';
+                      }
+                      $('#table_cofmow tbody').empty();
+                      $('#table_cofmow tbody').append(row);
+                  }
+              }
+          });
+      }
+      function showcofmowdata1(val) 
+      {
+          var val=$('#macname').val();
+          if (val=="")
+          {
+              alert("Please enter some keyword to search data..");
+              $('#macname').focus();
+              return false;
+          }
+          var op='fetchcofmowdataname';
+          $.ajax({
+              method: 'GET',
+              url: "{% url 'proposal' %}",
+              dataType: 'json',
+              data: { val,op },
+              success: function (response) {
+                  if (response.length==0)
+                  {
+                      alert("No data Available...")
+                  }
+                  else
+                  {
+                      let row = '';
+                      for (let i = 0; i < response.length; i++) {
+                          row += '<tr><td><input type="radio" name="mch" id="' + response[i].MAV_ITEMDETWDE + '" onclick="fetch_machineid(this.id)"></td><td>' + response[i].MAV_ITEMDETWDE + '</td><td>' + response[i].MAV_ITEMDESC + '</td><td>' + response[i].MAV_OFCR + '</td><td>' + response[i].MAV_MDESC1 + '</td><td>' + response[i].MAV_MDESC2 + '</td><td>' + response[i].MAV_CPCT1 + '</td><td>' + response[i].MAV_CPCT2 + '</td><td>' + response[i].MAD_COST2223 + '</td><td>' + response[i].MAD_COST2324 + '</td><td>' + response[i].MAV_SPFNNO2324 + '</td></tr>';
+                      }
+                      $('#table_cofmow tbody').empty();
+                      $('#table_cofmow tbody').append(row);
+                  }
+              }
+          });
+      }
+      function showcofmowdata2() 
+      {
+          var val=$('#macspec').val();
+          if (val=="")
+          {
+              alert("Please enter some keyword to search data..");
+              $('#macspec').focus();
+              return false;
+          }
+          var op='fetchcofmowdataspec';
+          $.ajax({
+              method: 'GET',
+              url: "{% url 'proposal' %}",
+              dataType: 'json',
+              data: { val,op },
+              success: function (response) {
+                  if (response.length==0)
+                  {
+                      alert("No data Available...")
+                  }
+                  else
+                  {
+                      let row = '';
+                      for (let i = 0; i < response.length; i++) {
+                          row += '<tr><td><input type="radio" name="mch" id="' + response[i].MAV_ITEMDETWDE + '" onclick="fetch_machineid(this.id)"></td><td>' + response[i].MAV_ITEMDETWDE + '</td><td>' + response[i].MAV_ITEMDESC + '</td><td>' + response[i].MAV_OFCR + '</td><td>' + response[i].MAV_MDESC1 + '</td><td>' + response[i].MAV_MDESC2 + '</td><td>' + response[i].MAV_CPCT1 + '</td><td>' + response[i].MAV_CPCT2 + '</td><td>' + response[i].MAD_COST2223 + '</td><td>' + response[i].MAD_COST2324 + '</td><td>' + response[i].MAV_SPFNNO2324 + '</td></tr>';
+                      }
+                      $('#table_cofmow tbody').empty();
+                      $('#table_cofmow tbody').append(row);
+                  }
+              }
+          });
+      }
+      function showcofmowdata3() 
+      {
+          var val=$('#irepsmacname').val();
+          if (val=="")
+          {
+              alert("Please enter PO No or Machine Description to search data..");
+              $('#irepsmacname').focus();
+              return false;
+          }
+          else
+          {
+                var op='fetchirepsdata';
+                $.ajax({
+                    method: 'GET',
+                    url: "{% url 'proposal' %}",
+                    dataType: 'json',
+                    data: { val,op },
+                    success: function (response) {
+                        if (response.length==0)
+                        {
+                            alert("No data Available...")
+                        }
+                        else
+                        {
+                            let row = '';
+                            for (let i = 0; i < response.length; i++) {
+                                row += '<tr><td><input type="radio" name="irepspo" id="' + response[i].po_no+'~'+response[i].po_sr+'~'+response[i].rly + '" onclick="fetch_po(this.id)"></td><td>' + response[i].po_no + '</td><td>' + response[i].po_date + '</td><td>' + response[i].po_sr + '</td><td>' + response[i].des + '</td><td>' + response[i].unit + '</td><td>' + response[i].po_qty + '</td><td>' + response[i].rate + '</td><td>' + response[i].rly + '</td></tr>';
+                            }
+                            $('#table_ireps tbody').empty();
+                            $('#table_ireps tbody').append(row);
+                        }
+                    }
+                });
+            }
+      }
+    function fetch_machineid(id) {       
+        $('#1fname').val(id.substring(0, 150))        
+    }
+    function fetch_po(id)
+    {
+       $('#pono').val(id)
+    }
+    function funcpo() 
+      {
+          var val=$('#pono').val();
+          if (val=="")
+          {
+              alert("Please enter PO No or Machine Description to search data..");
+              $('#pono').focus();
+              return false;
+          }
+          else
+          {
+            var op='fetchirepspo';
+            $.ajax({
+                method: 'GET',
+                url: "{% url 'proposal' %}",
+                dataType: 'json',
+                data: { val,op },
+                success: function (response) {
+                    if (response.length==0)
+                    {
+                        alert("No data Available...")
+                    }
+                    else
+                    {
+                        $('#desc').val(response[0].des.substring(0, 150))
+                        $('#bcost').val(response[0].rate)
+                        //$('#sdesc').val(response[0].MAV_MDESC1)
+                        $('#nextBtn').click()
+                       
+                    }
+                }
+            });
+          }          
+      }
+    function costcal() 
+    {
+        let basccost = document.getElementById('bcost').value;
+        document.getElementById('tuc').value = basccost
+        let quantity = document.getElementById('qty').value
+        document.getElementById('tcost').value = basccost * quantity
+    }
+    function save() {
+            
+        pro = $('#pro').val()
+        dept = $('#dept').val()
+        cat = $('#cat').val()
+        pa = $('#pa').val()
+        desc = $('#desc').val()
+        sdesc = $('#sdesc').val()
+        bcost = $('#bcost').val()
+        tuc = $('#tuc').val()
+        tcost = $('#tcost').val()
+        qty = $('#qty').val()
+        tcost = $('#tcost').val()
+        locn = $('#locn').val()
+        cnse = $('#cnse').val()
+        if ($('#primaryKey').val()=="") 
+        {
+            alert("Please enter the details in the Main page... ")
+            return false;
+        }
+        else if (desc=="")
+        {
+            alert("Please enter the Description of the Machine")
+            $('#desc').focus()
+            return false
+        }
+        else if (sdesc=="")
+        {
+            alert("Please enter the Short Description of the Machine")
+            $('#sdesc').focus()
+            return false
+        } 
+        else if (bcost=="")
+        {
+            alert("Please enter the Basic Cost of the Machine")
+            $('#bcost').focus()
+            return false
+        }
+        else if (tuc=="")
+        {
+            alert("Please enter the Total Cost of the Machine")
+            $('#tuc').focus()
+            return false
+        }else if (qty=="")
+        {
+            alert("Please enter the Quantity of the Machine")
+            $('#qty').focus()
+            return false
+        }else if (locn=="")
+        {
+            alert("Please enter the Location of the Machine")
+            $('#locn').focus()
+            return false
+        }else if (pro=="proposal")
+        {
+            alert("Please select the allocation of the Machine")
+            $('#pro').focus()
+            return false
+        }else if (cnse=="")
+        {
+            alert("Please enter the consignee details...")
+            $('#cnse').focus()
+            return false
+        }else if (dept=="")
+        {
+            alert("Please select the department...")
+            $('#dept').focus()
+            return false
+        }else if (cat=="")
+        {
+            alert("Please select the Category...")
+            $('#cat').focus()
+            return false
+        }else if (pa=="")
+        {
+            alert("Please select the Procuring Agency...")
+            $('#pa').focus()
+            return false
+        }
+        else
+        {
+            var main_arr=[]
+            var check1 = ''
+            if (document.getElementById('scales').checked == true) {
+                check1 = 'Y'
+            }
+            else {
+                check1 = 'N'
+            }
+
+            main_arr = [];
+            if (document.getElementById('enableReadonly11').checked == true) {
+                code = '1'
+                data1 = document.getElementById('fname11').value;
+                data2 = document.getElementById('fname21').value;
+                main_arr.push({ 'code': code, 'data1': data1, 'data2': data2 })
+            }
+            main_arr1 = [];
+            if (document.getElementById('enableReadonly12').checked == true) {
+                code = '2'
+                data1 = document.getElementById('fname12').value;
+                data2 = document.getElementById('excsduty').value;
+                main_arr.push({ 'code': code, 'data1': data1, 'data2': data2 })
+
+            }
+
+            main_arr2 = [];
+            if (document.getElementById('enableReadonly13').checked == true) {
+                code = '3'
+                data1 = document.getElementById('fname13').value;
+                data2 = document.getElementById('cst1').value;
+                main_arr.push({ 'code': code, 'data1': data1, 'data2': data2 })
+            }
+
+            main_arr3 = [];
+            if (document.getElementById('enableReadonly14').checked == true) {
+                code = '4'
+                data1 = document.getElementById('fname14').value;
+                data2 = document.getElementById('fname24').value;
+                main_arr.push({ 'code': code, 'data1': data1, 'data2': data2 })
+            }
+
+            main_arr4 = [];
+            if (document.getElementById('enableReadonly15').checked == true) {
+                code = '5'
+                data1 = document.getElementById('fname15').value;
+                data2 = document.getElementById('insrns').value;
+                main_arr.push({ 'code': code, 'data1': data1, 'data2': data2 })
+            }
+
+            main_arr5 = [];
+            if (document.getElementById('enableReadonly16').checked == true) {
+                code = '6'
+                data1 = document.getElementById('fname16').value;
+                data2 = document.getElementById('conting5').value;
+                main_arr.push({ 'code': code, 'data1': data1, 'data2': data2 })
+            }
+
+            main_arr6 = [];
+            if (document.getElementById('enableReadonly17').checked == true) {
+                code = '7'
+                data1 = document.getElementById('fname17').value;
+                data2 = document.getElementById('fname27').value;
+                main_arr.push({ 'code': code, 'data1': data1, 'data2': data2 })
+            }
+
+            main_arr7 = [];
+            if (document.getElementById('enableReadonly18').checked == true) {
+                code = '8'
+                data1 = document.getElementById('fname18').value;
+                data2 = document.getElementById('fname28').value;
+                main_arr.push({ 'code': code, 'data1': data1, 'data2': data2 })
+            }
+
+            main_arr8 = [];
+            if (document.getElementById('enableReadonly19').checked == true) {
+                code = '9'
+                data1 = document.getElementById('fname19').value;
+                data2 = document.getElementById('fname29').value;
+                main_arr.push({ 'code': code, 'data1': data1, 'data2': data2 })
+            }
+
+            main_arr9 = [];
+            if (document.getElementById('enableReadonly20').checked == true) {
+                code = '10'
+                data1 = document.getElementById('fname20').value;
+                data2 = document.getElementById('fname30').value;
+                main_arr.push({ 'code': code, 'data1': data1, 'data2': data2 })
+            }
+
+            main_arr10 = [];
+            if (document.getElementById('enableReadonly31').checked == true) {
+                code = '11'
+                data1 = document.getElementById('fname31').value;
+                data2 = document.getElementById('fname41').value;
+                main_arr.push({ 'code': code, 'data1': data1, 'data2': data2 })
+            }
+
+            main_arr11 = [];
+            if (document.getElementById('enableReadonly22').checked == true) {
+                code = '12'
+                data1 = document.getElementById('fname32').value;
+                data2 = document.getElementById('fname42').value;
+                main_arr.push({ 'code': code, 'data1': data1, 'data2': data2 })
+            }
+
+            main_arr12 = [];
+            if (document.getElementById('enableReadonly33').checked == true) {
+                code = '13'
+                data1 = document.getElementById('fname33').value;
+                data2 = document.getElementById('fname43').value;
+                main_arr.push({ 'code': code, 'data1': data1, 'data2': data2 })
+            }
+            var op='savecost'
+            let pk = document.getElementById('primaryKey').value;
+            mydata = { 'primarykey': pk, 'main_arr': JSON.stringify(main_arr), 'main_arr1': JSON.stringify(main_arr1), 'main_arr2': JSON.stringify(main_arr2), 'main_arr3': JSON.stringify(main_arr3), 'main_arr4': JSON.stringify(main_arr4), 'main_arr5': JSON.stringify(main_arr5), 'main_arr6': JSON.stringify(main_arr6), 'main_arr7': JSON.stringify(main_arr7), 'main_arr8': JSON.stringify(main_arr8), 'main_arr9': JSON.stringify(main_arr9), 'main_arr10': JSON.stringify(main_arr10), 'main_arr11': JSON.stringify(main_arr11), 'main_arr12': JSON.stringify(main_arr12), 'pro': pro, 'dept': dept, 'cat': cat, 'pa': pa, 'des': desc, 'sdesc': sdesc, 'bcost': bcost, 'tuc': tuc, 'qty': qty, 'tcost': tcost, 'locn': locn, 'cnse': cnse, 'check1': check1,'op':op }
+            //alert("Cost detailed saved successfully ! "+mydata);
+            $.ajax({
+                method: 'GET',
+                url: "{% url 'proposal' %}",
+                dataType: 'json',
+                data: mydata,
+                success: function (response) {
+                   alert("Saved Successfully!!!")
+                   $('#nextBtn').click();
+                   $('#page2').val('1');
+                }
+
+            });
+        }
+    }
+    function funcjustconti()
+    {
+        var rowCount = $("#tablejstfn tbody tr").length;
+        if (rowCount==0)
+        {
+            alert("Please add the Justification... ")
+            return false;
+        }
+        else
+        {
+            $('#nextBtn').click();
+        }
+    }
+    function deleteEntry(id) {
+        // Remove the row from the table
+        var op="deljutification";
+        $.ajax({
+            method: 'GET',
+            url: "{% url 'proposal' %}",
+            dataType: 'json',
+            data: { 'id': id,'op':op },
+
+            success: function (response) {
+
+                console.log(response);
+                if (response.status === true) {
+                    $('#row' + id).remove();
+                }
+            }
+        });
+    }
+    function funccheckdoc()
+    {
+        var rowCount = $("#pdf_tbl tbody tr").length;
+        if (rowCount==0)
+        {
+            alert("Please upload atleast one document... ")
+            return false;
+        }
+        else
+        {
+            alert("Draft Saved successfully....")
+        }
+    }
+    function funcsubmit()
+    {
+        if (confirm("Are you sure you want to submit the Proposal..."))
+        {
+            var  page1=$('#page1').val();
+            var  page2=$('#page2').val();
+            var  page3=$('#page3').val();
+            var  page4=$('#page4').val();
+            var  page5=$('#page5').val();
+            var  page6=$('#page6').val();
+            var  page7=$('#page7').val();
+            var  page8=$('#page8').val();
+            var rep=$("input[name='rep']:checked").val();
+            if (rep=='A')
+            {
+                if (page4 == "0")
+                {
+                    alert("Please enter the Rate of Return and Save....")
+                    return false;
+                }
+                else if (page5 == "0")
+                {
+                    alert("Please enter the Rate of Return justification and Save....")
+                    return false;
+                }
+            }
+            else if (rep=='R')
+            {
+                if (page6 == "0")
+                {
+                    alert("Please enter the Replacement details and Save....")
+                    return false;
+                }
+                else if (page7 == "0")
+                {
+                    alert("Please enter the Replacement justification and Save....")
+                    return false;
+                }
+            }
+            if (page1 == "0")
+            {
+                alert("Please fill the Main page and Save....")
+                return false;
+            }
+            else if (page2 == "0")
+            {
+                alert("Please enter the Cost Details and Save....")
+                return false;
+            }
+            else if (page3 == "0")
+            {
+                alert("Please enter the Justification and Save....")
+                return false;
+            }
+            else if (page8 == "0")
+            {
+                alert("Please upload Document and Save....")
+                return false;
+            }
+            else
+            {
+                alert("OK Saved successfully")
+            }
+            
+        }
+        else
+        {
+            return false;
+        }
+    }
+    function replacementsaving() {
+        let pk = document.getElementById('primaryKey').value;
+        catg = $('#catg').val()
+        localplantno = $('#localplantno').val()
+        yofpurch = $('#yofpurch').val()
+        descr = $('#descr').val()
+        costrs = $('#costrs').val()
+        explife = $('#explife').val()
+        if (catg=="")
+        {
+            alert("Please the Machine Category");
+            $('#catg').focus();
+            return false;
+        }
+        else if (localplantno=="")
+        {
+            alert("Please enter the Plant Number");
+            $('#localplantno').focus();
+            return false;
+        }
+        else if (yofpurch=="")
+        {
+            alert("Please enter the Year of Purchase...");
+            $('#yofpurch').focus();
+            return false;
+        }
+        else if (descr=="")
+        {
+            alert("Please enter the Description...");
+            $('#descr').focus();
+            return false;
+        }
+        else if (costrs=="")
+        {
+            alert("Please enter the Cost...");
+            $('#costrs').focus();
+            return false;
+        }else if (explife=="")
+        {
+            alert("Please enter the Expected Life...");
+            $('#explife').focus();
+            return false;
+        }
+        else
+        {        
+            var op='savereplacement'
+            $.ajax({
+                method: 'GET',
+                url: "{% url 'proposal' %}",
+                dataType: 'json',
+                data: { 'pk': pk, 'catg': catg, 'localplantno': localplantno, 'yofpurch': yofpurch, 'descr': descr, 'costrs': costrs, 'explife': explife,'op':op },
+                success: function (data) {
+                    alert('Show replacement data in the table')
+                    data = data.data1;
+                    $('#table_replace tbody').empty();
+                    let row = ''
+                    for (let i = 0; i < data.length; i++) {
+                        row += `<tr id="row"><td>${data[i].MAVPRSLNO}</td><td>${data[i].MAVASSTCODE__MAV_ITEM_CODE}</td><td>${data[i].MAVITEMCODE}</td><td>${data[i].MAIYEARPURC}</td><td>${data[i].MAVDESC}</td><td>${data[i].MAICOST}</td><td>${data[i].MAIEXPLIFE}</td></tr>`;
+                    }
+                    $('#table_replace tbody').append(row)
+                    $('#nextBtn').click();
+                    $('#page6').val('1')
+                },
+                error: function (err) {
+                    alert('error')
+                }
+
+            });
+        }
+
+    }
+
+</script>
+
+{% endblock content %}

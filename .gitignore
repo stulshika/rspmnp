@@ -1,0 +1,20 @@
+# Python cache and compiled files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# VSCode settings
+.vscode/
+
+# Virtual environment
+venv/
+ENV/
+
+# Backup files
+*.backup
+*.zip
+
+# OS files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,265 @@
+{% extends 'base1.html' %}
+{% load static %}
+{% block header %}
+<style>
+.home-section {
+  position: relative;
+  margin-top: 50%;
+  margin-left: 20%;
+  height: 100vh;
+  /* left: ; */
+  top: 48px;
+  width: calc(100% - 260px);
+  transition: all 0.5s ease;
+  }
+  .home-section .home-content .bx-menu,
+  .home-section .home-content .text {
+  color: #11101d;
+  font-size: 35px;
+  }
+  
+  .home-section .home-content .bx-menu {
+  margin: 0 0%;
+  cursor: pointer;
+  }
+  
+  .home-section .home-content .text {
+  font-size: 26px;
+  font-weight: 600;
+  }
+</style>
+
+{% endblock header %}
+{% block content %}
+<section class="home-section">
+    <center>
+        <h3 class="heading">Indent </h3>
+        <br><br>
+
+    </center> 
+    <center>
+        <div class="1" id="myDIV">
+            <div class="container">
+                <div class="card">
+                    
+                    <div class="card-header header-rmrk buttons"> 
+                      <!-- <div class="buttons"> -->
+                      <div class="btn-container">
+                    
+                      <button type="button" class="btn btn-success btn" style="margin-right:18px; margin-bottom: 8px;" onclick="showasset()">Save</button> 
+                      <button type="button" class="btn btn-danger btn" style="margin-right: 5px;"  >Submit</button>
+                     
+                      </div>
+                      
+                    </div><br><br>
+                    <!-- </div> -->
+                    
+                    <div class="card-body">
+                    
+                        <table class="table table-striped table-bordered table-data" id="table1">
+                            <tr bgColor="#eaf4ff">
+                                <td style="WIDTH: 152px" id="dep1" name="depart" value="10">
+                                    Railway Name
+                                </td>
+                                
+                                <td>
+                                  <form>
+                                    <select id="rail" name="railway" class="dropdown">
+                                        <option>  Select</option>
+                                        <option>Central Railway</option>
+                                        <option>East Central Railway</option>
+                                        <option>North Eastern Railway</option>
+                                        <option>Northeast Frontier Railway</option>
+                                        <option>De-asset</option>
+                                    </select>
+                                  </form>
+                                </td>
+                            </tr>
+
+                            <tr bgColor="#eaf4ff">
+                                <td style="WIDTH: 152px" id="dep2" name="depart" value="10">
+                                    Plan Head
+                                </td>
+                                
+                                <td>
+                                  <form>
+                                    <select id="plan" name="plan head" class="dropdown">
+                                        <option></option>
+                                        <option>Bridge Works/32</option>
+                                        <option>Doubling/15</option>
+                                        <option>MTPs/81</option>
+                                        <option>Bridges Works/32</option>
+                                        <option>Gauge conversion</option>
+                                    </select>
+                                  </form>
+                                </td>
+                            </tr>
+
+                            <tr bgColor="#eaf4ff">
+                                <td style="WIDTH: 152px" id="dep3" name="Replacement" value="10">
+                                    Sanctioned Year
+                                </td>
+                                
+                                <!--<td>
+                                  <input type="text" id="fname1" name="fname" style="width: 300px;" placeholder="Enter year" pattern="[0-9]{4}" maxlength="4" oninput="validateYear(this)">
+                                </td>-->
+                                <td>
+                                  <select id="san" name="sanctioned year" style="width: 300px;" class="dropdown" onchange="validateYear(this)">
+                                      <option value="">Select year</option>
+                                      <script>
+                                          var currentYear = new Date().getFullYear();
+                                          for (var i = currentYear; i >= currentYear - 100; i--) {
+                                              document.write('<option value="' + i + '">' + i + '</option>');
+                                          }
+                                      </script>
+                                  </select>
+                              </td>
+                            </tr>
+
+                            <tr bgColor="#eaf4ff">
+                                <td style="WIDTH: 152px" id="dep4" name="depart" value="10">
+                                    Board/GM/DRM
+                                </td>
+                                
+                                <td>
+                                  <form>
+                                    <select id="Board" name="board/gm/drm" class="dropdown">
+                                        <option>Select</option>
+                                        <option>DRM</option>
+                                        <option>GM</option>
+                                        <option>RB</option>
+                                        
+                                    </select>
+                                  </form>
+                                </td>
+                            </tr>
+
+                            <tr bgColor="#eaf4ff">
+                                <td style="WIDTH: 152px" id="dep5" name="depart" value="10">
+                                    Procuring Agency
+                                </td>
+                                
+                                <td>
+                                  <form>
+                                    <select id="Procuring" name="procuring ageny" class="dropdown">
+                                        <option>Select</option>
+                                        <option>COS</option>
+                                        <option>COFMO</option>
+                                        <option>Works-Contract</option>
+                                        
+                                    </select>
+                                  </form>
+                                </td>
+                            </tr>
+                           
+                        
+
+                            <tr bgColor="#eaf4ff">
+                                <td style="WIDTH: 152px" id="dep6" name="Replacement" value="10">
+                                    Description 
+                                </td>
+                                
+                                <td>
+                                  <input type="text" id="des" name="fname" style="width: 300px;" placeholder="Description" >
+                                </td>
+                            </tr>
+                        </table><br><br>
+                      </center>
+                      <div class="btn-container" style="margin-left: 83%;">
+                        <button type="button" class="btn btn-info bnt"  onclick="showasset()">Add Details</button>
+                        </div>
+                      <div class="1">
+                        <div class="container">
+                      
+                            <div class="card-body">
+                             <!-- <div class="table-responsive col-md-12"> -->
+                              <table id="mytable" class="table table-striped" style="width:120%">  
+                             <thead>
+                            <tr>
+                              
+                             <th>Sr No.</th>
+                             <th>Railway</th>
+                             <th>Plan Head</th>
+                             <th>Sanction Year</th>
+                             <th>Board/GM/DRM</th>
+                             <th>Procuring Agency</th>
+                             <th>Description</th>
+                             
+                             <th>Edit</th>
+                             
+                            </tr>
+                           </thead>
+                           <tbody>
+                            <!-- {% for data in obj%} -->
+                            
+                                <tr>
+                                  <td></td>
+                                  <td ></td>
+                                  <td ></td>
+                                  <td ></td>
+                                  
+                                  <td ></td>
+                                  <td ></td>
+                                  
+                                  <td><button class="btn btn-primary">Edit</button></td> 
+                
+                                </tr>          
+                              <!-- {% endfor %} -->
+                          </tbody> 
+                           <!-- <div class="btn-container">
+                            <button type="button" class="btn btn-info bnt"  style="margin-right: 50px; margin-bottom: 10px;" onclick="showasset()">Add Details</button>
+                    
+                         </div>  -->
+                     
+                        </table>
+                        <center>
+                        <div class="btn-container">
+                          <!-- <button type="button" class="btn btn-info bnt" style="margin-right: 18px; margin-bottom: 10px;" onclick="showasset()">Add Details</button> -->
+                          <button type="button" class="btn btn-danger btn" style="margin-right: 5px;">PDF</button>
+                          <button type="button" class="btn btn-success btn" style="margin-right: 5px;">Excel</button>
+                        </div>
+                      </center>
+                        <!-- </div> -->
+                          </div>
+                            </div>
+                        </div>
+                    
+
+
+</section>
+
+<script>
+     
+    $(document).ready(function() {
+            $('#mytable').DataTable({ });
+        });
+
+</script>
+<script>
+    function validateYear(input) {
+      var year = input.value;
+      var currentYear = new Date().getFullYear();
+      
+      if (year < 1900 || year > currentYear) {
+          input.setCustomValidity('Please enter a valid year (yyyy)');
+      } else {
+          input.setCustomValidity('');
+      }
+  }
+  </script>
+  <script>
+    $(document).ready(function () {
+          $("#myDIV").hide();
+          
+      });
+    function showasset() {
+      var x = document.getElementById("myDIV");
+      if (x.style.display === "none") {
+        x.style.display = "block";
+      } else {
+        x.style.display = "none";
+      }
+    }
+    </script>
+  
+{% endblock content %}

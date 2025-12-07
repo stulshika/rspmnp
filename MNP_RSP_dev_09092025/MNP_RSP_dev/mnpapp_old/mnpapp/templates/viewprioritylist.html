@@ -1,0 +1,72 @@
+{% extends 'base1.html' %}
+{% load static %}
+{% block header %}
+
+<style>
+    .container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .dropdown {
+      /* Add styles for the dropdowns */
+      margin: 0 10px; /* Adjust the margin between dropdowns */
+    }
+  </style>
+
+{% endblock header %}
+{% block content %}
+<section class="home-section">
+            <div class="container-fluid data-parent">
+            <center>        
+                <h5 class="rprt-head" style="margin-top:120px"><b>Machinery Plant & Portal 2023-2024</b></h5> 
+                <h5 class="rprt-head"><b>List Of Priorities Asssigned To Proposals</b></h5> 
+                <br>
+            </center>
+            <script src="app.js"></script>
+
+        </div>
+      
+
+          <div class="table-responsive col-md-12" style="margin-left:5%">
+            <table class="table table-striped table-bordered table-hover table-data" id="table">
+                <thead>
+              <tr>
+                <th>Proposal(s)</th>
+                <th>Version No</th>
+                <th>Priority</th>
+                <th>Division finance</th>
+                <th>HeadQuater Finance</th>
+                <th>Item No</th>
+                <th>Description</th>
+                <th>Category</th>
+                <th>Allocation</th>
+                <th>Cost</th>
+                <th>Consinee</th>
+              </tr>
+            </thead>
+            <tbody>
+                <td>1149</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tbody>
+          </table>
+          </div>
+
+          <center>
+            <button type="button" class="btn btn-success" onclick="window.print()">Print</button>
+            <button type="button" class="btn btn-secondary close-btn" onclick="close()">Close</button>
+        </center>
+
+        </section>
+       
+{% endblock content %}

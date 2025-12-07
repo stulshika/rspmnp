@@ -1,0 +1,644 @@
+
+{% extends 'base1_msg.html' %}
+{% load static %}
+{% block content %}
+<head>
+    <title>Post Master</title>
+
+</head>
+<!--This form is for Submission purpose-->
+<br><br><br><br>
+
+      <center><h2>Post Master</h2></center>
+<div class="container-fluid">
+  <div id="forminput" style="display:None;">
+    <div class="row">
+        <div class="col-md-4 offset-md-4">
+          
+            <form>
+              <!-- <div class="form-group">
+                    <b>Post ID</b><span style="color:red;font-weight:bold">*</span>
+                    <input type="text" name="pi" id="pi" placeholder='Post ID' value="{{postid}}" readonly class="form-control">
+                </div>--> 
+                <div class="form-group">
+                  <b>Category</b><span style="color:red;font-weight:bold">*</span>
+                  <select type="text" name="catg" id="catg" placeholder='Category' class="form-control">               
+                    <option value="">Select</option>
+                    {%for i in cate%}
+                      <option value="{{i.category}}">{{i.category}}</option>
+                    {%endfor%}
+                  </select>
+                </div>
+                <div class="form-group">
+                  <b>Post Code</b><span style="color:red;font-weight:bold">*</span>
+                  <input type="text" name="pc" id="pc" placeholder='Post Code' onchange="return funchangepostcode(this.value);" maxlength="15" class="form-control">
+                </div>
+                <div class="form-group">
+                    <b>Post Description</b><span style="color:red;font-weight:bold">*</span>
+                    <input type="text" name="pd" id="pd" placeholder='Post Description' onchange="return funchangepostdesc(this.value);" maxlength="100" class="form-control">
+                </div>
+                <div class="form-group">
+                  <b>Maxlevel(pc7)</b><span style="color:red;font-weight:bold">*</span>
+                  <select name="max" id="max" placeholder='Maxlevel(pc7)' maxlength="2" onkeypress="return allowOnlyNumbers(event)" onchange="return funcchecklevelmax()" class="form-control"><option value="">Select</option>{%for i in level %}<option value="{{i}}">{{i}}</option>{%endfor%}</select>              
+                </div>
+                <div class="form-group">
+                    <b>Minlevel(pc7)</b><span style="color:red;font-weight:bold">*</span>
+                    <select name="min" id="min" placeholder='Minlevel(pc7)' maxlength="2" onkeypress="return allowOnlyNumbers(event)" onchange="return funccheckminlevel()" onfocus="return funccheckmaxlevel()" class="form-control"><option value="">Select</option>{%for i in level %}<option value="{{i}}">{{i}}</option>{%endfor%}</select>              
+                </div>
+                <div class="form-group">
+                  <b>Department</b><span style="color:red;font-weight:bold">*</span>
+                  
+               
+                  <select name="department" id="department" placeholder='Department' class="form-control">
+                    <option selected disabled hidden value="">Select department</option>
+                    {% for i in unit %}
+                    <option value={{i.MACDEPTCODE}}>{{i.MAVDEPTNAME}}</option>
+                    {% endfor %}
+                  </select>              
+              </div>
+                <div class="form-group row">
+                    <div class="col-md-4 mx-auto">
+                        <button type="button" onclick="return mysave();" class="btn btn-primary btn-block">Submit</button>
+                </div>
+                <div class="col-md-4 mx-auto">
+                    <button type="button" onclick="resetForm()" class="btn btn-warning btn-block">Reset</button>
+                </div>
+            </form>
+        </div>
+    </div>
+  </div>
+</div>
+<br><br>
+
+<div class="container">
+  <button class="btn btn-success" type="button" onclick="funcshow()"; id="buttonform">Add Post</button>
+    <div class="table-responsive col-md-12" style=" margin-right: 10%; margin-bottom: 5%;font-family:'Lato', sans-serif">
+        <table class="table table-striped table-bordered table-sm" width="100%" id="table2">
+
+        <thead style="background-color: #0066cc;white-space: nowrap;font-size: 1rem; color:white;text-align: center;">
+        <tr>
+            <th>Post ID</th>
+            <th>Post Description</th>
+            <th>Post Code</th>
+            <th>Category</th>
+            <th>Minlevel(pc7)</th>
+            <th>Maxlevel(pc7)</th>
+            <th>Department</th>
+            <th>Update</th>
+            <th>Delete</th>
+        </tr>
+        </thead> 
+        <tbody>
+
+        {% for i in obj %}
+        <tr id="{{ i.post_id }}">
+            
+            <td>{{i.post_id}}</td>
+            
+            <td>{{i.post_desc}}</td>
+
+            <td>{{i.post_code}}</td>
+
+            <td>{{i.category}}</td>
+
+            <td>{{i.pc7_levelmin}}</td>
+
+            <td>{{i.pc7_levelmax}}</td>
+            <td>{{i.department_code.MAVDEPTNAME}}</td>
+
+            <td>
+            <button class="btn btn-primary" data-toggle="modal" data-target="#exampleModal" onclick="updatedata('{{i.post_id}}','{{i.department_code_id}}')">Edit</button>
+            </td>
+            <td>
+              {%if i.delete_flag == True%}
+                <span id="delbut{{i.post_id}}"><button type="button"  class="btn btn-success" onclick="deleteedata('{{i.post_id}}','enable')">Enable</button></span>
+              {%else%}
+                <span id="delbut{{i.post_id}}"><button type="button"  class="btn btn-danger" onclick="deleteedata('{{i.post_id}}','disable')">Disable</button></span>
+              {%endif%}
+            
+            </td>
+            
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+        </div>
+        </div>
+                </div>
+                </div>
+            </div>
+            </div>
+        </div>
+</div>
+
+<!-- This is modal open after clicking on the edit button -->
+<div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-md" role="document">
+    <div class="modal-content text-center">
+  
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">EDIT POST</h5>
+        <button type="button" id="modalclose" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+  
+      <div class="modal-body" >
+        <form method="post" >
+          {% csrf_token %}
+          <div class="row">
+            <div class="col-md-6">
+                <input type="text" name="pid" id="pid" placeholder="Post ID" readonly class="form-control" hidden>
+                <div class="form-group">
+                  <label for="cat">Category</label>
+                  <select id="cat" class="form-control" >
+                    <option value="">Select</option>
+                    {%for i in cate%}
+                      <option value="{{i.category}}">{{i.category}}</option>
+                    {%endfor%}
+                  </select>
+                </div>
+            </div>
+            <div class="col-md-6">              
+                <label for="pcode">Post Code</label>
+                <input id="pcode" class="form-control" placeholder="Post Code" onchange="return funchangepostcode1(this.value);"  maxlength="15" type="text">              
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-6">
+              <!-- Second column -->
+              <div class="form-group">
+                <label for="pdesc">Post Description</label>
+                <input id="pdesc" class="form-control" maxlength="100" onchange="return funchangepostdesc1(this.value);" placeholder="Post Description" type="text">
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-group">
+                <label for="pdesc">Department</label>  
+              <select name="department_edit" id="department_edit" placeholder='Department' class="form-control">
+                <option selected disabled hidden value="">Select department</option>
+                {% for i in unit %}
+                <option value={{i.MACDEPTCODE}}>{{i.MAVDEPTNAME}}</option>
+                {% endfor %}
+              </select>  
+              </div>    
+            </div>
+          </div>  
+          <div class="row">
+            <div class="col-md-6">
+              <div class="form-group">
+                <label for="maxlevel">Maxlevel(pc7)</label>
+                <select id="maxlevel" class="form-control" placeholder="Maxlevel(pc7)" onkeypress="return allowOnlyNumbers(event)" onchange="return funcchecklevelmax1()" type="text"><option value="">Select</option>{%for i in level %}<option value="{{i}}">{{i}}</option>{%endfor%}</select>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-group">
+                <label for="minlevel">Minlevel(pc7)</label>
+                <select id="minlevel" class="form-control" placeholder="Minlevel(pc7)" type="text" onkeypress="return allowOnlyNumbers(event)" onchange="return funccheckminlevel1()" onfocus="return funccheckmaxlevel1()"><option value="">Select</option>{%for i in level %}<option value="{{i}}">{{i}}</option>{%endfor%}</select>
+              </div>             
+            </div>
+          </div>
+  
+          <div class="form-group">
+            <input id="ids" value="0" class="form-control" placeholder="" type="hidden">
+          </div>
+        </form>
+      </div>
+  
+      <div class="modal-footer">
+        <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary" onclick="submitModalsData()">Save changes</button>
+      </div>
+    </div>
+  </div>
+  </div>
+  
+
+
+
+
+<script>
+
+  var tablemain;
+  $(document).ready(function(){
+   // $('#Form2').show();       //modal show
+    tablemain = $('#table2').DataTable({
+        orderCellsTop: true,
+        searching:true,
+        "lengthChange":false,
+
+    });
+    // Apply the search
+  })
+    
+      $(document).ready(function () {
+        $("input").keyup(function () {  
+          $(this).val($(this).val().toUpperCase());  
+        });
+         
+          $('input').blur(function () {                     
+            $(this).val(
+                $.trim($(this).val())
+            );
+          });
+          })
+          
+      
+      $(document).ready(function(){ 
+          $("#formbutton").click(function(){
+              $("#Form1").toggle();
+          });
+          $('#buttontoggle').click(function(){
+              $('#Form2').toggle();
+          });
+          
+      });
+  
+    function resetForm() {
+      // Clear the input fields
+      //document.getElementById("pi").value = "";
+      document.getElementById("pd").value = "";
+      document.getElementById("pc").value = "";
+      document.getElementById("catg").value = "";
+      document.getElementById("min").value = "";
+      document.getElementById("max").value = "";
+      document.getElementById("department").value = "";
+  }
+
+
+  function mysave() {
+    var pd = document.getElementById("pd").value;
+    var pc = document.getElementById("pc").value;
+    var catg = document.getElementById("catg").value;
+    var min = document.getElementById("min").value;
+    var max = document.getElementById("max").value;
+    let department = document.getElementById("department").value;
+    if (catg=="")
+    {
+      alert("Please enter the Category")
+      $('#catg').focus();
+      return false;      
+    }    
+    else if (pc=="")
+    {
+      alert("Please enter the Post code")
+      $('#pc').focus();
+      return false;
+    }
+    else if(pd=="")
+    {
+      alert("Please enter the Post description")
+      $('#pd').focus();
+      return false;
+    }
+    else if (min=="")
+    {
+      alert("Please enter the Minimum Pay Level")
+      $('#min').focus();
+      return false;
+    }
+    else if (max=="") 
+    {
+      alert("Please enter the Maximum Pay Level")
+      $('#max').focus();
+      return false;
+    }
+    else if (department == "" || department == null) 
+    {
+      alert("Please select department")
+      $('#department').focus();
+      return false;
+    }
+    else
+    {
+      
+      $.ajax({
+          url: "{% url 'postmaster' %}",
+          dataType: 'json',
+          method: "GET",
+          data: {'pd': pd, 'pc': pc, 'catg': catg, 'min': min, 'max': max,"op":"create", 'department':department},
+          success: function (response) {
+              if (response.success) {
+                  alert("Data saved successfully!");
+                  // $('#forminput').hide();
+                  // $('#buttonform').show();                 
+                  // // Clear input fields
+                  // document.getElementById("pd").value = "";
+                  // document.getElementById("pc").value = "";
+                  // document.getElementById("catg").value = "";
+                  // document.getElementById("min").value = "";
+                  // document.getElementById("max").value = "";
+
+                  // // Add a new row to the table
+                  // var newRow = "<tr id='" + response.pi + "'>" +
+                  //                 "<td>" + response.pi + "</td>" +
+                  //                 "<td>" + pd + "</td>" +
+                  //                 "<td>" + pc + "</td>" +
+                  //                 "<td>" + catg + "</td>" +
+                  //                 "<td>" + min + "</td>" +
+                  //                 "<td>" + max + "</td>" +
+                  //                 "<td><button class='btn btn-primary' data-toggle='modal' data-target='#exampleModal' onclick='updatedata(\"" + response.pi + "\")'>Edit</button></td>" +
+                  //                 "<td><span id='delbut"+response.pi+"'><button class='btn btn-danger' onclick='deleteedata(\""+response.pi+"\",\"disable\")'>Disable</button></span></td>" +
+                  //             "</tr>";
+                  // $("#table2 tbody").append(newRow);
+                 
+                  window.location.reload();
+                  
+              } else {
+                  alert("Post ID already exists!");
+              }
+              
+          },
+          error: function (xhr, status, error) {
+              alert("Error: " + error);
+          }
+      });
+
+      return false; // Prevent default form submission
+    }
+}
+
+function deleteedata(PostCode,key) {
+  $.ajax({
+      url: "{% url 'postmaster' %}",
+      dataType: 'JSON',
+      method: "GET",
+      data: {"post_id": PostCode,"op": "delete","key":key},
+      success: function (response) {
+        if (response.data=='1') {
+          alert("Post Disabled")
+          var a="delbut"+PostCode
+          $('#'+a).html('<button type="button"  class="btn btn-success" onclick="deleteedata(`'+PostCode+'`,`enable`)">Enable</button>')
+               
+        } 
+        else 
+        {
+          alert("Post Enabled")
+          var a="delbut"+PostCode
+          $('#'+a).html('<button type="button"  class="btn btn-danger" onclick="deleteedata(`'+PostCode+'`,`disable`)">Disable</button>')
+          
+        }
+      }
+  })
+
+  return false;
+}
+
+function updatedata(PostCode,dept_id) {
+  var row = document.getElementById(PostCode);
+  var cells = row.getElementsByTagName('td');
+  var PostCode = cells[0].textContent;
+  var PostDescription = cells[1].textContent;
+  var pc = cells[2].textContent;
+  var Category = cells[3].textContent;
+  var MinLevel = cells[4].textContent;
+  var MaxLevel = cells[5].textContent;
+
+  document.getElementById("pid").value = PostCode;
+  document.getElementById("pdesc").value = PostDescription;
+  document.getElementById("pcode").value = pc;
+  document.getElementById("cat").value = Category;
+  document.getElementById("minlevel").value = MinLevel;
+  document.getElementById("maxlevel").value = MaxLevel;
+  document.getElementById("department_edit").value = dept_id;
+  
+}
+
+function submitModalsData() {
+  var PostCode = document.getElementById("pid").value;
+  var PostDescription = document.getElementById("pdesc").value;
+  var pc = document.getElementById("pcode").value;
+  var Category = document.getElementById("cat").value;
+  var MinLevel = document.getElementById("minlevel").value;
+  var MaxLevel = document.getElementById("maxlevel").value;
+  var department = document.getElementById("department_edit").value;
+  if(PostDescription=="")
+    {
+      alert("Please enter the Post description")
+      $('#pdesc').focus();
+      return false;
+    }
+    else if (pc=="")
+    {
+      alert("Please enter the Post code")
+      $('#pcode').focus();
+      return false;
+    }
+    else if (Category=="")
+    {
+      alert("Please enter the Category")
+      $('#cat').focus();
+      return false;
+      
+    }
+    else if (MinLevel=="")
+    {
+      alert("Please enter the Minimum Pay Level")
+      $('#minlevel').focus();
+      return false;
+    }
+    else if (MaxLevel=="")
+    {
+      alert("Please enter the Maximum Pay Level")
+      $('#maxlevel').focus();
+      return false;
+    }
+    else if (department=="" || department == null)
+    {
+      alert("Please select Department")
+      $('#department_edit').focus();
+      return false;
+    }
+    else
+    {
+    $.ajax({
+        url: "{% url 'postmaster' %}",
+        dataType: 'JSON',
+        method: "GET",
+        data: {"pid":PostCode , "department":department,"pdesc": PostDescription, "pcode": pc, "cat": Category, "minlevel": MinLevel, "maxlevel": MaxLevel,"op":"update"},
+        success: function (response) {
+            if (response.success) {
+                alert("Data successfully updated");
+                // Update the table row with the new data
+                // var row = $("#" + PostCode);
+                // row.find("td:eq(1)").text(PostDescription);
+                // row.find("td:eq(2)").text(pc);
+                // row.find("td:eq(3)").text(Category);
+                // row.find("td:eq(4)").text(MinLevel);
+                // row.find("td:eq(5)").text(MaxLevel);
+
+                // $('#exampleModal').modal('hide');
+                window.location.reload();
+            } else {
+                alert("Data not updated");
+            }
+        },
+        error: function (xhr, status, error) {
+            alert("Error: " + error);
+        }
+    });
+  }
+}
+
+
+function funcchecklevelmax()
+{
+  if($('#min').val() != '')
+  {
+    if(parseInt($('#max').val()) < parseInt($('#min').val()))
+    {
+      
+      $('#min').val('');
+      $('#min').focus();
+      return false;
+    }
+  }
+}
+
+function funccheckmaxlevel()
+{
+  if($('#max').val() == '')
+  {
+    alert("Please enter the max level first");
+    $('#max').focus()
+    return false;
+  }
+}
+
+function funccheckminlevel()
+{
+  if(parseInt($('#max').val()) < parseInt($('#min').val()))
+  {
+    alert("Please enter the Min level lesser than Max level");
+    $('#min').val('');
+    $('#min').focus();
+    return false;
+  }
+}
+
+function funcchecklevelmax1()
+{
+  if($('#minlevel').val() != '')
+  {
+    if(parseInt($('#maxlevel').val()) < parseInt($('#minlevel').val()))
+    {
+      
+      $('#minlevel').val('');
+      $('#minlevel').focus();
+      return false;
+    }
+  }
+}
+
+function funccheckmaxlevel1()
+{
+  if($('#maxlevel').val() == '')
+  {
+    alert("Please enter the max level first");
+    $('#maxlevel').focus()
+    return false;
+  }
+}
+function funccheckminlevel1()
+{
+  if(parseInt($('#maxlevel').val()) < parseInt($('#minlevel').val()))
+  {
+    alert("Please enter the Min level lesser than Max level");
+    $('#minlevel').val('');
+    $('#minlevel').focus();
+    return false;
+  }
+}
+function allowOnlyNumbers(event) {
+  // Get the input field value and the key code of the pressed key
+  var input = event.target;
+  var charCode = (event.which) ? event.which : event.keyCode;
+
+  // Check if the pressed key is a number or a special key (e.g., backspace, delete)
+  if (charCode > 31 && (charCode < 48 || charCode > 57)) {
+      // Prevent the default behavior of the key press
+      event.preventDefault();
+  }
+}
+function funchangepostdesc(val)
+{
+  $.ajax({
+    url: "{% url 'postmaster' %}",
+    dataType: 'JSON',
+    method: "GET",
+    data: {"val": val,"op": "postdesc"},
+    success: function (response) {
+      if(response.data =="1")
+      {
+        alert("The post code you have enter is already present")
+        $('#pd').val('');
+        $('#pd').focus();
+        return false;
+        }
+      }
+})
+}
+function funchangepostdesc1(val)
+{
+  $.ajax({
+    url: "{% url 'postmaster' %}",
+    dataType: 'JSON',
+    method: "GET",
+    data: {"val": val,"op": "postdesc"},
+    success: function (response) {
+      if(response.data =="1")
+      {
+        alert("The post code you have enter is already present")
+        $('#pdesc').val('');
+        $('#pdesc').focus();
+        return false;
+        }
+      }
+  })
+}
+function funchangepostcode(val)
+{
+  
+  $.ajax({
+    url: "{% url 'postmaster' %}",
+    dataType: 'JSON',
+    method: "GET",
+    data: {"val": val,"op": "postcode"},
+    success: function (response) {
+            if(response.data=="1")
+            {
+              alert("The post code you have enter is already present")
+              $('#pc').val('');
+              $('#pc').focus();
+              return false;
+            }
+        }
+});
+}
+function funchangepostcode1(val)
+{
+  
+  $.ajax({
+    url: "{% url 'postmaster' %}",
+    dataType: 'JSON',
+    method: "GET",
+    data: {"val": val,"op": "postcode"},
+    success: function (response) {
+            if(response.data=="1")
+            {
+              alert("The post code you have enter is already present")
+              $('#pcode').val('');
+              $('#pcode').focus();
+              return false;
+            }
+        }
+});
+}
+function funcshow()
+{
+  $('#forminput').show();
+  $('#buttonform').hide();
+}
+</script>
+</body>
+{% endblock content %}

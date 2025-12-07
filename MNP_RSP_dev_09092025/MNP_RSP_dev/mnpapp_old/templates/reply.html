@@ -1,0 +1,601 @@
+{% extends 'base1.html' %}
+{% load static %}
+{% block header %}
+
+
+<style>
+   .navbar {
+    box-shadow: 0 5px 5px rgba(0, 0, 0, 0.1);
+    
+  }
+  .navbar .navbar-brand img {
+    max-width: 100px;
+  }
+  .navbar .navbar-nav .nav-link {
+    color: white;
+  }
+  @media screen and (min-width: 1024px) {
+    .navbar {
+      letter-spacing: 0.1em;
+    }
+    .navbar .navbar-nav .nav-link {
+      padding: 0.5em 1em;
+    }
+    .search-and-icons {
+      width: 50%;
+    }
+    .search-and-icons form {
+      flex: 1;
+    }
+  } 
+  @media screen and (min-width: 768px) {
+    .navbar .navbar-brand img {
+      max-width: 7em;
+    }
+    .navbar .navbar-collapse {
+      display: flex;
+      flex-direction: column-reverse;
+      align-items: flex-end;
+  
+    }
+    .search-and-icons {
+      display: flex;
+      align-items: center;
+    }
+  }
+  .search-and-icons form input {
+    border-radius: 0;
+    height: 2em;
+    background: #fff
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='grey' class='bi bi-search' viewBox='0 0 16 16'%3E%3Cpath d='M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z'/%3E%3C/svg%3E")
+      no-repeat 95%;
+  }
+  .search-and-icons form input:focus {
+    background: #fff;
+    box-shadow: none;
+  }
+  .search-and-icons .user-icons div {
+    padding-right: 1em;
+  }
+  .contact-info p,
+  .contact-info a {
+    font-size: 0.9em;
+    padding-right: 1em;
+    color: grey;
+  }
+  .contact-info a {
+    padding-right: 0;
+  }
+ 
+ 
+    table{
+ padding: 10px;
+ border: 1px dotted rgb(255, 255, 255);
+ border-collapse: collapse;
+ text-align: center;
+ cursor: pointer;
+ width: 100%;
+}
+td{
+ font-size:  15px;
+ 
+}
+ 
+
+.tb1{
+  background-color: rgb(126, 240, 192);
+  border: 1px dotted rgb(24, 20, 20);
+ border-collapse: collapse;
+  text-align: center;
+ cursor: pointer;
+ width: 100%;
+ 
+ }   
+
+
+ .modal {
+  display: none; /* Hidden by default */
+  position: fixed; /* Stay in place */
+  z-index: 1; /* Sit on top */
+  padding-top: 100px; /* Location of the box */
+  left: 0;
+  top: 0;
+  width: 100%; /* Full width */
+  height: 100%; /* Full height */
+  overflow: auto; /* Enable scroll if needed */
+  background-color: rgb(0,0,0); /* Fallback color */
+  background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
+}
+
+/* Modal Content */
+.modal-content {
+  position: relative;
+  background-color: #fefefe;
+  margin: auto;
+  padding: 0;
+  border: 1px solid #888;
+  width: 50%;
+  box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2),0 6px 20px 0 rgba(0,0,0,0.19);
+  -webkit-animation-name: animatetop;
+  -webkit-animation-duration: 0.4s;
+  animation-name: animatetop;
+  animation-duration: 0.4s
+}
+
+/* Add Animation */
+@-webkit-keyframes animatetop {
+  from {top:-300px; opacity:0} 
+  to {top:0; opacity:1}
+}
+
+@keyframes animatetop {
+  from {top:-300px; opacity:0}
+  to {top:0; opacity:1}
+}
+ 
+/* The Close Button */
+.close {
+  color: rgb(10, 10, 10);
+  float: right;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.close:hover,
+.close:focus {
+  color: #000;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.modal-header {
+  padding: 2px 16px;
+  background-color: #94eaf4;
+  color: rgb(10, 10, 10);
+}
+
+.modal-body {padding: 2px 16px;}
+
+.modal-footer {
+  padding: 2px 16px;
+  background-color: #fcfcfc;
+  color: rgb(12, 12, 12);
+}
+    
+
+.closee {
+  color: rgb(10, 10, 10);
+  float: right;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.closee:hover,
+.closee:focus {
+  color: #000;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+
+.modall {
+  display: none; /* Hidden by default */
+  position: fixed; /* Stay in place */
+  z-index: 1; /* Sit on top */
+  padding-top: 100px; /* Location of the box */
+  left: 0;
+  top: 0;
+  width: 100%; /* Full width */
+  height: 100%; /* Full height */
+  overflow: auto; /* Enable scroll if needed */
+  background-color: rgb(0,0,0); /* Fallback color */
+  background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
+}
+
+/* Modal Content */
+.modall-content {
+  position: relative;
+  background-color: #fefefe;
+  margin: auto;
+  padding: 0;
+  border: 1px solid #888;
+  width: 50%;
+  box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2),0 6px 20px 0 rgba(0,0,0,0.19);
+  -webkit-animation-name: animatetop;
+  -webkit-animation-duration: 0.4s;
+  animation-name: animatetop;
+  animation-duration: 0.4s
+}
+
+.modall-header {
+  padding: 2px 16px;
+  background-color: #1f11dc;
+  color: rgb(220, 218, 218);
+}
+
+.modall-body {padding: 2px 16px;}
+
+.modall-footer {
+  padding: 2px 16px;
+  background-color: #fcfcfc;
+  color: rgb(12, 12, 12);
+}
+
+</style>
+
+{% endblock header %}
+{% block content %}
+
+
+<section class="home-section">
+
+  <script src="app.js"></script>
+
+
+<body style="background:linear-gradient(-135deg,#e7f1fa,#ddffa7) ;">
+        <br>
+        
+        <nav class="navbar navbar-expand-md navbar-dark bg-dark" style="margin-left:5%;margin-top:5%">
+          <div class="container-xl">
+  
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+              <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+              <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                  <a class="nav-link active" aria-current="page">All</a>
+                </li>
+                
+                <li class="nav-item">
+                  <a class="nav-link">Draft</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link">Completed</a>
+                </li>
+                <li class="nav-item dropdown">
+                  <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    Returned
+                  </a>
+                  <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                    <a class="dropdown-item" href="#">Finance</a><br>
+                    <a class="dropdown-item" href="#">HQ</a><br>
+                    <a class="dropdown-item" href="#">Railway Board</a>
+                  </div>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="#">Vetted</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link">Unvetted</a>
+                </li>
+                <li class="nav-item dropdown">
+                  <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    Submitted
+                  </a>
+                  <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                    <a class="dropdown-item" href="">HQE</a><br>
+                    <a class="dropdown-item" href="">HF</a><br>
+                    <a class="dropdown-item" href="">DF</a><br>
+                    <a class="dropdown-item" href="">CME PLG</a><br>
+                    <a class="dropdown-item" href="">RB</a>
+                  </div>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link">GM Power</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link">Sanctioned</a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </nav>
+
+
+
+
+        <br>
+    <script src="app.js"></script>
+    <div class="table-responsive col-md-12" style="margin-left:5%">
+        <table class="table table-striped table-bordered table-hover table-data" id="table">
+           <tr>
+            <th rowspan="2">Select</th>
+            <th rowspan="2">Proposal No.</th>
+            <th rowspan="2">Dated</th>
+            <th rowspan="2">Railway</th>
+            <th rowspan="2">Description</th>
+            <th rowspan="2">Category</th>
+            <th rowspan="2">Allocation</th>
+            <th rowspan="2">Total Cost</th> 
+            <th rowspan="2">Creator</th>
+            <th rowspan="2">Presently With</th>
+            <th rowspan="2">Department</th>
+            <th  style="width: 8%;">Status</th>
+            <th style="width: 9%;">Action</th>
+           </tr>
+
+           <tbody>
+            <tr>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td>
+                  <button type="button" button id="myBtn" class="btn btn-info">HF</button>
+                  <div id="myModal" class="modal">
+                    <div class="modal-content" class="table-responsive col-md-12">
+                        <span class="close">&times;</span>
+                        <h2>Queries Responses</h2>
+                      </div>
+                      <div class="modal-body">
+                       
+                        <div >
+                          <table class="table table-striped table-bordered table-hover table-data" id="table1" >
+                             <thead>
+                                  <br>
+                                 <tr><h5><b>Details of Queries Responses</b></h5></tr>
+                                 <tr>
+                                     <th>Sr.No.</th>
+                                     <th rowspan="2">Remarks</th>
+                                     <th rowspan="2">Added On</th>
+                                     <th colspan="2">Status</th>
+                                 </tr>
+                                 <tbody>
+                                  <tr>
+                                      <td>1</td>
+                                      <td>Query Raised</td>
+                                      <td>23-05-2023</td>
+                                      <td>
+                                        <button type="message" class="btn btn-warning btn-sm"><i class="fa fa-comment"></i></button>
+                                        <button type="view" class="btn btn-success btn-sm"><i class="fa fa-eye"></i></button>
+                                        <button type="delete" class="btn btn-danger btn-sm"><i class="fa fa-trash"></i></button>
+                                    </td>
+                                  </tr>
+                              </tbody>
+                              <tbody>
+                                <tr>
+                                    <td>2</td>
+                                    <td>Query Raised </td>
+                                    <td>23-05-2023</td>
+                                    <td>
+                                      <button type="message" class="btn btn-warning btn-sm" onclick="addTextboxToTable()"><i class="fa fa-comment"></i></button>
+                                      <button type="view" class="btn btn-success btn-sm"><i class="fa fa-eye"></i></button>
+                                      <button type="delete" class="btn btn-danger btn-sm"><i class="fa fa-trash"></i></button>
+                                  </td>
+                                </tr>
+                           </tbody>
+                           <tbody>
+                            </thead>
+                          </table>
+                          </div>
+
+                        <br>
+                       
+                      </div>
+                      <div class="modal-footer">
+                        <div class="btn-group" role="group">
+                        <!-- <button type="button"  class="btn btn-info" value="Save as Draft">Save as Draft</button> -->
+                        <button type="button"  class="btn btn-success" value="Submit">Submit</button>
+                      </div>
+                      </div>
+                    </div>
+                  
+                  
+
+                  <button type="button" button id="myBtnn" class="btn btn-info" value="DF">DF</button>
+                  
+                    <!-- The Modal -->
+                  <div id="myModall" class="modal">
+                  
+                    <!-- Modal content -->
+                    <div class="modal-content" class="table-responsive col-md-12">
+                      <div class="modall-header">
+                        <span class="closee">&times;</span>
+                        <h2>Query</h2>
+                      </div>
+
+                      
+                        <div >
+                          <table class="table table-striped table-bordered table-hover table-data" id="tablee" >
+                             <thead>
+                                  <br>
+                                 <tr><h5>Details of Queries Responses</h5></tr>
+                                 <tr>
+                                     <th>Sr.No.</th>
+                                     <th rowspan="2">Remarks</th>
+                                     <th rowspan="2">Added On</th>
+                                     <th colspan="2">Status</th>
+                                 </tr>
+                                 <tbody>
+                                  <tr>
+                                      <td>1</td>
+                                      <td>Query Raised </td>
+                                      <td>23-05-2023</td>
+                                      <td>
+                                        <button type="message" class="btn btn-warning btn-sm" onclick="addTextboxToTable()"><i class="fa fa-comment"></i></button>
+                                        <button type="view" class="btn btn-success btn-sm"><i class="fa fa-eye"></i></button>
+                                        <button type="delete" class="btn btn-danger btn-sm"><i class="fa fa-trash"></i></button>
+                                    </td>
+                                  </tr>
+                             </tbody>
+                             <tbody>
+                              <tr>
+                                  <td>2</td>
+                                  <td>Query Raised </td>
+                                  <td>23-05-2023</td>
+                                  <td>
+                                    <button type="message" class="btn btn-warning btn-sm" onclick="addTextboxToTable()"><i class="fa fa-comment"></i></button>
+                                    <button type="view" class="btn btn-success btn-sm"><i class="fa fa-eye"></i></button>
+                                    <button type="delete" class="btn btn-danger btn-sm"><i class="fa fa-trash"></i></button>
+                                </td>
+                              </tr>
+                         </tbody>
+                            </thead>
+                          </table>
+                          </div>
+
+                          <div form="group"  class="textbox" id="myTable" ></div>
+                        <br>
+                         <button type="submit" class="btn btn-success">Submit</button>
+                      </div>          
+                  </div>
+
+
+              </td>
+              <td>
+                <div class="btn-group" role="group">
+                  <button type="edit" class="btn btn-warning btn-sm"><i class="fa fa-edit"></i></button>
+                  <button type="view" class="btn btn-success btn-sm"><i class="fa fa-eye"></i></button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+           </table>
+          
+</div>
+</body>   
+  </section>
+
+  
+  <script>
+    // Get the modal
+    var modal = document.getElementById("myModal");
+    
+    // Get the button that opens the modal
+    var btn = document.getElementById("myBtn");
+    
+    // Get the <span> element that closes the modal
+    var span = document.getElementsByClassName("close")[0];
+    
+    // When the user clicks the button, open the modal 
+    btn.onclick = function() {
+      modal.style.display = "block";
+    }
+    
+    // When the user clicks on <span> (x), close the modal
+    span.onclick = function() {
+      modal.style.display = "none";
+    }
+    
+    // When the user clicks anywhere outside of the modal, close it
+    window.onclick = function(event) {
+      if (event.target == modal) {
+        modal.style.display = "none";
+      }
+    }
+    </script>
+
+
+<script>
+  // Get the modal
+  var modal = document.getElementById("myModall");
+  
+  // Get the button that opens the modal
+  var btn = document.getElementById("myBtnn");
+  
+  // Get the <span> element that closes the modal
+  var span = document.getElementsByClassName("closee")[0];
+  
+  // When the user clicks the button, open the modal 
+  btn.onclick = function() {
+    modal.style.display = "block";
+  }
+  
+  // When the user clicks on <span> (x), close the modal
+  span.onclick = function() {
+    modal.style.display = "none";
+  }
+  
+  // When the user clicks anywhere outside of the modal, close it
+  window.onclick = function(event) {
+    if (event.target == modal) {
+      modal.style.display = "none";
+    }
+  }
+  </script>
+
+
+
+<script>
+  var serialNumber = 1;
+
+  function addTextboxToTable() {
+    // Create a new textbox element
+    var textbox = document.createElement("input");
+    textbox.type = "text";
+    textbox.placeholder = "Reply";
+
+    // Create a new table cell for the serial number
+    var serialCell = document.createElement("td");
+    serialCell.textContent = serialNumber++;
+
+    // Create a new table cell for the textbox
+    var textboxCell = document.createElement("td");
+    textboxCell.appendChild(textbox);
+
+    // Create a new table cell for the delete button
+    var deleteCell = document.createElement("td");
+    var deleteButton = document.createElement("button");
+    deleteButton.textContent = "Delete";
+    deleteButton.onclick = function() {
+      var row = this.parentNode.parentNode;
+      var table = row.parentNode;
+      var textboxCell = row.getElementsByTagName("td")[1];
+      var textbox = textboxCell.getElementsByTagName("input")[0];
+      textbox.remove();
+      table.removeChild(row);
+      rearrangeSerialNumbers(table);
+    };
+    deleteCell.appendChild(deleteButton);
+
+    // Create a new table cell for the save button
+    var saveCell = document.createElement("td");
+    var saveButton = document.createElement("button");
+    saveButton.textContent = "Save as Draft";
+    saveButton.onclick = function() {
+      var row = this.parentNode.parentNode;
+      var textboxCell = row.getElementsByTagName("td")[1];
+      var textbox = textboxCell.getElementsByTagName("input")[0];
+      var reply = textbox.value;
+      // You can add your custom code here to save the reply as a draft
+      console.log("Saved as draft:", reply);
+    };
+    saveCell.appendChild(saveButton);
+
+    // Create a new table row and append the cells
+    var row = document.createElement("tr");
+    row.appendChild(serialCell);
+    row.appendChild(textboxCell);
+    row.appendChild(deleteCell);
+    row.appendChild(saveCell);
+
+    // Find the table and append the new row
+    var table = document.getElementById("myTable");
+    table.appendChild(row);
+  }
+
+  function rearrangeSerialNumbers(table) {
+    var rows = table.getElementsByTagName("tr");
+    for (var i = 1; i < rows.length; i++) {
+      var serialCell = rows[i].getElementsByTagName("td")[0];
+      serialCell.textContent = i;
+    }
+    serialNumber = rows.length;
+  }
+</script>
+
+<script>
+  $(document).ready(function(){
+      $('#tablee').dataTable();
+  });
+  </script>
+
+{% endblock content %}

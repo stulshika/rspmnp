@@ -1,0 +1,112 @@
+
+{% extends 'base1.html' %}
+{% load static %}
+{% block header %}
+  <style>
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+th, td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: left;
+}
+
+thead {
+  background-color: #f2f2f2;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+tbody tr:hover {
+  background-color: #e0e0e0;
+}
+.heading{
+      color: green;
+  }
+  </style>
+{% endblock header %}
+{% block content %}
+<section class="home-section">
+    <center>
+      <h2 class="heading"><b>Programme Submitted</b></h2>
+      <br>
+      <table id="myTable">
+        <thead>
+          <tr>
+            <th>Railway Name</th>
+            <th>Program Type</th>
+            <th>Program No.</th>
+            <th>Total Cost of Submitted Proposals</th>
+            <th>Date Of Submission</th>
+            <th>No. Of Proposals</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td> <a href ="/popup">Southern Railway</a></td>
+            <td>R</td>
+            <td>1</td>
+            <td>900,680</td>
+            <td>16/11/2022</td>
+            <td>48</td>
+          </tr>
+          <tr>
+            <td>Southern Railway</td>
+            <td>S</td>
+            <td>2</td>
+            <td>12</td>
+            <td>08/02/2023</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>Southern Railway</td>
+            <td>S</td>
+            <td>3</td>
+            <td>55,700</td>
+            <td>10/02/2023</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>All Railways</td>
+            <td></td>
+            <td></td>
+            <td>956,392</td>
+            <td></td>
+            <td>50</td>
+          </tr>
+        </tbody>
+      </table>
+  </section>
+
+  <script>
+    // Sort table by column when header is clicked
+    document.querySelectorAll("#myTable th").forEach(header => {
+      header.addEventListener("click", () => {
+        const table = header.closest("table");
+        const columnIndex = Array.from(header.parentNode.children).indexOf(header);
+        const rows = Array.from(table.querySelectorAll("tbody tr"));
+        
+        rows.sort((a, b) => {
+          const aValue = a.children[columnIndex].textContent.trim();
+          const bValue = b.children[columnIndex].textContent.trim();
+          return aValue.localeCompare(bValue, undefined, {numeric: true});
+        });
+        
+        if (header.classList.contains("asc")) {
+          rows.reverse();
+          header.classList.remove("asc");
+        } else {
+          header.classList.add("asc");
+        }
+        
+        rows.forEach(row => table.querySelector("tbody").appendChild(row));
+      });
+    });
+    </script>
+  
+{% endblock content %}

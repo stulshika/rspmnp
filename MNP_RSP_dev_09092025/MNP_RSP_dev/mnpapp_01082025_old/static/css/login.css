@@ -1,0 +1,135 @@
+        /* new changes in login */
+        .lbl-caption
+{
+    font-weight:500;
+    font-size:12px;
+    color:#4d4d4d;
+}
+/* CSS */
+.button-5 {
+  align-items: center;
+  background-clip: padding-box;
+  background-color:  #cc0000;
+  border: 1px solid transparent;
+  border-radius: .25rem;
+  box-shadow: rgba(0, 0, 0, 0.02) 0 1px 3px 0;
+  box-sizing: border-box;
+  color: #fff;
+  cursor: pointer;
+  display: inline-flex;
+  font-family: system-ui,-apple-system,system-ui,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  justify-content: center;
+  line-height: 1.25;
+  margin: 0;
+  min-height: 3rem;
+  padding: calc(.875rem - 1px) calc(1.5rem - 1px);
+  position: relative;
+  text-decoration: none;
+  transition: all 250ms;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  vertical-align: baseline;
+  width: auto;
+}
+
+.button-5:hover,
+.button-5:focus {
+  background-color: #cc0000;
+  box-shadow: rgba(0, 0, 0, 0.1) 0 4px 12px;
+}
+
+.button-5:hover {
+  transform: translateY(-1px);
+}
+
+.button-5:active {
+  background-color: #3363ff;
+  box-shadow: rgba(0, 0, 0, .06) 0 2px 4px;
+  transform: translateY(0);
+}
+.login-link
+{
+    font-weight:600;
+    background-color;
+}
+h3{
+  text-align:center;
+
+}
+   
+        @media screen and (min-width:500px) {
+            .myFormCard {
+                background-color: #fff;
+                border: 1px solid rgb(236, 236, 236);
+                padding: 3%;
+                margin-top: 6%;
+                /* margin: 3%; */
+                margin-left: 30%;
+                margin-right: 30%;
+                border-radius: 10px;
+            }
+
+            .myFormCard {
+                /* Add shadows to create the "card" effect */
+                box-shadow: 0 8px 12px 0 rgba(141, 141, 141, 0.5);
+                transition: 0.3s;
+            }
+
+            /* On mouse-over, add a deeper shadow */
+            .myFormCard:hover {
+                box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.5);
+            }
+
+
+        }
+
+        @media screen and (max-width:500px) {
+            .myFormCard {
+                padding: 10px;
+                margin: 10px;
+                box-sizing: border-box;
+            }
+        }
+        .crislogo
+        {
+	    position:absolute;
+	    right:40px;
+	    top:40px;
+	    z-index:9999;
+        }
+        .my-heading {
+            font-family:Georgia;
+            margin-top:1rem;
+            font-weight : 500;
+            font-size : 2.5rem;
+            text-align : center;
+            Color : black;
+            font-weight: bold; 
+        }
+
+        .flex-container {
+            display: flex;
+        
+        }
+
+
+
+        .right-part {
+            width: 60%;
+            align-self: center;
+        }
+        html,body
+         { 
+       
+          background: url(/static/images/mnp.jpg) no-repeat center center fixed ; 
+          background-repeat: no-repeat;
+          background-size: cover;
+     
+
+        }
+
+
+    

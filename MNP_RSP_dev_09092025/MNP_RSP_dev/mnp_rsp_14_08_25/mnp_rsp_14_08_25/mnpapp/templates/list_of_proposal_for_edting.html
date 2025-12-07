@@ -1,0 +1,137 @@
+{% extends 'base1.html' %}
+{% load static %}
+{% block header %}
+  <style>
+   .home-section {
+position: relative;
+margin-top: 50%;
+margin-left: 20%;
+height: 100vh;
+/* left: ; */
+top: 48px;
+width: calc(100% - 260px);
+transition: all 0.5s ease;
+}
+.home-section .home-content .bx-menu,
+.home-section .home-content .text {
+color: #11101d;
+font-size: 35px;
+}
+
+.home-section .home-content .bx-menu {
+margin: 0 0%;
+cursor: pointer;
+}
+
+.home-section .home-content .text {
+font-size: 26px;
+font-weight: 600;
+}
+  </style>
+{% endblock header %}
+{% block content %}
+  <section class="home-section">
+    <center>
+    <h2 class="heading" style="margin-top:8%;margin-left:15%;"><b>List of Proposal for Editing</h2>
+    </center>
+    <br>
+    <br>
+    <div class="container">
+      <div class="card" style="width:120%">
+          
+          <div class="card-body">
+
+                  <div class="row">
+                      <div class="col-6">
+                          <label for="complno">Railway</label>
+                          <select class="form-control sel-list">
+                            <option>  Select</option>
+                            <option>Banaras Locomotive Works </option>
+                            <option>Central Railway</option>
+                            <option>Chittranjan Locomotive Works</option>
+                            <option>East Central Railway</option>
+                            <option>East Coast Railway</option>
+                            <option>Eastern Railway</option>
+                            <option>Integral Coach Factory</option>
+                            <option>Metro Rail Kolkata</option>
+                            <option>Ministry of Railways</option>
+                            <option>Modern Coach Factory-Raebareli</option>
+                            <option>North Central Railway</option>
+                            <option>North Eastern Railway</option>
+                            <option>North Western Railway</option>
+                            <option>Southern Railway</option>
+                            <option>Western Railway</option>
+                        </select>
+                      </div>
+                      <div class="col-6">
+                          <label>Program No.</label>
+                          <select class="form-control sel-list">
+                            <option>  Select</option>
+                            <option>1</option>
+                            <option>2</option>
+                            <option>3</option>
+                            <option>4</option>
+                        </select>
+                      </div>
+                  </div>
+                  <div class="row">
+                      <div class="col-6">
+                          <h6><label for="">Remarks (In English)</label></h6>
+                          <input type="text" class="form-control" name="cmname" id="cmname">
+                      </div>
+                  </div>
+                          <br>
+                          <center>
+                              <button type="button" class="btn btn-success">Send for Editing</button>
+                          </center>
+                          <br>
+                  <br>
+                                  <div class="table-responsive col-md-12" tab-pane>
+                                      <table class="table table-striped table-bordered table-hover table-data" id="table">
+                              
+                                        <thead>
+                                         <tr>
+                                          <th>Program No..</th>
+                                          <th>Proposal No.</th>
+                                          <th>Version No.</th>
+                                          <th>Proposal Type</th>
+                                          <th>Division Finance</th>
+                                          <th>HeadQuater Finance</th>
+                                          <th>Item No.</th>
+                                          <th>Name</th>
+                                          <th>Category</th>
+                                          <th>Allocation</th>
+                                          <th>Cost</th>
+                                          <th>Consinee</th>
+                                         </tr>
+                                        </thead>
+                                        <tbody>
+                                          <tr>
+                                          <td>1</td>
+                                          <td>299</td>
+                                          <td>1</td>
+                                          <td>R</td>
+                                          <td>V</td>
+                                          <td>V</td>
+                                          <td>118334</td>
+                                          <td>Road Mobile ART consisting Truck 10 ton cap, HRE, Tools & Equipment, Data Entry Management system and provision of cover shed for Road Mobile ART/BPQ</td>
+                                          <td>GENERAL</td>
+                                          <td>CAP</td>
+                                          <td>22109205.93</td>
+                                          <td>SSE(C&W)Store Ajni</td>
+                                      </tbody>
+                                      </table>
+                                      <br>
+                                      <center>
+                                        <button type="button" class="btn btn-success">Save</button>
+                                    </center>
+                                  </div>
+                
+               <script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jquery/1.7.2/jquery.min.js"></script>
+            
+          </div>
+      </div>
+  </div>
+  </section>
+  
+{% endblock content %}

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Summernote Editor with Features</title>
+    
+     <!-- include libraries(jQuery, bootstrap) -->
+     <link href="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css" rel="stylesheet">
+     <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+     <script src="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+ 
+     <!-- include summernote css/js -->
+     <link href="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote.min.css" rel="stylesheet">
+     <script src="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote.min.js"></script>
+
+       <style>
+        body {
+            padding: 20px;
+            background-color: #f0f0f0;
+        }
+        .container {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="text-center mb-4">Summernote Editor with Features</h1>
+        <div id="editor"></div>
+        <button value="submit" onclick="fun_check()">Submit</button>
+        <DIV><h3><u style="font-weight: bold; font-style: italic;">asdfg gjj </u><sup>ryn</sup><sub>ghuj&nbsp; sdfghjkkll;; dfghjk<span style="color: rgb(255, 0, 0); background-color: rgb(156, 156, 148);">&nbsp;fghjkl;l,ll&nbsp;</span><font color="#000000"><span style="background-color: rgb(255, 255, 255);">&nbsp; &nbsp;&nbsp;</span></font></sub></h3><ol><li><sub><font color="#000000"><span style="background-color: rgb(255, 255, 255);">xdcfghjk</span></font></sub></li><li><sub><font color="#000000"><span style="background-color: rgb(255, 255, 255);">sdfg</span></font></sub></li><li><sub><font color="#000000"><span style="background-color: rgb(255, 255, 255);">xcvbnm,</span></font></sub></li><li><sub><font color="#000000"><span style="background-color: rgb(255, 255, 255);">fgh</span></font></sub></li></ol><p><sub><font color="#000000"><span style="background-color: rgb(255, 255, 255);"><br></span></font></sub></p><ul><li style="line-height: 1.2;"><sub><font color="#000000"><span style="background-color: rgb(255, 255, 255);"><br></span></font></sub></li></ul><table class="table table-bordered"><tbody><tr><td>ASXDASVC</td><td><br></td><td><br></td></tr><tr><td><br></td><td><br></td><td><br></td></tr><tr><td><br></td><td><br></td><td><br></td></tr><tr><td><br></td><td><br></td><td><br></td></tr></tbody></table><ul><li style="line-height: 1.2;"><sub><font color="#000000"><span style="background-color: rgb(255, 255, 255);"><br></span></font></sub></li><li style="line-height: 1.2;"><sub><font color="#000000"><span style="background-color: rgb(255, 255, 255);"><br></span></font></sub><span style="font-size: 10px;">﻿</span><span style="font-family: &quot;Arial Black&quot;;">﻿</span></li></ul></DIV>
+        <div><p style="line-height: 1.2;"><b><i><u><strike><span style="font-family: &quot;Arial Black&quot;; font-size: 14px; background-color: rgb(255, 255, 0);"><font color="#ff9c00">ASDFG&nbsp;&nbsp;</font></span></strike></u></i></b></p><table class="table table-bordered"><tbody><tr><td>DCDA</td><td>XCX</td><td>ZX ZX</td></tr></tbody></table><p style="line-height: 1.2;"><b><i><u><strike><span style="font-family: &quot;Arial Black&quot;; font-size: 14px; background-color: rgb(255, 255, 0);"><font color="#ff9c00"><br></font></span></strike></u></i></b></p></div>
+    </div>
+
+      <script>
+        function fun_check()
+        {
+            var htmlContent = $('#editor').summernote('code');
+                //$('#html-output').val(htmlContent);
+                console.log(htmlContent)
+        }
+        $(document).ready(function() {
+            $('#editor').summernote({
+                placeholder: 'Write your content here...',
+                height: 300,
+                disableDragAndDrop : true,
+                toolbar: [
+                ['misc', ['undo', 'redo', 'highlight', 'horizontalLine']],
+                    ['style', ['style']],
+                    ['font', ['bold','italic', 'underline', 'clear', 'strikethrough','superscript', 'subscript']],
+                    ['fontname', ['fontname']],
+                    ['fontsize', ['fontsize']],
+                    ['color', ['color']],
+                    ['para', ['ul', 'ol', 'paragraph','height']],
+                    ['table', ['table']],
+                    ['view', ['fullscreen']],
+                ],
+                fontsizeUnits: ['px', 'pt', 'em', 'rem']
+            });
+        
+        });
+    </script>
+</body>
+</html>

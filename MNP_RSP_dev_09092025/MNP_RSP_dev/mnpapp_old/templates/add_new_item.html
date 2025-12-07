@@ -1,0 +1,1245 @@
+{% extends 'base1.html' %}
+{% load static %}
+{% block header %}
+<title>Add New Item</title>
+<style>
+  .toggle-icon {
+    transition: transform 0.3s ease;
+  }
+
+  .opened .toggle-icon {
+    transform: rotate(180deg);
+  }
+
+  .home-section {
+    position: relative;
+    height: 100vh;
+    left: 250px;
+    top: 48px;
+    width: calc(100% - 260px);
+    transition: all 0.5s ease;
+  }
+
+  .home-section .home-content .bx-menu,
+  .home-section .home-content .text {
+    color: #11101d;
+    font-size: 35px;
+  }
+
+  .home-section .home-content .bx-menu {
+    margin: 0 0%;
+    cursor: pointer;
+  }
+
+  .home-section .home-content .text {
+    font-size: 26px;
+    font-weight: 600;
+  }
+</style>
+{% endblock header %}
+{% block content %}
+
+<body>
+  <section class="home-section">
+    <div id="div1" style="margin-left: 15%;margin-top: 7%;">
+      <center>
+        <h3 class="heading">Machinery & Plant Program</h3>
+        <!-- <h5>Railway: Southern Railway</h5>
+        <h5 style="margin-left: 1%;">Procurement Progress Under PH-41</h5>
+        Railways/ PUs should Confirm that all the machines are covered in the proforma given, which are pending or under process for procurement with the railway or PU</h5> -->
+      </center>
+    </div>
+    <!-- <div style="margin-left: 25%;"> -->
+    <div style="background-color: #d5ebfe;margin-left: 13%;margin-right:1%">
+
+      <!-- <ul class="nav nav-tabs" id="myTab" role="tablist" style="background-color: darkblue;"> -->
+      <div class="col-10 main-content">
+        <ul class="nav nav-tabs">
+          <li class="nav-item">
+            <a class="nav-link active " href="#Home" data-toggle="tab"><b>All</b></a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#cof" data-toggle="tab"><b>Completed</b></a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#repjust" data-toggle="tab"><b>UnderProgress</b></a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" data-toggle="tab" href="#cost"><b>Dropped</b></a>
+          </li>
+        </ul>
+      </div>
+      <!-- </ul> -->
+    </div>
+    <br>
+
+
+    <div class="tab-content" id="myTabContent">
+      <!-- first -->
+      <div class="tab-pane fade show active" id="Home">
+        <div class="1" id="myDIV">
+          <div class="container">
+
+            <div class="card" style="width:118%;margin-left:0%">
+
+              <div class="card-header header-rmrk buttons">
+                <!-- <div class="buttons"> -->
+                <div class="btn-container" style="margin-left:88%">
+                  <button type="button" class="btn btn-success btn" style="margin-left: -8%;"
+                    onclick="showasset()">close</button>
+                  <!-- <button type="button" class="btn btn-warning btn" style="margin-left: -31px;">Edit</button> -->
+                  <button type="button" class="btn btn-danger btn" style="margin-left: 8px;"
+                    onclick="mysave()">Submit</button>
+                  <!-- <button type="button" class="btn btn-info btn" >Add</button> -->
+                </div>
+              </div>
+              <!-- </div> -->
+
+              <div class="card-body">
+
+                <table class="table table-striped table-bordered table-data" id="table1">
+                  <tr>
+                    <td>
+                      <div class="form-group">
+                        <label for="complno">Financial Year<span class="required"></span></label><br>
+                        <select id="year-dropdown" name="year" style="width: 100%; height:35px;" required>
+                          <option value="">Select Year</option>
+                          {% for year in years %}
+                          <option value="{{ year }}">{{ year }}</option>
+                          {% endfor %}
+                        </select>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="form-group">
+                        <label>Description<span class="required"></span></label>
+                        <input type="text" class="form-control" name="des" id="des" placeholder="Add Description"
+                          oninput="limitInput(this, 50)" required>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="form-group">
+                        <label for="">Quantity<span class="required"></span></label>
+                        <input type="text" class="form-control" name="qua" id="qua" placeholder="Add Quantity"
+                          oninput="validateInput1(this)" maxlength="2" required>
+
+                        <!-- <input type="text" class="form-control" name="qua" id="qua"> -->
+                      </div>
+                    </td>
+                    <td>
+                      <div class="form-group">
+                        <label>Procured Through<span class="required"></span></label>
+                        <select class="form-control sel-list" id="pro" required>
+                          <option></option>
+                          {% for purchase in purchases %}
+                          <option>{{ purchase }}</option>
+                          {% endfor %}
+                        </select>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="form-group">
+                        <label for="">Allocation<span class="required"></span></label>
+                        <select class="form-control sel-list" id="allo" required>
+                          <option>Select</option>
+                          {% for allocation in allocations %}
+                          <option>{{ allocation }}</option>
+                          {% endfor %}
+                        </select>
+                      </div>
+                    </td>
+                    <td>
+                      <form method="POST">
+                        {% csrf_token %}
+                        <label for="current_status">Current Status:<span class="required"></span></label>
+                        <br>
+                        <select id="current_status" name="current_status" style="width:100% ;height:35px" required>
+                          <option value="">Select Status</option>
+                          {% for status in statuses %}
+                          <option value="{{ status }}">{{ status }}</option>
+                          {% endfor %}
+                        </select>
+                      </form>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="form-group">
+                        <label for="">Consignee <span class="required"></span> </label>
+                        <input type="text" class="form-control" name="con" id="con" placeholder="consignee"
+                          oninput="validateInput(this)" maxlength="10" required>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="form-group">
+                        <label for="">Sanctioned Cost(Rs.)<span class="required"></span></label>
+                        <input type="text" class="form-control" name="san" id="san" placeholder="Add sanction cost"
+                          oninput="validateInput1(this)" maxlength="9" required>
+                        <!-- <input type="text" class="form-control" name="san" id="san"> -->
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="form-group">
+                        <label for="">Above 2.5 Crore<span class="required"></span></label><br>
+                        <label class="checkbox-inline">
+                          <input type="checkbox" name="above25" value="Yes" onclick="handleCheckbox(this)">Yes
+                        </label>
+                        &nbsp;
+                        &nbsp;
+                        &nbsp;
+                        &nbsp;
+                        &nbsp;&nbsp;&nbsp;&nbsp;
+                        &nbsp;
+                        &nbsp;
+                        &nbsp;
+                        &nbsp;
+                        &nbsp;&nbsp;&nbsp;&nbsp;
+                        <label class="checkbox-inline">
+                          <input type="checkbox" name="above25" value="No" onclick="handleCheckbox(this)">No
+                        </label>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="form-group">
+                        <label>Latest Anticipated (Rs.)<span class="required"></span></label>
+                        <input type="text" class="form-control" name="lat" id="lat" placeholder="Add Anticipation"
+                          oninput="validateInput1(this)" maxlength="6" required>
+                        <!-- <input type="text" class="form-control" name="lat" id="lat"> -->
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="form-group">
+                        <label for="">Total Expenditure incurred (Rs.)<span class="required"></span></label>
+                        <input type="text" class="form-control" name="tot" id="tot" placeholder="Add totalExpenditure"
+                          oninput="validateInput1(this)" maxlength="4" required>
+                        <!-- <input type="text" class="form-control" name="tot" id="tot"> -->
+                      </div>
+                    </td>
+                    <td>
+                      <div class="form-group">
+                        <label>Balance to Complete Work (Rs.)<span class="required"></span></label>
+                        <input type="text" class="form-control" name="bal" id="bal" placeholder="Add balance "
+                          oninput="validateInput1(this)" maxlength="4" required>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="form-group">
+                        <label for="">Remarks</label>
+                        <input type="text" class="form-control" name="rem" id="rem" placeholder="Add remark"
+                          oninput="limitInput(this,10)">
+                      </div>
+                    </td>
+                    <td>
+                      <div class="form-group">
+                        <label>Status :<span class="required"></span></label>
+                        <select class="form-control sel-list" id="stat" required>
+                          <option> Select</option>
+                          {% for prog in progs %}
+                          <option>{{ prog }}</option>
+                          {% endfor %}
+                        </select>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="form-group">
+                        <label>Proposal Number<span class="required"></span></label>
+                        <input type="text" class="form-control" name="prop" id="prop" placeholder="Add Proposal_no"
+                          oninput="validateInput1(this)" maxlength="9" required>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="form-group">
+                        <label>Rly.Code<span class="required"></span></label>
+                        <input type="text" class="form-control" name="rly" id="rly" placeholder="rly_code"
+                          oninput="validateInput1(this)" maxlength="5" required>
+                      </div>
+                    </td>
+                  </tr>
+
+                </table>
+
+                <!-- <button type="button" class="btn btn-success">Submit</button> -->
+
+                <br>
+                <br>
+
+
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="btn-container" style="margin-left: 95%; display: flex; align-items: center;">
+          <button type="button" class="btn btn-info bnt"
+            style="margin-right: 10px; margin-left: -5px; margin-top: 15px;" onclick="showasset()">Add</button>
+        </div>
+
+        <div class="1">
+          <div class="table-container" style="margin-left:11%;width:90%;">
+            <!-- <div class="card"> -->
+
+            <div class="card-body">
+              <!-- <div  style="width:100%;"> -->
+              <table id="myTable" class="table table-striped table-bordered table-sm">
+                <thead>
+                  <tr>
+                    <th>Select</th>
+                    <th>Financial year</th>
+                    <th>Proposal Number</th>
+                    <th>Procured Through</th>
+                    <th>Sanctioned Cost(Rs.)</th>
+                    <th>Status</th>
+                    <th>Allocation</th>
+                    <th>Current Status</th>
+                    <th>View</th>
+                    <th>Delete</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for data in obj%}
+                  <tr>
+                    <td>
+                      <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="editCheckbox"
+                          onchange="handleCheckboxChange(this, '{{data.MAVPRSLNUM}}')">
+                      </div>
+                    </td>
+                    <td>{{data.MAVFINYEAR}}</td>
+                    <td>{{data.MAVPRSLNUM}}</td>
+                    <td>{{data.MAVPRCHFROM}}</td>
+                    <td>{{data.MAVSCNDCOST}}</td>
+                    <td>{{ data.MAVSTTS}}</td>
+                    <td>{{ data.MAVALCN}}</td>
+                    <td>{{data.MAVCURRSTTS}}</td>
+                    <td>
+
+
+
+                      <span id="view1_{{ data.MAVPRSLNUM }}" onclick="myfunc_filter_dash('{{ data.MAVPRSLNUM }}')"
+                        class="fa fa-angle-double-down" style="font-size: 36px; cursor: pointer;"></span>
+
+
+                    </td>
+                    <td><button class="btn btn-warning" onclick="deleteview('{{data.MAVPRSLNUM}}')">Delete</button></td>
+                  </tr>
+                  {% empty %}
+                  <tr>
+                    <td colspan="10">No data available for the selected year.</td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+              <div class="btn-container" style="margin-left: 60%; display: flex; align-items: center;">
+                <!-- <button type="button" class="btn btn-info bnt" style="margin-right: 10px; margin-left: -5px; margin-top: 15px;" onclick="showasset()">Add</button> -->
+                <a type="button" class="btn btn-danger btn"
+                  style="margin-right: 15px; margin-left: -30%; margin-top: 15px;" target="_blank"
+                  href="{% url 'add_new_item_pdf'%}">pdf</a>
+                <a href="{% url 'add_new_item_excel' %}" class="btn btn-success"
+                  style="margin-right: 10px; margin-left: -11px; margin-top: 15px;">Excel</a>
+              </div>
+
+              <br>
+              <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel"
+                aria-hidden="true" data-backdrop="false">
+                <div class="modal-dialog modal-lg">
+                  <div class="modal-content">
+                    <div class="modal-header">
+                      <h5 class="modal-title" id="exampleModalLabel">ADD NEW ITEM</h5>
+                      <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                      </button>
+                    </div>
+
+                    <form method="POST" enctype="multipart/form-data" autocomplete="off">
+                      <div class="modal-body">
+                        <br>
+
+                        <div class="row mt-2">
+                          <div class="col-sm-4 form-group">
+                            <label>financialyear:</label><span style="font-weight:bold"></span>
+                            <input type="text" name="financialyear" id="financialyear1" placeholder="year"
+                              class="form-control" readonly>
+                          </div>
+                          <div class="col-sm-4 form-group">
+                            <label>Latest Anticipated (Rs.) :</label><span style="font-weight:bold"></span>
+                            <input type="text" name="Latestanti" id="latestanti1" placeholder="latestanti"
+                              class="form-control" oninput="validateInput1(this)" maxlength="6" required>
+                          </div>
+                          <div class="col-sm-4 form-group">
+                            <label>Railway:</label><span style="font-weight:bold"></span>
+                            <input type="text" name="rail_code" id="rail_code1" placeholder="Max length 20"
+                              class="form-control" readonly>
+                          </div>
+                        </div>
+                        <div class="row mt-2">
+                          <div class="col-sm-4 form-group">
+                            <label>status:</label><span style="font-weight:bold"></span>
+                            <!-- <label>Status :<span style="font-weight:bold"></span></label> -->
+                            <select class="form-control sel-list" id="status1" required>
+                              <!-- <option>  Select</option> -->
+                              {% for prog in progs %}
+                              <option>{{ prog }}</option>
+                              {% endfor %}
+                            </select>
+                            <!-- <input type="text" name="status" id="status" placeholder="Progress_type" class="form-control" required>  -->
+                          </div>
+                          <div class="col-sm-4 form-group">
+                            <label>Balance to complete work(Rs.):</label><span style="font-weight:bold"></span>
+                            <input type="text" name="balance" id="balance1" placeholder="balance" class="form-control"
+                              oninput="validateInput1(this)" maxlength="4" required>
+                          </div>
+                          <div class="col-sm-4 form-group">
+                            <label>Proposal_number:</label><span style="font-weight:bold"></span>
+                            <input id="proposal1" value="0" class="form-control" placeholder="Proposal_no" type="text"
+                              readonly>
+                          </div>
+                        </div>
+                        <div class="row mt-2">
+                          <div class="col-sm-4 form-group">
+                            <label for="current_status">Current Status:<span style="font-weight:bold"></span></label>
+                            <br>
+                            <select id="curr_stat1" name="curr_stat" required>
+                              <!-- <option value="">Select Status</option> -->
+                              {% for status in statuses %}
+                              <option value="{{ status }}">{{ status }}</option>
+                              {% endfor %}
+                            </select>
+                            <!-- <input type="text" name="status" id="status" placeholder="Progress_type" class="form-control" required>  -->
+                          </div>
+                          <div class="col-sm-8 form-group">
+                            <label>Description:</label><span style="font-weight:bold"></span>
+                            <textarea name="desc" id="desc1" class="form-control" placeholder="Max length 200 character"
+                              required></textarea>
+                          </div>
+
+                        </div>
+
+
+                        <div class="modal-footer">
+                          <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                          <button type="button" onclick="updateview('{{data.MAVPRSLNUM}}')"
+                            class="btn btn-primary">Update</button>
+                        </div>
+
+                      </div>
+
+                    </form>
+                  </div>
+                </div>
+              </div>
+              <!-- </div> -->
+            </div>
+            <!-- </div> -->
+          </div>
+        </div>
+        <div class="modern secondary-div" id="secondary-div" style="margin-left: 13%; margin-right: 1%;">
+          <table class="table table-striped table-bordered table-sm" id="baseTable">
+            <thead style="background-color: #0066cc;white-space: nowrap;font-size: 1.2rem;color:white;">
+
+              <!-- <th style="width:5%">Sr No</th> -->
+              <th style="width:5%">Proposal Number</th>
+              <th style="width:5%">Rly.code</th>
+              <th style="width:auto;">Description</th>
+              <th style="width:auto;">Consignee</th>
+              <th style="width:auto;">Quantity </th>
+              <th style="width:auto;">Above 2.5 Crore</th>
+              <th style="width:auto;">Latest Anticipated (Rs.)</th>
+              <th style="width:auto;">Balance to Complete Work (Rs.)</th>
+              <th style="width:auto;">Remarks</th>
+              <th style="width:8%;">Total Expenditure incurred (Rs.)</th>
+            </thead>
+            <tbody id="mydatatable1">
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+      <!-- second -->
+      <div class="tab-pane fade" id="cof">
+        <div class="1">
+          <!-- <div class="container"> -->
+          <!-- <div class="card"> -->
+
+
+          <!-- <div class="card-body">
+                        <div class="table-responsive col-md-12"> -->
+          <table id="myTable1" class="table table-striped table-bordered table-sm" style="margin-left:13%;width:86%;">
+
+            <!-- <table id="myTable" class="table table-striped" >   -->
+            <thead>
+              <tr>
+                <!-- <th>Select</th> -->
+                <th>Financial year</th>
+                <th>Proposal Number</th>
+                <th>Procured Through</th>
+                <th>Sanctioned Cost(Rs.)</th>
+                <th>Status</th>
+                <th>Allocation</th>
+                <th>Current Status</th>
+                <th>View</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for data in obj1%}
+              <tr>
+                <td>{{data.MAVFINYEAR}}</td>
+                <td>{{data.MAVPRSLNUM}}</td>
+                <td>{{data.MAVPRCHFROM}}</td>
+                <td>{{data.MAVSCNDCOST}}</td>
+                <td>{{ data.MAVSTTS}}</td>
+                <td>{{ data.MAVALCN}}</td>
+                <td>{{data.MAVCURRSTTS}}</td>
+                <td>
+                  <span id="view1_{{ data.MAVPRSLNUM }}" onclick="myfunc_filter_dash2('{{ data.MAVPRSLNUM }}')"
+                    class="fa fa-caret-square-o-down" style="font-size: 36px; cursor: pointer;"></span>
+
+                </td>
+              </tr>
+              {% empty %}
+              <tr>
+                <td colspan="10">No data available for the selected year.</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+          <!-- </div> -->
+          <!-- </div>
+                          </div> -->
+          <!-- </div> -->
+        </div>
+        <br>
+        <br>
+        <!-- <div class="modern secondary-div" id="secondary-div"> -->
+        <div class="table-container" style="margin-left:13%;width:87%;">
+          <table class="table table-striped table-bordered table-sm-2" id="baseTable">
+            <thead style="background-color: #0066cc;white-space: nowrap;font-size: 1.2rem;color:white;">
+
+              <!-- <th style="width:5%">Sr No</th> -->
+              <th>Proposal No.</th>
+              <th>Rly.code</th>
+              <th>Description</th>
+              <th>Consignee</th>
+              <th>Quantity </th>
+              <th>Above 2.5 Crore</th>
+              <th>Latest Anticipt(Rs.)</th>
+              <th>Balc to Complete Work(Rs.)</th>
+              <th>Remarks</th>
+              <th>Total Expdt incurred(Rs.)</th>
+            </thead>
+            <tbody id="mydatatable2">
+            </tbody>
+          </table>
+        </div>
+        <!-- </div> -->
+        </table>
+      </div>
+      <!-- third -->
+      <div class="tab-pane fade" id="repjust">
+        <div class="1">
+          <div class="container">
+            <!-- <div class="card"> -->
+            <!-- <div class="card-header header-rmrk buttons">
+                        </div>
+     -->
+            <div class="card-body">
+              <!-- <div class="table-responsive col-md-12"> -->
+              <table id="myTable" class="table table-striped table-bordered table-sm"
+                style="margin-left:-2%;width: 123%;">
+                <thead>
+                  <tr>
+                    <!-- <th>Select</th> -->
+
+                    <th>Financial year</th>
+                    <th>Proposal Number</th>
+                    <th>Procured Through</th>
+                    <th>Sanctioned Cost(Rs.)</th>
+                    <th>Status</th>
+                    <th>Allocation</th>
+                    <th>Current Status</th>
+                    <th>View</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  {% for data in obj2%}
+                  <tr>
+                    <td>{{data.MAVFINYEAR}}</td>
+                    <td>{{data.MAVPRSLNUM}}</td>
+                    <td>{{data.MAVPRCHFROM}}</td>
+                    <td>{{data.MAVSCNDCOST}}</td>
+                    <td>{{ data.MAVSTTS}}</td>
+                    <td>{{ data.MAVALCN}}</td>
+                    <td>{{data.MAVCURRSTTS}}</td>
+                    <td>
+                      <button type="button" id="view1_{{ data.MAVPRSLNUM }}"
+                        onclick="myfunc_filter_dash3('{{ data.MAVPRSLNUM }}')" class="btn btn-primary eye-button">
+                        <i id="icon_view1_{{ data.MAVPRSLNUM }}" class="fa fa-eye" aria-hidden="true"></i>
+                      </button>
+
+
+
+                    </td>
+
+                  </tr>
+                  {% empty %}
+                  <tr>
+                    <td colspan="10">No data available for the selected year.</td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+              <!-- </div> -->
+            </div>
+            <!-- </div> -->
+          </div>
+        </div>
+        <div class="table-container" style="margin-left:13%;width:87%;">
+          <table class="table table-striped table-bordered table-sm" id="baseTable">
+            <thead style="background-color: #0066cc;white-space: nowrap;font-size: 1.2rem;color:white;">
+
+              <!-- <th style="width:5%">Sr No</th> -->
+              <th style="width:5%">Proposal No.</th>
+              <th style="width:5%">Rly.code</th>
+              <th style="width:auto;">Description</th>
+              <th style="width:auto;">Consignee</th>
+              <th style="width:auto;">Quantity </th>
+              <th style="width:auto;">Above 2.5 Crore</th>
+              <th style="width:auto;">Latest Anticipated (Rs.)</th>
+              <th style="width:auto;">Balc to Complete Work (Rs.)</th>
+              <th style="width:auto;">Remarks</th>
+              <th style="width:8%;">Total Expndt incurred (Rs.)</th>
+            </thead>
+            <tbody id="mydatatable3">
+            </tbody>
+          </table>
+        </div>
+        </table>
+      </div>
+      <!-- forth -->
+      <div class="tab-pane fade" id="cost">
+        <div class="1">
+          <div class="container">
+            <!-- <div class="card"> -->
+            <!-- <div class="card-header header-rmrk buttons">
+                        </div>
+     -->
+            <div class="card-body">
+              <!-- <div class="table-responsive col-md-12"> -->
+              <table id="myTable" class="table table-striped table-bordered table-sm"
+                style="margin-left:-2%;width: 123%;">
+                <thead>
+                  <tr>
+                    <!-- <th>Select</th> -->
+                    <th>Financial year</th>
+                    <th>Proposal Number</th>
+                    <th>Procured Through</th>
+                    <th>Sanctioned Cost(Rs.)</th>
+                    <th>Status</th>
+                    <th>Allocation</th>
+                    <th>Current Status</th>
+                    <th>View</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for data in obj3%}
+                  <tr>
+                    <td>{{data.MAVFINYEAR}}</td>
+                    <td>{{data.MAVPRSLNUM}}</td>
+                    <td>{{data.MAVPRCHFROM}}</td>
+                    <td>{{data.MAVSCNDCOST}}</td>
+                    <td>{{ data.MAVSTTS}}</td>
+                    <td>{{ data.MAVALCN}}</td>
+                    <td>{{data.MAVCURRSTTS}}</td>
+                    <td><span id=view1 onclick="myfunc_filter_dash4('{{data.MAVPRSLNUM}}')"
+                        class="fa fa-caret-square-o-down" style="font-size: 36px; cursor: pointer;"></span>
+                    </td>
+                  </tr>
+                  {% empty %}
+                  <tr>
+                    <td colspan="10">No data available for the selected year.</td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+              <!-- </div> -->
+            </div>
+            <!-- </div> -->
+            <!-- </div> -->
+          </div>
+          <div class="table-container" style="margin-left:13%;width:87%;">
+            <table class="table table-striped table-bordered table-sm" id="baseTable" style="width: 100%;">
+              <thead style="background-color: #0066cc;white-space: nowrap;font-size: 1.2rem;color:white;">
+
+                <!-- <th style="width:5%">Sr No</th> -->
+                <th style="width:5%">Proposal Number</th>
+                <th style="width:5%">Rly.code</th>
+                <th style="width:auto;">Description</th>
+                <th style="width:auto;">Consignee</th>
+                <th style="width:auto;">Quantity </th>
+                <th style="width:auto;">Above 2.5 Crore</th>
+                <th style="width:auto;">Latest Anticipated (Rs.)</th>
+                <th style="width:auto;">Balance to Complete Work (Rs.)</th>
+                <th style="width:auto;">Remarks</th>
+                <th style="width:8%;">Total Expenditure incurred (Rs.)</th>
+              </thead>
+              <tbody id="mydatatable4">
+              </tbody>
+            </table>
+          </div>
+          </table>
+        </div>
+      </div>
+</body>
+<script>
+  let sidebar = document.querySelector(".sidebar");
+  let closeBtn = document.querySelector("#btn");
+  let searchBtn = document.querySelector(".bx-search");
+
+  closeBtn.addEventListener("click", () => {
+    sidebar.classList.toggle("open");
+    menuBtnChange();//calling the function(optional)
+  });
+
+  searchBtn.addEventListener("click", () => { // Sidebar open when you click on the search iocn
+    sidebar.classList.toggle("open");
+    menuBtnChange(); //calling the function(optional)
+  });
+
+  // following are the code to change sidebar button(optional)
+  function menuBtnChange() {
+    if (sidebar.classList.contains("open")) {
+      closeBtn.classList.replace("bx-menu", "bx-menu-alt-right");//replacing the iocns class
+    } else {
+      closeBtn.classList.replace("bx-menu-alt-right", "bx-menu");//replacing the iocns class
+    }
+  }
+</script>
+<script>
+
+  function increment() {
+    document.getElementById('demoInput').stepUp();
+  }
+  function decrement() {
+    document.getElementById('demoInput').stepDown();
+  }
+</script>
+<script>
+  $(document).ready(function () {
+    $("#myDIV").hide();
+    $('#baseTable').hide();
+    //    $('#baseTable1').hide();
+
+  });
+  function showasset() {
+    var x = document.getElementById("myDIV");
+    if (x.style.display === "none") {
+      x.style.display = "block";
+    } else {
+      x.style.display = "none";
+    }
+  }
+  function myfunc_filter_dash(data) {
+
+    var x = document.getElementById("baseTable");
+    if (x.style.display === "none") {
+      x.style.display = "block";
+    } else {
+      x.style.display = "none";
+    }
+
+    var iconElement = document.getElementById("view1_" + data);
+    if (x.style.display === "none") {
+      // Row is closed, set the icon to face downwards
+      iconElement.classList.remove("fa-angle-double-up");
+      iconElement.classList.add("fa-angle-double-down");
+    } else {
+      // Row is opened, set the icon to face upwards
+      iconElement.classList.remove("fa-angle-double-down");
+      iconElement.classList.add("fa-angle-double-up");
+    }
+
+
+    // console.log(data);
+    // alert(data)
+    data = {
+      'MAVSTTS': data
+    };
+    $.ajax({
+      url: "{% url 'viewDetails' %}",
+      dataType: 'JSON',
+      method: "GET",
+      data: data,
+      success: function (response) {
+        //  alert(response.obj5)
+        console.log(response)
+        //    alert("hiii")
+        let obj5 = response.obj5
+        let row = ""
+        let head =
+          `<thead style="background-color: #0066cc;white-space: nowrap;font-size: 1.2rem;color:white;">
+                                
+                                <th style="width:5%">Proposal Number</th>
+                                <th style="width:5%">Rly.code</th>
+                                <th style="width:auto;">Description</th>
+                                <th style="width:auto;">Consignee</th>
+                                <th style="width:auto;">Quantity </th>
+                                <th style="width:auto;">Above 2.5 Crore</th>
+                                <th style="width:auto;">Latest Anticipated (Rs.)</th>
+                                <th style="width:auto;">Balance to Complete Work (Rs.)</th>
+                                <th style="width:auto;">Remarks</th>
+                                <th style="width:8%;">Total Expenditure incurred (Rs.)</th>                             
+                </thead>`;
+        for (let i = 0; i < obj5.length; i++) {
+
+          row += "<tr>";
+          row +=
+            `<td > ${obj5[i][0]}</td>
+                    <td > ${obj5[i][1]}</td>
+                    <td > ${obj5[i][2]}</td>
+                    <td > ${obj5[i][3]}</td>
+                    <td > ${obj5[i][4]}</td>
+                    <td > ${obj5[i][5]}</td>
+                    <td > ${obj5[i][6]}</td>
+                    <td > ${obj5[i][7]}</td>
+                    <td > ${obj5[i][8]}</td>
+                    <td > ${obj5[i][9]}</td>`;
+        }
+        $('#mydatatable1').html(row)
+      }
+    })
+
+  };
+
+
+  function myfunc_filter_dash2(data) {
+
+    var x = document.getElementById("baseTable");
+    if (x.style.display === "none") {
+      x.style.display = "block";
+    } else {
+      x.style.display = "none";
+    }
+
+    var iconElement = document.getElementById("view1_" + data);
+    if (x.style.display === "none") {
+      // Row is closed, set the icon to face downwards
+      iconElement.classList.remove("fa-caret-square-o-up");
+      iconElement.classList.add("fa-caret-square-o-down");
+    } else {
+      // Row is opened, set the icon to face upwards
+      iconElement.classList.remove("fa-caret-square-o-down");
+      iconElement.classList.add("fa-caret-square-o-up");
+    }
+
+    // console.log(data);
+    // alert(data)
+    data = {
+      'MAVSTTS': data
+    };
+    $.ajax({
+      url: "{% url 'viewDetails' %}",
+      dataType: 'JSON',
+      method: "GET",
+      data: data,
+      success: function (response) {
+        //  alert(response.obj5)
+        console.log(response)
+        //    alert("hiii")
+        //    let obj5=response.obj5
+        let obj6 = response.obj6
+        let row = ""
+        let head =
+          `<thead style="background-color: #0066cc;white-space: nowrap;font-size: 1.2rem;color:white;">
+                                
+                                <th style="width:5%">Proposal Number</th>
+                                <th style="width:5%">Rly.code</th>
+                                <th style="width:auto;">Description</th>
+                                <th style="width:auto;">Consignee</th>
+                                <th style="width:auto;">Quantity </th>
+                                <th style="width:auto;">Above 2.5 Crore</th>
+                                <th style="width:auto;">Latest Anticipated (Rs.)</th>
+                                <th style="width:auto;">Balance to Complete Work (Rs.)</th>
+                                <th style="width:auto;">Remarks</th>
+                                <th style="width:8%;">Total Expenditure incurred (Rs.)</th>                             
+                </thead>`;
+
+        for (let i = 0; i < obj6.length; i++) {
+
+          row += "<tr>";
+          row +=
+            `<td > ${obj6[i][0]}</td>
+                <td > ${obj6[i][1]}</td>
+                <td > ${obj6[i][2]}</td>
+                <td > ${obj6[i][3]}</td>
+                <td > ${obj6[i][4]}</td>
+                <td > ${obj6[i][5]}</td>
+                <td > ${obj6[i][6]}</td>
+                <td > ${obj6[i][7]}</td>
+                <td > ${obj6[i][8]}</td>
+                <td > ${obj6[i][9]}</td>`;
+        }
+        $('#mydatatable2').html(row)
+
+      }
+    })
+
+  };
+
+  function myfunc_filter_dash3(data) {
+
+    var x = document.getElementById("baseTable");
+    if (x.style.display === "none") {
+      x.style.display = "block";
+    } else {
+      x.style.display = "none";
+    }
+
+    var iconElement = document.getElementById("icon_view1_" + data);
+    if (x.style.display === "none") {
+      // Row is closed, set the icon to show the eye icon
+      iconElement.classList.add("fa-eye");
+      iconElement.classList.remove("fa-eye-slash");
+    } else {
+      // Row is opened, set the icon to show the eye-slash icon
+      iconElement.classList.remove("fa-eye");
+      iconElement.classList.add("fa-eye-slash");
+    }
+
+    // console.log(data);
+    // alert(data)
+    data = {
+      'MAVSTTS': data
+    };
+    $.ajax({
+      url: "{% url 'viewDetails' %}",
+      dataType: 'JSON',
+      method: "GET",
+      data: data,
+      success: function (response) {
+        //  alert(response.obj7)
+        console.log(response)
+        //    alert("hiii")
+        let obj7 = response.obj7
+        //    let obj6=response.obj6
+        let row = ""
+        let head =
+          `<thead style="background-color: #0066cc;white-space: nowrap;font-size: 1.2rem;color:white;">
+                                
+                                <th style="width:5%">Proposal Number</th>
+                                <th style="width:5%">Rly.code</th>
+                                <th style="width:auto;">Description</th>
+                                <th style="width:auto;">Consignee</th>
+                                <th style="width:auto;">Quantity </th>
+                                <th style="width:auto;">Above 2.5 Crore</th>
+                                <th style="width:auto;">Latest Anticipated (Rs.)</th>
+                                <th style="width:auto;">Balance to Complete Work (Rs.)</th>
+                                <th style="width:auto;">Remarks</th>
+                                <th style="width:8%;">Total Expenditure incurred (Rs.)</th>                             
+                </thead>`;
+        for (let i = 0; i < obj7.length; i++) {
+
+          row += "<tr>";
+          row +=
+            `<td > ${obj7[i][0]}</td>
+                    <td > ${obj7[i][1]}</td>
+                    <td > ${obj7[i][2]}</td>
+                    <td > ${obj7[i][3]}</td>
+                    <td > ${obj7[i][4]}</td>
+                    <td > ${obj7[i][5]}</td>
+                    <td > ${obj7[i][6]}</td>
+                    <td > ${obj7[i][7]}</td>
+                    <td > ${obj7[i][8]}</td>
+                    <td > ${obj7[i][9]}</td>`;
+        }
+        $('#mydatatable3').html(row)
+      }
+    })
+
+  };
+
+  function myfunc_filter_dash4(data) {
+
+    var x = document.getElementById("baseTable");
+    if (x.style.display === "none") {
+      x.style.display = "block";
+    } else {
+      x.style.display = "none";
+    }
+
+    // console.log(data);
+    // alert(data)
+    data = {
+      'MAVSTTS': data
+    };
+    $.ajax({
+      url: "{% url 'viewDetails' %}",
+      dataType: 'JSON',
+      method: "GET",
+      data: data,
+      success: function (response) {
+        //  alert(response.obj5)
+        console.log(response)
+        //    alert("hiii")
+        //    let obj5=response.obj5
+        let obj8 = response.obj8
+        let row = ""
+        let head =
+          `<thead style="background-color: #0066cc;white-space: nowrap;font-size: 1.2rem;color:white;">
+                                
+                                <th style="width:5%">Proposal Number</th>
+                                <th style="width:5%">Rly.code</th>
+                                <th style="width:auto;">Description</th>
+                                <th style="width:auto;">Consignee</th>
+                                <th style="width:auto;">Quantity </th>
+                                <th style="width:auto;">Above 2.5 Crore</th>
+                                <th style="width:auto;">Latest Anticipated (Rs.)</th>
+                                <th style="width:auto;">Balance to Complete Work (Rs.)</th>
+                                <th style="width:auto;">Remarks</th>
+                                <th style="width:8%;">Total Expenditure incurred (Rs.)</th>                             
+                </thead>`;
+
+        for (let i = 0; i < obj8.length; i++) {
+
+          row += "<tr>";
+          row +=
+            `<td > ${obj8[i][0]}</td>
+                <td > ${obj8[i][1]}</td>
+                <td > ${obj8[i][2]}</td>
+                <td > ${obj8[i][3]}</td>
+                <td > ${obj8[i][4]}</td>
+                <td > ${obj8[i][5]}</td>
+                <td > ${obj8[i][6]}</td>
+                <td > ${obj8[i][7]}</td>
+                <td > ${obj8[i][8]}</td>
+                <td > ${obj8[i][9]}</td>`;
+        }
+        $('#mydatatable4').html(row)
+
+      }
+    })
+
+  };
+
+
+
+
+</script>
+
+
+<script>
+  $(document).ready(function () {
+    $('#myTable').dataTable();
+    setDataTablePlugin();
+  });
+</script>
+<script>
+  $(document).ready(function () {
+    $('#myTab a[data-toggle="tab"]').on('shown.bs.tab', function (e) {
+      var targetTableId = $(e.target).attr('href');
+      var targetTable = $(targetTableId).find('table');
+
+      if (!targetTable.hasClass('dataTable')) {
+        targetTable.DataTable({
+          scrollX: true,
+          scrollY: '20vh',
+          paging: true,
+          pagingType: 'full_numbers',
+        });
+      }
+    });
+  });
+</script>
+<script>
+  function mysave() {
+    var financialyear = $("#year-dropdown").val();
+    var rail = $("#rly").val();
+    var proposal_n = $("#prop").val();
+    var desc = $("#des").val();
+    var consignee = $("#con").val();
+    var quantity = $("#qua").val();
+    var processed = $("#pro").val();
+    var Sanctioned = $("#san").val();
+    var above25 = $("input[name='above25']:checked").val();
+    var latestAnticipated = $("#lat").val();
+    var balance = $("#bal").val();
+    var remark = $("#rem").val();
+    var status = $("#stat").val();
+    var totalExpenditure = $("#tot").val();
+    var current = $("#curr").val();
+    var allocation = $("#allo").val();
+    // var curr_stat=$("#curr_stat").val();
+
+    alert('Data saved successfully');
+    $.ajax({
+      url: "{% url 'mysave' %}",
+      dataType: 'JSON',
+      method: "GET",
+      data: {
+
+        'financialyear': financialyear,
+        'rail': rail,
+        'proposal_n': proposal_n,
+        'desc': desc,
+        'consignee': consignee,
+        'quantity': quantity,
+        'processed': processed,
+        'Sanctioned': Sanctioned,
+        'above25': above25,
+        'latestAnticipated': latestAnticipated,
+        'current': current,
+        'balance': balance,
+        'remark': remark,
+        'status': status,
+        'totalExpenditure': totalExpenditure,
+        'allocation': allocation,
+        // 'curr_stat':curr_stat,
+      },
+      success: function (response) {
+        console.log(response);
+        window.location.reload()
+      }
+    });
+
+  }
+</script>
+<script>
+  function limitInput(element, maxLength) {
+    if (element.value.length > maxLength) {
+      element.value = element.value.slice(0, maxLength);
+    }
+  }
+</script>
+<script>
+  function handleCheckbox(checkbox) {
+    var checkboxes = document.getElementsByName('above25');
+    checkboxes.forEach(function (cb) {
+      if (cb !== checkbox) {
+        cb.checked = false;
+      }
+    });
+  }
+</script>
+<script>
+  function validateInput(input) {
+    input.value = input.value.replace(/[^a-zA-Z]/g, '');
+  }
+</script>
+<script>
+  function validateInput1(input) {
+    input.value = input.value.replace(/\D/g, '');
+  }
+
+</script>
+<script>
+  const handlePrint = () => {
+    var actContents = document.body.innerHTML;
+    document.body.innerHTML = actContents;
+    window.print();
+  }
+</script>
+<script>
+  function updateview(MAVPRSLNUM) {
+
+    var financialyear = $("#financialyear1").val()
+    var latestanti = $("#latestanti1").val()
+    var rail_code = $("#rail_code1").val()
+    var status = $("#status1").val()
+    var balance = $("#balance1").val()
+    var curr_stat = $("#curr_stat1").val()
+    var desc = $("#desc1").val()
+    var proposal = $("#proposal1").val()
+    alert('data updated')
+    $.ajax({
+      url: "{% url 'updateview' %}",
+      dataType: 'JSON',
+      method: "GET",
+      data: { 'proposal': proposal, 'financialyear': financialyear, 'latestanti': latestanti, 'rail_code': rail_code, 'status': status, 'balance': balance, 'curr_stat': curr_stat, 'desc': desc },
+      success: function (response) {
+        alert(response.success)
+        console.log(response)
+        alert("hiii")
+      }
+    })
+  }
+</script>
+<script>
+  function editview(MAVPRSLNUM) {
+    // alert(proposal_no)
+    $('#exampleModal').modal('show');
+
+    $.ajax({
+      url: "{% url 'editview' %}",
+      dataType: 'JSON',
+      method: "GET",
+      data: { 'MAVPRSLNUM': MAVPRSLNUM },
+      success: function (response) {
+        console.log(response.data)
+        $("#financialyear1").val(response.obj[0][0])
+        $("#latestanti1").val(response.obj[0][11])
+        $("#rail_code1").val(response.obj[0][1])
+        $("#status1").val(response.obj[0][17])
+        $("#balance1").val(response.obj[0][12])
+        $("curr_stat1").val(response.obj[0][18])
+        $("#desc1").val(response.obj[0][4])
+        $("#proposal1").val(response.obj[0][2])
+      }
+    })
+  }
+</script>
+<script>
+  let selectedCheckbox = null;
+  function handleCheckboxChange(checkbox, MAVPRSLNUM) {
+    if (checkbox.checked) {
+      if (selectedCheckbox !== null) {
+        selectedCheckbox.checked = false;
+      }
+      selectedCheckbox = checkbox;
+      editview(MAVPRSLNUM);
+    } else {
+      selectedCheckbox = null;
+      closeModal();
+    }
+  }
+  function closeModal() {
+    // Code to close the modal
+    $('#exampleModal').modal('hide');
+  }
+</script>
+<script>
+  function deleteview(MAVPRSLNUM) {
+    $.ajax({
+      url: "{% url 'deleteview' %}",
+      dataType: 'JSON',
+      method: "GET",
+      data: { 'MAVPRSLNUM': MAVPRSLNUM },
+      success: function (response) {
+        alert(response.success)
+        console.log(response.data)
+        alert("done")
+        window.location.reload()
+      }
+    })
+  }
+
+
+  //     $(document).ready(function() {
+  //     $('#myTable1').DataTable({
+  //         paging: true, // Enable pagination
+  //         pageLength: 10, // Number of rows per page
+  //     });
+  // });
+</script>
+{% endblock content %}

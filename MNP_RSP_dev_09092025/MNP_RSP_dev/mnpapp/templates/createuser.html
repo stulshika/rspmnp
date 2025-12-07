@@ -1,0 +1,1891 @@
+{% extends 'base1_msg.html' %}
+ {% block content %}
+  {% load static %}
+
+
+
+<head>
+    <!-- <script src="{% static '/js/autosize.min.js' %}"></script>
+    <link rel="stylesheet" type="text/css" media="screen" href="{% static '/css/forms_common.css' %}">
+    <link rel="stylesheet" type="text/css" media="screen" href="{% static '/css/forms_common.css' %}"> -->
+
+
+    <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.10/js/select2.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.10/css/select2.min.css" rel="stylesheet"/>
+     -->
+    <!-- <link rel="stylesheet" type="text/css" href="{% static '/css/datatables/jquery.dataTables.min.css' %}" /> -->
+    <!-- <script src="https://cdn.datatables.net/1.10.22/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/1.6.5/js/dataTables.buttons.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/1.6.5/js/buttons.flash.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/pdfmake.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js"></script>
+    <script src="https://cdn.datatables.net/buttons/1.6.5/js/buttons.html5.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/1.6.5/js/buttons.print.min.js"></script>
+    
+    
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.3/css/jquery.dataTables.min.css" />
+    <link rel="stylesheet" type="text/css"
+        href="https://cdn.datatables.net/buttons/2.3.5/css/buttons.dataTables.min.css" />
+     -->
+
+     <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.10/css/select2.min.css" rel="stylesheet"/>
+     <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.10/js/select2.min.js"></script>
+ 
+    <style>
+        html, body {
+    overflow-x: clip !important;
+    position: relative;
+}
+
+h3.report_heading
+    {
+    position: relative;
+    padding-bottom: 10px;
+    font-weight: 600;
+    color: #262626 !important;
+    text-transform: uppercase;
+    font-size: 18px;
+    /* margin-left: 2rem; */
+    text-align: center;
+}
+.report_heading::after {
+    position: absolute;
+    content: "";
+    background: #C20E39;
+    height: 3px;
+    width: 64px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    margin: 0 auto;
+}
+        th {
+            color: white;
+
+        }
+       
+
+        .select2-container .select2-selection--single {
+            height: 35px !important;
+            border-radius: 4px !important;
+
+        }
+
+        .select2-selection__arrow {
+            height: 34px !important;
+
+        }
+       
+        
+
+        #user_table td {
+            border-bottom: 1px solid #ddd;
+        }
+
+        .highlight {
+            background-color: #0033cc;
+            color: #ffffff;
+        }
+
+        th {
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        .center-cols {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container1 {
+            margin-right: 4%;
+        }
+
+        .home-section {
+            position: relative;
+            height: 100vh;
+            left: 250px;
+            top: 48px;
+            width: calc(100% - 260px);
+            transition: all 0.5s ease;
+        }
+
+        .home-section .home-content .bx-menu,
+        .home-section .home-content .text {
+            color: #11101d;
+            font-size: 35px;
+        }
+
+        .home-section .home-content .bx-menu {
+            margin: 0 0%;
+            cursor: pointer;
+        }
+
+        .home-section .home-content .text {
+            font-size: 26px;
+            font-weight: 600;
+        }
+
+        /* Common styles for all buttons */
+        .btn-group {
+            margin-right: 20px;
+            padding-left: 20px;
+            padding-top: 8px;
+        }
+
+        .btn-sm {
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        /* Primary button */
+        .btn-primary {
+            width: 100px;
+            height: 42px;
+            float: right;
+            background-color: #007bff;
+            /* Primary color */
+            border-color: #007bff;
+            /* Primary color */
+            color: #ffffff;
+            /* Text color */
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        .btn-primary:hover {
+            background-color: #0056b3;
+            /* Darken color on hover */
+            border-color: #0056b3;
+            /* Darken color on hover */
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        /* Success button */
+        .btn-success {
+            width: 100px;
+            height: 42px;
+            float: right;
+            background-color: #28a745;
+            /* Success color */
+            border-color: #28a745;
+            /* Success color */
+            color: #ffffff;
+            /* Text color */
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        .btn-success:hover {
+            background-color: #218838;
+            /* Darken color on hover */
+            border-color: #218838;
+            /* Darken color on hover */
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        /* Warning button */
+        .btn-warning {
+            width: 100px;
+            height: 42px;
+            float: right;
+            background-color: #ffc107;
+            /* Warning color */
+            border-color: #ffc107;
+            /* Warning color */
+            color: #212529;
+            /* Text color */
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        .btn-warning:hover {
+            background-color: #e0a800;
+            /* Darken color on hover */
+            border-color: #d39e00;
+            /* Darken color on hover */
+            color: #212529;
+            /* Text color */
+            text-align: center;
+            vertical-align: middle;
+        }
+    </style>
+    <style>
+        .radio-group {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .radio-label {
+            margin-right: 10px;
+            font-size: 16px;
+        }
+
+        /* Style the radio buttons */
+        .radio-input {
+            margin-right: 5px;
+        }
+    </style>
+    <style>
+         /* HTML: <div class="loader"></div> */
+    .loader123 {
+      --c1: #673b14;
+      --c2: #f8b13b;
+      width: 40px;
+      height: 80px;
+      border-top: 4px solid var(--c1);
+      border-bottom: 4px solid var(--c1);
+      background: linear-gradient(90deg, var(--c1) 2px, var(--c2) 0 5px, var(--c1) 0) 50%/7px 8px no-repeat;
+      display: grid;
+      overflow: hidden;
+      animation: l5-0 2s infinite linear;
+  }
+
+  .loader123::before,
+  .loader123::after {
+      content: "";
+      grid-area: 1/1;
+      width: 75%;
+      height: calc(50% - 4px);
+      margin: 0 auto;
+      border: 2px solid var(--c1);
+      border-top: 0;
+      box-sizing: content-box;
+      border-radius: 0 0 40% 40%;
+      -webkit-mask:
+          linear-gradient(#000 0 0) bottom/4px 2px no-repeat,
+          linear-gradient(#000 0 0);
+      -webkit-mask-composite: destination-out;
+      mask-composite: exclude;
+      background:
+          linear-gradient(var(--d, 0deg), var(--c2) 50%, #0000 0) bottom /100% 205%,
+          linear-gradient(var(--c2) 0 0) center/0 100%;
+      background-repeat: no-repeat;
+      animation: inherit;
+      animation-name: l5-1;
+  }
+
+  .loader123::after {
+      transform-origin: 50% calc(100% + 2px);
+      transform: scaleY(-1);
+      --s: 3px;
+      --d: 180deg;
+  }
+
+  @keyframes l5-0 {
+      80% {
+          transform: rotate(0)
+      }
+
+      100% {
+          transform: rotate(0.5turn)
+      }
+  }
+
+  @keyframes l5-1 {
+
+      10%,
+      70% {
+          background-size: 100% 205%, var(--s, 0) 100%
+      }
+
+      70%,
+      100% {
+          background-position: top, center
+      }
+  }
+
+  .loader1234 {
+      width: fit-content;
+      font-weight: bold;
+      font-family: monospace;
+      font-size: 15px;
+      color: #0000;
+      background: linear-gradient(90deg, #000 calc(50% - 0.5ch), #C02942 0 calc(50% + 0.5ch), #000 0) right/calc(200% + 1ch) 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      animation: l8 2s infinite steps(25);
+  }
+
+  .loader1234:before {
+      content: "Loading..."
+  }
+
+  @keyframes l8 {
+      to {
+          background-position: left
+      }
+  }
+    </style>
+</head>
+
+<body>
+
+            <div id="initialloader" style="margin: 10% 50%;">
+                <div class="loader123"></div>
+                <div class="loader1234" style="margin-top: 5%;"></div>
+            </div>
+            <div id="mainloader" style="display: none;">
+                <div class="container1 mt-3">
+                    <h3  class="report_heading">User Master</h3>
+                    <div class="mt-2" id="divTableData">
+                    <div class="form-group pl-3">
+                        <div class="inpt-container p-2">
+                            <div class="row justify-content-center">
+                                
+                                <div class="row">
+
+                                    <div class="col-sm-2">
+                                        <label for="railway">Railway</label>
+                                        <select id="railway" class="custom-select" name='railway' onchange="getdivision1();resetUserLevel('railway');">
+                                            <option value="" selected disabled hidden>select Railway</option>
+                                            {% for r in railway %}
+                                            <option value="{{ r.rly_unit_code }}">{{ r.location_code }}-{{r.location_type}}</option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+                                    <div class="col-sm-2">
+                                        <label for="division">Division</label>  
+                                        <select id="division" class="custom-select" name='division' onchange="resetUserLevel('division');">
+                                        <option selected disabled hidden value="">Select Division</option>
+                                    </select>
+                                    </div>
+                                    <div class="col-sm-2">
+                                        <label for="divisionname">User Level</label> 
+                                        <select id="userlevel" class="custom-select" name='userlevel'>
+                                            <option selected disabled hidden value="">Select User level</option>
+                                            {% for i in userlevel %}
+                                            <option value="{{i.MAV_userlvlcode}}">{{ i.MAV_userlvlname}}</option>
+                                            {% endfor %}
+                                        </select>
+
+                                    </div>
+
+
+                                    <div class="col-sm-6">
+                                        <br>
+                                        <button type="button" style="font-size:large; text-align: center; vertical-align: middle;"
+                                            data-toggle="modal" data-target="#createuserModal" id="addnew" name="addnew"
+                                            class="btn btn-sm btn-primary btn-group"><i class="fa fa-plus"></i>&nbsp;&nbsp;
+                                            Add</button>
+
+                                        <button type="button" style="font-size:large; text-align: center; vertical-align: middle;"
+                                            onclick="searchData()" id="search"
+                                            class="btn btn-sm btn-success btn-group">Search</button>
+
+                                        <button type="button" style="font-size:large; text-align: center; vertical-align: middle;"
+                                            onclick="resetData()" id="submit"
+                                            class="btn btn-sm btn-warning btn-group">Reset</button>
+                                    </div>
+
+
+
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modern" style="margin-left: 10px;">
+
+                        <table id="user_table" class="table table table-striped table-bordered table-hover table-data"
+                            class="alert alert-primary" style="margin-left: 1%;">
+                            <thead class="alert alert-primary">
+                                <tr class="heads" style="background-color: #0033cc
+                                ; border:1px solid;">
+
+                                    <th>Sl. No.</th>
+                                    <th>Department</th>
+                                    <th>User Level</th>
+                                    <th>Designation</th>
+                                    <th>Railway</th>
+                                    <th>Division</th>
+                                    <th>User Name</th>
+                                    <th>Will submit proposal to</th>
+                                    <th>Finance Associate</th>
+                                    
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for data in obj3 %}
+
+                                <tr style="border:1px solid;">
+                                    <td>{{forloop.counter}}</td>
+                                    <td>{{data.MAV_deptcode__MAVDEPTNAME}}</td>
+                                    {% if data.MAV_userlvlcode__MAV_userlvlname == None or data.MAV_userlvlcode__MAV_userlvlname == '' %}
+                                    <td>-</td>
+                                    {% else %}
+                                    <td>{{data.MAV_userlvlcode__MAV_userlvlname}}</td>
+                                    {% endif %}
+                                    <!-- <td>{{data.MAV_userlvlcode__MAV_userlvlname}}</td> -->
+                                    {% if data.MAV_userdesig == None or data.MAV_userdesig == '' %}
+                                    <td>-</td>
+                                    {% else %}
+                                    <td>{{data.MAV_userdesig}}</td>
+                                    {% endif %}
+                                    <!-- <td>{{data.MAV_userdesig}}</td> -->
+                                    {% if data.MAV_rlycode__location_code == None or data.MAV_rlycode__location_code == '' %}
+                                    <td>-</td>
+                                    {% else %}
+                                    <td>{{data.MAV_rlycode__location_code}}</td>
+                                    {% endif %}
+                                    
+                                    <td>{{data.division}}</td>
+                                
+                                    {% if data.MAV_username == None or data.MAV_username == '' %}
+                                    <td>-</td>
+                                    {% else %}
+                                    <td>{{data.MAV_username}}</td>
+                                    {% endif %}
+                                    
+                                    {% if data.MAV_rprtto__MAV_userdesig == None or data.MAV_rprtto__MAV_userdesig == '' %}
+                                    <td>-</td>
+                                    {% else %}
+                                    <td>{{data.MAV_rprtto__MAV_userdesig}}</td>
+                                    {% endif %}
+                                    {% if data.MAV_finid__MAV_userdesig == None or data.MAV_finid__MAV_userdesig == '' %}
+                                    <td>-</td>
+                                    {% else %}
+                                    <td>{{data.MAV_finid__MAV_userdesig}}</td>
+                                    {% endif %}
+                                    
+                                    <td><button type="button" id="request{{data.MAV_userdesig}}" name="{{data.MAV_userdesig}}"
+                                        onclick="expandRequested(this.name);"
+                                        style="border-style: none; margin-left: 30%;">
+                                        <i class="fas fa-angle-double-down"
+                                            style="font-size:24px;color:rgb(105, 174, 238)"
+                                            title="Click To Expand/Shrink Details"></i>
+                                    </button></td>
+
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+
+                        </table>
+
+                    </div>
+                    </div>
+                    <div class="mt-5 ml-1" id="divDesignationDetail">
+                        <div class="row">
+                        <div class="col-12">
+                        <table class="table table-striped table-bordered table-sm" id="emp-details" style="width: 100%;">
+                            <thead>
+                                <tr>
+                                    <th colspan="11" style="text-align: center;color: rgb(85, 134, 241);">
+                                        Designation Details</th>
+                                </tr>
+                                <tr>
+                                    <th>Designation</th>
+                                    <th>Post</th>
+                                    <th>Department</th>
+                                    <th>Reporting Officer</th>
+                                    <th>Railway Unit </th>
+                                    <th>Railway Type </th>
+                                    <th>Station</th>
+                                    <th>Mobile No.</th>
+                                    <th>Email</th>
+                                    <th>Charge Type </th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+
+
+                            </tbody>
+                        </table>
+
+                        <table class="table table-striped table-bordered table-sm" id="account-details" style="width: 100%;">
+                            <thead>
+                                <tr>
+                                    <th colspan="8" style="text-align: center;color: rgb(85, 158, 241);">
+                                        Account Details</th>
+                                </tr>
+                                <tr>
+                                    <th>Username</th>
+                                    <th>HRMS Id</th>
+                                    <th>Emp No.</th>
+                                    <th>Emp Name</th>
+                                    <th>Location</th>
+                                    <th>Submit Proposal To</th>
+                                    <th>Finance Officer</th>
+                                    <th>Co-ordinator</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+
+
+                            </tbody>
+                        </table>
+                        </div>
+                        </div>
+                        <div class="d-flex justify-content-center">
+                        <div >
+                            <button type="button" class="btn btn-outline-info btn-lg ml-1" onclick="funResetPassword()" id="resetPassword">Reset Password</button>
+                            <button type="button" class="btn btn-outline-info btn-lg ml-1" onclick="funVacantPost()" id="VacantPost">Vacant Post</button>
+                            <button type="button" class="btn btn-outline-info btn-lg ml-1" onclick="funChangeEmployee()" id="hangeEmployee">Change Employee</button>
+                        </div>
+                        </div>
+
+                        <div class="row justify-content-center mt-2" id="vacantdiv">
+                            <table width="30%">
+                                <tr>
+                                    <td>
+                                        <textarea class="form-control" style="background-color: rgb(244, 229, 229);" id="vacantRemarks" placeholder="Enter Your Remarks" rows="4" cols="50" maxlength="200"></textarea>
+
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="text-align: center;">
+                                        <button type="button" style="width: 60%;" class="btn btn-info form-control" onclick="funRelinquish()" id="relinquish">Relinquish</button>
+
+                                    </td>
+                                </tr>
+                            </table>
+                            
+                        </div>
+                        <div class="row justify-content-center mt-2" id="changediv">
+                            
+                            <div class="row" style="width: 90%;">
+                                <div class="col-3">
+                                    <div class="form-group">
+                                        <Label for="hrms-input1">HRMS Id</Label>
+                                        <input class="form-control" type="text" id="hrms-input1" list="partlist1"
+                                                    autocomplete="off" placeholder="Enter HRMS Id"
+                                                    onkeyup="hrmsfunction1();">
+                                                <datalist id="partlist1" style="background-color: white;">
+
+                                                </datalist>
+                                    </div>
+                                </div>
+
+                                <div class="col-3">
+                                    <div class="form-group">
+                                        <Label for="change_empno">Employee No.</Label>
+                                        <input type="text" class="form-control" readonly id="change_empno">
+                                    </div>
+                                </div>
+                                <div class="col-3">
+                                    <div class="form-group">
+                                        <Label for="change_empname">Employee name</Label>
+                                        <input type="text" class="form-control" readonly id="change_empname">
+                                    </div>
+                                </div>
+                                <div class="col-3">
+                                    <div class="form-group">
+                                        <Label for="change_userlevel">User Level</Label>
+                                        <select id="change_userlevel" required class="form-control"
+                                        style="width:100%;">
+                                        <option value="" selected disabled hidden>Select User level</option>
+                                        {% for i in post %}
+                                        <option value="{{i.post_code}}">{{i.post_code}}</option>
+                                        {% endfor %}
+                                    </select>                        
+                                </div>
+                                </div>
+                            
+                            </div>
+                            <div class="row" style="width: 90%;">
+                                <div class="col-3">
+                                    <div class="form-group">
+                                        <Label for="change_submitto">Submit Proposal To</Label>
+                                        <select id="change_submitto" required class="form-control"
+                                        style="width:90%;">
+                                    <option value="" selected disabled hidden>Select Officer</option>
+                                    {% for i in post %}
+                                    <option value="{{i.post_code}}">{{i.post_code}}</option>
+                                    {% endfor %}
+                                </select>  
+                                <i style="float: right;margin-top: 10px;cursor: pointer;color: #007bff;" onclick="resetchange_submitto()" title="Reset Dropdown" class="fas fa-undo"></i>
+            
+                                    </div>
+                                </div>
+
+                                <div class="col-3">
+                                    <div class="form-group">
+                                        <Label for="change_finance">Finance officer</Label>
+                                        <select id="change_finance" required class="form-control"
+                                        style="width:90%;">
+                                    <option value="" selected disabled hidden>Select Officer</option>
+                                    {% for i in post %}
+                                    <option value="{{i.post_code}}">{{i.post_code}}</option>
+                                    {% endfor %}
+                                        </select>   
+                                        <i style="float: right;margin-top: 10px;cursor: pointer;color: #007bff;" onclick="resetchange_finance()" title="Reset Dropdown" class="fas fa-undo"></i>
+            
+                                    </div>
+                                </div>
+                                <!-- <div class="col-3">
+                                    <div class="form-group">
+                                        <Label for="change_chargetype">Charge Type</Label>
+                                        <select id="change_chargetype" required class="form-control"
+                                        style="width:100%;">
+                                    <option value="" selected disabled hidden>Select Charge Type</option>
+                                    
+                                    <option value="P">Primary</option>
+                                    <option value="D">Dual</option>
+                                    
+                                        </select>   
+                                    </div>
+                                </div> -->
+                                <div class="col-6">
+                                    <div class="form-group">
+                                        <Label for="change_chargetype">Remarks</Label>
+                                        <textarea class="form-control" style="background-color: rgb(244, 229, 229);" id="change_remarks" placeholder="Enter Your Remarks" rows="1" cols="60" maxlength="200"></textarea>
+
+                                    </div>
+                                </div>
+                            
+                            </div>
+                            <div class="row" style="width: 90%;" hidden>
+                                <div class="col-3"></div>
+                                <div class="col-3">
+                                    <div class="form-group" hidden>
+                                        <input type="checkbox" id="cahnge_coordinator"  value="yes">
+                                        <label for="cahnge_coordinator"> Co-ordinator</label>
+                                    
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="form-group">
+
+                                    
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="row justify-content-center" style="width: 90%;">
+                                <button type="button" style="width: 100px;" class="btn btn-info form-control" onclick="funChangeDetails()" id="change_details">Change</button>
+                            </div>
+                        </div>
+                    
+                    </div>
+                </div>
+            </div>
+
+    <div class="modal fade " id="createuserModal" aria-labelledby="createuserModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+
+                    <div id="alert-info"></div>
+                    <h5 class="modal-title" id="exampleModalLabel" style="margin-top: 10px;">User Details</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <form name="myForm" id="myForm" method="post">
+                    {% csrf_token %}
+
+                    <div class="modal-body">
+                        <p id="monthExistMsg" class="alert alert-danger" style="display: none;">Message</p>
+
+                        <br>
+                        <div class="row mt-2 radio-group">
+                            
+                            <label class="radio-label"> 
+                                <input type="radio" name="loc" id="loc_rb" value="rb" {% if radio_selected == 1 %} checked {% endif %} {% if radio_selected != 1 %} disabled {% endif %} class="radio-input">
+                                RB
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="loc" id="loc_zr_pu" {% if radio_selected == 2 %} checked {% endif %} {% if radio_selected != 2 and radio_selected != 1 %} disabled {% endif %}  value="zr/pu" class="radio-input">
+                                ZR/PU
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="loc" {% if radio_selected == 3 %} checked  {% endif %} {% if radio_selected != 3 and radio_selected != 2 and radio_selected != 1 %} disabled {% endif %} id="loc_div_workshop" value="div/workshop"
+                                    class="radio-input">
+                                DIV/UNIT
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="loc" id="loc_other" value="Other" {% if radio_selected == 4 %} checked  {% endif %} class="radio-input">
+                                Other
+                            </label>
+                        </div>
+                        <br>
+                        <div class="row mt-2" id="railwayDivisionContainer" style="display: none;">
+                            <div class="col-sm-4 form-group" id="railwayContainer">
+                                <label>Railway</label><sup style="color:red;font-weight:bold">*</sup><br>
+                                <select id="railwayselect" onchange="getdivision();" class="custom-select"
+                                    style="width: 100%" name="railway" >
+                                    <option selected disabled hidden value="">Select Railway</option>
+                                    {% for i in railway %}
+                                    <option value="{{ i.rly_unit_code }}">{{ i.location_code }}-{{i.location_type}}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+
+                            <div class="col-sm-4 form-group" id="divisionContainer" style="display: none;">
+                                <label for="divisionname">Division<sup style="color:red;font-weight:bold">*</sup></label>
+                                <select id="divisionname" style="width: 100%" class="custom-select" name='divisionname' onchange="getOtherType(this.value)">
+                                    <option selected disabled hidden value="">Select Division</option>
+                                    {% for i in division %}
+                                    <option value="{{ i.rly_unit_code }}">{{ i.location_code }}-{{i.location_type}}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="col-sm-4 form-group" id="Othercontainer" style="display: none;">
+                                <label for="other">Other<sup style="color:red;font-weight:bold">*</sup></label>
+                                <select id="other" class="custom-select" name='other' style="width: 100%">
+                                    <option selected disabled hidden value="">Select Other</option>
+                                    <option value="">--Select--</option>
+                                    {% for i in others %}
+                                    <option value="{{ i.location_code }}">{{ i.location_code }}-{{i.location_type}}</option>
+                                    {% endfor %}
+                                </select>
+
+                            </div>
+                        </div>
+
+                        <div class="row mt-2">
+                            <div class="col-sm-4">
+
+                                <label for="usertype">User Level<sup style="color:red;font-weight:bold">*</sup></label>
+                                <select style="width: 100%" name="usertype" id="usertype" class="form-control" onchange="getUserID123();">
+                                    <option selected disabled hidden value="">Select User Level</option>
+                                    {% for userlvl in user_userlevel %}
+                                    <option value="{{ userlvl.MAV_userlvlcode}}">{{ userlvl.MAV_userlvlname }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+
+                            <div class="col-sm-4">
+                                <label>Department</label><span style="color:red;font-weight:bold">*</span><br>
+                                <select style="width: 100%" id="department" class="custom-select" name="department" name="department"
+                                    onchange="get_desig();">
+                                    <option selected disabled hidden value="">Select Department</option>
+                                    {% for i in departs %}
+                                    <option value="{{i.MACDEPTCODE}}">{{i.MAVDEPTNAME}}</option>
+                                    {% endfor %}
+
+
+                                </select>
+                            </div>
+                            <div class="col-sm-4 form-group">
+                                <label for="designation">Designation<sup
+                                        style="font-size: 15px; color:red;">*</sup></label><br>
+                                <select style="width: 100%" id="designation" class="custom-select" 
+                                    onchange="user_id();">
+                                    <option selected disabled hidden value="">Select Designation</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="row mt-2">
+
+                            <div class="col-sm-4 form-group">
+                                <label for="userid">User ID<sup style="font-size: 15px; color:red;">*</sup></label>
+
+                                <input type="text" id="userid" name="userid" class="form-control" maxlength="50"
+                                    onchange='checkifexist()' readonly disabled>
+                            </div>
+                            <div class="col-sm-4 form-group">
+                                <label for="willsubmitto">Will Submit Proposal to</label><br>
+                                <select id="willsubmitto" class="custom-select" style="width: 90%">
+                                    <option selected disabled hidden value="">Select Officer</option>
+
+                                </select>
+                                <i style="float: right;margin-top: 10px;cursor: pointer;color: #007bff;" onclick="resetwillsubmitto()" title="Reset Dropdown" class="fas fa-undo"></i>
+                            </div>
+                            <div class="col-sm-4 form-group" id="finance_associate">
+                                <label>Finance Associate</label><br>
+                                <select style="width: 90%" id="financeassociate" class="custom-select">
+                                    <option selected disabled hidden value="">Select Officer</option>
+                                </select>
+                                <i style="float: right;margin-top: 10px;cursor: pointer; color: #007bff;" onclick="resetfinanceassociate()" title="Reset Dropdown" class="fas fa-undo"></i>
+                            </div>
+
+                        </div>
+
+                        <div class="row mt-2">
+                            <div class="col-sm-4 form-group">
+                                <input type="checkbox" name="hrmsid" id="hrmsid" class="radio-input"
+                                    onclick="return hrms();">HRMS I'D
+                                <div class="form-group" style="display: none;" id="hrmscontainer">
+                                    <input class="form-control" type="text" id="hrms-input" list="partlist"
+                                        autocomplete="off" placeholder="Enter Employee number/ HRMS Id/ Employee Name"
+                                        onkeyup="hrmsfunction();">
+                                    <datalist id="partlist" style="background-color: white;">
+
+                                    </datalist>
+                                </div>
+                            </div>
+                          <div class="col-sm-4 form-group" id="finance_associate" hidden>
+                                <label for="role">Role</label>
+                                <select id="role" name="role" onchange="return coordinator_valid();">
+                                    <option value="u">User</option>
+                                    <option value="c">Co-ordinator</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row mt-2" style="display: none;" id="hrms_table_details">
+                            <div class="col-sm-4">
+                                <label for="employeeno">Employee No.:</label>
+                                <input type="text" id="employeeno" readonly >
+                            </div>
+                            <div class="col-sm-4">
+                                <label for="employeename">Employee Name.:</label>
+                                <input type="text" id="employeename" readonly disabled>
+                            </div>
+                            <div class="col-sm-4">
+                                <label for="currdesig">Current Designation.:</label>
+                                <input type="text" id="currdesig" readonly disabled>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="reset" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                            <button type="button" class="btn btn-primary" onclick="saveRecords();">Save changes</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    </div>
+    </div>
+
+
+    <script> 
+    //$('#new_station').select2({ tags: true });
+        var $ = jQuery.noConflict();
+        $('#mainloader').hide();
+        $('#initialloader').show();
+        $(document).ready(function() {
+            $('#mainloader').show();
+            $('#initialloader').hide();
+
+
+        $('#railwayselect').select2();
+        $('#divisionname').select2();
+        $('#other').select2();
+        $('#usertype').select2();
+        $('#department').select2();
+        $('#willsubmitto').select2();
+        $('#financeassociate').select2();
+        $('#designation').select2();
+       
+        $('#railway').select2();
+        $('#division').select2();
+        $('#userlevel').select2();
+
+        $('#change_submitto').select2();
+        $('#change_finance').select2();
+        $('#change_userlevel').select2();
+    });
+    
+    function resetchange_finance()
+        {
+            $('#change_finance').val('').trigger('change');
+        }
+        
+        function resetchange_submitto()
+        {
+            $('#change_submitto').val('').trigger('change');
+        }
+        
+        function resetfinanceassociate()
+        {
+            $('#financeassociate').val('').trigger('change');
+        }
+        
+        function resetwillsubmitto()
+        {
+            $('#willsubmitto').val('').trigger('change');
+        }
+        var global_designation = '';
+        function getOtherType(val)
+        {
+            $('#usertype').val('').trigger('change'); 
+            $('#department').prop('disabled', false);
+            $('#department').val('').trigger('change');
+            let data = {
+                    post_type: 'other_details',
+                    val: val,
+                    csrfmiddlewaretoken: '{{ csrf_token }}'
+                };
+                $.ajax({
+                    url: "{% url 'creatuser_ajax_function' %}",
+                    method: "POST",
+                    dataType: "JSON",
+                    data: data,
+                    success: function (response) {
+                        let row = '<option selected disabled hidden value="">Select Other </option>';
+                        for(const oth of response)
+                        {
+                            row += '<option value="'+oth.rly_unit_code+'">'+(oth.location_code +'-'+oth.location_type)+'</option>';
+                        }
+                        $('#other').empty();
+                        $('#other').append(row);
+                    }
+        });
+       
+        }
+        function getHrmsDetails(val)
+        {
+            let data = {
+                    post_type: 'hrms_details',
+                    designation: val,
+                    csrfmiddlewaretoken: '{{ csrf_token }}'
+                };
+                $.ajax({
+                    url: "{% url 'creatuser_ajax_function' %}",
+                    method: "POST",
+                    dataType: "JSON",
+                    data: data,
+                    success: function (response) {
+                        $('#change_empno').val(response.emp_no);
+                        $('#change_empname').val(response.emp_name);
+                    }
+        });
+        
+    }
+        function funChangeDetails()
+        {
+           
+            if(confirm('Are you sure to Change Details'))
+            {   
+                let  hrms_id= $('#hrms-input1').val();
+                let  change_userlevel= $('#change_userlevel').val();
+                let  change_submitto= $('#change_submitto').val();
+                let  change_finance= $('#change_finance').val();
+                let change_remarks = $('#change_remarks').val();
+                if(hrms_id == '' && change_userlevel == null && change_submitto == null && change_finance == null)
+                {
+                    alert('Nothing is changed');
+                    return false;
+                }
+                if(change_userlevel == null)
+                {
+                    alert("Please Select User level");
+                    $('#change_userlevel').focus();
+                    return false;
+                }
+                if(change_remarks == '')
+                {
+                    alert("Please Enter Remarks");
+                    $('#change_remarks').focus();
+                    return false;
+                }
+
+                let data = {
+                    post_type: 'update_user',
+                    designation: global_designation,
+                    hrms_id:hrms_id,
+                    change_userlevel:change_userlevel,
+                    change_submitto:change_submitto,
+                    change_finance:change_finance,
+                    change_remarks:change_remarks,
+                    csrfmiddlewaretoken: '{{ csrf_token }}'
+                };
+                $.ajax({
+                    url: "{% url 'creatuser_ajax_function' %}",
+                    method: "POST",
+                    dataType: "JSON",
+                    data: data,
+                    success: function (response) {
+                        alert(response);
+                        window.location.href = '/createuser/';
+                    }
+        });
+            }
+        }
+        
+        function funRelinquish()
+        {
+           
+            if(confirm('Are you sure to Relinquish Employee'))
+            {
+                let data = {
+                    post_type: 'releinquish',
+                    designation: global_designation,
+                    remarks : $('#vacantRemarks').val(),
+                    csrfmiddlewaretoken: '{{ csrf_token }}'
+                };
+                $.ajax({
+                    url: "{% url 'creatuser_ajax_function' %}",
+                    method: "POST",
+                    dataType: "JSON",
+                    data: data,
+                    success: function (response) {
+                        alert(response);
+                        window.location.href = '/createuser/';
+                        
+                    }
+                });
+            }
+        }
+        function funResetPassword()
+        {
+            $('#vacantdiv').hide();
+            $('#changediv').hide();
+            if(confirm('Are you sure to reset password'))
+            {
+                let data = {
+                    post_type: 'reset_password',
+                    designation: global_designation,
+                    csrfmiddlewaretoken: '{{ csrf_token }}'
+                };
+                $.ajax({
+                    url: "{% url 'creatuser_ajax_function' %}",
+                    method: "POST",
+                    dataType: "JSON",
+                    data: data,
+                    success: function (response) {
+                        alert('Password reset to Default :- Admin@123');
+
+                    }
+                });
+            }
+        }
+        function funChangeEmployee()
+        {
+            $('#vacantdiv').hide();
+            $('#changediv').show();
+        }
+        function funVacantPost()
+        {
+            $('#vacantdiv').show();
+            $('#changediv').hide();
+        }
+        $('#divDesignationDetail').hide();
+        function expandRequested(designation)
+        {
+            global_designation = designation;
+            $('#vacantdiv').hide();
+            $('#changediv').hide();
+            $('#divDesignationDetail').show();
+            $('#divTableData').hide();
+            let data = {
+                post_type: 'emp_details',
+                designation: designation,
+                csrfmiddlewaretoken: '{{ csrf_token }}'
+            };
+            $.ajax({
+                url: "{% url 'creatuser_ajax_function' %}",
+                method: "POST",
+                dataType: "JSON",
+                data: data,
+                success: function (response) {
+                    var row = '';
+                    let emp_details = response.emp_details;
+                    let acc_details = response.acc_details;
+
+                    let userlevel = response.userlevel;
+                    let finance_officer = response.finance_officer;
+                    let submit_proposal_to = response.submit_proposal_to;
+
+                    let row1 = '<option selected disabled hidden value="">Select User Level</option>';
+                    for(const d of userlevel)
+                    {
+                        row1 += `<option value="${d.MAV_userlvlcode}">${d.MAV_userlvlname}</option>`;
+                    }
+                    $('#change_userlevel').empty();
+                    $('#change_userlevel').append(row1);
+
+                    
+                    htmlstr = '<option selected disabled hidden value="">--Select Officer--</option>';
+                    for (let i = 0; i < submit_proposal_to.length; i++) {
+                        htmlstr += '<option value="' + submit_proposal_to[i]['MAV_userid'] + '">' + submit_proposal_to[i]['MAV_userdesig'] + '</option>';
+                    }
+                    $('#change_submitto').empty();
+                    $('#change_submitto').html(htmlstr);
+                    htmlstr = '<option selected disabled hidden value="">--Select Officer--</option>';
+                    for (let i = 0; i < finance_officer.length; i++) {
+                        htmlstr += '<option value="' + finance_officer[i]['MAV_userid'] + '">' + finance_officer[i]['MAV_userdesig'] + '</option>';
+                    }
+                    $('#change_finance').empty();
+                    $('#change_finance').html(htmlstr);
+
+
+
+                    if (emp_details.length) {
+
+                       
+                        row += `<tr><td>
+                            <a href="/designation_request/?type=all&designation=${emp_details[0].MAVDESG}">
+                            ${emp_details[0].MAVDESG}</a>
+                            </td>`;
+                        row += `<td>${emp_details[0].MAVDLVL}</td>`;
+                        row += `<td>${emp_details[0].MAVDEPTCODE_id__MAVDEPTNAME}</td>`;
+                        row += `<td>${response.reporting_officer}</td>`;
+                        row += `<td>${emp_details[0].MAIRLYUNIT_id__location_code}</td>
+                                <td>${emp_details[0].MAIRLYUNIT_id__location_type}</td>`;
+                        if (emp_details[0].MAVSTTNNAME == null) {
+                            row += `<td></td> `;
+                        }
+                        else {
+                            row += `<td>${emp_details[0].MAVSTTNNAME}</td> `;
+                        }
+                        if (emp_details[0].MAVCONTNUM == null) {
+                            row += `<td></td> `;
+                        }
+                        else {
+                            row += `<td>${emp_details[0].MAVCONTNUM}</td> `;
+                        }
+                        if (emp_details[0].MAVOFCLMAILID == null) {
+                            row += `<td></td> `;
+                        }
+                        else {
+                            row += `<td>${emp_details[0].MAVOFCLMAILID}</td>`;
+                        }
+                        if (emp_details[0].MAVSTTS == null) {
+                            row += `<td></td> `;
+                        }
+                        else {
+                            row += `<td>${emp_details[0].MAVSTTS}</td>`;
+                        }
+                        row += `<td>
+                                    <button type="button" onclick="requestedBack();"
+                                        style="border-style: none; margin-left: 30%;">
+                                        <i class="fas fa-angle-double-up"
+                                            style="font-size:24px;color:rgb(105, 174, 238)"
+                                            title="Click To Expand/Shrink Details"></i>
+                                    </button>
+                                        </td>
+                                    </tr>`;
+                        $('#emp-details tbody').empty();
+                        $('#emp-details tbody').append(row);
+
+                    }
+
+                    else {
+                        alert('selected designation data not exist, please contact superadmin')
+                    }
+                    
+                    
+                    
+
+                    if(acc_details.length)
+                    {
+                        row  = '';
+                        row += `<tr><td>${acc_details[0].username}</td>`;
+                        row += `<td>${acc_details[0].hrms_id}</td>`;
+                        row += `<td>${acc_details[0].emp_no}</td>`;
+                        row += `<td>${acc_details[0].emp_name}</td>`;
+                        row += `<td>${acc_details[0].location}</td>`;
+                        row += `<td>${acc_details[0].submit_officer}</td>`;
+                        row += `<td>${acc_details[0].finance_officer}</td>`;
+                        row += `<td>${acc_details[0].coordinator}</td></tr>`;
+                        
+                        if(acc_details[0].hrms_id != '-')
+                        {
+                            $('#hrms-input1').val(acc_details[0].hrms_id);
+                            $('#change_empno').val(acc_details[0].emp_no);
+                            $('#change_empname').val(acc_details[0].emp_name);
+                        }
+                        $('#change_userlevel').val(acc_details[0].MAV_userlvlcode_id);
+                        $('#change_submitto').val(acc_details[0].MAV_rprtto_id);
+                        $('#change_finance').val(acc_details[0].MAV_finid_id);
+                    }
+                    $('#account-details tbody').empty();
+                    $('#account-details tbody').append(row);
+
+                    
+
+                },
+                error: function (data) {
+                    alert('Some error occured')
+                }
+            })
+
+        }
+        function requestedBack() {
+            $('#divDesignationDetail').hide();
+            $('#divTableData').show();
+        }
+        window.onload = function () {
+            // $('#railway').prop('disabled', true);
+            // $('#railway').css({ 'background-color': 'white', 'color': 'black' });
+            // getdivision();
+
+        };
+
+        function showDiv(){
+        const radio_selected = '{{radio_selected|safe}}';
+        if(radio_selected == '1')
+        {
+            var selectedValue = '';
+        }
+        else if(radio_selected == '2')
+        {
+            var selectedValue = 'zr/pu';
+        }
+        else if(radio_selected == '3')
+        {
+            var selectedValue = 'div/workshop';
+        }
+        else{
+            var selectedValue = 'Other';
+        }
+        if (selectedValue === "zr/pu") {
+                    $("#railwayDivisionContainer").show();
+                    $("#railwayContainer").show();
+                    $("#divisionContainer").hide();
+                    $("#Othercontainer").hide();
+                } 
+                else if (selectedValue === "div/workshop") {
+                    $("#railwayDivisionContainer").show();
+                    $("#railwayContainer").show();
+                    $("#divisionContainer").show();
+                    $("#Othercontainer").hide();
+                } 
+                else if (selectedValue === "Other") {
+                    $("#railwayDivisionContainer").show();
+                    $("#railwayContainer").show();
+                    $("#divisionContainer").show();
+                    $("#Othercontainer").show();
+                } else {
+                    $("#railwayDivisionContainer").hide();
+                }
+            }
+            function resetUserLevel(callFrom)
+            {
+                if (callFrom === "railway") {
+                    let typ = $('#railway option:selected').text();
+                    typ = typ.split('-')[1]
+                    if(typ == 'RB'){
+                        data = JSON.parse('{{rb_userlevel|safe}}');
+                    }
+                    else{
+                        data = JSON.parse('{{hq_userlevel|safe}}');
+                    }
+                } 
+                else if (callFrom === "division")
+                {
+                    data = JSON.parse('{{div_userlevel|safe}}');
+                }
+                let row = '<option selected disabled hidden value="">Select User Level</option>';
+                for(const d of data)
+                {
+                    row += `<option value="${d.MAV_userlvlcode}">${d.MAV_userlvlname}</option>`;
+                }
+                $('#userlevel').empty();
+                $('#userlevel').append(row);
+            }
+        $(document).ready(function () {
+            $('#user_table').DataTable();
+            showDiv();
+            
+            
+            $("input[name='loc']").change(function () {
+                var selectedValue = $(this).val();
+                $('#department').prop('disabled', false);
+                $('#willsubmitto').val('').trigger('change'); 
+                $('#department').val('').trigger('change'); 
+                $('#financeassociate').val('').trigger('change'); 
+                $('#designation').val('').trigger('change'); 
+                document.getElementById("myForm").reset();  
+                let row = '<option selected disabled hidden value="">Select User Level</option>', data;
+                if (selectedValue === "zr/pu") {
+                    document.getElementById('loc_zr_pu').checked = true;
+                    document.getElementById('loc_zr_pu').click();
+                     data = JSON.parse('{{hq_userlevel|safe}}');
+                    $("#railwayDivisionContainer").show();
+                    $("#railwayContainer").show();
+                    $("#divisionContainer").hide();
+                    $("#Othercontainer").hide();
+                } 
+                else if (selectedValue === "div/workshop") {
+                    document.getElementById('loc_div_workshop').checked = true;
+                    document.getElementById('loc_div_workshop').click();
+                     data = JSON.parse('{{div_userlevel|safe}}');
+                    $("#railwayDivisionContainer").show();
+                    $("#railwayContainer").show();
+                    $("#divisionContainer").show();
+                    $("#Othercontainer").hide();
+                } 
+                else if (selectedValue === "Other") {
+                    document.getElementById('loc_other').checked = true;
+                    document.getElementById('loc_other').click();
+                     data = JSON.parse('{{div_userlevel|safe}}');
+                    $("#railwayDivisionContainer").show();
+                    $("#railwayContainer").show();
+                    $("#divisionContainer").show();
+                    $("#Othercontainer").show();
+                } else {  
+                    document.getElementById('loc_rb').checked = true;
+                    document.getElementById('loc_rb').click();
+                     data = JSON.parse('{{rb_userlevel|safe}}');
+                    $("#railwayDivisionContainer").hide();
+                }
+                for(const d of data)
+                {
+                    row += `<option value="${d.MAV_userlvlcode}">${d.MAV_userlvlname}</option>`;
+                }
+                
+                $('#usertype').empty();
+                $('#usertype').append(row);
+            });
+
+        });
+
+        function searchByDivisionName(value) {
+            var userlevel = value.trim().toUpperCase();
+            var table = $('#user_table').DataTable();
+            table.column(2).search(userlevel).draw();
+        }
+
+        function searchData() 
+        {
+
+            var userlevelVal = $('#userlevel').val();
+            var divVal = $('#division').val();
+            var railwayVal = $('#railway').val();
+            var table = $('#user_table').DataTable();
+            if( userlevelVal == null && divVal == null && railwayVal == null)
+            {
+                alert('Select atleast one to search');
+                return false;
+            }
+            else if( userlevelVal == null && divVal == null && railwayVal != null)
+            {
+                let railway = $('#railway  option:selected').text();
+                railway = railway.split('-')[0];
+                table.column(4).search('^' + railway + '$', true, false).draw();
+                return false;
+            }
+            else if( userlevelVal == null && divVal != null && railwayVal != null)
+            {
+                let railway = $('#railway  option:selected').text();
+                railway = railway.split('-')[0];
+                table.column(4).search(railway);
+                let div = $('#division  option:selected').text();
+                div = div.split('-')[0];
+                table.column(5).search('^' + div + '$', true, false).draw();
+                return false;
+            }
+            else if( userlevelVal != null && divVal == null && railwayVal == null)
+            {
+                let userlevel = $('#userlevel  option:selected').text();
+                userlevel = userlevel.split('-')[0];
+                table.column(2).search(userlevel).draw();
+                return false;
+            }
+            else if( userlevelVal != null && divVal == null && railwayVal != null)
+            {
+                let userlevel = $('#userlevel  option:selected').text();
+                userlevel = userlevel.split('-')[0];
+                table.column(2).search(userlevel);
+                let railway = $('#railway  option:selected').text();
+                railway = railway.split('-')[0];
+                table.column(4).search('^' + railway + '$', true, false).draw();
+                return false;
+            }
+            else if( userlevelVal != null && divVal != null && railwayVal != null)
+            {
+                let userlevel = $('#userlevel  option:selected').text();
+                userlevel = userlevel.split('-')[0];
+                table.column(2).search(userlevel);
+                let railway = $('#railway  option:selected').text();
+                railway = railway.split('-')[0];
+                table.column(4).search(railway);
+                let div = $('#division  option:selected').text();
+                div = div.split('-')[0];
+                table.column(5).search('^' + div + '$', true, false).draw();
+                return false;
+            }
+        }
+
+        function resetData() {
+            var table = $('#user_table').DataTable();
+            table.search('').columns().search('').draw();
+            $('#railway').val('').trigger('change');
+            $('#division').val('').trigger('change');
+            $('#userlevel').val('').trigger('change');
+                data = JSON.parse('{{all_userlevel|safe}}');
+                let row = '<option selected disabled hidden value="">Select User Level</option>';
+                for(const d of data)
+                {
+                    row += `<option value="${d.MAV_userlvlcode}">${d.MAV_userlvlname}</option>`;
+                }
+                $('#userlevel').empty();
+                $('#userlevel').append(row);
+        }
+
+        function getUserID123() {
+            var usrLevel = $('#usertype').val();
+           
+            $('#grpcode').prop('disabled', true);
+            $('#user_group_code').html('');
+            $('#grpcode').css({ 'background-color': 'white', 'color': 'black' });
+            if (usrLevel === '19' || usrLevel === '29' || usrLevel === '39') {
+                $('#department').val('1').trigger('change');
+                $('#department').prop('disabled', true);
+                $('#department').css({ 'background-color': 'white', 'color': 'black' });
+                get_desig();
+            } else {
+                $('#department').prop('disabled', false);
+            }
+
+          
+        }
+      
+        function getdivision() {
+            
+            var rly_code = $('#railwayselect').val();
+            $('#usertype').val('').trigger('change'); 
+            $('#department').val('').trigger('change');
+            $('#department').prop('disabled', false);
+            
+            $.ajax({
+                url: "{% url 'getdivision' %}",
+                dataType: 'JSON',
+                method: 'GET',
+                data: { 'railway': rly_code },
+                success: function (response) {
+                    console.log(response);
+                    var htmlstr = '<option selected disabled hidden value="">select</option>';
+                    for (let i = 0; i < response.obj.length; i++) {
+                        htmlstr += '<option value="' + response.obj[i]['rly_unit_code'] + '">' + (response.obj[i]['location_code'] +'-'+response.obj[i]['location_type'])+ '</option>'
+                    }
+                    $('#divisionname').html(htmlstr);
+
+                }
+
+
+            });
+        }
+        
+        function saveRecords() {
+         
+            let railway_new = $('#railwayselect').val();
+            let division = $('#divisionname').val();
+            let other = $('#other').val();
+            if(document.getElementById('loc_rb').checked)
+            {
+                railway_new = '';
+                division = '';
+                other = '';
+            }
+            else if(document.getElementById('loc_zr_pu').checked)
+            {
+                if (railway_new == '' || railway_new == null) {
+                alert("Please select Railway");
+                $('#railwayselect').focus();
+                return false;
+                }
+                division = '';
+                other = '';
+            }
+            else if(document.getElementById('loc_div_workshop').checked)
+            {
+                if (railway_new == ''  || railway_new == null) {
+                alert("Please select Railway");
+                $('#railwayselect').focus();
+                return false;
+                }
+                if (division == ''  || division == null) {
+                alert("Please select Division");
+                $('#divisionname').focus();
+                return false;
+                }
+                other = '';
+            }
+            else if(document.getElementById('loc_other').checked)
+            {
+                if (railway_new == ''  || railway_new == null) {
+                alert("Please select Railway");
+                $('#railwayselect').focus();
+                return false;
+                }
+                if (division == ''  || division == null) {
+                alert("Please select Division");
+                $('#divisionname').focus();
+                return false;
+                }
+                if (other == ''  || other == null) {
+                alert("Please select Other");
+                $('#other').focus();
+                return false;
+                }
+            }
+            
+            var userlevel = $('#usertype').val();
+            if (userlevel == ''  || userlevel == null) {
+                alert("Please select User Level");
+                $('#userlevel').focus();
+                return false;
+                }
+            var department = $('#department').val();
+            if (department == ''  || department == null) {
+                alert("Please select Department");
+                $('#department').focus();
+                return false;
+                }
+            var designation = $('#designation').val();
+            if (designation == ''  || designation == null) {
+                alert("Please select Designation");
+                $('#designation').focus();
+                return false;
+                }
+            var user_id = $('#userid').val();
+            var willsubmitto = $('#willsubmitto').val();
+            var financeassociate = $('#financeassociate').val();
+            var hrms_id = $('#hrms-input').val();
+            let hrmsid = document.getElementById('hrmsid').checked;
+            if(!hrmsid)
+            {
+                hrms_id = '';
+            }
+            else{
+                if(hrms_id == '')
+                {
+                    alert("Please Enter HRMS id");
+                    $('#hrms-input').focus();
+                    return false;
+                }
+                if($('#employeeno').val() == '')
+                {
+                    alert("Please Enter Valid HRMS id");
+                    $('#hrms-input').focus();
+                    return false;
+                }
+            }
+            let data = {'post_type': 'check_user',
+                        'csrfmiddlewaretoken': '{{ csrf_token }}',
+                        'user_id':user_id,
+                        'designation': designation,
+                        'railway': railway_new,
+                        'division': division,
+                        'other': other,
+                        'userlevel': userlevel,
+                        'department': department,
+                        'willsubmitto': willsubmitto,
+                        'financeassociate': financeassociate,
+                        'hrms_id':hrms_id}
+
+                        $.ajax({
+                                    url: "{% url 'creatuser_ajax_function' %}",
+                                    method: "POST",
+                                    dataType: "JSON",
+                                    data: data,
+                                    success: function (response) {
+                                        if(response.flag == 'T')
+                                        {
+                                            if(confirm(response.msg))
+                                            {
+                                                data = {'post_type': 'create_user',
+                                                        'csrfmiddlewaretoken': '{{ csrf_token }}',
+                                                        'user_id':user_id,
+                                                        'designation': designation,
+                                                        'railway': railway_new,
+                                                        'division': division,
+                                                        'other': other,
+                                                        'userlevel': userlevel,
+                                                        'department': department,
+                                                        'willsubmitto': willsubmitto,
+                                                        'financeassociate': financeassociate,
+                                                        'hrms_id':hrms_id}
+                                                $.ajax({
+                                                url: "{% url 'creatuser_ajax_function' %}",
+                                                method: "POST",
+                                                dataType: "JSON",
+                                                data: data,
+                                                success: function (response) {
+                                                    alert(response+ ', User ID: '+ user_id);
+                                                    window.location.href = '/createuser/';
+
+                                                    }
+                                                });
+                                            }
+                                        }
+                                        else{
+                                            alert(response.msg);
+                                        }
+                                    }
+                        });
+
+          
+          
+
+}
+        // function searchData() {
+        //     var userlevel = $('#userlevel').val().trim().toUpperCase();
+        //     var table = $('#user_table').DataTable();
+        //     // Use DataTables search API to filter rows by User Level
+        //     table.column(2).search(userlevel).draw();
+        // }
+        function getdivision1() {
+            var rly_code = $('#railway').val();
+
+
+            $.ajax({
+                url: "{% url 'getdivision' %}",
+                dataType: 'JSON',
+                method: 'GET',
+                data: { 'railway': rly_code },
+                success: function (response) {
+                    console.log(response);
+                    var htmlstr = '<option selected disabled hidden value="">Select Division</option>';
+                    for (let i = 0; i < response.obj.length; i++) {
+                        htmlstr += '<option value="' + response.obj[i]['rly_unit_code'] + '">' + (response.obj[i]['location_code'] +'-'+response.obj[i]['location_type']) + '</option>'
+                    }
+                    $('#division').html(htmlstr);
+
+                }
+
+
+            });
+        }
+        
+        function get_desig() 
+        {
+            var railway = $('#railwayselect').val();
+            var division = $('#divisionname').val();
+            var department = $('#department').val();
+            let radio_type = document.querySelector('input[name="loc"]:checked').value;
+            let other = $('#other').val();
+            data = {
+                'railway': railway,
+                'division': division,
+                'department': department,
+                'radio_type':radio_type,
+                'other' :other
+            }
+            $.ajax({
+                url: "{% url 'fetch_designation' %}",
+                dataType: 'JSON',
+                method: 'GET',
+                data: data,
+                success: function (data) {
+                    var htmlstr = '<option selected disabled hidden value="">--Select Designation--</option>';
+                    for (let i = 0; i < data.obj.length; i++) {
+                        htmlstr += '<option value="' + data.obj[i]['MAADESGCODE'] + '">' + data.obj[i]['MAVDESG'] + '</option>';
+                    }
+                    $('#designation').html(htmlstr);
+                    htmlstr = '<option selected disabled hidden value="">--Select Officer--</option>';
+                    for (let i = 0; i < data.submit_proposal_to.length; i++) {
+                        htmlstr += '<option value="' + data.submit_proposal_to[i]['MAV_userid'] + '">' + data.submit_proposal_to[i]['MAV_userdesig'] + '</option>';
+                    }
+                    $('#willsubmitto').html(htmlstr);
+                    htmlstr = '<option selected disabled hidden value="">--Select Officer--</option>';
+                    for (let i = 0; i < data.finance_officer.length; i++) {
+                        htmlstr += '<option value="' + data.finance_officer[i]['MAV_userid'] + '">' + data.finance_officer[i]['MAV_userdesig'] + '</option>';
+                    }
+                    $('#financeassociate').html(htmlstr);
+                }
+            })
+        }
+
+        function hrms() {
+            if ($('#hrmsid').prop('checked')) {
+                $('#hrmscontainer').show();
+            } else {
+                $('#hrmscontainer').hide();
+            }
+
+        }
+        function hrmsfunction() {
+            var hrms = $('#hrms-input').val().toUpperCase();
+            $('#hrms-input').val(hrms);
+            if (hrms.length == 6) {
+                get_hrms_detail();
+            }
+            else {
+                $('#hrms_table_details').hide();
+                $('#employeeno').val('');
+                fetch_hrms();
+            }
+        }
+
+        function fetch_hrms(inputField) {
+            
+            var hrms = $('#hrms-input').val();
+            $('#partlist').empty();
+            if (hrms.length >= 3) {
+                $.ajax({
+                    url: "{% url 'get_hrms' %}",
+                    dataType: 'JSON',
+                    method: 'GET',
+                    data: { 'hrms': hrms ,userlevel : $('#usertype').val()},
+                    success: function (data) {
+                        $('#partlist').empty();
+                        $.each(data.hrms_id, function (index, item) {
+                            $('#partlist').append($('<option>', {
+                                value: item.hrms_employee_id,
+                                text: item.hrms_employee_id
+                            }));
+                        });
+                    }
+                });
+            }
+        }
+
+        function get_hrms_detail() {
+
+            var hrms = $('#hrms-input').val();
+            data = {
+                'hrms': hrms
+            }
+            $.ajax({
+                url: "{% url 'check_hrms' %}",
+                dataType: 'JSON',
+                method: 'GET',
+                data: data,
+                success: function (data) {
+                    if (data.exists == true) {
+                        alert("HRMS ID: " + hrms + " is already linked.");
+                    }
+                    else {
+                        $('#hrms-input').val(hrms);
+                        $.ajax({
+                            url: "{% url 'hrms_emp' %}",
+                            dataType: 'JSON',
+                            method: 'GET',
+                            data: { 'hrms': hrms },
+                            success: function (data) {
+                                $('#hrms_table_details').show();
+                                let hrms_id = data.hrms_employee_id;
+                                $('#hrms-input').val(hrms_id);
+                                let empl_no = data.ipas_employee_id;
+                                $('#employeeno').val(empl_no);
+                                let name = data.employee_first_name;
+                                $('#employeename').val(name);
+                                let designation = data.designation;
+                                $('#currdesig').val(designation);
+                            },
+                            error : function(err)
+                            {
+                                alert(err)
+                            }
+                        });
+                    }
+                }
+            })
+
+        }
+        
+        function hrmsfunction1() {
+            var hrms = $('#hrms-input1').val().toUpperCase();
+            $('#hrms-input1').val(hrms);
+            if (hrms.length == 6) {
+                get_hrms_detail1();
+            }
+            else {
+                
+                $('#change_empno').val('');
+                $('#change_empname').val('');
+                fetch_hrms1();
+            }
+        }
+
+        function fetch_hrms1(inputField) {
+            
+            var hrms = $('#hrms-input1').val();
+            $('#partlist1').empty();
+            if (hrms.length >= 3) {
+                $.ajax({
+                    url: "{% url 'get_hrms' %}",
+                    dataType: 'JSON',
+                    method: 'GET',
+                    data: { 'hrms': hrms , userlevel : $('#change_userlevel').val()},
+                    success: function (data) {
+                        $('#partlist1').empty();
+                        $.each(data.hrms_id, function (index, item) {
+                            $('#partlist1').append($('<option>', {
+                                value: item.hrms_employee_id,
+                                text: item.hrms_employee_id
+                            }));
+                        });
+                    }
+                });
+            }
+        }
+
+        function get_hrms_detail1() {
+
+            var hrms = $('#hrms-input1').val();
+            data = {
+                'hrms': hrms
+            }
+            $.ajax({
+                url: "{% url 'check_hrms' %}",
+                dataType: 'JSON',
+                method: 'GET',
+                data: data,
+                success: function (data) {
+                    if (false) {
+                        alert("HRMS ID: " + hrms + " is already linked.");
+                    }
+                    else {
+                        $('#hrms-input1').val(hrms);
+                        $.ajax({
+                            url: "{% url 'hrms_emp' %}",
+                            dataType: 'JSON',
+                            method: 'GET',
+                            data: { 'hrms': hrms },
+                            success: function (data) {
+                                
+                                let hrms_id = data.hrms_employee_id;
+                                $('#hrms-input1').val(hrms_id);
+                                let empl_no = data.ipas_employee_id;
+                                $('#change_empno').val(empl_no);
+                                let name = data.employee_first_name;
+                                $('#change_empname').val(name);
+                               
+                            },
+                            error : function(err)
+                            {
+                                alert(err)
+                            }
+                        });
+                    }
+                }
+            })
+
+        }
+        
+        
+        function user_id() {
+            var designation = $('#designation').val();
+            var designationOption = $('#designation option:selected');
+            var designationOptionText = designationOption.text();
+            var user_id = designationOptionText.replace(/[^a-zA-Z0-9]/g, '');
+            user_id = user_id.toUpperCase();
+            $('#userid').val(user_id);
+        }
+        function coordinator_valid() {
+            var railway = $('#railway').val();
+            var division = $('#divisionname').val();
+            data = {
+                'railway': railway,
+                'division': division
+            };
+            if ($('#role').val() == 'c') {
+                $.ajax({
+                    url: "{% url 'coordinator_check' %}",
+                    dataType: 'JSON',
+                    method: 'GET',
+                    data: data,
+                    success: function (data) {
+                        if (data.exists == true) {
+                            alert("Already Exists a coordinator");
+                        }
+                    }
+                });
+            } else {
+
+                $.ajax({
+                    url: "{% url 'coordinator_check' %}",
+                    dataType: 'JSON',
+                    method: 'GET',
+                    data: data,
+                    success: function (data) {
+                        if (data.exists == false) {
+                            alert("First create a coordinator");
+                        }
+                    }
+                });
+            }
+
+        }
+
+    </script>
+
+</body>
+{% endblock content %}

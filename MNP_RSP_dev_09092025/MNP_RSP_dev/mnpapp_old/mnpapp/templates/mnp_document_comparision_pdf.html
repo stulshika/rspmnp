@@ -1,0 +1,409 @@
+<html></html>
+
+<head>
+    <style>
+        table {
+            border-collapse: collapse;
+            /* Collapses borders to remove spacing */
+            width: 100%;
+            /* Optional: Adjust table width */
+        }
+
+        th,
+        td {
+            border: 1px solid grey;
+            /* Optional: Add borders for visibility */
+            padding: 2px;
+            /* Removes padding inside cells */
+            margin: 0;
+            /* Removes margin if any (not commonly needed) */
+            text-align: center;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            letter-spacing: 0.03em;
+        }
+
+        h4 {
+            letter-spacing: 0.05em;
+        }
+
+        .tbl-background {
+            background-color: #bfd1d7;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div align="center">
+        {% if oproposal %}
+        <h4 style="margin-top: 20px; color: rgb(29, 29, 126);text-align: left;">Created Proposal
+        </h4>
+        {% for i in proposal %}
+            <h4 style="margin-top: 20px; color: rgb(107, 38, 17);text-align: center;">Proposal Number:- {{i.MAVPRSLNO}}
+            </h4>
+            <table id="main" style="width: 100%;border: 1px solid black;">
+                <tbody>
+                    <tr class="tbl-background">
+                        <th>Regular/Out of turn</th>
+                        <th>Financial Year</th>
+                        <th>Replacement/Addition</th>
+                        <th>Indigenous/Imported</th>
+                    </tr>
+                    <tr>
+                        
+                        <td>
+                            {% if i.MAVPRSLTYPE == 'R' %}
+                            Regular
+                            {% else %}
+                            Out of Turn
+                            {% endif %}
+                        </td>
+                        <td>{{i.MAIFINYEAR}}</td>
+                        <td>
+                            {% if i.MAVADDNRPLC == 'R' %}
+                            Replacement
+                            {% else %}
+                            Addition
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if i.MAVINDG == 'I' %}
+                            Indigenous
+                            {% else %}
+                            Imported
+                            {% endif %}
+                        </td>
+                        
+                    </tr>
+
+                    <tr class="tbl-background">
+                        <th>COFMOW Compendium</th>
+                        <th>Location</th>
+                        <th>Division</th>
+                        <th>Railway</th>
+                    </tr>
+                    <tr>
+                        
+                        <td>
+                            {% if i.MAVCFMW == 'C' %}
+                            YES
+                            {% else %}
+                            NO
+                            {% endif %}
+                        </td>
+                        <td>{{i.MAVLOCN | default:'-' }}</td>
+                        <td>{{i.division}}</td>
+                        <td>{{i.railway}}</td>
+                    </tr>
+
+                    <tr class="tbl-background">
+                        <th>Item Code</th>
+                        <th colspan="3">Description</th>
+                        
+                    </tr>
+                    <tr>
+                    
+                        <td>{{i.MAVITEMCODE | default:'-'}}</td>
+                        <td colspan="3">{{i.MAVDESC}}</td>
+                        
+
+                        
+                    </tr>
+
+
+                    <tr class="tbl-background">
+                        <th colspan="2">Short Description</th>
+                        <th>Department</th>
+                        <th>Allocation</th>
+                        
+                        
+                    </tr>
+                    <tr>
+                        
+                        
+                        <td colspan="2">{{i.MAVSHRTDESC}}</td>
+                        <td >{{i.MAVDEPTCODE.MAVDEPTNAME | default:'-' }}</td>
+                        <td>{{i.MAVALCNCODE.MAVALCN | default:'-' }}</td>                    
+                    
+                    </tr>
+
+                    <tr class="tbl-background">
+                        <th>Consignee</th>
+                        <th>Category</th>
+                        <th>Procuring Agency</th>
+                        <th>GM'S Sanction</th>
+                    </tr>
+                    <tr>
+                        
+                        <td>{{i.MAVCNSN | default:'-' }}</td>
+                        <td>
+                            {% if i.MAVCATCODE == 'G' %}
+                            General
+                            {% elif i.MAVCATCODE == 'V' %}
+                            Vehicle
+                            {% elif i.MAVCATCODE == 'M' %}
+                            Medical
+                            {% else %}
+                            -
+                            {% endif %}
+                        </td>
+                        <td>{{i.MAVPRCHFROM | default:'-' }}</td>
+                        <td>
+                            {% if i.MAVGMSANC == 'Y' %}
+                            Yes
+                            {% else %}
+                            No
+                            {% endif %}
+                        </td>
+                    
+                        
+                    </tr>
+
+                
+                </tbody>
+
+            </table>
+            <br>
+        {% endfor %}
+        {% endif %}
+
+
+        {% if ocost %}
+        <h4 style="margin-top: 20px; color: rgb(29, 29, 126);text-align: left;">Cost Details (all costs are in Rupees)
+        </h4>
+        {% for i in proposal %}
+        <h4 style="margin-top: 20px; color: rgb(107, 38, 17);text-align: center;">Proposal Number:- {{i.MAVPRSLNO}}
+        </h4>
+        <table id="cost" style="width: 100%;border: 1px solid black;">
+            <tbody>
+                <tr class="tbl-background">
+                    <th>Basic Cost</th>
+                    <th>Total Unit Cost</th>
+                    <th>Quantity</th>
+                    <th>Total Cost</th>
+                </tr>
+                <tr>
+                    
+                    <td>{{i.MANBASCCOST | default:'-' }}</td>
+                    <td>{{i.MANCOST | default:'-' }}</td>
+                    <td>{{i.MANQTY | default:'-' }}</td>
+                    <td>{{i.MANTTLCOST | default:'-' }}</td>
+                   
+                </tr>
+
+             
+             
+              
+            </tbody>
+
+        </table>
+       
+        <h4 style="margin-top: 10px; color: rgb(29, 29, 126);text-align: left;">Erection & Commissioning Charges
+            (Including Foundation and other Charges) Divided into Mechanical, Electrical, Engineering and S & T Sub
+            Estimate</h4>
+        <table id="cost1" style="width: 100%;border: 1px solid black;text-align: left;padding-left: 10px;" repeat="1">
+            <thead>
+                <tr class="tbl-background">
+                    <th>Sl. No.</th>
+                    <th>Cost Parameters(in Rupees)</th>
+                    <th>Percentage(%)/Fixed(F)</th>
+                    <th>Values</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for ii in i.cost_data %}
+                <tr>
+                    <td>{{forloop.counter}}</td>
+                    <td>{{ii.par}}</td>
+                    <td>{{ii.unit}}</td>
+                    <td>{{ii.value}}</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+
+
+        </table>
+        <br>
+        {% endfor %}
+        {% endif %}
+
+
+        {% if ojustification %}
+
+        <h4 style="margin-top: 20px; color: rgb(29, 29, 126);text-align: left;">Justification</h4>
+        {% for i in proposal %}
+        <h4 style="margin-top: 20px; color: rgb(107, 38, 17);text-align: center;">Proposal Number:- {{i.MAVPRSLNO}}
+        </h4>
+        <div style="text-align: left;">{{i.just|safe}}</div>
+        {% endfor %}
+        {% endif %}
+
+
+        {% for i in proposal %}
+        {% if i.rep_add == 'R' %}
+        {% if oreplacement %}
+        <h4 style="margin-top: 20px; color: rgb(29, 29, 126);text-align: left;">Replacement</h4>
+        
+            <h4 style="margin-top: 20px; color: rgb(107, 38, 17);text-align: center;">Proposal Number:- {{i.MAVPRSLNO}}
+            </h4>
+            <table id="replacement" style="width: 100%;border: 1px solid black;" repeat="1">
+                <tbody>
+                    <tr class="tbl-background">
+                        <th>Category</th>
+                        <th>Local Plant No</th>
+                        <th>Year of Purchase</th>
+                        <th>Expected Life</th>
+                    </tr>
+                    {% for ii in i.replacement %}
+                    <tr>
+                        <td>{{ii.MAVASSTCODE}}</td>
+                        <td>{{ii.MAVITEMCODE}}</td>
+                        <td>{{ii.MAIYEARPURC}}</td>
+                        <td>{{ii.MAIEXPLIFE}}</td>
+                        </tr>
+                    {% endfor %}
+                    <tr class="tbl-background">
+                        <th colspan="3">Description</th>
+                        <th>Cost(in Rs.)</th>
+                        
+                    </tr>
+                    {% for ii in i.replacement %}
+                    <tr>
+                        <td colspan="3">{{ii.MAVDESC}}</td>
+                        <td>{{ii.MAICOST}}</td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+            </table>
+            <h4 style="margin-top: 20px; color: rgb(29, 29, 126);text-align: left;">Replacement Justification</h4>
+            {% for ii in i.rep_just %}
+            <table id="rep_just" style="width: 100%;text-align: left;border: 0; ">
+                <tbody>
+                    <tr>
+                        <th style="text-align: left;">No. of shifts machines working regulary	</th>
+                        <td>{{ii.MANSIFTNO}}</td>
+                    </tr>
+                    
+                    <tr>
+                        <th colspan="2" style="text-align: left;">No. of similar machines and workload</th>
+                        
+                    </tr>
+                    <tr>
+                        <th style="text-align: left;">&nbsp;&nbsp;&nbsp;&nbsp;(a) Jobs loaded on load centre	</th>
+                        <td>{{ii.MAVJOBLOAD}}</td>
+                    </tr>
+                    <tr>
+                        <th style="text-align: left;">&nbsp;&nbsp;&nbsp;&nbsp;(b) Workload in hours/ months	</th>
+                        <td>{{ii.MAVWORKLOAD}}</td>
+                    </tr>
+                    <tr>
+                        <th style="text-align: left;">&nbsp;&nbsp;&nbsp;&nbsp;(c) Total number of similar machines in load centre	</th>
+                        <td>{{ii.MAVTOTLSMLRMACN}}</td>
+                    </tr>
+                    <tr>
+                        <th style="text-align: left;">&nbsp;&nbsp;&nbsp;&nbsp;(d) Capacity Shortfall	</th>
+                        <td>{{ii.MAVCAPSHRTFALL}}</td>
+                    </tr>
+                    <tr>
+                        <th colspan="2"  style="text-align: left;">If machine replacement sought due to frequent/ excessive breakdown :</th>
+                    </tr>
+                    <tr>
+                        <th style="text-align: left;">&nbsp;&nbsp;&nbsp;&nbsp;(a) Average number of breakdown/ month	</th>
+                        <td>{{ii.MAVBREKDWNFRQN}}</td>
+                    </tr>
+                    <tr>
+                        <th style="text-align: left;">&nbsp;&nbsp;&nbsp;&nbsp;(b) Average percentage of breakdown hours versus total hours per month</th>
+                        <td>{{ii.MAVBREKDWNVLUE}}</td>
+                    </tr>
+
+                    <tr>
+                        <th colspan="2" style="text-align: left;">If machine replacement sought due to loss of accuracy :</th>
+                    </tr>
+                    <tr>
+                        <th style="text-align: left;">&nbsp;&nbsp;&nbsp;&nbsp;(a) Accuracy requirement of job</th>
+                        <td>{{ii.MAVACCRRQRM}}</td>
+                    </tr>
+                    <tr>
+                        <th style="text-align: left;">&nbsp;&nbsp;&nbsp;&nbsp;(b) Actual capability of old machine</th>
+                        <td>{{ii.MAACTLCAPB}}</td>
+                    </tr>
+                </tbody>
+            </table>
+       
+        {% endfor %}
+        {% endif %}
+        
+        {% else %}
+        {% if oror %}
+            {% if i.rorType == '2' %}
+            <h4 style="margin-top: 20px; color: rgb(107, 38, 17);text-align: center;">Proposal Number:- {{i.MAVPRSLNO}}
+
+            <h4 style="margin-top: 20px;margin-left: 50px; color: rgb(37, 37, 127);text-align: left;">ROR Not Applicable details</h4> 
+            <div>{{i.add|safe}}</div>
+            {% else %}
+
+            <h4 style="margin-top: 20px; color: rgb(29, 29, 126);text-align: left;">Addition</h4> 
+        
+            <h4 style="margin-top: 20px; color: rgb(107, 38, 17);text-align: center;">Proposal Number:- {{i.MAVPRSLNO}}
+            </h4>
+            <table id="addition" style="width: 100%;border: 1px solid black;">
+                <tbody>
+                    <tr class="tbl-background">
+                        <th>Rate of Return (ROR)</th>
+                        <th>Return on Investment(%)</th>
+                    </tr>
+                    {% for ii in i.addition %}
+                    <tr>
+                        <td>{{ii.MAIROWN}}</td>
+                        <td>{{ii.MARRORPER}}</td>
+                        </tr>
+                    {% endfor %}
+                    
+                    </tbody>
+            </table> 
+            <h4 style="margin-top: 20px;margin-left: 50px; color: rgb(37, 37, 127);text-align: left;">ROR details</h4> 
+            <div>{{i.add|safe}}</div>
+            <h4 style="margin-top: 20px; color: rgb(29, 29, 126);text-align: left;">Addition Justification</h4>
+            {% for ii in i.rep_just %}
+            <table id="rep_just" style="width: 100%;text-align: left;border: 0; ">
+                <tbody>
+                    <tr>
+                        <th colspan="2" style="text-align: left;">No. of similar machines and workload</th>
+                        
+                    </tr>
+                    <tr>
+                        <th style="text-align: left;">&nbsp;&nbsp;&nbsp;&nbsp;(a) Jobs loaded on load centre	</th>
+                        <td>{{ii.MAVJOBLOAD}}</td>
+                    </tr>
+                    <tr>
+                        <th style="text-align: left;">&nbsp;&nbsp;&nbsp;&nbsp;(b) Workload in hours/ months	</th>
+                        <td>{{ii.MAVWORKLOAD}}</td>
+                    </tr>
+                    <tr>
+                        <th style="text-align: left;">&nbsp;&nbsp;&nbsp;&nbsp;(c) Total number of similar machines in load centre	</th>
+                        <td>{{ii.MAVTOTLSMLRMACN}}</td>
+                    </tr>
+                    <tr>
+                        <th style="text-align: left;">&nbsp;&nbsp;&nbsp;&nbsp;(d) Capacity Shortfall	</th>
+                        <td>{{ii.MAVCAPSHRTFALL}}</td>
+                    </tr>
+                </tbody>
+            </table>
+            {% endfor %}
+            {% endif %}
+        {% endif %}
+        {% endif %}
+        {% endfor %}
+
+
+    </div>
+
+
+</body>
+
+</html>

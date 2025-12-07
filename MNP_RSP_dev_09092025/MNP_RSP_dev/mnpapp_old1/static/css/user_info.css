@@ -1,0 +1,88 @@
+.myFormCard {
+  position: relative;
+  width: 70%;
+  border: 1px solid;
+  margin: auto;
+  height: auto; /* Ensure it remains auto */
+  margin-top: 100px; /* Adjust vertical spacing */
+  background: linear-gradient(#cce3fc, #FFFFFF);
+  border: 2px solid #555555; /* Add border */
+  border-radius: 10px; /* Add border radius */
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Add box shadow */
+  padding: 20px; /* Add padding */
+}
+
+/* Clearfix for floated children */
+.myFormCard::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+
+
+
+.title {
+  font-size: 24px; /* Increase the font size */
+  font-weight: bold; /* Add font weight */
+  text-transform: uppercase; /* Add uppercase text transform */
+  color: #333333; /* Add color */
+  margin-bottom: 40px; /* Add bottom margin for spacing */
+}
+
+
+
+@media (max-width: 768px) {
+  /* Adjust margin for smaller screens */
+  .myFormCard {
+    width: 90%;
+    margin-top: 20px;
+  }
+}
+.row.mt-1 {
+  margin-left:50px;
+}
+
+.row .col-sm-3 {
+  margin-bottom: 10px;
+}
+
+.row .col-sm-3:first-child {
+  margin-left: 0;
+}
+
+.row .col-sm-3:last-child {
+  margin-right: 10;
+}
+
+.row .col-sm-3 {
+  flex: 1; /* Add flex property to distribute equal space */
+}
+.footer {
+  display:flex;
+  justify-content: flex-end;
+  margin-bottom: 1px; /* Adjust the margin as needed */
+}
+
+
+
+
+@media (max-width: 768px) {
+  .myFormCard {
+    width: 90%;
+    margin-top: 20px;
+  }
+}
+p {
+  -webkit-text-decoration-line: overline; /* Safari */
+  text-decoration-line: overline; 
+}
+
+.tittle1 {
+  margin-left:150px;
+  font-size: 18px; /* Increase the font size */
+  font-weight: bold; /* Add font weight */
+  -webkit-text-decoration-line: overline; /* Safari */
+  text-decoration-line: underline; 
+  text-decoration-color: rgb(168, 49, 49);
+}

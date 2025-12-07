@@ -1,0 +1,113 @@
+<html>
+
+<head>
+    <style>
+        table {
+            border-collapse: collapse;
+            /* Collapses borders to remove spacing */
+            width: 100%;
+            /* Optional: Adjust table width */
+        }
+
+        th,
+        td {
+            border: 1px solid grey;
+            /* Optional: Add borders for visibility */
+            padding: 2px;
+            /* Removes padding inside cells */
+            margin: 0;
+            /* Removes margin if any (not commonly needed) */
+            text-align: center;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            letter-spacing: 0.03em;
+        }
+
+        h4 {
+            letter-spacing: 0.05em;
+        }
+
+        .tbl-background {
+            background-color: #bfd1d7;
+        }
+    </style>
+</head>
+
+<body>
+    
+    <div align="center">
+        <h4 style="margin-top: 20px; color: rgb(29, 29, 126);text-align: left;">Bulk Indent for F.Y.: {{financial_year}}</h4>
+        <table id="main" style="width: 100%;border: 1px solid black;">
+            <tbody>
+                <tr class="tbl-background">
+                    <th>Proposal No.</th>
+                    <th>Created By</th>
+                    <th>Created Date</th>
+                    <th>Total Item</th>
+                    <th>Total Cost</th>
+                </tr>
+                <tr>
+                    <td>{{proposal_id}}</td>
+                    <td>{{created_by}}</td>
+                    <td>{{created_date|date:'d-m-Y'}}</td>
+                    <td>{{no_of_items}}</td>
+                    <td>{{total_cost}}</td>
+                </tr>
+            </tbody>
+
+        </table>
+
+        <h4 style="margin-top: 20px; color: rgb(29, 29, 126);text-align: left;">Item Details</h4>
+        {% for i in all_proposals %}
+        <table id="item" style="width: 100%;border: hidden;">
+           <tbody>
+            <tr style="border: hidden;">
+                <td style="width:20%; color:rgb(29, 29, 126);text-align: left;border: hidden;"><b>Sl.No:-</b> {{forloop.counter}}</td>
+                <td style="width:80%;color: rgb(29, 29, 126);text-align: left;border: hidden;"><b>Description:-</b> {{i.desc}}</td>
+            </tr>
+           </tbody>
+        </table>
+        
+        <table id="item" style="width: 100%;border: 1px solid black;margin-bottom: 20px;">
+            <tbody>
+                <tr class="tbl-background">
+                    <th>Quantity</th>
+                    <th>Unit</th>
+                    <th>RS Type</th>
+                    <th>Allocation</th>
+                    <th>Cost</th>
+                </tr>
+                <tr>
+                    <td>{{ i.quantity }}</td>
+                    <td>{{ i.unit }}</td>
+                    <td>{{ i.rs_type }}</td>
+                    <td>{{ i.alloc }}</td>
+                    <td>{{ i.cost }}</td>
+                </tr>
+                <tr class="tbl-background"></tr>
+                    <th colspan="4">Justification</th>
+                    <th>Attachement</th>
+                    
+                </tr>
+                <tr>
+                    <td colspan="4">{{ i.justification }}</td>
+                    <td>{{ i.attachement }}</td>
+                  
+                </tr>
+                
+            </tbody>
+
+        </table>
+        {% endfor %}
+
+      
+    </div>
+
+
+</body>
+
+</html>

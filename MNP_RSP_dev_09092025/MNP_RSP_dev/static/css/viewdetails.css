@@ -1,0 +1,60 @@
+form{
+    text-align: left;
+    border: 4px solid #ced4da;
+    padding: 100px 80px;
+    height:70%;
+    width:80%;
+    box-align:center;
+    margin-left:10%;
+    margin-top:5%;
+    font-family:"Times New Roman", Times, serif;
+    background-color:rgb(230, 236, 255);
+    box-shadow: 10px 10px 5px #ccc ;
+    
+}
+h2{
+    text-align:center;
+    margin-top:0px;
+    color:rgb(0, 0, 102);
+    font-size:30px;
+    padding:4px;
+    width:300px;
+    margin:auto;
+    text-decoration-line: underline ;
+    text-decoration-color: red;
+    font-family:"Times New Roman", Times, serif;
+}
+.col-md-3{
+    font-size:22;
+    padding:12px;
+    color:rgb(0, 0, 102);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+@media only screen and (max-width: 767px) {
+    form {
+      font-size: 148px;
+      border: 1px solid #ced4da;
+      
+    }
+  }
+
+  @media only screen and (max-width: 480px) {
+    form col-md-3 {
+
+        padding: 7px 15px;
+      
+    }
+}
+   @media only screen and (max-width: 480px) {
+        form {
+            width:30%;
+            height:auto;
+
+        } 
+    }
+
+
+.btn btn-success{
+    box-shadow: 10px 10px 5px #ccc;
+}

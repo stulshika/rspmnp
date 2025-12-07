@@ -1,0 +1,125 @@
+def cardgenerationreportpdf(request,*args, **kwargs):
+        batch = request.GET.get('batchno')
+        bval="Generate Cards"
+        asmno=request.GET.get('asslyno')
+        card = request.GET.get('cardno')
+        bno1 = request.GET.get('brn_no')
+        batchdata=list(Batch.objects.filter(bo_no=batch,part_no=asmno, brn_no = bno1).values('loco_fr','loco_to','batch_qty'))
+        lfr=''
+        lto=''
+        qty=''
+        context={}
+        if len(batchdata)>0:
+            lfr=batchdata[0]['loco_fr']
+            lto=batchdata[0]['loco_to']
+            qty=batchdata[0]['batch_qty']
+        if bval=="Generate Cards" and card=="M2":
+            ades=list(Part.objects.filter(partno = asmno).values('des').distinct()) 
+
+            m2=list(M2Docnew1.objects.filter(assly_no=asmno,batch_no=batch,brn_no=bno1).values('m2sln','scl_cl','part_no','qty','f_shopsec','rc_st_wk','rm_partno','rm_qty','epc'))
+            len1=len(m2)
+            if len(m2)==0:
+                messages.error(request,'Card is Not Generated Yet!')
+                return render(request,"PPRODUCTION/CARDGENERATION/CardGenerationreport.html",context)
+
+            for i in range(len(m2)):
+                part=Part.objects.filter(partno=m2[i]['part_no']).values('des')
+                m2[i].update({'des':part[0]['des'],'slno':i+1})
+            ades=ades[0]['des']
+            epc=m2[0]['epc']
+            data ={
+                'epc':epc,
+                'asl':asmno,
+                'ades':ades,
+                'batch':batch,
+                'brn':bno1,
+                'm2':m2,
+                'len1':len1,
+                'lfr':lfr,
+                'lto':lto,
+                'qty':qty,
+            }
+            pdf = render_to_pdf('PPRODUCTION/CARDGENERATION/cardpdf.html', data)
+            return HttpResponse(pdf, content_type='application/pdf')
+        elif bval=="Generate Cards" and card=="M4":
+            ades=list(Part.objects.filter(partno = asmno).values('des').distinct()) 
+            m4=list(M14M4new1.objects.filter(assly_no=asmno,bo_no=batch,brn_no=bno1,doc_code='88').values('doc_no','pm_no','part_no','qty','l_fr','l_to','due_wk','doc_ind','epc'))
+            len1=len(m4)
+            if len(m4)==0:
+                messages.error(request,'Card is Not Generated Yet!')
+                return render(request,"PPRODUCTION/CARDGENERATION/CardGenerationreport.html",context)
+            for i in range(len(m4)):
+                part=Part.objects.filter(partno=m4[i]['part_no']).values('des')
+                m4[i].update({'des':part[0]['des'],'slno':i+1})
+            ades=ades[0]['des']
+            epc=m4[0]['epc']
+            data ={
+                'epc':epc,
+                'brn':bno1,
+                'asl':asmno,
+                'ades':ades,
+                'batch':batch,
+                'brn':bno1,
+                'm4':m4,
+                'len1':len1,
+                'lfr':lfr,
+                'lto':lto,
+                'qty':qty,
+            }
+            pdf = render_to_pdf('PPRODUCTION/CARDGENERATION/m4cardpdf.html', data)
+            return HttpResponse(pdf, content_type='application/pdf')
+
+        elif bval=="Generate Cards" and card=="M14":
+            ades=list(Part.objects.filter(partno = asmno).values('des').distinct()) 
+            m14=list(M14M4new1.objects.filter(assly_no=asmno,bo_no=batch,brn_no=bno1,doc_code='89').values('doc_no','pm_no','part_no','qty','l_fr','l_to','due_wk','doc_ind','epc').order_by('pm_no'))
+            len1=len(m14)
+            if len(m14)==0:
+                messages.error(request,'Card is Not Generated Yet!')
+                return render(request,"PPRODUCTION/CARDGENERATION/CardGenerationreport.html",context)
+            for i in range(len(m14)):
+                part=Part.objects.filter(partno=m14[i]['part_no']).values('des')
+                m14[i].update({'des':part[0]['des'],'slno':i+1})
+            ades=ades[0]['des']
+            epc=m14[0]['epc']
+            data ={
+                'epc':epc,
+                'brn':bno1,
+                'asl':asmno,
+                'ades':ades,
+                'batch':batch,
+                'brn':bno1,
+                'm4':m14,
+                'len1':len1,
+                'lfr':lfr,
+                'lto':lto,
+                'qty':qty,
+            }
+            pdf = render_to_pdf('PPRODUCTION/CARDGENERATION/m14cardpdf.html', data)
+            return HttpResponse(pdf, content_type='application/pdf')
+        elif bval=="Generate Cards" and card=="M5":
+            ades=list(Part.objects.filter(partno = asmno).values('des').distinct()) 
+            m5=list(M5Docnew1.objects.filter(assly_no=asmno,batch_no=batch,brn_no=bno1).values('scl_cl','pr_shopsec','m2slno','part_no','shop_sec','m5_cd','opn','opn_desc','l_fr','l_to'))
+            EPC=list(Batch.objects.filter(bo_no=batch,part_no=asmno,brn_no=bno1).values('ep_type'))
+            epc=EPC[0]['ep_type']
+            len1=len(m5)
+            if len(m5)==0:
+                messages.error(request,'Card is Not Generated Yet!')
+                return render(request,"PPRODUCTION/CARDGENERATION/CardGenerationreport.html",context)
+            for i in range(len(m5)):
+                part=Part.objects.filter(partno=m5[i]['part_no']).values('des')
+                m5[i].update({'des':part[0]['des'],'slno':i+1})
+            ades=ades[0]['des']
+            data ={
+                'asl':asmno,
+                'ades':ades,
+                'batch':batch,
+                'brn':bno1,
+                'm5':m5,
+                'len1':len1,
+                'lfr':lfr,
+                'lto':lto,
+                'qty':qty,
+                'epc':epc,
+            }
+            pdf = render_to_pdf('PPRODUCTION/CARDGENERATION/m5cardpdf.html', data)
+            return HttpResponse(pdf, content_type='application/pdf')

@@ -1,0 +1,1968 @@
+{% extends 'base1.html' %} {% block content %} {% load static %}
+
+<style>
+    .btn-custom-orange {
+        background-color: orange;
+        color: #fff;
+        border: none;
+    }
+
+    #finance_year,
+    #depart,
+    #railway,
+    #division {
+        width: 200px;
+    }
+
+    .form-group1 {
+        height: 2%;
+        vertical-align: center;
+    }
+
+    .home-section {
+        position: relative;
+        height: 100vh;
+        left: 250px;
+        top: 48px;
+        width: calc(100% - 260px);
+        transition: all 0.5s ease;
+    }
+
+    .home-section .home-content .bx-menu,
+    .home-section .home-content .text {
+        color: #11101d;
+        font-size: 35px;
+    }
+
+    .home-section .home-content .bx-menu {
+        margin: 0 0%;
+        cursor: pointer;
+    }
+
+    .home-section .home-content .text {
+        font-size: 26px;
+        font-weight: 600;
+    }
+
+    .times-new-roman-blue {
+        font-family: "Times New Roman", Times, serif;
+        color: #3399ff;
+    }
+
+    .colored-label {
+        background-color: blue;
+        /* Replace with your desired background color */
+        color: #fff;
+        /* Set the text color to contrast with the background */
+        padding: 5px 10px;
+        /* Add padding for spacing */
+
+    }
+
+    .rectangle {
+        width: 200px;
+        /* Adjust the width of the rectangle as needed */
+        height: 100px;
+        /* Adjust the height of the rectangle as needed */
+        background-color: #fff;
+        /* White background color for the rectangle */
+        border: 2px solid #0074d9;
+        /* Blue border around the rectangle */
+        position: relative;
+        /* Use position relative to position the line within the rectangle */
+    }
+
+    /* Style the blue line */
+    .blue-line {
+        position: absolute;
+        /* Position the line absolutely within the rectangle */
+        width: 100%;
+        /* Make the line span the entire width of the rectangle */
+        height: 2px;
+        /* Adjust the height of the line as needed */
+        background-color: #0074d9;
+        /* Blue color for the line */
+        bottom: 0;
+        /* Position the line at the bottom of the rectangle */
+    }
+
+    .text-container {
+        display: flex;
+        justify-content: space-between;
+        /* Align items at the center and to the right */
+        background-color: #0074d9;
+        /* Blue background color */
+        text-align: center;
+        color: #fff;
+        height: 40px;
+        /* Adjust the height of the division as needed */
+    }
+
+    .center-text {
+        text-align: center;
+    }
+
+    .right-text {
+        text-align: right;
+    }
+
+    .toggleDiv {
+        display: block;
+        padding: 10px;
+        border: 1px solid #ccc;
+    }
+
+    .table-heading {
+        background-color: blue;
+        /* Set the background color to blue */
+        color: white;
+        /* Set the text color to white */
+    }
+</style>
+<style>
+     /* Full screen modal */
+     .modal-fullscreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            border: 0;
+            border-radius: 0;
+            z-index: 1050; /* Ensure it’s above other content */
+        }
+        .modal-fullscreen .modal-dialog {
+            margin: 0;
+            max-width: 100%;
+        }
+        .modal-fullscreen .modal-content {
+            height: 100%;
+            border: 0;
+            border-radius: 0;
+        }
+
+</style>
+
+   <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.10/js/select2.min.js"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.10/css/select2.min.css" rel="stylesheet"/>
+
+<body>
+    <div class="container-fluid">
+        <form method="POST" enctype="multipart/form-data" >
+            {%csrf_token%}
+            <center><br><b>
+                    <h3 class="times-new-roman" style="text-decoration: underline; font-size: 30px; color: #000080;">Itemized RSP</h3>
+                </b></center>
+            <div id="msg">
+                {% for message in messages%}
+
+                {% if message.level == DEFAULT_MESSAGE_LEVELS.SUCCESS %}
+                <div class="alert alert-success text-center" id="msg" role="alert">{{message}}</div>
+                {% endif %}
+
+                {% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}
+                <div class="alert alert-danger text-center" id="msg" role="alert">{{message}}</div>
+                {%endif%}
+
+                {%endfor%}
+            </div>
+            <div class="text-container " onclick="toggleDiv('0')">
+                <div class="center-text">
+                    <p>RSP Type</p>
+                </div>
+                <div class="right-text">
+                    <button  type="button" class="btn btn primary" style="color:white;size:20px" id="toggleButton0">+</button>
+                </div>
+            </div>
+            <div class="toggleDiv " id="toggleDiv0" style="display: none">
+                <table class="table table-striped table-bordered table-data">
+                    <tr>
+                        <td style="WIDTH: 152px" id="cfy" name="cfy" value="10">
+                            Financial Year
+                        </td>
+                        <td style="WIDTH: 5px">:</td>
+                        <td>
+                            <select class="form-control " style="width:250px" name="finance_year" id="finance_year"
+                                 required>
+                                <option value="">Choose the Financial Year</option>
+                                {% for i in finyr %}
+                               
+                                <option value={{i}}>{{i}}</option>
+                                {%endfor%}
+                            </select>
+                        </td>
+                    </tr>
+                    <tr hidden>
+                        <td style="WIDTH: 152px" id="replace" name="Replacement" value="10">
+                            Replacement/Addition
+                        </td>
+                        <td style="WIDTH: 5px">:</td>
+                        <td>
+                            <input type="radio" id="rep" name="rep" value="R" onclick="return funcrep();" checked required>
+                            <label for="age1">Replacement</label>
+                            <input type="radio" id="rep1" name="rep" value="A" onclick="return funcadd();"  required>
+                            <label for="age1">Addition</label>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="WIDTH: 152px">
+                            Rolling Stock Type
+                        </td>
+                        <td style="WIDTH: 5px">:</td>
+                        <td>
+                            <select id="rstype" name="rstype" class="form-control" style="width:250px" required>
+                                <option selected disabled hidden value="">Select RS Type</option>
+                                {% for k in rolling_stock %}
+                                <option value="{{k.rl_name}}">{{k.rl_name}}</option>
+                                {% endfor %}
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="WIDTH: 152px" value="10">
+                            Allocation
+                        </td>
+                        <td style="WIDTH: 5px">:</td>
+                        <td>
+                            <input type="radio" id="cap" value="CAP" name="alloc" required>&nbsp;<label
+                                id="yes1">CAP</label>&emsp;
+                            <input type="radio" id="drf" value="DRF" name="alloc" required>&nbsp;<label
+                                id="no1">DRF</label>&emsp;
+                            <input type="radio" id="bond" value="BOND" name="alloc" required>&nbsp;<label
+                                id="no1">BOND</label>&emsp;
+                            <input type="radio" id="df1" value="DF-1" name="alloc" required>&nbsp;<label
+                                id="no1">DF-1</label>&emsp;
+                            <input type="radio" id="df2" value="DF-2" name="alloc" required>&nbsp;<label
+                                id="no1">DF-2</label>&emsp;
+                            <input type="radio" id="df3" value="DF-3" name="alloc" required>&nbsp;<label
+                                id="no1">DF-3</label>&emsp;
+                            <input type="radio" id="df4" value="DF-4" name="alloc" required>&nbsp;<label
+                                id="no1">DF-4</label>&emsp;
+                            <input type="radio" id="rrsk" value="RRSK" name="alloc" required>&nbsp;<label
+                                id="no1">RRSK</label>&emsp;
+                            <input type="radio" id="ebr" value="EBR" name="alloc" required>&nbsp;<label
+                                id="no1">EBR</label>&emsp;
+                            <input type="radio" id="cbond" value="C-BOND" name="alloc" required>&nbsp;<label
+                                id="no1">C-BOND</label>&emsp;
+                            <input type="radio" id="srsf" value="SRSF" name="alloc" required>&nbsp;<label
+                                id="no1">SRSF</label>&emsp;
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="WIDTH: 152px">
+                            Department
+                        </td>
+                        <td style="WIDTH: 5px">:</td>
+                        <td>
+                            <input type="text" name="depart" id="depart" style="width:250px" class="form-control"
+                                value="{{dept}}" readonly>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="WIDTH: 152px" value="10">
+                            Division
+                        </td>
+                        <td style="WIDTH: 5px">:</td>
+                        <td>
+                            <input type="text" id="division" name="division" value="{{division}}" style="width:250px"
+                                class="form-control" readonly>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="WIDTH: 152px" value="10">
+                            Railway
+                        </td>
+                        <td style="WIDTH: 5px">:</td>
+                        <td>
+                            <input type="text" id="railway" name="railway" value="{{rly}}" style="width:250px"
+                                class="form-control " readonly>
+                        </td>
+                    </tr>
+                </table>
+            </div><br>
+            <div class="text-container " onclick="toggleDiv('1')">
+                <div class="center-text">
+                    <p>Item Details</p>
+                </div>
+                <div class="right-text">
+                    <button  type="button" class="btn btn primary" style="color:white;size:20px" id="toggleButton1">+</button>
+                </div>
+            </div>
+            <div class="toggleDiv " id="toggleDiv1" style="display: none">
+                <table class="table table-striped table-bordered table-data">
+                     <tr>
+                        <td style="WIDTH: 250px">
+                            Consignee
+                        </td>
+                        <td style="WIDTH: 5px">:</td>
+                        <td>
+                            <input type="text" style="width:500px" class="form-control" id="consignee" name="consignee"
+                                maxlength="30" required placeholder="Enter Consignee Code">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="WIDTH: 250px" value="10">
+                            Location
+                        </td>
+                        <td style="WIDTH: 5px">:</td>
+                        <td>
+                            
+                                    <select class="form-control" id="location" style="width:500px" name="location"
+                                            placeholder="Select Location">
+                                            <option value="" selected disabled hidden>Select Location</option>
+                                            {%for i in location%}
+                                            {% if old == 'Y' and  proposal.0.MAVLOCN == i.location_code %}
+                                               <option selected value="{{i.location_code}}">{{i.location_code}} </option>
+
+                                            {% else %}
+
+                                            
+                                            <option value="{{i.location_code}}">{{i.location_code}} </option>
+                                            
+                                            {% endif %}
+                                            {%endfor%}
+                                        </select>
+
+                     </td>
+                    </tr>
+                    <tr>
+                        <td style="WIDTH: 250px">
+                            Category
+                        </td>
+                        <td style="WIDTH: 5px">:</td>
+                        <td>
+                            <select class="form-control" style="width:500px" name="category" id="category" required>
+                                <option selected disabled hidden value="">Select RS Category</option>
+                                {% for k in rs_cat %}
+                                <option value="{{k.cat_name}}">{{k.cat_name}}</option>
+                                {% endfor %}
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="WIDTH: 250px">Item Description:</td>
+                        <td style="WIDTH: 5px">:</td>
+                        <td>
+                            <div class="d-flex">
+                                <textarea class="form-control" style="width: 500px" type="text" id="itemdesc"
+                                    name="itemdesc" maxlength="800" rows="3" required placeholder="Enter Item Description or search from IREPS"></textarea>
+                                <button type="button" class="btn btn-info mx-4" style="height: 50px;" data-toggle="modal"
+                                    data-target="#irepsModal">Search IREPS PO</button>
+                            </div>
+                        </td>
+
+
+                    </tr>
+                    <tr>
+                        <td style="WIDTH: 250px">
+                            Item Quantity
+                        </td>
+                        <td style="WIDTH: 5px">:</td>
+                        <td>
+                            <input type="text" value="1" style="width:500px" class="form-control" id="itemqty" name="itemqty"
+                                maxlength="4" onkeypress="return allowOnlyNumbers(event)" ; placeholder="Enter Item Quantity"
+                                onchange="return calcqtycost();" required>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="WIDTH: 250px">
+                            Item Unit
+                        </td>
+                        <td style="WIDTH: 5px">:</td>
+                        <td>
+                            <select id="itemunit" style="width:500px" name="itemunit" class="form-control" required>
+                                 <option selected disabled hidden value="">Select Item Unit</option>
+                                {% for k in rs_unit %}
+                                <option value="{{k.unit_name}}">{{k.unit_name}}</option>
+                                {% endfor %}
+                            </select>
+                        </td>
+                    </tr>
+                    <tr hidden>
+                        <td style="WIDTH: 250px">
+                            Outstanding Balance of Division against Sanctions as on Date
+                        </td>
+                        <td style="WIDTH: 5px">:</td>
+                        <td>
+                            <input type="text" name="outstanding" id="outstanding" class="form-control" maxlength="10"
+                                onkeypress="allowOnlyNumbers(event);" style="WIDTH: 500px" value="0">
+                        </td>
+                    </tr>
+                   
+
+                </table>
+            </div><br>
+            <div class="text-container " onclick="toggleDiv('2')">
+                <div class="center-text">
+                    <p>Cost Details</p>
+                </div>
+                <div class="right-text">
+                    <button  type="button" class="btn btn primary" style="color:white;size:20px" id="toggleButton2">+</button>
+                </div>
+            </div>
+            <div class="toggleDiv " id="toggleDiv2" style="display: none">
+                <table class="table table-striped table-bordered table-data">
+                    <tr>
+                        <td style="WIDTH: 252px">
+                            Basic Cost / Unit (in Rupees ₹)
+                        </td>
+                        <td style="WIDTH: 5px">:</td>
+                        <td>
+                            <input type="text" name="bcost" id="bcost" style="width:250px" class="form-control"
+                                maxlength="12" required onkeypress="return allowOnlyFloat(event)"
+                                onchange="return calccost();">
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td style="WIDTH: 252px" value="10">
+                            GST / Unit (in %)
+                        </td>
+                        <td style="WIDTH: 5px">:</td>
+                        <td>
+                            <input type="text" id="gst" name="gst" maxlength="6"  value="0"
+                                onkeyup="return isValidFiveDigitDecimal(this)" required style="width:250px"
+                                class="form-control" onchange="return calccost();">
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td style="WIDTH: 252px" value="10">
+                            Rate Inclusive GST
+                        </td>
+                        <td style="WIDTH: 5px">:</td>
+                        <td>
+                            <input type="text" readonly id="gstvalue" name="gstvalue"  required style="width:250px"
+                                class="form-control">
+                        </td>
+                    </tr>
+
+                    <tr >
+                        <td style="WIDTH: 252px" value="10">
+                            Contigency Charges (in %)
+                        </td>
+                        <td style="WIDTH: 5px">:</td>
+                        <td>
+                            <input value="1" type="text" id="enhm" name="enhm" maxlength="6" value="0"
+                                onkeyup="return isValidFiveDigitDecimal(this)" required style="width:250px"
+                                class="form-control" onchange="return calccost();">
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td style="WIDTH: 252px" value="10">
+                            Rate Including Contigency
+                        </td>
+                        <td style="WIDTH: 5px">:</td>
+                        <td>
+                            <input type="text" readonly id="contvalue" name="contvalue"  required style="width:250px"
+                                class="form-control">
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td style="WIDTH: 252px" value="10">
+                            Establishment Charges (in %)
+                        </td>
+                        <td style="WIDTH: 5px">:</td>
+                        <td>
+                            <input value="4.93" type="text" id="dng" name="dng" maxlength="6"  value="0"
+                                onkeyup="return isValidFiveDigitDecimal(this)" required style="width:250px"
+                                class="form-control" onchange="return calccost();">
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td style="WIDTH: 252px" value="10">
+                            Sports Charges (in %)
+                        </td>
+                        <td style="WIDTH: 5px">:</td>
+                        <td>
+                            <input value="0.1" type="text" id="sports" name="sports" maxlength="6"  value="0"
+                                onkeyup="return isValidFiveDigitDecimal(this)" required style="width:250px"
+                                class="form-control" onchange="return calccost();">
+                        </td>
+                    </tr>
+
+
+                    
+
+                    
+                    
+                    <tr hidden>
+                        <td style="WIDTH: 252px">
+                            Miscellaneous Charges / Unit (in Rupees ₹)
+                        </td>
+                        <td style="WIDTH: 5px">:</td>
+                        <td>
+                            <input type="text" name="misccost" id="misccost" style="width:250px" class="form-control"
+                                maxlength="12" required onkeypress="return allowOnlyFloat(event)"
+                                onchange="return calccost();" value="0">
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td style="WIDTH: 252px">
+                            Total Cost / Unit (in Rupees ₹)
+                        </td>
+                        <td style="WIDTH: 5px">:</td>
+                        <td>
+                            <input type="text" name="unitcost" id="unitcost" style="width:250px" class="form-control"
+                                value="0" readonly>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="WIDTH: 252px">
+                            Total Cost (in Rupees ₹)
+                        </td>
+                        <td style="WIDTH: 5px">:</td>
+                        <td>
+                            <input type="text" name="totalcost" id="totalcost" style="width:250px" value="0"
+                                class="form-control" readonly>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="WIDTH: 252px">
+                            Outlay proposed for the proposed Financial Year (in Rupees ₹)
+                        </td>
+                        <td style="WIDTH: 5px">:</td>
+                        <td>
+                            <input type="text" name="outlay" id="outlay" style="width:250px" class="form-control"
+                                maxlength="12" required onkeypress="return allowOnlyFloat(event)">
+                        </td>
+                    </tr>
+                </table>
+            </div><br>
+            <div class="text-container " onclick="toggleDiv('3')">
+                <div class="center-text">
+                    <p>Justification</p>
+                </div>
+                <div class="right-text">
+                    <button  type="button" class="btn btn primary" style="color:white;size:20px" id="toggleButton3">+</button>
+                </div>
+            </div>
+            <div class="toggleDiv " id="toggleDiv3" style="display: none">
+                <table class="table table-striped table-bordered table-data">
+                    <tr>
+                        <td style="WIDTH: 252px">
+                            Justification
+                        </td>
+                        <td style="WIDTH: 5px">:</td>
+                        <td>
+                            <div id="justification-summernote" style="height: 100%;">{{just|safe}}</div>
+
+                            <textarea type="text" name="justification" id="justification" style="width:500px"
+                                class="form-control" hidden ></textarea>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="WIDTH: 252px">
+                            Remarks
+                        </td>
+                        <td style="WIDTH: 5px">:</td>
+                        <td>
+                            <div id="remarks-summernote" style="height: 100%;">{{remarks|safe}}</div>
+
+                            <textarea type="text" name="remarks" id="remarks" style="width:500px" class="form-control"
+                                 hidden></textarea>
+                        </td>
+                    </tr>
+                </table>
+            </div><br>
+            <div id="rordiv">
+                <div class="text-container " onclick="toggleDiv('5')">
+                    <div class="center-text">
+                        <p>Rate of Return (ROR)</p>
+                    </div>
+                    <div class="right-text">
+                        <button  type="button" class="btn btn primary" style="color:white;size:20px" id="toggleButton5">-</button>
+                    </div>
+                </div>
+                <div class="toggleDiv" id="toggleDiv5">
+                    <table class="table table-striped table-bordered table-data">
+                        <tr>
+                            <td style="WIDTH: 252px">
+                                ROR %
+                            </td>
+                            <td style="WIDTH: 5px">:</td>
+                            <td>
+                                <input type="text" name="ror" id="ror" style="width:500px" class="form-control"
+                                    maxlength="3" onkeypress="allowOnlyNumbers(event)" required disabled></input>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="WIDTH: 252px">
+                                Rate of Return Remarks
+                            </td>
+                            <td style="WIDTH: 5px">:</td>
+                            <td>
+                                <div id="rorrem-summernote" style="height: 100%;">{{rorrem|safe}}</div>
+                                <textarea type="text" name="rorrem" id="rorrem" style="width:500px" class="form-control"
+                                     hidden disabled></textarea>
+                            </td>
+                        </tr>
+                    </table>
+                </div><br>
+            </div>
+            <div class="text-container " onclick="toggleDiv('4')">
+                <div class="center-text">
+                    <p>Attachments</p>
+                </div>
+                <div class="right-text">
+                    <button  type="button" type="button" class="btn btn primary" style="color:white;size:20px" id="toggleButton4">+</button>
+                </div>
+            </div>
+            <div class="toggleDiv " id="toggleDiv4" style="display: none">
+                <div class="container">
+                    <div class="card">
+                        <div class="card-body">
+
+                            <!-- <hr> -->
+                            <table class="table table-striped table-bordered table-hover table-data" id="pdf_tbl">
+                                <thead>
+                                    <th>Title</th>
+                                    <th>File</th>
+                                    <th>Preview</th>
+                                    <th>Delete</th>
+                                </thead>
+
+
+                            </table>
+                            <table id="tble">
+                                <span style="color:red"> (Type: PDF and Size: 20MB)</span>
+                            </table>
+                            <button type="button" id="addefshop" onclick="return funcaddrow();"
+                                class="btn btn-primary">Add More Document</button>
+                            <input id="efcount" name="efcount" type="text" value="0" hidden>
+                            <input id="efcountno" name="efcountno" type="text" value="0" hidden>
+
+
+
+                        </div>
+                    </div>
+                </div>
+            </div><br>
+            <div class="row justify-content-center align-items-center">
+                <div class="col-md-6 text-center">
+                    
+                    <input type="button" {% if not draft %} hidden {% endif %} onclick="funSaveDraft('btn-submit')" value="Save Proposal" style="margin-top: 1%;" class="btn btn-info">
+                    
+                    <button type="button" {% if not finalize %} hidden {% endif %} class="btn btn-primary  btn-equal-width" onclick="funSaveDraft('btn-finalize')" style="margin-top: 1%;" >Finalize</button>
+                    <button type="button" {% if not revise %} hidden {% endif %} class="btn btn-primary  btn-equal-width" onclick="funSaveDraft('btn-revise')" style="margin-top: 1%;">Revise</button>
+                    <button type="button" {% if not initiate %} hidden {% endif %} class="btn btn-info  btn-equal-width" onclick="funSaveDraft('btn-initiate')" style="margin-top: 1%;">Initiate</button>
+
+                    <input  type="submit" name="submit" id="btn-finalize" value="Finalize" hidden>
+                    <input  type="submit" name="submit" id="btn-initiate" value="Initiate" hidden>
+                    <input  type="submit" name="submit" id="btn-revise" value="Revise" hidden>
+
+                    <input  type="submit" name="submit" id="btn-submit" value="Save Proposal" hidden>
+                    <!-- <input type="button" onclick="funResetForm()" class="btn btn-warning" value="Reset" style="margin-top: 1%;"> -->
+                    <a href="/rsp_document_pdf/{{id}}/" target="_blank" {% if old == 'N' %} hidden {% endif %} class="btn btn-warning" style="margin-top: 1%;">Preview</a>
+                    <input id="edit" name="edit"  value="{{id}}" style="margin-top: 1.5%;" hidden>
+                </div>
+            </div>
+            <br>
+        </form>
+
+
+<!-- 
+        <table class="table table-striped table-bordered table-data" id="rspproposal_tbl">
+            <thead>
+                <th>S.NO</th>
+                <th>Financial YEAR</th>
+                <th>ADDITION/PROPOSAL</th>
+                <th>ALLOCATION</th>
+                <th>RS TYPE</th>
+                <th>CATEGORY</th>
+                <th>DESCRIPTION</th>
+                <th>QUANTITY</th>
+                <th>UNIT</th>
+                <th>TOTAL COST</th>
+                <th>ACTION</th>
+            </thead>
+            <tbody>
+                {%for k in rsproposal%}
+                <tr>
+                    <td>{{forloop.counter}}</td>
+                    <td>{{k.finyr}}</td>
+                    <td>{%if k.requirement == 'A'%}Additional{%else%}Replacement{%endif%}</td>
+                    <td>{{k.allocation}}</td>
+                    <td>{{k.rstype}}</td>
+                    <td>{{k.category}}</td>
+                    <td>{{k.itemdesc}}</td>
+                    <td>{{k.itemqty}}</td>
+                    <td>{{k.itemunit}}</td>
+                    <td>{{k.totalcost}}</td>
+                    <td><button class='btn btn-primary' onclick="funcedit('{{k.prslno}}')"><i class="fa fa-edit"
+                                aria-hidden="true"></i></button>
+                        <button class='btn btn-danger' onclick="funcdelete('{{k.prslno}}')"><i class="fa fa-trash"
+                                aria-hidden="true"></i></button>
+                        <button class='btn btn-warning' onclick="funcview('{{k.prslno}}')" ; data-toggle="modal"
+                            data-target="#exampleModal2"><i class="fa fa-eye" aria-hidden="true"></i></button>
+                        {% comment %} <button class='btn btn-info' onclick="funcpdf('{{d.tyo.hwm14id}}')" ;
+                            target="_blank"><i class="fa fa-file-pdf" aria-hidden="true"></i></button>
+                        <button class='btn btn-success' onclick="funcforward('{{d.tyo.hwm14id}}','{{d.tyo.flag}}',this)"
+                            ; data-toggle="modal" data-target="#exampleModal1"><i class="fa fa-paper-plane"
+                                aria-hidden="true"></i></button> {% endcomment %}
+                    </td>
+                </tr>
+                {%endfor%}
+            </tbody>
+        </table>
+ -->
+
+
+    </div>
+
+    <!-- Modal -->
+    <div class="modal fade" id="previewModal" tabindex="-1" role="dialog" aria-labelledby="previewModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Preview</h5>
+                    <button type="button" class="btn btn-danger" data-dismiss="modal" aria-label="Close">X</button>
+                </div>
+                <div class="modal-body">
+                    <img id="previewImage" src="#" alt="Image Preview" style="max-width: 100%;">
+                    <span id="iframedata"></span>
+                    {% comment %} <iframe id="fileViewer" width="100%" height="500" frameborder="0"></iframe>
+                    <img id="filefieldPreview" src="" alt="">
+                    <embed id="filefieldPdfPreview" src="" type="application/pdf" width="100%" height="600"></embed>
+                    {% endcomment %}
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Modal PO search -->
+    <div class="modal fade modal-fullscreen" id="irepsModal" tabindex="-1" role="dialog" aria-labelledby="irepsModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog " role="document" style="width: 100%;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title" id="previewModalLabel">PO Search</h4>
+                    <button type="button" class="btn btn-danger" data-dismiss="modal" aria-label="Close">X</button>
+                </div>
+                <table class="table table-col">
+
+                    <tr>
+                        <th>Enter PO number or Item Description</th>
+                        <th><input type="text" id="irepsmacname" name="irepsmacname" class="form-control"></th>
+                        <th><button type="button" class="btn btn-primary" onclick="return showcofmowdata3(this.value)"
+                                style="width:200px;">Search</button></th>
+                    </tr>
+
+                </table>
+                <div class="modal-body">
+                    <div class="table-responsive col-md-12">
+                        <table class="table table-striped table-bordered table-hover table-data" id="table_ireps">
+                            <thead>
+                                <tr style="background-color: #0074d9; color: white;">
+                                    <th>Select</th>
+                                    <th>PO Number</th>
+                                    <th>PO Date</th>
+                                    <th>PO Serial Number</th>
+                                    <th>Item Description</th>
+                                    <th>Unit</th>
+                                    <th>Qty</th>
+                                    <th>Rate</th>
+                                    <th>Railway</th>
+                                </tr>
+                            </thead>
+                            <!-- <thead>
+                    <tr style="color:black;">
+                        <th>Select</th>                                
+                        <th>PO Number</th>
+                        <th>PO Date</th>
+                        <th>PO Serial Number</th>
+                        <th>Item Description</th>
+                        <th>Unit</th>
+                        <th>Qty</th>
+                        <th>Rate</th>
+                        <th>Railway</th>                                
+                    </tr>
+                </thead> -->
+                            <tbody>
+
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-success" id="saveAndContinueBtn"
+                        onclick="saveAndContinue()">Save and Continue</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- View proposal -->
+    <div class="modal fade" id="exampleModal2" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl" style="width:1200px;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">RSP Proposal &nbsp;<span id="compno1"></span></h5>
+                    <button type="button" class="btn btn-danger" data-dismiss="modal" aria-label="Close">X</button>
+                </div>
+                <form method="POST" enctype="multipart/form-data"> {% csrf_token %}
+                    <div class="modal-body">
+                        <table>
+                            <tr>
+                                <td>Financial Year</td>
+                                <td><span id="mfinancial_year"></span></td>
+                            </tr>
+                            <tr>
+                                <td>Replacement/Addition</td>
+                                <td><span id="mrep"></span></td>
+                            </tr>
+                            <tr>
+                                <td>Rolling Stock Type</td>
+                                <td><span id="mrstype"></span></td>
+                            </tr>
+                            <tr>
+                                <td>Allocation</td>
+                                <td><span id="malloc"></span></td>
+                            </tr>
+                            <tr>
+                                <td>Department</td>
+                                <td><span id="mdepartment"></span></td>
+                            </tr>
+                            <tr>
+                                <td>Division</td>
+                                <td><span id="mdivision"></span></td>
+                            </tr>
+                            <tr>
+                                <td>Railway</td>
+                                <td><span id="mrailway"></span></td>
+                            </tr>
+                            <tr>
+                                <td>Category</td>
+                                <td><span id="mcategory"></span></td>
+                            </tr>
+                            <tr>
+                                <td>Item Description</td>
+                                <td><span id="mitemdesc"></span></td>
+                            </tr>
+                            <tr>
+                                <td>Item Quantity</td>
+                                <td><span id="mitemqty"></span></td>
+                            </tr>
+                            <tr>
+                                <td>Item Unit</td>
+                                <td><span id="mitemunit"></span></td>
+                            </tr>
+                            <tr>
+                                <td>Outstanding Balance</td>
+                                <td><span id="moutstanding"></span></td>
+                            </tr>
+                            <tr>
+                                <td>Consignee</td>
+                                <td><span id="mconsignee"></span></td>
+                            </tr>
+                            <tr>
+                                <td>Location</td>
+                                <td><span id="mlocation"></span></td>
+                            </tr>
+                            <tr>
+                                <td>Basic Cost</td>
+                                <td><span id="mbcost"></span></td>
+                            </tr>
+                            <tr>
+                                <td>GST</td>
+                                <td><span id="mgst"></span></td>
+                            </tr>
+                            <tr>
+                                <td>D&G Charges</td>
+                                <td><span id="mdng"></span></td>
+                            </tr>
+                            <tr>
+                                <td>Misc Charges</td>
+                                <td><span id="mmisccost"></span></td>
+                            </tr>
+                            <tr>
+                                <td>Total Cost Per Units</td>
+                                <td><span id="munitcost"></span></td>
+                            </tr>
+                            <tr>
+                                <td>Total Cost </td>
+                                <td><span id="mtotalcost"></span></td>
+                            </tr>
+                            <tr>
+                                <td>Justification </td>
+                                <td><span id="mjustification"></span></td>
+                            </tr>
+                            <tr>
+                                <td>Remarks </td>
+                                <td><span id="mremarks"></span></td>
+                            </tr>
+                            <span id="mror"></span>
+                            <tr>
+                                <td>Attachments </td>
+                                <td><span id="mattachments"></span></td>
+                            </tr>
+
+                        </table><br>
+                        <table id="status_table" style="width:100%;" repeat="1" border="1" align="center">
+                            <thead>
+                                <tr style="background-color: #0074d9; color: white;">
+                                    <th style="width: 5%;">S.No. </th>
+                                    <th style="width: 15%;">Date.</th>
+                                    <th style="width: 15%;">From</th>
+                                    <th style="width: 15%;">To</th>
+                                    <th style="width: 15%;">Action</th>
+                                    <th style="width: 35%;">Remarks</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            </tbody>
+                        </table>
+
+
+                    </div>
+                    <div class="modal-footer">
+
+                        <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+ <!-- include libraries(jQuery, bootstrap) -->
+ <link href="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css" rel="stylesheet">
+ <!-- <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script> -->
+ <script src="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+ 
+
+<!-- include summernote css/js -->
+<link href="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote.min.js"></script>
+
+
+<!-- for encrypt/decrypt -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+
+
+
+<script>
+    function toggleDiv(id) {
+        var div = document.getElementById("toggleDiv" + id);
+        var button = document.getElementById("toggleButton" + id);
+        if (div.style.display === "none") {
+            div.style.display = "block";
+            button.textContent = "-";
+        }
+        else {
+            div.style.display = "none";
+            button.textContent = "+";
+        }
+    }
+    function updateCharacterCount(inputField, maxLength) {
+        var text = inputField.value;
+        if (text.length > maxLength) {
+            inputField.value = text.substring(0, maxLength);
+        }
+        var charCount = maxLength - text.length;
+        document.getElementById("charCount").textContent = charCount + " characters remaining";
+    }
+    $(document).ready(function () {
+        $('#category').select2(); 
+        $('#location').select2();
+        $('#rordiv').hide();
+        $('input').blur(function () {
+            $(this).val(
+                $.trim($(this).val())
+            );
+        });
+        $('textarea').blur(function () {
+            $(this).val(
+                $.trim($(this).val())
+            );
+        });
+        $('#addefshop').click();
+
+        irepstable = $('#table_ireps').DataTable();
+        $('#rspproposal_tbl').DataTable();
+
+
+    });
+    function checkFile(item) {
+        var extension = $(item).val().split('.').pop().toLowerCase();
+        // Create array with the files extensions that we wish to upload
+        var validExtensions = ['jpeg', 'jpg', 'pdf', 'doc', 'docx', 'png'];
+        //Check file extension in the array.if -1 that means the file extension is not in the list.
+        if ($.inArray(extension, validExtensions) == -1) {
+            alert("Failed! Please upload jpg, jpeg, pdf, Doc, Docx file only.");
+            // Clear fileuload control selected file
+            $(item).replaceWith($(item).val('').clone(true));
+            //Disable Submit Button
+            //$('#submit').prop('disabled', true);
+        }
+        else {
+            // Check and restrict the file size to 32 KB.
+            if ($(item).get(0).files[0].size > (512000)) {
+                alert("Failed!! Max allowed file size is 500 kb");
+                // Clear fileuload control selected file
+                $(item).replaceWith($(item).val('').clone(true));
+                //Disable Submit Button
+                //$('#submit').prop('disabled', true);
+            }
+            else {
+                //Clear and Hide message span
+                $('#errormsg').text('').hide();
+                //Enable Submit Button
+                // $('#submit').prop('disabled', false);
+            }
+        }
+    }
+    function funcchecktitle(id) {
+        var no = id.substring(9)
+        if ($('#titleupload' + no).val() == "") {
+            alert('Please enter the file title first.')
+            $('#titleupload' + no).focus();
+            return false;
+        }
+        else {
+            return true
+        }
+    }
+    function allowOnlyNumbers(event) {
+        // Get the input field value and the key code of the pressed key
+        var input = event.target;
+        var charCode = (event.which) ? event.which : event.keyCode;
+
+        // Check if the pressed key is a number or a special key (e.g., backspace, delete)
+        if (charCode > 31 && (charCode < 48 || charCode > 57)) {
+            // Prevent the default behavior of the key press
+            event.preventDefault();
+        }
+    }
+    function allowOnlyFloat(event) {
+        // Get the input field value and the key code of the pressed key
+        var input = event.target;
+        var charCode = (event.which) ? event.which : event.keyCode;
+
+        // Check if the pressed key is a number, a decimal point, or a special key (e.g., backspace, delete)
+        if ((charCode >= 48 && charCode <= 57) || charCode === 46 || charCode === 8 || charCode === 9) {
+            // Check if the entered value is a valid float
+            var currentValue = input.value;
+            if ((currentValue.indexOf('.') !== -1 && charCode === 46) || (currentValue.indexOf('.') === -1 && charCode === 46 && currentValue.length === 0)) {
+                // Prevent entering more than one decimal point
+                event.preventDefault();
+            }
+        } else {
+            // Prevent the default behavior of the key press
+            event.preventDefault();
+        }
+    }
+
+    function funcrep() {
+        $('#cap').attr('disabled', true);
+        $('#rordiv').hide();
+        $('#ror').attr('disabled', true);
+        $('#rorrem').attr('disabled', true);
+
+    }
+    function funcadd() {
+        $('#cap').attr('disabled', false);
+        $('#rordiv').show();
+        $('#ror').attr('disabled', false);
+        $('#rorrem').attr('disabled', false);
+
+    }
+    function showcofmowdata3() {
+        var val = $('#irepsmacname').val();
+        if (val == "") {
+            alert("Please enter PO No or Machine Description to search data..");
+            $('#irepsmacname').focus();
+            return false;
+        }
+        else {
+            var op = 'fetchirepsdata';
+            $.ajax({
+                method: 'GET',
+                url: "{% url 'rspproposal' %}",
+                dataType: 'json',
+                data: { val, op },
+                success: function (response) {
+                    if (response.length == 0) {
+                        alert("No data Available...")
+                    }
+                    else {
+                        let row = '';
+                        for (let i = 0; i < response.length; i++) {
+                            for (const prop in response[i]) {
+                                if (response[i][prop] === null) {
+                                    response[i][prop] = '-';
+                                }
+                            }
+
+                            row += '<tr><td><input type="radio" name="irepspo" id="' + response[i].MAV_PRCHORDRNUM + '~' + response[i].MAV_PRCHORDRSR + '~' + response[i].MAV_RLY + '" onclick="selectRow(this, \'' + response[i].MAV_DESC + '\')"></td><td>' + response[i].MAV_PRCHORDRNUM + '</td><td>' + response[i].MAT_PRCHORDRDATE + '</td><td>' + response[i].MAV_PRCHORDRSR + '</td><td>' + response[i].MAV_DESC + '</td><td>' + response[i].MAV_UNIT + '</td><td>' + response[i].MAF_PRCHORDRQTY + '</td><td>' + response[i].MAF_RATE + '</td><td>' + response[i].MAV_RLY + '</td></tr>';
+
+                        }
+                        irepstable.destroy()
+                        $('#table_ireps tbody').empty();
+                        $('#table_ireps tbody').append(row);
+                        irepstable = $('#table_ireps').DataTable();
+                    }
+                }
+            });
+        }
+    }
+    function calccost() {
+        var bcost = $('#bcost').val();
+        var qty = $('#itemqty').val();
+        var enhm = $('#enhm').val(); // conti
+        var sports = $('#sports').val();
+        var gst = $('#gst').val();
+        var dng = $('#dng').val();  // estab
+        var misccost = $('#misccost').val();
+        if (bcost == '') {
+            bcost = 0
+        }
+        else {
+            bcost = parseFloat(bcost)
+        }
+        if (gst == '') {
+            gst = 0
+        }
+        else {
+            gst = parseFloat(gst)
+        }
+
+        if (enhm == '') {
+            enhm = 0
+        }
+        else {
+            enhm = parseFloat(enhm)
+        }
+
+        if (sports == '') {
+            sports = 0
+        }
+        else {
+            sports = parseFloat(sports)
+        }
+
+
+        if (dng == '') {
+            dng = 0
+        }
+        else {
+            dng = parseFloat(dng)
+        }
+        if (misccost == '') {
+            misccost = 0
+        }
+        else {
+            misccost = parseFloat(misccost)
+        }
+        
+        
+        let gstvalue = bcost + ((gst / 100) * bcost);
+        let contvalue = gstvalue + ((enhm / 100) * gstvalue);
+
+        document.getElementById('gstvalue').value = round2DecimalPlaces(gstvalue);
+        document.getElementById('contvalue').value = round2DecimalPlaces(contvalue);
+
+        let est =  ((dng / 100) * contvalue);
+        let sportsvalue =   ((sports / 100) * contvalue);
+        
+        cost = round2DecimalPlaces(contvalue + est + sportsvalue) ;
+        console.log(gstvalue,contvalue,est,sportsvalue,cost)
+        
+        $('#unitcost').val(cost);
+        if (qty == '') {
+            $('#totalcost').val('0');
+        }
+        else {
+            tcost = qty * cost;
+            $('#totalcost').val(round2DecimalPlaces(tcost));
+        }
+
+    }
+
+     function round2DecimalPlaces(num) {
+            return (num % 1 === 0) ? num : Math.round(num * 100) / 100;
+        }
+    function calcqtycost() {
+        var ucost = $('#unitcost').val();
+        var qty = $('#itemqty').val();
+        var cost = parseFloat(ucost) * parseInt(qty);
+        $('#totalcost').val(round2DecimalPlaces(cost))
+
+    }
+    var uniqueTitles = [];
+    function fetch_po(id) {
+        var op = 'fetchirepspo';
+        $('#pono').val(id)
+        $.ajax({
+            method: 'GET',
+            url: "{% url 'rspproposal' %}",
+            dataType: 'json',
+            data: { id, op },
+            success: function (response) {
+                $('')
+            }
+        });
+
+    }
+
+    var efrowno = []
+    function funcaddrow() {
+        var ind = parseInt($('#efcount').val());
+        ind = ind + 1;
+        efrowno.push(ind);
+        document.getElementById("efcountno").value = efrowno;
+        $('#efcount').val(ind);
+        var a = '<tbody><tr>';
+       
+        if(ind == 1)
+            a = a + `<td><textarea id="titleupload` + ind + `" name="titleupload` + ind + `" onchange="return funchecktitle(this);" class="form-control" maxlength="50" width="30%" type="text" placeholder="Enter the Title" style="width:100%;" required readonly >Rate Refrence</textarea></td>`;
+        else
+            a = a + `<td><textarea id="titleupload` + ind + `" name="titleupload` + ind + `" onchange="return funchecktitle(this);" class="form-control" maxlength="50" width="30%" type="text" placeholder="Enter the Title" style="width:100%;" required ></textarea></td>`;
+
+        a = a + `<td ><input id="uploadPDF` + ind + `"name="uploadPDF` + ind + `" class="form-control" type="file" accept="application/pdf" onchange="return funcchangepdf(event)" onfocus="return funcchecktitle(this.id);" name="file" onchange="checkFile(this)"; required/></td>`;
+        a = a + `<td ><button type="button" id="previewimg` + ind + `" name="previewimg` + ind + `" class="btn btn-warning"  data-toggle="modal" data-target="#previewModal" onclick="return funcpreviewimage(this.id)" ><i class="fa fa-search-plus" aria-hidden="true"></i></button></td>`;
+        a = a + `<td ><button id="efdel` + ind + `" onclick="return funcdelrow(this)"class="btn btn-danger" style="text-align:center"><i class="fa fa-trash"></i><input type="text" name="attachid` + ind + `" id="attachid` + ind + `" hidden> </tr></tbody>`;
+        $('#pdf_tbl').append(a)
+
+    }
+    function funcdelrow(i) {
+        var n = i.id;
+        var id = n.substr(5);
+        var x = [];
+        x = $('#efcountno').val();
+        var lis = x.split(",");
+        var m = parseInt(x.length);
+        if ($('#pdf_tbl tr').length > 2) {
+            $(i).parent().parent().remove();
+            for (j = 0; j < efrowno.length; j++) {
+                if (efrowno[j] == id) {
+                    efrowno.splice(j, 1);
+                    break;
+                }
+            }
+            document.getElementById("efcountno").value = efrowno;
+
+        }
+        else
+            alert("Can't delete this as there should be atleast one row!");
+    }
+
+    function funcpreviewimage(id) {
+
+        var no = id.substring(10)
+        if ($('#titleupload' + no).val() == "") {
+            alert("Please enter the Title first...");
+            $('#titleupload' + no).focus();
+            return false;
+        }
+        else if ($('#uploadPDF' + no).val() == "") {
+            alert("Please enter the Title first...");
+            $('#uploadPDF' + no).focus();
+            return false;
+        }
+        else {
+            $('#uploadPDF' + no).change();
+            $('#previewModal').modal('show');
+        }
+
+    }
+    function funcchangepdf(event) {
+        var file = event.target.files[0];
+        var reader = new FileReader();
+        reader.onload = function (event) {
+            var ext = file.name.split('.');
+            if (ext[1] == 'jpeg' || ext[1] == 'JPEG' || ext[1] == 'Jpeg' || ext[1] == 'JPG' || ext[1] == 'jpg' || ext[1] == 'Jpg' || ext[1] == 'PNG' || ext[1] == 'png' || ext[1] == 'Png') {
+                $('#previewImage').attr('src', event.target.result);
+                $('#iframedata').hide();
+                $('#previewImage').show();
+            }
+            else {
+                $('#iframedata').html('<iframe src="' + event.target.result + '" style="width: 100%; height: 500px;"></iframe>')
+                $('#iframedata').show();
+                $('#previewImage').hide();
+            }
+
+            //$('#previewimg').click();
+        }
+        reader.readAsDataURL(file);
+    }
+    function funcedit(prslno) {
+        $('#edit').val(prslno);
+        var op = 'takedata';
+        $.ajax({
+            method: 'GET',
+            url: "{% url 'rspproposal' %}",
+            dataType: 'json',
+            data: { prslno, op },
+            success: function (response) {
+
+                $("input:radio[name='rep'][value='" + response[0].requirement + "']").prop("checked", true);
+                $('#finance_year').val(response[0].finyr);
+                $('#rstype').val(response[0].rstype);
+                $("input:radio[name='alloc'][value='" + response[0].allocation + "']").prop("checked", true);
+                $('#depart').val(response[0].department)
+                $('#division').val(response[0].division)
+                $('#railway').val(response[0].rly)
+
+
+                $('#category').val(response[0].category).trigger('change');
+
+
+                $('#itemdesc').val(response[0].itemdesc)
+                $('#itemqty').val(response[0].itemqty)
+                $('#itemunit').val(response[0].itemunit)
+                $('#outstanding').val(response[0].outstandingbalance)
+                $('#consignee').val(response[0].consignee)
+
+                $('#location').val(response[0].location).trigger('change');
+
+                $('#bcost').val(response[0].basiccost)
+                $('#gst').val(response[0].gst)
+                $('#enhm').val(response[0].enhm)
+                $('#sports').val(response[0].sports)
+                $('#dng').val(response[0].dandgcharges)
+                $('#misccost').val(response[0].misccharges)
+                $('#unitcost').val(response[0].costperunit)
+                $('#totalcost').val(response[0].totalcost)
+                $('#outlay').val(response[0].outlay)
+                $('#justification').val(response[0].justification)
+                $('#remarks').val(response[0].remarks)
+                $('#ror').val(response[0].ror)
+                $('#rorrem').val(response[0].rorrem)
+                $('#pdf_tbl >tbody').empty()
+                $('#efcount').val("0");
+                efrowno = []
+                var a = '<tbody>'
+                alert(response[0].attach.length)
+                for (j = 0; j < response[0].attach.length; j++) {
+                    var ind = parseInt($('#efcount').val());
+                    ind = ind + 1;
+                    efrowno.push(ind);
+                    document.getElementById("efcountno").value = efrowno;
+                    $('#efcount').val(ind);
+                    a = a + '<tr><td><textarea id="titleupload' + ind + '" name="titleupload' + ind + '" onchange="return funchecktitle(this);" class="form-control" maxlength="50" width="30%" type="text" placeholder="Enter the Title" style="width:100%;" required >' + response[0].attach[j].title + '</textarea></td><td colspan="2"><a href="/media/' + response[0].attach[j].attachments + '" target="_blank">View</a></td><td ><button id="efdel' + ind + '" onclick="return funcdelrow(this)"class="btn btn-danger" style="text-align:center"><i class="fa fa-trash"></i><input type="text" name="attachid' + ind + '" id="attachid' + ind + '" value="' + response[0].attach[j].id + '" hidden> </td></tr>'
+                }
+                a = a + '</tbody>'
+                $('#pdf_tbl').append(a)
+
+            }
+        });
+    }
+    function funcview(prslno) {
+
+        $('#edit').val(prslno);
+        var op = 'takedata';
+        $.ajax({
+            method: 'GET',
+            url: "{% url 'rspproposal' %}",
+            dataType: 'json',
+            data: { prslno, op },
+            success: function (response) {
+                alert(prslno)
+                //$("input:radio[name='rep'][value='" + response[0].requirement + "']").prop("checked", true);   
+                if (response[0].requirement == 'R') {
+                    $('#mrep').html("Replacement");
+                }
+                else {
+                    $('#mrep').html("Additional");
+                }
+                $('#mfinancial_year').html(response[0].finyr);
+                $('#mrstype').html(response[0].rstype);
+                $('#malloc').html(response[0].allocation);
+                //$("input:radio[name='alloc'][value='" + response[0].allocation + "']").prop("checked", true);     
+                $('#mdepartment').html(response[0].department)
+                $('#mdivision').html(response[0].division)
+                $('#mrailway').html(response[0].rly)
+                $('#mcategory').html(response[0].category)
+                $('#mitemdesc').html(response[0].itemdesc)
+                $('#mitemqty').html(response[0].itemqty)
+                $('#mitemunit').html(response[0].itemunit)
+                $('#moutstanding').html(response[0].outstandingbalance)
+                $('#mconsignee').html(response[0].consignee)
+                $('#mlocation').html(response[0].location)
+                $('#mbcost').html(response[0].basiccost)
+                $('#mgst').html(response[0].gst)
+                $('#mdng').html(response[0].dandgcharges)
+                $('#mmisccost').html(response[0].misccharges)
+                $('#munitcost').html(response[0].costperunit)
+                $('#mtotalcost').html(response[0].totalcost)
+                $('#moutlay').html(response[0].outlay)
+                $('#mjustification').html(response[0].justification)
+                $('#mremarks').html(response[0].remarks)
+                if (response[0].ror != null) {
+                    var p = '<tr><td>ROR </td><td>' + response[0].ror + '</td></tr><tr><td>ROR Remarks </td><td>' + response[0].rorrem + '</td></tr>'
+                    $('#mror').html(p)
+                }
+                var a = '';
+                for (j = 0; j < response[0].attach.length; j++) {
+                    a = a + '<a href="/media/' + response[0].attach[j].attachments + '" target="_blank">View</a>&emsp;'
+                }
+
+                $('#mattachments').html(a)
+                $('#status_table >tbody >tr').remove();
+                for (j = 0; j < response[0].trans.length; j++) {
+                    $('#status_table').append('<tr><td>' + (j + 1) + '</td><td>' + response[0].trans[j].tdate + '</td><td>' + response[0].trans[j].fro + '</td><td>' + response[0].trans[j].to + '</td><td>' + response[0].trans[j].action + '</td><td>' + response[0].trans[j].remarks + '</td></tr>');
+                }
+
+            }
+        });
+    }
+    function funchecktitle(a) {
+        var id = a.id;
+        id = id.substring(11)
+        var val = a.value;
+        var c = $('#efcountno').val();
+        c = c.split(',');
+        var e = 0;
+        for (i = 0; i < c.length; i++) {
+            if (id != c[i]) {
+                if (val == $('#titleupload' + c[i]).val()) {
+                    e = 1;
+                }
+            }
+        }
+        if (e == 1) {
+            alert('Already the title is entered. Please enter some other title....')
+            $('#titleupload' + id).val('')
+            $('#titleupload' + id).focus('')
+
+        }
+    }
+
+    let row_id = null;
+    let row_decp = null;
+    function saveAndContinue() {
+        if (row_id !== null && row_decp !== null) {
+            // Use row_id and row_decp as needed
+            console.log("Selected Row ID: " + row_id);
+            console.log("Selected Row Description: " + row_decp);
+
+            $('#itemdesc').val(row_decp);
+            $('#irepsModal').modal('hide');
+
+
+            // ... (the rest of your code)
+        } else {
+            alert("Please select a row .");
+        }
+    }
+
+    // Simulated function to retrieve data based on the selected PO order
+    function selectRow(element, desc) {
+        const rowId = element.id;
+        selectedRowData = { id: rowId, description: desc };
+        row_id = rowId;
+        row_decp = desc;
+    }
+</script>
+
+<script>
+    function showAllDiv(){
+        for(let i = 0; i<5; i++)
+        {
+            let id1 = "toggleDiv" + String(i);
+            let id2 = "toggleButton" + String(i)
+            let div = document.getElementById(id1);
+            let button = document.getElementById(id2);
+            if (div.style.display === "none") {
+                div.style.display = "block";
+                button.textContent = "-";
+            }
+        }
+        
+    }
+
+    function hideAllDiv(){
+        for(let i = 0; i<5; i++)
+        {
+            let id1 = "toggleDiv" + String(i);
+            let id2 = "toggleButton" + String(i)
+            let div = document.getElementById(id1);
+            let button = document.getElementById(id2);
+            if (div.style.display === "block") {
+                div.style.display = "none";
+                button.textContent = "+";
+            }
+        }
+        
+    }
+
+    function showDivOnValidation(val){
+        let id1 = "toggleDiv" + String(val);
+            let id2 = "toggleButton" + String(val)
+            let div = document.getElementById(id1);
+            let button = document.getElementById(id2);
+            if (div.style.display === "none") {
+                div.style.display = "block";
+                button.textContent = "-";
+            }
+    }
+
+    function validateZeroDiv()
+    {
+        let finance_year = $('#finance_year').val();
+        if(finance_year == ''){
+            hideAllDiv();
+            showDivOnValidation(0);
+            alert('Select Financial Year.');
+            $('#finance_year').focus();
+            return false;
+        }
+        if ($('input[name="rep"]:checked').length == 0) {
+            hideAllDiv();
+            showDivOnValidation(0);
+            alert('Select one options Replacement/Addition.');
+            return false;
+            
+        }
+        let rstype = $('#rstype').val();
+        if(rstype == ''){
+            hideAllDiv();
+            showDivOnValidation(0);
+            alert('Select Rolling Stock Type.');
+            $('#rstype').focus();
+            return false;
+        }
+        if ($('input[name="alloc"]:checked').length == 0) {
+            hideAllDiv();
+            showDivOnValidation(0);
+            alert('Select one option from Allocation.');
+            return false;
+            
+        }
+        
+        return true;
+    }
+
+    function validateOneDiv()
+    {
+        let category = $('#category').val();
+        if(category == null){
+            hideAllDiv();
+            showDivOnValidation(1);
+            alert('Select Category.');
+            $('#category').focus();
+            return false;
+        }
+       
+        let itemdesc = $('#itemdesc').val();
+        if(itemdesc == ''){
+            hideAllDiv();
+            showDivOnValidation(1);
+            alert('Select Description.');
+            $('#itemdesc').focus();
+            return false;
+        }
+
+        let itemqty = $('#itemqty').val();
+        if(itemqty == ''){
+            hideAllDiv();
+            showDivOnValidation(1);
+            alert('Enter quantity.');
+            $('#itemqty').focus();
+            return false;
+        }
+
+        let itemunit = $('#itemunit').val();
+        if(itemunit == null){
+            hideAllDiv();
+            showDivOnValidation(1);
+            alert('Select Unit.');
+            $('#itemunit').focus();
+            return false;
+        }
+
+        let consignee = $('#consignee').val();
+        if(consignee == ''){
+            hideAllDiv();
+            showDivOnValidation(1);
+            alert('Enter Consignee.');
+            $('#consignee').focus();
+            return false;
+        }
+
+        let location = $('#location').val();  
+        if(location == null){
+            hideAllDiv();
+            showDivOnValidation(1);
+            alert('Enter Location.');
+            $('#location').focus();
+            return false;
+        }
+        
+        
+        return true;
+    }
+
+    function validateTwoDiv()
+    {
+        let bcost = $('#bcost').val();
+        if(bcost == ''){
+            hideAllDiv();
+            showDivOnValidation(2);
+            alert('Enter Basic Cost');
+            $('#bcost').focus();
+            return false;
+        }
+
+        let gst = $('#gst').val();
+        if(gst == ''){
+            hideAllDiv();
+            showDivOnValidation(2);
+            alert('Enter GST.');
+            $('#gst').focus();
+            return false;
+        }
+
+        let dng = $('#dng').val();
+        if(dng == ''){
+            hideAllDiv();
+            showDivOnValidation(2);
+            alert('Enter D&G Charges.');
+            $('#dng').focus();
+            return false;
+        }
+
+        let misccost = $('#misccost').val();
+        if(misccost == ''){
+            hideAllDiv();
+            showDivOnValidation(2);
+            alert('Enter Miscellaneous Charges.');
+            $('#misccost').focus();
+            return false;
+        }
+
+        let outlay = $('#outlay').val();
+        if(outlay == ''){
+            hideAllDiv();
+            showDivOnValidation(2);
+            alert('Enter Outlay proposed for the proposed Financial Year.');
+            $('#outlay').focus();
+            return false;
+        }
+        
+        
+        return true;
+    }
+
+    function validateThreeDiv()
+    {
+
+        var htmlContent = $('#justification-summernote').summernote('code');
+        var isEmpty = !htmlContent.trim() || htmlContent === '<p style="text-align: left;"><br></p>';
+        let Justification = encryptWithAES(htmlContent);
+        if (isEmpty) {
+            hideAllDiv();
+            showDivOnValidation(3);
+            alert('Enter Justification.');
+            $('#justification-summernote').focus();
+            return false;
+        }
+        $('#justification').val(Justification);
+
+        htmlContent = $('#remarks-summernote').summernote('code');
+        isEmpty = !htmlContent.trim() || htmlContent === '<p style="text-align: left;"><br></p>';
+        Justification = encryptWithAES(htmlContent);
+        if (isEmpty) {
+            hideAllDiv();
+            showDivOnValidation(3);
+            alert('Enter Remarks');
+            $('#remarks-summernote').focus();
+            return false;
+        }
+        $('#remarks').val(Justification);
+        return true;
+    }
+
+    function validateFifthDiv()
+    {
+        let selectedRadio = $('input[name="rep"]:checked').val();
+
+        if(selectedRadio == 'A'){
+            let ror = $('#ror').val();
+            if(ror == ''){
+                hideAllDiv();
+                showDivOnValidation(5);
+                alert('Enter ROR.');
+                $('#ror').focus();
+                return false;
+            }
+            var htmlContent = $('#rorrem-summernote').summernote('code');
+            var isEmpty = !htmlContent.trim() || htmlContent === '<p style="text-align: left;"><br></p>';
+            let Justification = encryptWithAES(htmlContent);
+            if (isEmpty) {
+                hideAllDiv();
+                showDivOnValidation(5);
+                alert('Enter Rate of Return Remarks.');
+                $('#rorrem-summernote').focus();
+                return false;
+            }
+            $('#rorrem').val(Justification);
+        }
+
+        
+        
+        return true;
+    }
+
+    function uploadValidation(){
+        let efcountno = $('#efcountno').val();
+        efcountno = efcountno.split(',');
+        efcountno.forEach(element => {
+            let id1 = 'titleupload' + String(element);
+            let id2 = 'uploadPDF' + String(element);
+            let ror = $('#'+id1).val();
+            if(ror == ''){
+                hideAllDiv();
+                showDivOnValidation(4);
+                alert('Enter Title For the Attachements.');
+                return false;
+            }
+            let attachid = 'attachid' + String(element);
+    
+            const fileInput = document.getElementById(id2);
+            try{
+             if (fileInput.files.length == 0){
+                hideAllDiv();
+                showDivOnValidation(4);
+                alert('Select Attachement.');
+                return false;
+            }  
+        }
+        catch{
+            console.log('hhh');
+        } 
+        
+        });
+        return true;
+        
+    }
+    function funSaveDraft(id)
+    {   
+        
+   
+        let firstValidation = validateZeroDiv();
+        if(!firstValidation){
+            return false;
+        }
+        let secondValidation = validateOneDiv();
+        if(!secondValidation){
+            return false;
+        }
+        let thirdValidation = validateTwoDiv();
+        if(!thirdValidation){
+            return false;
+        }
+        let forthValidation = validateThreeDiv();
+        if(!forthValidation){
+            return false;
+        }
+        
+        let sixthValidation = validateFifthDiv();
+        if(!sixthValidation){
+            return false;
+        }
+        let uploadFile = uploadValidation();
+        if(!uploadFile){
+            return false;
+        }  
+        if(confirm('Are You Sure to Proceed'))
+        {
+        document.getElementById(id).click(); 
+        }  
+    }
+
+    function allowOnlyCharacters(inputField) {
+        var inputValue = inputField.value;
+        var sanitizedValue = inputValue.replace(/[^A-Za-z]/g, '');
+        inputField.value = sanitizedValue;
+    }
+    
+
+    $('#rorrem-summernote').summernote({
+                placeholder: 'Write your content here...',
+                height: 200,
+                disableDragAndDrop : true,
+                toolbar: [
+                ['misc', ['undo', 'redo', 'highlight', 'horizontalLine']],
+                    ['style', ['style']],
+                    ['font', ['bold','italic', 'underline', 'clear', 'strikethrough','superscript', 'subscript']],
+                    ['fontname', ['fontname']],
+                    ['fontsize', ['fontsize']],
+                    ['color', ['color']],
+                    ['para', ['ul', 'ol', 'paragraph','height']],
+                    ['table', ['table']],
+                    ['view', ['fullscreen']],
+                ],
+                fontsizeUnits: ['px', 'pt', 'em', 'rem'],
+                callbacks: {
+                    onInit: function() {
+                        // Ensure all paragraphs are aligned to the left on initialization
+                        var editor = $(this).summernote('code');
+                        $('.note-editable p').css('text-align', 'left');
+                    }
+                }
+            });
+      
+    $('#justification-summernote').summernote({
+                placeholder: 'Write your content here...',
+                height: 200,
+                disableDragAndDrop : true,
+                toolbar: [
+                ['misc', ['undo', 'redo', 'highlight', 'horizontalLine']],
+                    ['style', ['style']],
+                    ['font', ['bold','italic', 'underline', 'clear', 'strikethrough','superscript', 'subscript']],
+                    ['fontname', ['fontname']],
+                    ['fontsize', ['fontsize']],
+                    ['color', ['color']],
+                    ['para', ['ul', 'ol', 'paragraph','height']],
+                    ['table', ['table']],
+                    ['view', ['fullscreen']],
+                ],
+                fontsizeUnits: ['px', 'pt', 'em', 'rem'],
+                callbacks: {
+                    onInit: function() {
+                        // Ensure all paragraphs are aligned to the left on initialization
+                        var editor = $(this).summernote('code');
+                        $('.note-editable p').css('text-align', 'left');
+                    }
+                }
+            });
+        
+    $('#remarks-summernote').summernote({
+                placeholder: 'Write your content here...',
+                height: 200,
+                disableDragAndDrop : true,
+                toolbar: [
+                ['misc', ['undo', 'redo', 'highlight', 'horizontalLine']],
+                    ['style', ['style']],
+                    ['font', ['bold','italic', 'underline', 'clear', 'strikethrough','superscript', 'subscript']],
+                    ['fontname', ['fontname']],
+                    ['fontsize', ['fontsize']],
+                    ['color', ['color']],
+                    ['para', ['ul', 'ol', 'paragraph','height']],
+                    ['table', ['table']],
+                    ['view', ['fullscreen']],
+                ],
+                fontsizeUnits: ['px', 'pt', 'em', 'rem'],
+                callbacks: {
+                    onInit: function() {
+                        // Ensure all paragraphs are aligned to the left on initialization
+                        var editor = $(this).summernote('code');
+                        $('.note-editable p').css('text-align', 'left');
+                    }
+                }
+            });
+        
+
+            function encryptWithAES(message)
+        {
+            var key ='AAAAAAAAAAAAAAAA'
+            key = CryptoJS.enc.Utf8.parse(key);
+            var iv = CryptoJS.enc.Utf8.parse('BBBBBBBBBBBBBBBB')
+            var encrypted = CryptoJS.AES.encrypt(message, key, { iv: iv, mode: CryptoJS.mode.CBC});
+            encrypted =encrypted.toString();
+            return (encrypted)
+        }
+
+    function decryptWithAES(Base64CBC)
+    {
+        var iv = CryptoJS.enc.Utf8.parse('BBBBBBBBBBBBBBBB');
+        var key ='AAAAAAAAAAAAAAAA'
+        key = CryptoJS.enc.Utf8.parse(key);
+        var decrypted =  CryptoJS.AES.decrypt(Base64CBC, key, { iv: iv, mode: CryptoJS.mode.CBC});
+        decrypted = decrypted.toString(CryptoJS.enc.Utf8);
+        return (decrypted);   
+    }
+
+    function funResetForm()
+    {
+        window.location.href = '/rspproposal/'
+    }
+
+    var old = 'N';
+    $(document).ready(()=>{
+        let response = JSON.parse('{{data|safe}}');
+        old = '{{old|safe}}'
+        
+        if(old == 'Y'){
+                $("input:radio[name='rep'][value='" + response[0].requirement + "']").prop("checked", true);
+                if(response[0].requirement == 'A')
+                {
+                    funcadd();
+                    document.getElementById('toggleButton5').click();
+                }
+                $('#finance_year').val(response[0].finyr);
+                $('#rstype').val(response[0].rstype);
+                $("input:radio[name='alloc'][value='" + response[0].allocation + "']").prop("checked", true);
+                $('#depart').val(response[0].department)
+                $('#division').val(response[0].division)
+                $('#railway').val(response[0].railway)
+                $('#category').val(response[0].category).trigger('change');
+                $('#itemdesc').val(response[0].itemdesc)
+                $('#itemqty').val(response[0].itemqty)
+                $('#itemunit').val(response[0].itemunit)
+                $('#outstanding').val(response[0].outstandingbalance)
+                $('#consignee').val(response[0].consignee)
+                $('#location').val(response[0].location).trigger('change');
+                $('#bcost').val(response[0].basiccost)
+                $('#gst').val(response[0].gst)
+
+                $('#enhm').val(response[0].enhm)
+                $('#sports').val(response[0].sports)
+                
+                $('#dng').val(response[0].dandgcharges)
+                $('#misccost').val(response[0].misccharges)
+                $('#unitcost').val(response[0].costperunit)
+                $('#totalcost').val(response[0].totalcost)
+                $('#outlay').val(response[0].outlay)
+
+
+                // $('#justification').val(response[0].justification)
+                $('#remarks').val(response[0].remarks)
+
+
+                $('#ror').val(response[0].ror)
+
+                $('#pdf_tbl >tbody').empty()
+                $('#efcount').val("0");
+                efrowno = []
+                var a = '<tbody>'
+                for (j = 0; j < response[0].attach.length; j++) {
+                    var ind = parseInt($('#efcount').val());
+                    ind = ind + 1;
+                    efrowno.push(ind);
+                    document.getElementById("efcountno").value = efrowno;
+                    $('#efcount').val(ind);
+                    if(ind == 1)
+                        a = a + '<tr><td><textarea id="titleupload' + ind + '" name="titleupload' + ind + '" onchange="return funchecktitle(this);" class="form-control" maxlength="50" width="30%" type="text" placeholder="Enter the Title" style="width:100%;" required readonly>Rate Refrence</textarea></td><td colspan="2"><a href="/media/' + response[0].attach[j].attachments + '" target="_blank">View</a></td><td ><button id="efdel' + ind + '" onclick="return funcdelrow(this)"class="btn btn-danger" style="text-align:center"><i class="fa fa-trash"></i><input type="text" name="attachid' + ind + '" id="attachid' + ind + '" value="' + response[0].attach[j].id + '" hidden> </td></tr>'
+
+                    else
+                        a = a + '<tr><td><textarea id="titleupload' + ind + '" name="titleupload' + ind + '" onchange="return funchecktitle(this);" class="form-control" maxlength="50" width="30%" type="text" placeholder="Enter the Title" style="width:100%;" required >' + response[0].attach[j].title + '</textarea></td><td colspan="2"><a href="/media/' + response[0].attach[j].attachments + '" target="_blank">View</a></td><td ><button id="efdel' + ind + '" onclick="return funcdelrow(this)"class="btn btn-danger" style="text-align:center"><i class="fa fa-trash"></i><input type="text" name="attachid' + ind + '" id="attachid' + ind + '" value="' + response[0].attach[j].id + '" hidden> </td></tr>'
+                }
+                a = a + '</tbody>'
+                $('#pdf_tbl').append(a);
+                calccost();
+
+
+        }
+    })
+
+    function isValidFiveDigitDecimal(input) {
+            const value = input.value;
+            const regex = /^\d{0,3}(\.\d{0,2})?$/;
+            const digitsOnly = value.replace('.', '');
+            if (regex.test(value)) {
+                return true;
+            } else {
+                input.value = value.substring(0,value.length - 1);
+                return false;
+            }
+        }
+</script>
+</body>
+{% endblock content %}

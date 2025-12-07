@@ -1,0 +1,416 @@
+{% extends 'base1.html' %} {% block content %} 
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Purchase Order Form</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <style>
+    
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      background-color: white;
+      padding-top: 2rem;
+      margin: 6rem 0 0 6rem;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+    .form-label {
+      font-size: 1.15rem;
+      font-weight: 500;
+    }
+    .form-label.required::after {
+      content: " *";
+      color: red;
+    }
+    .note {
+      font-size: 0.875rem;
+      color: #6c757d;
+    }
+    .form-errors {
+      color: #e74c3c;
+      font-size: 0.9rem;
+    }
+
+    /* --- Modal styles --- */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1050;
+    }
+    .modal-overlay.active {
+      display: flex;
+    }
+    .modal-content {
+      background: white;
+      border-radius: 8px;
+       width: 80%;         /* Changed from max-width: 700px to fixed 80% width */
+  max-width: none; 
+      padding: 20px 30px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      position: relative;
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+    
+    .modal-close {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      background: none;
+      border: none;
+      font-size: 28px;
+      font-weight: bold;
+      cursor: pointer;
+      color: #333;
+    }
+    .modal-close:hover {
+      color: #f44336;
+    }
+    .form-group {
+      margin-bottom: 15px;
+    }
+    .form-group label {
+      font-weight: 600;
+      display: block;
+      margin-bottom: 5px;
+    }
+    .form-group input[type="text"],
+    .form-group input[type="date"] {
+      width: 100%;
+      padding: 8px 12px;
+      border: 1.5px solid #ccc;
+      border-radius: 4px;
+      font-size: 1rem;
+      box-sizing: border-box;
+      transition: border-color 0.3s ease;
+    }
+    .form-group input[type="text"]:focus,
+    .form-group input[type="date"]:focus {
+      border-color: #007BFF;
+      outline: none;
+    }
+    .btn-submit {
+      background-color: #007BFF;
+      border: none;
+      color: white;
+      font-weight: 600;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: background-color 0.3s ease;
+    }
+    .btn-submit:hover {
+      background-color: #0056b3;
+    }
+    .btn-search {
+      padding: 10px 20px;
+      font-size: 1rem;
+      background: #17a2b8;
+      border: none;
+      border-radius: 5px;
+      color: white;
+      cursor: pointer;
+      margin-bottom: 1rem;
+    }
+    .btn-search:hover {
+      background: #117a8b;
+    }
+    .results-container table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+    .results-container th,
+    .results-container td {
+      border: 1px solid #ddd;
+      padding: 8px;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+    .results-container th {
+      background-color: #f1f1f1;
+      font-weight: 700;
+    }
+    .results-container a.btn-open {
+      background-color: #007bff;
+      color: white;
+      padding: 4px 10px;
+      border-radius: 4px;
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: background-color 0.3s ease;
+    }
+    .results-container a.btn-open:hover {
+      background-color: #0056b3;
+    }
+    .results-container p {
+      margin-top: 15px;
+      font-style: italic;
+      color: #666;
+    }
+    #searchForm1 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-end; /* Align fields and button nicely */
+}
+
+#searchForm1 > div {
+  flex: 1 1 150px; /* Grow and shrink, minimum width 150px */
+  min-width: 150px;
+}
+
+.searchForm-button {
+  display: block;
+  margin: 1rem auto 0 auto;  /* top margin + center horizontally */
+  padding: 8px 20px;
+  cursor: pointer;
+  background-color: #007bff;
+  border: none;
+  color: white;
+  border-radius: 4px;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+}
+
+
+.searchForm-button:hover {
+  background-color: #0056b3;
+}
+
+/* Responsive: stack fields vertically on narrow screens */
+@media (max-width: 600px) {
+  #searchForm1 {
+    flex-direction: column;
+  }
+  #searchForm1 > div {
+    min-width: 100%;
+  }
+  .searchForm-button{
+    width: 100%;
+  }
+}
+
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h3 class="text-center fw-bold text-primary mb-4 ">
+    🧾 Purchase Order Form
+  </h3>
+   
+ <div class="text-end mb-3 d-flex justify-content-end align-items-stretch gap-2 flex-wrap">
+  <button id="openModalBtn" class="btn btn-primary d-flex align-items-center justify-content-center">
+    🔍 Search Purchase Orders
+  </button>
+  <a href="{% url 'export_purchase_orders_excel' %}" class="btn btn-success d-flex align-items-center justify-content-center">
+    ⬇️ Excel
+  </a>
+</div>
+
+
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-info">{{ message }}</div>
+    {% endfor %}
+  {% endif %}
+
+  <form method="POST" enctype="multipart/form-data" novalidate>
+    {% csrf_token %}
+    <div class="row g-4">
+      {% for field in form.visible_fields %}
+        <div class="col-md-6">
+          <label for="{{ field.id_for_label }}" class="form-label {% if field.field.required %}required{% endif %}">
+            {{ field.label }}
+          </label>
+
+          {{ field }}
+
+          {% if field.help_text %}
+            <div class="note">{{ field.help_text }}</div>
+          {% endif %}
+
+          {% if field.errors %}
+            <div class="form-errors">{{ field.errors|striptags }}</div>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+
+    {% if form.non_field_errors %}
+      <div class="alert alert-danger mt-3">{{ form.non_field_errors }}</div>
+    {% endif %}
+
+    <div class="text-center mt-4">
+      <button type="submit" class="btn btn-primary px-4 py-2">✅ Submit</button>
+    </div>
+  </form>
+</div>
+
+<!-- SEARCH MODAL -->
+<div id="searchModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1">
+  <div class="modal-content">
+    <button id="closeModalBtn" class="modal-close" aria-label="Close modal">&times;</button>
+    <h2 id="modalTitle" class="mb-4">Search Purchase Orders</h2>
+
+    <form id="searchForm" class="mb-3" novalidate>
+      {% csrf_token %}
+      <div id="searchForm1">
+      <div class="form-group">
+        <label for="id_mav_prchordrnum1">Purchase Order Number</label>
+        <input type="text" id="id_mav_prchordrnum1" name="mav_prchordrnum" placeholder="Contains...">
+      </div>
+      <div class="form-group">
+        <label for="id_mav_plnum1">PL Number</label>
+        <input type="text" id="id_mav_plnum1" name="mav_plnum" placeholder="Contains...">
+      </div>
+      <div class="form-group">
+        <label for="id_mat_prchordrdate_start">Start Date</label>
+        <input type="date" id="id_mat_prchordrdate_start" name="mat_prchordrdate_start" />
+      </div>
+      <div class="form-group">
+        <label for="id_mat_prchordrdate_end">End Date</label>
+        <input type="date" id="id_mat_prchordrdate_end" name="mat_prchordrdate_end" />
+      </div>
+    </div>
+          <button type="submit" class="btn-submit searchForm-button">Search</button>
+    </form>
+
+    <hr />
+
+    <div id="searchResults" class="results-container" tabindex="0" aria-live="polite" aria-atomic="true">
+      <!-- AJAX results appear here -->
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    // Char counters for inputs with data-maxlength
+    const fields = document.querySelectorAll("[data-maxlength]");
+    fields.forEach(function (field) {
+      const max = parseInt(field.getAttribute("data-maxlength"));
+      const counterId = field.getAttribute("id") + "_counter";
+
+      const counter = document.createElement("small");
+      counter.classList.add("form-text", "text-muted");
+      counter.id = counterId;
+      counter.style.float = "right";
+      counter.innerText = `${max - field.value.length} characters remaining`;
+
+      field.parentNode.appendChild(counter);
+
+      field.addEventListener("input", function () {
+        const currentLength = field.value.length;
+        const remaining = Math.max(0, max - currentLength);
+        counter.innerText = `${remaining} characters remaining`;
+      });
+    });
+
+    // Modal logic
+    const modal = document.getElementById('searchModal');
+    const openBtn = document.getElementById('openModalBtn');
+    const closeBtn = document.getElementById('closeModalBtn');
+    const searchForm = document.getElementById('searchForm');
+    const resultsContainer = document.getElementById('searchResults');
+
+    openBtn.addEventListener('click', () => {
+      modal.classList.add('active');
+      // Optional: clear previous results and form inputs when opening
+      searchForm.reset();
+      resultsContainer.innerHTML = '';
+      // Focus first input in modal for accessibility
+      document.getElementById('id_mav_prchordrnum1').focus();
+    });
+
+    closeBtn.addEventListener('click', () => {
+      modal.classList.remove('active');
+      openBtn.focus(); // return focus back to open button
+    });
+
+    // Close modal on outside click
+    window.addEventListener('click', (e) => {
+      if(e.target === modal) {
+        modal.classList.remove('active');
+        openBtn.focus();
+      }
+    });
+
+    // Close modal on ESC key press
+    window.addEventListener('keydown', (e) => {
+      if(e.key === "Escape" && modal.classList.contains('active')) {
+        modal.classList.remove('active');
+        openBtn.focus();
+      }
+    });
+
+    // AJAX Search form submission
+    searchForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const prchNum = document.getElementById('id_mav_prchordrnum1').value.trim();
+        const plNum = document.getElementById('id_mav_plnum1').value.trim();
+        const dateStart = document.getElementById('id_mat_prchordrdate_start').value;
+        const dateEnd = document.getElementById('id_mat_prchordrdate_end').value;
+
+        const hasText = prchNum || plNum;
+        const hasBothDates = dateStart && dateEnd;
+        const hasPartialDate = (dateStart && !dateEnd) || (!dateStart && dateEnd);
+
+        if (!hasText && !hasBothDates) {
+            alert("Please enter either a PO Number or PL Number, or provide a full date range.");
+            return;
+        }
+
+        if (hasPartialDate) {
+            alert("Please fill in both Date From and Date To fields.");
+            return;
+        }
+
+        if (hasBothDates) {
+            const fromDate = new Date(dateStart);
+            const toDate = new Date(dateEnd);
+
+            if (toDate < fromDate) {
+            alert("Date To cannot be earlier than Date From.");
+            return;
+            }
+        }
+
+        // ✅ Passed validation — proceed with AJAX request
+        const formData = new FormData(searchForm);
+        const params = new URLSearchParams(formData);
+
+        resultsContainer.innerHTML = '<p>🔄 Searching...</p>';
+
+        fetch("{% url 'purchase_order_search' %}?" + params.toString(), {
+            method: 'GET',
+            headers: { 'X-Requested-With': 'XMLHttpRequest' }
+        })
+        .then(response => response.text())
+        .then(data => {
+            resultsContainer.innerHTML = data || '<p>No results found.</p>';
+        })
+        .catch(error => {
+            resultsContainer.innerHTML = `<p style="color:red;">Error: ${error.message}</p>`;
+        });
+        });
+    });
+</script>
+
+</body>
+</html>
+{% endblock content %}

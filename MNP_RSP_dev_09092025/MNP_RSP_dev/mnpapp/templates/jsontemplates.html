@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Changes Table</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+        table, th, td {
+            border: 1px solid #333;
+        }
+        th, td {
+            padding: 8px 12px;
+            text-align: left;
+            vertical-align: top;
+        }
+        .nested-table {
+            width: 100%;
+        }
+        .nested-table th, .nested-table td {
+            padding: 4px 8px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Change Log</h1>
+    {% for i in actual_data %}
+        <div style="padding: 16px; background-color: #f5f5f5; font-family: Arial, sans-serif; border: 1px solid #ccc; margin-bottom: 20px;">
+    <strong>Revised By:</strong> {{ i.desig }} &nbsp; | &nbsp;
+    <strong>Revision Number:</strong> {{ i.revision }}
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Changed Data</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for change in i.data %}
+                    <tr>
+                        <td>{{ change.date }}</td>
+                        <td>
+                            <table class="nested-table">
+                                <thead>
+                                    <tr>
+                                        <th>Field</th>
+                                        <th>Previous</th>
+                                        <th>Changed</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for key, val in change.changed_data.items %}
+                                        <tr>
+                                            <td>{{ key }}</td>
+                                            <td>{{ val.0|default:"-" | safe  }}</td>
+                                            <td>{{ val.1|default:"-" | safe }}</td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="2">No change data available.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endfor %}
+</body>
+</html>

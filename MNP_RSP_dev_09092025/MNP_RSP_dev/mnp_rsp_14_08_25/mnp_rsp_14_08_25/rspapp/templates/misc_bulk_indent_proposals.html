@@ -1,0 +1,1951 @@
+{% extends 'base1.html' %}
+{% load static %}
+{% block header %}
+<style>
+    
+  .home-section {
+      position: relative;
+      height: 100vh;
+      left: 250px;
+      top: 48px;
+      width: calc(100% - 260px);
+      transition: all 0.5s ease;
+  }
+
+  .home-section .home-content .bx-menu,
+  .home-section .home-content .text {
+      color: #11101d;
+      font-size: 35px;
+  }
+
+  .home-section .home-content .bx-menu {
+      margin: 0 0%;
+      cursor: pointer;
+  }
+
+  .home-section .home-content .text {
+      font-size: 26px;
+      font-weight: 600;
+  }
+</style>
+<style>
+  .truncate-30 {
+          display: inline-block;
+          max-width: 200px; 
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis !important;
+          cursor: pointer; 
+      }
+</style>
+{% endblock header %}
+
+
+{% block content %}
+<body>
+
+<div class="mt-5" style="margin-left: 10%;margin-right: 2%;">
+    <h3 style="margin-top: 100px;" class="text-center mb-4">Miscellaneous Indent Proposals</h3>
+
+    <!-- Button to add bulk indent data -->
+    <div class="d-flex justify-content-end mb-3">
+        <a href="{% url 'misc_proposal_form_view' %}" class="btn btn-primary" >Add Miscellaneous Indent Proposal</a>
+    </div>
+
+    
+     <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 20px; font-family: Arial, sans-serif;">
+        
+
+        <label for="yearSelect" style="font-weight: bold; color: #333; margin-right: 10px;">Select Financial Year</label>
+        
+          <form method="post" action="{% url 'misc_bulk_indent_proposals' %}" style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px;">
+            {% csrf_token %}
+        
+            <select name="selected_year" id="yearSelect"
+              style="padding: 6px 10px; border: 1px solid #ccc; border-radius: 4px; font-size: 14px; background-color: #f9f9f9; color: #333;">
+              <option value="">Select Year</option>
+              {% for year in years %}
+              <option value="{{ year }}" {% if year == selected_year %} selected {% endif %}>{{ year }}</option>
+              {% endfor %}
+            </select>
+        
+            <input type="submit" value="Filter"
+              style="padding: 6px 14px; background-color: #007BFF; border: none; border-radius: 4px; color: white; cursor: pointer; font-size: 14px;">
+            
+        
+          </form>
+    </div>
+    <br>
+
+
+
+    <div style="background-color: #d5ebfe;margin-left: 0%;margin-right:1%">
+            
+        <div class="col-12 main-content">
+            <ul class="nav nav-tabs" role="tablist" id="myTabs">
+                <li class="nav-item">
+                    <a class="nav-link active" href="#Home" data-toggle="tab"><b>All <span style="color: rgb(131, 9, 119);">({{ obj_all }})</span> </b></a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#cof" data-toggle="tab"><b>Draft <span style="color: rgb(131, 9, 119);">({{ draft_data_len }})</span> </b></a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link completed" href="#repjust" data-toggle="tab"><b>Finalized <span style="color: rgb(131, 9, 119);">({{ finalized_data_len }})</span> </b></a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link vetted" href="#cost" data-toggle="tab"><b>Vetted <span style="color: rgb(131, 9, 119);">({{vetted_len}})</span></b></a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link unvetted" href="#repjust2" data-toggle="tab"><b>Unvetted <span style="color: rgb(131, 9, 119);">({{unvetted_len}})</span></b></a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link reject" href="#rejected" data-toggle="tab"><b>Rejected <span style="color: rgb(131, 9, 119);">({{rejected_len}})</span></b></a>
+                </li>
+                
+                <!-- <li class="nav-item">
+                    <a class="nav-link" href="#cost1" data-toggle="tab"><b>Approved <span style="color: rgb(131, 9, 119);">({{approved_len}})</span></b></a>
+                </li> -->
+               
+                <li class="nav-item">
+                    <a class="nav-link" data-toggle="tab" href="#replacement"><b>Sanctioned <span style="color: rgb(131, 9, 119);">({{sanction_len}})</span></b></a>
+                </li>
+            </ul>
+        </div>
+    
+</div><br>
+
+    <div class="d-flex justify-content-end mb-3">
+        <input type="text" id="searchInput" class="form-control w-50" placeholder="Search Proposals...">
+    </div>
+
+    <!-- Table displaying proposals -->
+    <style>
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+    
+        .table th, .table td {
+            padding: 6px; 
+            font-size: 14px;
+        }
+
+    
+        .table tbody tr {
+            height: 40px; 
+        }
+    
+        .table tbody td {
+            vertical-align: middle; 
+        }
+    </style>
+
+    <div style="margin-left: 0%;margin-right:0%">
+      <div class="tab-content" id="myTabContent">
+    <div class="tab-pane active fade show " id="Home">
+      <div class="table-container">
+    <table class="table table-bordered table-striped table-hover table-data"  id="myTable1">
+        <thead>
+            <tr>
+                <!-- <th>Select</th>  -->
+                <th>S No.</th>
+                <th>Proposal No.</th>
+                <th>Financial Year</th>
+                <th>Date</th>
+                <th >ZR/PU</th>
+                <th >DIV/UNIT</th>
+                <th>Created By</th>
+                <th>Items Count</th>
+                <th>Total Cost (₹)</th>
+                <!-- <th>Status</th> -->
+                <th>Pending With</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody class="tableBody">
+            {% for proposal in page_obj %}
+            <tr>
+                <!-- Checkbox for selecting proposals -->
+                <!-- <td>
+                    <input type="checkbox" class="content-checkbox" name="vehicle1" value="{{ proposal.proposal_id }}">
+                </td> -->
+                
+                <!-- Auto-incrementing serial number adjusted for pagination -->
+                <td>{{ forloop.counter0|add:page_obj.start_index }}</td>
+                <td>{{ proposal.proposal_id }}</td>
+                <td>{{ proposal.financial_year }}</td>
+                <td>{{ proposal.date|date:"d/m/y" }}</td>
+                <td>{{ proposal.obj_railway|default:''}}</td>
+                    <td>{{ proposal.obj_division|default:''}}</td>
+                
+                    <td>{{ proposal.created_by_id }}</td>
+                    <td>{{ proposal.no_of_items|default:"-"  }}</td> 
+                    <td>{{ proposal.totalcost |default:"-" }}</td> 
+                    <!-- <td>{{ proposal.status|default:"Draft" }}</td> -->
+                    <td>{{ proposal.update_pending |default:"-" }}</td>
+                      <td>
+                         <div class="button-container" style="display: flex; justify-content: center;font-size: 20px;">
+                        <button type="button" class="btn btn-secondary hf-btn" style="pointer-events: none; {% if proposal.hf == 'Y' %} background-color: green; {% elif proposal.hf == 'P' %} background-color: red; {% elif proposal.hf == 'R' %} background-color: orange; {% else %} background-color: grey; {% endif %}" title="Headquarter Finance">HF</button>
+
+
+                        <button type="button" class="btn btn-secondary hf-btn" style="pointer-events: none; {% if proposal.df == 'Y' %} background-color: green; {% elif proposal.df == 'P' %} background-color: red; {% elif proposal.df == 'R' %} background-color: orange; {% else %} background-color: grey; {% endif %}" title="Division Finance">DF</button>
+
+                        
+                    </div>
+                    <br>
+                    {% if proposal.update_status == ' - ' or proposal.update_status == None %}
+                    -
+                   {% else %}
+                   <i  onclick="funDocumentDetails('/workflow_pdf','{{proposal.workflow_id}}')" title="Click to see File Movement" style="cursor: pointer;color:brown;font-weight: bold;" >{{proposal.update_status}}</i>
+                   {% endif %}
+
+                </td>
+                <td>
+                    <!-- Action Button (Down Arrow) -->
+                    {% if proposal.proposal_id %}
+                        <a href="{% url 'misc_proposal_data_view' financial_year=proposal.financial_year proposal_id=proposal.proposal_id %}" class="btn btn-secondary btn-sm">
+                            <i class="fa fa-chevron-down"></i>
+                        </a>
+                    {% else %}
+                        <span class="text-muted">No Items</span>
+                    {% endif %}
+
+                    <button class="btn btn-sm btn-primary pdf-button" onclick="funGeneratePdf('{{ proposal.id_key}}')">
+                        <i class="fa fa-file-pdf" aria-hidden="true" style="font-size: 18px;"></i>
+                    </button>
+                </td>
+                
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="11" class="text-center">No proposals found</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+  </div><br>
+    <!-- Pagination controls -->
+    <nav aria-label="Page navigation">
+        <ul class="pagination justify-content-center">
+            {% if page_obj.has_previous %}
+            <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.previous_page_number }}" aria-label="Previous">
+                    <span aria-hidden="true">&laquo;</span>
+                </a>
+            </li>
+            {% endif %}
+
+            {% for num in page_obj.paginator.page_range %}
+            <li class="page-item {% if page_obj.number == num %}active{% endif %}">
+                <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+            </li>
+            {% endfor %}
+
+            {% if page_obj.has_next %}
+            <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.next_page_number }}" aria-label="Next">
+                    <span aria-hidden="true">&raquo;</span>
+                </a>
+            </li>
+            {% endif %}
+        </ul>
+    </nav>
+
+    <!-- Initiate Button -->
+    <!-- <div class="d-flex justify-content-center mt-3">
+        <button id="initiate-btn" hidden class="btn btn-success">Initiate</button>
+    </div>
+    <div class="d-flex" style="margin-left: 40%;margin-top: 1%;">
+        <button class="btn btn-sm btn-primary pdf-button" id="pdf-button" style="margin-left: 5px;">
+          <i class="fa fa-file-pdf" aria-hidden="true"></i> Comparison
+        </button>
+        <button class="btn btn-sm btn-warning pdf-button" id="pdf-button-pdf24" style="margin-left: 5px;"
+          data-toggle="modal" data-target="#modal-id24">
+          <i class="fa fa-file-pdf" aria-hidden="true"></i> Generate PDF
+        </button>
+
+    </div> -->
+
+    <!-- Modal -->
+    <div class="modal fade" id="modal-id24" role="dialog" tabindex="-1" aria-labelledby="ModalLabel"
+                    aria-hidden="true" data-backdrop="false">
+                    <div class="modal-dialog" role="document">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="ModalLabel">Print Options</h5>
+                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                            </div>
+                            <div class="modal-body">
+                                <div class="mb-3">
+                                    <label for="select-all-checkbox">
+                                        <input class="" type="checkbox" name="select-all" id="select-all-checkbox"
+                                            required>
+                                        Select All
+                                    </label>
+                                </div>
+                                <div class="row checkboxes-list">
+                                    <div class="col-6">
+                                        <input name="checkbox-input" id="checkbox20" type="checkbox"
+                                            value="/generate_pdf" />
+                                        <label for="checkbox" required>Created Proposal</label>
+                                    </div>
+                                    <div class="col-6">
+                                        <input name="checkbox-input" id="checkbox21" type="checkbox"
+                                            value="/generate_pdf" required />
+                                        <label for="checkbox-id4">ROR</label>
+                                    </div>
+                                    <div class="col-6">
+                                        <input name="checkbox-input" id="checkboxu22" type="checkbox"
+                                            value="/generate_pdf" required />
+                                        <label for="checkboxu">Cost Details</label>
+                                    </div>
+
+                                    <div class="col-6">
+                                        <input name="checkbox-input" id="checkbox12" type="checkbox"
+                                            value="/generate_pdf" required />
+                                        <label for="checkbox-id3">Proposal Justification</label>
+                                    </div>
+                                    <div class="col-6">
+                                        <input name="checkbox-input" id="checkbox14" type="checkbox"
+                                            value="/generate_pdf" required />
+                                        <label for="checkbox-id5">Quantity Details</label>
+                                    </div>
+
+                                    <!-- <div class="col-6">
+                            <input name="checkbox-input" id="checkbox13" type="checkbox" value="/Itemcostdetail"
+                                required />
+                            <label for="checkbox-id4">Replacement</label>
+                        </div> -->
+
+                                    <!-- <div class="col-6">
+                              <input name="checkbox-input" id="checkbox15" type="checkbox"
+                                  value="/proposaljustification" required />
+                              <label for="checkbox-id4">Vehicle Justification</label>
+                          </div> -->
+                                </div>
+                            </div>
+                            <!-- <div class="modal-footer">
+                      <button type="button" class="btn btn-primary" onclick="mergePages()">PDF Print</button>
+                      <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                  </div> -->
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-primary" id="pdf-print-button-modal-24"
+                                    onclick="mergePages()">PDF
+                                    Print</button>
+
+                                <!-- <button type="button" class="btn btn-primary" id="pdf-print-button" onclick="mergePages()">PDF Print</button> -->
+                                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                <!-- End Modal -->
+
+                <!-- Modal -->
+                <div class="modal fade" id="modal-id" role="dialog" tabindex="-1" aria-labelledby="ModalLabel"
+                    aria-hidden="true" data-backdrop="false">
+                    <div class="modal-dialog" role="document">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="ModalLabel">Print Options</h5>
+                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                            </div>
+                            <div class="modal-body">
+                                <div class="mb-3">
+                                    <label for="select-all-checkbox">
+                                        <input class="" type="checkbox" name="select-all" id="select-all-checkbox"
+                                            required>
+                                        Select All
+                                    </label>
+                                </div>
+                                <div class="row checkboxes-list">
+                                    <div class="col-6">
+                                        <input name="checkbox-input" id="checkbox10" type="checkbox" value="/cpd" />
+                                        <label for="checkbox" required>Created Proposal</label>
+                                    </div>
+                                    <div class="col-6">
+                                        <input name="checkbox-input" id="checkbox13" type="checkbox"
+                                            value="/itemcostdetails" required />
+                                        <label for="checkbox-id4">ROR</label>
+                                    </div>
+                                    <div class="col-6">
+                                        <input name="checkbox-input" id="checkboxu11" type="checkbox" value="/listofcp"
+                                            required />
+                                        <label for="checkboxu">Cost Details</label>
+                                    </div>
+
+                                    <div class="col-6">
+                                        <input name="checkbox-input" id="checkbox12" type="checkbox"
+                                            value="/Quantitydetails" required />
+                                        <label for="checkbox-id3">Proposal Justification</label>
+                                    </div>
+                                    <div class="col-6">
+                                        <input name="checkbox-input" id="checkbox14" type="checkbox" value="/RORR"
+                                            required />
+                                        <label for="checkbox-id5">Quantity Details</label>
+                                    </div>
+
+                                    <!-- <div class="col-6">
+                                  <input name="checkbox-input" id="checkbox13" type="checkbox" value="/Itemcostdetail"
+                                      required />
+                                  <label for="checkbox-id4">Replacement</label>
+                              </div> -->
+
+                                    <!-- <div class="col-6">
+                                    <input name="checkbox-input" id="checkbox15" type="checkbox"
+                                        value="/proposaljustification" required />
+                                    <label for="checkbox-id4">Vehicle Justification</label>
+                                </div> -->
+                                </div>
+                            </div>
+                            <!-- <div class="modal-footer">
+                            <button type="button" class="btn btn-primary" onclick="mergePages()">PDF Print</button>
+                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                        </div> -->
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-primary" id="pdf-print-button"
+                                    onclick="mergePages()">PDF
+                                    Print</button>
+                                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+  <!-- End Modal -->
+</div>
+<!-- </div> -->
+
+<div class="tab-pane fade " id="cof">
+  <div class="table-container">
+    <table class="table table-bordered table-striped table-hover table-data"  id="myTable2">
+        <thead>
+            <tr>
+                <!-- <th>Select</th>  -->
+                <th>S No.</th>
+                <th>Proposal No.</th>
+                <th>Financial Year</th>
+                <th>Date</th>
+                <th >ZR/PU</th>
+                <th >DIV/UNIT</th>
+                <th>Created By</th>
+                <th>Items Count</th>
+                <th>Total Cost (₹)</th>
+                <!-- <th>Status</th> -->
+                <th>Pending With</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody class="tableBody">
+            {% for proposal in draft_data %}
+            <tr>
+                <!-- Checkbox for selecting proposals -->
+                <!-- <td>
+                    <input type="checkbox" class="content-checkbox" name="vehicle1" value="{{ proposal.proposal_id }}">
+                    <input type="checkbox" class="proposal-checkbox" name="proposal_checkbox" value="{{ proposal.proposal_id }}">
+                </td> -->
+                
+                <!-- Auto-incrementing serial number adjusted for pagination -->
+                <td>{{ forloop.counter0|add:page_obj.start_index }}</td>
+                <td>{{ proposal.proposal_id }}</td>
+                <td>{{ proposal.financial_year }}</td>
+                <td>{{ proposal.date|date:"d/m/y" }}</td>
+                <td>{{ proposal.obj_railway|default:''}}</td>
+                    <td>{{ proposal.obj_division|default:''}}</td>
+                    <td>{{ proposal.created_by_id }}</td>
+                    <td>{{ proposal.no_of_items|default:"-"  }}</td> 
+                    <td>{{ proposal.totalcost |default:"-" }}</td> 
+                    <!-- <td>{{ proposal.status|default:"Draft" }}</td> -->
+                    <td>{{ proposal.update_pending |default:"-" }}</td>
+                     <td>
+                        
+                    {% if proposal.update_status == ' - ' or proposal.update_status == None %}
+                    -
+                   {% else %}
+                   <i  onclick="funDocumentDetails('/workflow_pdf','{{proposal.workflow_id}}')" title="Click to see File Movement" style="cursor: pointer;color:brown;font-weight: bold;" >{{proposal.update_status}}</i>
+                   {% endif %}
+
+                </td>
+                <td>
+                    <!-- Action Button (Down Arrow) -->
+                    {% if proposal.proposal_id %}
+                        <a href="{% url 'proposal_data_view' financial_year=proposal.financial_year proposal_id=proposal.proposal_id %}" class="btn btn-secondary btn-sm">
+                            <i class="fa fa-chevron-down"></i>
+                        </a>
+                    {% else %}
+                        <span class="text-muted">No Items</span> 
+                    {% endif %}
+
+                    {% if x.draft_type == 'D' %}
+                        <button value="{{proposal.id_key}}" class="btn btn-info" onclick="funceditdraft(this.value)"><i
+                            class="fa fa-edit" aria-hidden="true"></i></button>
+                        
+                      {% elif x.draft_type == 'W' %}
+                        {% if x.update_pending == x.created_by_user_id__MAV_userdesig %}
+                          <button value="{{proposal.id_key}}" class="btn btn-info" onclick="funceditworkflow(this.value,)"><i
+                                class="fa fa-edit" aria-hidden="true"></i></button>
+                        {% else %}
+                          <button value="{{proposal.id_key}}" class="btn btn-info" onclick="funceditworkflownotallowed('{{proposal.update_pending}}')"><i
+                            class="fa fa-edit" aria-hidden="true"></i></button>
+                        {% endif %}
+                        
+                    {% endif %}
+
+
+
+                    <button class="btn btn-sm btn-primary pdf-button" onclick="funGeneratePdf('{{ proposal.id_key}}')">
+                        <i class="fa fa-file-pdf" aria-hidden="true" style="font-size: 18px;"></i>
+                    </button>
+                    {% if proposal.draft_type == 'D' %}
+                        <button class="btn btn-danger" onclick="deleteview3('{{proposal.id_key}}')">
+                             <i class="fa fa-trash" aria-hidden="true" style="font-size: 18px;"></i></button>
+                                        
+                    {% elif proposal.draft_type == 'W' %}
+                        <button class="btn btn-danger" onclick="fundeletenotallowed()">
+                             <i class="fa fa-trash" aria-hidden="true" style="font-size: 18px;"></i></button>
+                    {% endif %}  
+                    
+                </td>
+                
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="11" class="text-center">No proposals found</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div><br>
+
+    <!-- Pagination controls -->
+    <nav aria-label="Page navigation">
+        <ul class="pagination justify-content-center">
+            {% if page_obj.has_previous %}
+            <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.previous_page_number }}" aria-label="Previous">
+                    <span aria-hidden="true">&laquo;</span>
+                </a>
+            </li>
+            {% endif %}
+
+            {% for num in page_obj.paginator.page_range %}
+            <li class="page-item {% if page_obj.number == num %}active{% endif %}">
+                <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+            </li>
+            {% endfor %}
+
+            {% if page_obj.has_next %}
+            <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.next_page_number }}" aria-label="Next">
+                    <span aria-hidden="true">&raquo;</span>
+                </a>
+            </li>
+            {% endif %}
+        </ul>
+    </nav>
+
+    <!-- Initiate Button -->
+    <!-- <div class="d-flex justify-content-center mt-3">
+        <button id="initiate-btn" class="btn btn-success">Initiate</button>
+    </div>
+    <div class="d-flex" style="margin-left: 40%;margin-top: 1%;">
+        <button class="btn btn-sm btn-primary pdf-button" id="pdf-button" style="margin-left: 5px;">
+          <i class="fa fa-file-pdf" aria-hidden="true"></i> Comparison
+        </button>
+        <button class="btn btn-sm btn-warning pdf-button" id="pdf-button-pdf24" style="margin-left: 5px;"
+          data-toggle="modal" data-target="#modal-id24">
+          <i class="fa fa-file-pdf" aria-hidden="true"></i> Generate PDF
+        </button>
+
+      </div> -->
+
+    <!-- Modal -->
+    <div class="modal fade" id="modal-id9" role="dialog" tabindex="-1" aria-labelledby="ModalLabel"
+                    aria-hidden="true" data-backdrop="false">
+                    <div class="modal-dialog" role="document">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="ModalLabel">Print Options</h5>
+                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                            </div>
+                            <div class="modal-body">
+                                <div class="mb-3">
+                                    <label for="select-all-checkbox">
+                                        <input class="" type="checkbox" name="select-all" id="select-all-checkbox"
+                                            required>
+                                        Select All
+                                    </label>
+                                </div>
+                                <div class="row checkboxes-list">
+                                    <div class="col-6">
+                                        <input name="checkbox-input" id="checkbox" type="checkbox" value="/cpd" />
+                                        <label for="checkbox" required>Created Proposal</label>
+                                    </div>
+                                    <div class="col-6">
+                                        <input name="checkbox-input" id="checkboxu" type="checkbox"
+                                            value="/Itemcostdetail" required />
+                                        <label for="checkboxu">Replacement</label>
+                                    </div>
+                                    <div class="col-6">
+                                        <input name="checkbox-input" id="checkbox-id3" type="checkbox"
+                                            value="/Quantitydetails" required />
+                                        <label for="checkbox-id3">Proposal Justification</label>
+                                    </div>
+                                    <div class="col-6">
+                                        <input name="checkbox-input" id="checkbox-id4" type="checkbox" value="/listofcp"
+                                            required />
+                                        <label for="checkbox-id4">Cost Details</label>
+                                    </div>
+                                    <div class="col-6">
+                                        <input name="checkbox-input" id="checkbox-id5" type="checkbox" value="/RORR"
+                                            required />
+                                        <label for="checkbox-id5">Quantity Details</label>
+                                    </div>
+                                    <div class="col-6">
+                                        <input name="checkbox-input" id="checkbox-id4" type="checkbox"
+                                            value="/proposaljustification" required />
+                                        <label for="checkbox-id4">Vehicle Justification</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-primary" onclick="mergePages()">PDF Print</button>
+                                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+  <!-- End Modal -->
+      
+</div>
+
+
+<!-- third FINALIZED  -->
+<div class="tab-pane  fade  " id="repjust">
+  <div class="table-container">
+    <table class="table table-bordered table-striped table-hover table-data"  id="myTable3">
+        <thead>
+            <tr>
+                <!-- <th>Select</th>  -->
+                <th>S No.</th>
+                <th>Proposal No.</th>
+                <th>Financial Year</th>
+                <th>Date</th>
+                <th >ZR/PU</th>
+                <th >DIV/UNIT</th>
+                <th>Created By</th>
+                <th>Items Count</th>
+                <th>Total Cost (₹)</th>
+                <!-- <th>Status</th> -->
+                <th>Pending With</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody class="tableBody">
+            {% for proposal in finalized_data %}
+            <tr>
+                <!-- Checkbox for selecting proposals -->
+                <!-- <td>
+                    <input type="checkbox" class="content-checkbox" name="vehicle1" value="{{ proposal.proposal_id }}">
+                    <input type="checkbox" class="proposal-checkbox" name="proposal_checkbox" value="{{ proposal.proposal_id }}">
+                </td> -->
+                
+                <!-- Auto-incrementing serial number adjusted for pagination -->
+                <td>{{ forloop.counter0|add:page_obj.start_index }}</td>
+                <td>{{ proposal.proposal_id }}</td>
+                <td>{{ proposal.financial_year }}</td>
+                <td>{{ proposal.date|date:"d/m/y" }}</td>
+                <td>{{ proposal.obj_railway|default:''}}</td>
+                    <td>{{ proposal.obj_division|default:''}}</td>
+                    <td>{{ proposal.created_by_id }}</td>
+                    <td>{{ proposal.no_of_items|default:"-"  }}</td> 
+                    <td>{{ proposal.totalcost |default:"-" }}</td> 
+                    <!-- <td>{{ proposal.status|default:"Draft" }}</td> -->
+                    <td>{{ proposal.update_pending |default:"-" }}</td>
+                    <td>
+                  <div class="button-container" style="display: flex; justify-content: center;font-size: 20px;">
+                    
+                    <button type="button" class="btn btn-secondary hf-btn" style="pointer-events: none; {% if proposal.hf == 'Y' %} background-color: green; {% elif proposal.hf == 'P' %} background-color: red; {% elif proposal.hf == 'R' %} background-color: orange; {% else %} background-color: grey; {% endif %}" title="Headquarter Finance">HF</button>
+
+
+                    <button type="button" class="btn btn-secondary hf-btn" style="pointer-events: none; {% if proposal.df == 'Y' %} background-color: green; {% elif proposal.df == 'P' %} background-color: red; {% elif proposal.df == 'R' %} background-color: orange; {% else %} background-color: grey; {% endif %}" title="Division Finance">DF</button>
+
+                    
+                  </div><br>
+                    {% if proposal.update_status == ' - ' or proposal.update_status == None %}
+                    -
+                   {% else %}
+                   <i  onclick="funDocumentDetails('/workflow_pdf','{{proposal.workflow_id}}')" title="Click to see File Movement" style="cursor: pointer;color:brown;font-weight: bold;" >{{proposal.update_status}}</i>
+                   {% endif %}
+
+                </td>
+                <td>
+                    <!-- Action Button (Down Arrow) -->
+                    {% if proposal.proposal_id %}
+                        <a href="{% url 'proposal_data_view' financial_year=proposal.financial_year proposal_id=proposal.proposal_id %}" class="btn btn-secondary btn-sm">
+                            <i class="fa fa-chevron-down"></i>
+                        </a>
+                    {% else %}
+                        <span class="text-muted">No Items</span> 
+                    {% endif %}
+
+                    <button class="btn btn-sm btn-primary pdf-button" onclick="funGeneratePdf('{{ proposal.id_key}}')">
+                        <i class="fa fa-file-pdf" aria-hidden="true" style="font-size: 18px;"></i>
+                    </button>
+                    
+                </td>
+                
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="11" class="text-center">No proposals found</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div><br>
+
+
+
+
+    <!-- Pagination controls -->
+    <nav aria-label="Page navigation">
+        <ul class="pagination justify-content-center">
+            {% if page_obj.has_previous %}
+            <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.previous_page_number }}" aria-label="Previous">
+                    <span aria-hidden="true">&laquo;</span>
+                </a>
+            </li>
+            {% endif %}
+
+            {% for num in page_obj.paginator.page_range %}
+            <li class="page-item {% if page_obj.number == num %}active{% endif %}">
+                <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+            </li>
+            {% endfor %}
+
+            {% if page_obj.has_next %}
+            <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.next_page_number }}" aria-label="Next">
+                    <span aria-hidden="true">&raquo;</span>
+                </a>
+            </li>
+            {% endif %}
+        </ul>
+    </nav>
+
+    <!-- Initiate Button -->
+    <!-- <div class="d-flex justify-content-center mt-3">
+        <button id="initiate-btn" class="btn btn-success">Initiate</button>
+    </div>
+    <div class="d-flex" style="margin-left: 40%;margin-top: 1%;">
+        <button class="btn btn-sm btn-primary pdf-button" id="pdf-button" style="margin-left: 5px;">
+          <i class="fa fa-file-pdf" aria-hidden="true"></i> Comparison
+        </button>
+        <button class="btn btn-sm btn-warning pdf-button" id="pdf-button-pdf24" style="margin-left: 5px;"
+          data-toggle="modal" data-target="#modal-id24">
+          <i class="fa fa-file-pdf" aria-hidden="true"></i> Generate PDF
+        </button>
+
+      </div> -->
+
+    <!-- Modal -->
+   
+  <!-- End Modal -->
+      
+</div>
+
+
+<div class="tab-pane  fade  " id="cost">
+  <div class="table-container">
+    <table class="table table-bordered table-striped table-hover table-data"  id="myTable4">
+        <thead>
+            <tr>
+                <!-- <th>Select</th>  -->
+                <th>S No.</th>
+                <th>Proposal No.</th>
+                <th>Financial Year</th>
+                <th>Date</th>
+                <th >ZR/PU</th>
+                <th >DIV/UNIT</th>
+                <th>Created By</th>
+                <th>Items Count</th>
+                <th>Total Cost (₹)</th>
+                <!-- <th>Status</th> -->
+                <th>Pending With</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody class="tableBody">
+            {% for proposal in vetted %}
+            <tr>
+                <!-- Checkbox for selecting proposals -->
+                <!-- <td>
+                    <input type="checkbox" class="content-checkbox" name="vehicle1" value="{{ proposal.proposal_id }}">
+                    <input type="checkbox" class="proposal-checkbox" name="proposal_checkbox" value="{{ proposal.proposal_id }}">
+                </td> -->
+                
+                <!-- Auto-incrementing serial number adjusted for pagination -->
+                <td>{{ forloop.counter0|add:page_obj.start_index }}</td>
+                <td>{{ proposal.proposal_id }}</td>
+                <td>{{ proposal.financial_year }}</td>
+                <td>{{ proposal.date|date:"d/m/y" }}</td>
+                <td>{{ proposal.obj_railway|default:''}}</td>
+                    <td>{{ proposal.obj_division|default:''}}</td>
+                    <td>{{ proposal.created_by_id }}</td>
+                    <td>{{ proposal.no_of_items|default:"-"  }}</td> 
+                    <td>{{ proposal.totalcost |default:"-" }}</td> 
+                    <!-- <td>{{ proposal.status|default:"Draft" }}</td> -->
+                    <td>{{ proposal.update_pending |default:"-" }}</td>
+                     <td>
+                  <div class="button-container" style="display: flex; justify-content: center;font-size: 20px;">
+                    <button type="button" class="btn btn-secondary hf-btn" style="pointer-events: none; {% if x.hf == 'Y' %} background-color: green; {% elif x.hf == 'P' %} background-color: red; {% elif x.hf == 'R' %} background-color: orange; {% else %} background-color: grey; {% endif %}" title="Headquarter Finance">HF</button>
+
+
+                    <button type="button" class="btn btn-secondary hf-btn" style="pointer-events: none; {% if x.df == 'Y' %} background-color: green; {% elif x.df == 'P' %} background-color: red; {% elif x.df == 'R' %} background-color: orange; {% else %} background-color: grey; {% endif %}" title="Division Finance">DF</button>
+
+                    
+                </div>
+                    {% if proposal.update_status == ' - ' or proposal.update_status == None %}
+                    -
+                   {% else %}
+                   <i  onclick="funDocumentDetails('/workflow_pdf','{{proposal.workflow_id}}')" title="Click to see File Movement" style="cursor: pointer;color:brown;font-weight: bold;" >{{proposal.update_status}}</i>
+                   {% endif %}
+
+                </td>
+                <td>
+                    <!-- Action Button (Down Arrow) -->
+                    {% if proposal.proposal_id %}
+                        <a href="{% url 'proposal_data_view' financial_year=proposal.financial_year proposal_id=proposal.proposal_id %}" class="btn btn-secondary btn-sm">
+                            <i class="fa fa-chevron-down"></i>
+                        </a>
+                    {% else %}
+                        <span class="text-muted">No Items</span> 
+                    {% endif %}
+
+                    <button class="btn btn-sm btn-primary pdf-button" onclick="funGeneratePdf('{{ proposal.id_key}}')">
+                        <i class="fa fa-file-pdf" aria-hidden="true" style="font-size: 18px;"></i>
+                    </button>
+                    
+                </td>
+                
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="11" class="text-center">No proposals found</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div><br>
+
+
+
+
+    <!-- Pagination controls -->
+    <nav aria-label="Page navigation">
+        <ul class="pagination justify-content-center">
+            {% if page_obj.has_previous %}
+            <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.previous_page_number }}" aria-label="Previous">
+                    <span aria-hidden="true">&laquo;</span>
+                </a>
+            </li>
+            {% endif %}
+
+            {% for num in page_obj.paginator.page_range %}
+            <li class="page-item {% if page_obj.number == num %}active{% endif %}">
+                <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+            </li>
+            {% endfor %}
+
+            {% if page_obj.has_next %}
+            <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.next_page_number }}" aria-label="Next">
+                    <span aria-hidden="true">&raquo;</span>
+                </a>
+            </li>
+            {% endif %}
+        </ul>
+    </nav>
+
+    <!-- Initiate Button -->
+    <!-- <div class="d-flex justify-content-center mt-3">
+        <button id="initiate-btn" class="btn btn-success">Initiate</button>
+    </div>
+    <div class="d-flex" style="margin-left: 40%;margin-top: 1%;">
+        <button class="btn btn-sm btn-primary pdf-button" id="pdf-button" style="margin-left: 5px;">
+          <i class="fa fa-file-pdf" aria-hidden="true"></i> Comparison
+        </button>
+        <button class="btn btn-sm btn-warning pdf-button" id="pdf-button-pdf24" style="margin-left: 5px;"
+          data-toggle="modal" data-target="#modal-id24">
+          <i class="fa fa-file-pdf" aria-hidden="true"></i> Generate PDF
+        </button>
+
+      </div> -->
+
+    <!-- Modal -->
+    
+  <!-- End Modal -->
+      
+</div>
+
+<div class="tab-pane  fade  " id="repjust2">
+  <div class="table-container">
+    <table class="table table-bordered table-striped table-hover table-data"  id="myTable5">
+        <thead>
+            <tr>
+                <!-- <th>Select</th>  -->
+                <th>S No.</th>
+                <th>Proposal No.</th>
+                <th>Financial Year</th>
+                <th>Date</th>
+                <th >ZR/PU</th>
+                <th >DIV/UNIT</th>
+                <th>Created By</th>
+                <th>Items Count</th>
+                <th>Total Cost (₹)</th>
+                <!-- <th>Status</th> -->
+                <th>Pending With</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody class="tableBody">
+            {% for proposal in unvetted %}
+            <tr>
+                <!-- Checkbox for selecting proposals -->
+                <!-- <td>
+                    <input type="checkbox" class="content-checkbox" name="vehicle1" value="{{ proposal.proposal_id }}">
+                    <input type="checkbox" class="proposal-checkbox" name="proposal_checkbox" value="{{ proposal.proposal_id }}">
+                </td> -->
+                
+                <!-- Auto-incrementing serial number adjusted for pagination -->
+                <td>{{ forloop.counter0|add:page_obj.start_index }}</td>
+                <td>{{ proposal.proposal_id }}</td>
+                <td>{{ proposal.financial_year }}</td>
+                <td>{{ proposal.date|date:"d/m/y" }}</td>
+                <td>{{ proposal.obj_railway|default:''}}</td>
+                    <td>{{ proposal.obj_division|default:''}}</td>
+                    <td>{{ proposal.created_by_id }}</td>
+                    <td>{{ proposal.no_of_items|default:"-"  }}</td> 
+                    <td>{{ proposal.totalcost |default:"-" }}</td> 
+                    <!-- <td>{{ proposal.status|default:"Draft" }}</td> -->
+                    <td>{{ proposal.update_pending |default:"-" }}</td>
+                    <td>
+                         <div class="button-container" style="display: flex; justify-content: center;font-size: 20px;">
+                        <button type="button" class="btn btn-secondary hf-btn" style="pointer-events: none; {% if proposal.hf == 'Y' %} background-color: green; {% elif proposal.hf == 'P' %} background-color: red; {% elif proposal.hf == 'R' %} background-color: orange; {% else %} background-color: grey; {% endif %}" title="Headquarter Finance">HF</button>
+
+
+                        <button type="button" class="btn btn-secondary hf-btn" style="pointer-events: none; {% if proposal.df == 'Y' %} background-color: green; {% elif proposal.df == 'P' %} background-color: red; {% elif proposal.df == 'R' %} background-color: orange; {% else %} background-color: grey; {% endif %}" title="Division Finance">DF</button>
+
+                        
+                    </div>
+                    <br>
+                    {% if proposal.update_status == ' - ' or proposal.update_status == None %}
+                    -
+                   {% else %}
+                   <i  onclick="funDocumentDetails('/workflow_pdf','{{proposal.workflow_id}}')" title="Click to see File Movement" style="cursor: pointer;color:brown;font-weight: bold;" >{{proposal.update_status}}</i>
+                   {% endif %}
+
+                </td>
+                <td>
+                    <!-- Action Button (Down Arrow) -->
+                    {% if proposal.proposal_id %}
+                        <a href="{% url 'proposal_data_view' financial_year=proposal.financial_year proposal_id=proposal.proposal_id %}" class="btn btn-secondary btn-sm">
+                            <i class="fa fa-chevron-down"></i>
+                        </a>
+                    {% else %}
+                        <span class="text-muted">No Items</span> 
+                    {% endif %}
+
+                    <button class="btn btn-sm btn-primary pdf-button" onclick="funGeneratePdf('{{ proposal.id_key}}')">
+                        <i class="fa fa-file-pdf" aria-hidden="true" style="font-size: 18px;"></i>
+                    </button>
+                    
+                </td>
+                
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="11" class="text-center">No proposals found</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div><br>
+
+
+
+
+    <!-- Pagination controls -->
+    <nav aria-label="Page navigation">
+        <ul class="pagination justify-content-center">
+            {% if page_obj.has_previous %}
+            <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.previous_page_number }}" aria-label="Previous">
+                    <span aria-hidden="true">&laquo;</span>
+                </a>
+            </li>
+            {% endif %}
+
+            {% for num in page_obj.paginator.page_range %}
+            <li class="page-item {% if page_obj.number == num %}active{% endif %}">
+                <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+            </li>
+            {% endfor %}
+
+            {% if page_obj.has_next %}
+            <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.next_page_number }}" aria-label="Next">
+                    <span aria-hidden="true">&raquo;</span>
+                </a>
+            </li>
+            {% endif %}
+        </ul>
+    </nav>
+
+    <!-- Initiate Button -->
+    <!-- <div class="d-flex justify-content-center mt-3">
+        <button id="initiate-btn" class="btn btn-success">Initiate</button>
+    </div>
+    <div class="d-flex" style="margin-left: 40%;margin-top: 1%;">
+        <button class="btn btn-sm btn-primary pdf-button" id="pdf-button" style="margin-left: 5px;">
+          <i class="fa fa-file-pdf" aria-hidden="true"></i> Comparison
+        </button>
+        <button class="btn btn-sm btn-warning pdf-button" id="pdf-button-pdf24" style="margin-left: 5px;"
+          data-toggle="modal" data-target="#modal-id24">
+          <i class="fa fa-file-pdf" aria-hidden="true"></i> Generate PDF
+        </button>
+
+      </div> -->
+
+    <!-- Modal -->
+    
+  <!-- End Modal -->
+      
+</div>
+
+ <!-- sixth Rejected tab -->
+<div class="tab-pane  fade  " id="rejected">
+  <div class="table-container">
+    <table class="table table-bordered table-striped table-hover table-data"  id="myTable6">
+        <thead>
+            <tr>
+                <!-- <th>Select</th>  -->
+                <th>S No.</th>
+                <th>Proposal No.</th>
+                <th>Financial Year</th>
+                <th>Date</th>
+                <th >ZR/PU</th>
+                <th >DIV/UNIT</th>
+                <th>Created By</th>
+                <th>Items Count</th>
+                <th>Total Cost (₹)</th>
+                <!-- <th>Status</th> -->
+                <th>Pending With</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody class="tableBody">
+            {% for proposal in rejected %}
+            <tr>
+                <!-- Checkbox for selecting proposals -->
+                <!-- <td>
+                    <input type="checkbox" class="content-checkbox" name="vehicle1" value="{{ proposal.id_key }}">
+                    <input type="checkbox" class="proposal-checkbox" name="proposal_checkbox" value="{{ proposal.proposal_id }}">
+                </td> -->
+                
+                <!-- Auto-incrementing serial number adjusted for pagination -->
+                <td>{{ forloop.counter0|add:page_obj.start_index }}</td>
+                <td>{{ proposal.proposal_id }}</td>
+                <td>{{ proposal.financial_year }}</td>
+                <td>{{ proposal.date|date:"d/m/y" }}</td>
+                <td>{{ proposal.obj_railway|default:''}}</td>
+                    <td>{{ proposal.obj_division|default:''}}</td>
+                    <td>{{ proposal.created_by_id }}</td>
+                    <td>{{ proposal.no_of_items|default:"-"  }}</td> 
+                    <td>{{ proposal.totalcost |default:"-" }}</td> 
+                    <!-- <td>{{ proposal.status|default:"Draft" }}</td> -->
+                    <td>{{ proposal.update_pending |default:"-" }}</td>
+                    <td>
+                         <div class="button-container" style="display: flex; justify-content: center;font-size: 20px;">
+                        <button type="button" class="btn btn-secondary hf-btn" style="pointer-events: none; {% if proposal.hf == 'Y' %} background-color: green; {% elif proposal.hf == 'P' %} background-color: red; {% elif proposal.hf == 'R' %} background-color: orange; {% else %} background-color: grey; {% endif %}" title="Headquarter Finance">HF</button>
+
+
+                        <button type="button" class="btn btn-secondary hf-btn" style="pointer-events: none; {% if proposal.df == 'Y' %} background-color: green; {% elif proposal.df == 'P' %} background-color: red; {% elif proposal.df == 'R' %} background-color: orange; {% else %} background-color: grey; {% endif %}" title="Division Finance">DF</button>
+
+                        
+                    </div>
+                    <br>
+                    {% if proposal.update_status == ' - ' or proposal.update_status == None %}
+                    -
+                   {% else %}
+                   <i  onclick="funDocumentDetails('/workflow_pdf','{{proposal.workflow_id}}')" title="Click to see File Movement" style="cursor: pointer;color:brown;font-weight: bold;" >{{proposal.update_status}}</i>
+                   {% endif %}
+
+                </td>
+                <td>
+                    <!-- Action Button (Down Arrow) -->
+                    {% if proposal.proposal_id %}
+                        <a href="{% url 'proposal_data_view' financial_year=proposal.financial_year proposal_id=proposal.proposal_id %}" class="btn btn-secondary btn-sm">
+                            <i class="fa fa-chevron-down"></i>
+                        </a>
+                    {% else %}
+                        <span class="text-muted">No Items</span> 
+                    {% endif %}
+
+                    <button class="btn btn-sm btn-primary pdf-button" onclick="funGeneratePdf('{{ proposal.id_key}}')">
+                        <i class="fa fa-file-pdf" aria-hidden="true" style="font-size: 18px;"></i>
+                    </button>
+                    
+                </td>
+                
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="11" class="text-center">No proposals found</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div><br>
+
+
+
+
+    <!-- Pagination controls -->
+    <nav aria-label="Page navigation">
+        <ul class="pagination justify-content-center">
+            {% if page_obj.has_previous %}
+            <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.previous_page_number }}" aria-label="Previous">
+                    <span aria-hidden="true">&laquo;</span>
+                </a>
+            </li>
+            {% endif %}
+
+            {% for num in page_obj.paginator.page_range %}
+            <li class="page-item {% if page_obj.number == num %}active{% endif %}">
+                <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+            </li>
+            {% endfor %}
+
+            {% if page_obj.has_next %}
+            <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.next_page_number }}" aria-label="Next">
+                    <span aria-hidden="true">&raquo;</span>
+                </a>
+            </li>
+            {% endif %}
+        </ul>
+    </nav>
+
+    <!-- Initiate Button -->
+    <!-- <div class="d-flex justify-content-center mt-3">
+        <button id="initiate-btn" class="btn btn-success">Initiate</button>
+    </div>
+    <div class="d-flex" style="margin-left: 40%;margin-top: 1%;">
+        <button class="btn btn-sm btn-primary pdf-button" id="pdf-button" style="margin-left: 5px;">
+          <i class="fa fa-file-pdf" aria-hidden="true"></i> Comparison
+        </button>
+        <button class="btn btn-sm btn-warning pdf-button" id="pdf-button-pdf24" style="margin-left: 5px;"
+          data-toggle="modal" data-target="#modal-id24">
+          <i class="fa fa-file-pdf" aria-hidden="true"></i> Generate PDF
+        </button>
+
+      </div> -->
+
+    <!-- Modal -->
+   
+  <!-- End Modal -->
+      
+</div>
+
+<!-- seventh approved -->
+<div class="tab-pane  fade  " id="cost1">
+  <div class="table-container">
+    <table class="table table-bordered table-striped table-hover table-data"  id="myTable7">
+        <thead>
+            <tr>
+                <!-- <th>Select</th>  -->
+                <th>S No.</th>
+                <th>Proposal No.</th>
+                <th>Financial Year</th>
+                <th>Date</th>
+                <th >ZR/PU</th>
+                <th >DIV/UNIT</th>
+                <th>Created By</th>
+                <th>Items Count</th>
+                <th>Total Cost (₹)</th>
+                <!-- <th>Status</th> -->
+                <th>Pending With</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody class="tableBody">
+            {% for proposal in approved %}
+            <tr>
+                <!-- Checkbox for selecting proposals -->
+                <!-- <td>
+                    <input type="checkbox" class="content-checkbox" name="vehicle1" value="{{ proposal.proposal_id }}">
+                    <input type="checkbox" class="proposal-checkbox" name="proposal_checkbox" value="{{ proposal.proposal_id }}">
+                </td> -->
+                
+                <!-- Auto-incrementing serial number adjusted for pagination -->
+                <td>{{ forloop.counter0|add:page_obj.start_index }}</td>
+                <td>{{ proposal.proposal_id }}</td>
+                <td>{{ proposal.financial_year }}</td>
+                <td>{{ proposal.date|date:"d/m/y" }}</td>
+                <td>{{ proposal.obj_railway|default:''}}</td>
+                    <td>{{ proposal.obj_division|default:''}}</td>
+                    <td>{{ proposal.created_by_id }}</td>
+                    <td>{{ proposal.no_of_items|default:"-"  }}</td> 
+                    <td>{{ proposal.totalcost |default:"-" }}</td> 
+                    <!-- <td>{{ proposal.status|default:"Draft" }}</td> -->
+                    <td>{{ proposal.update_pending |default:"-" }}</td>
+                    <td>
+                  <div class="button-container" style="display: flex; justify-content: center;font-size: 20px;">
+                    <button type="button" class="btn btn-secondary hf-btn" style="pointer-events: none; {% if x.hf == 'Y' %} background-color: green; {% elif x.hf == 'P' %} background-color: red; {% elif x.hf == 'R' %} background-color: orange; {% else %} background-color: grey; {% endif %}" title="Headquarter Finance">HF</button>
+
+
+                    <button type="button" class="btn btn-secondary hf-btn" style="pointer-events: none; {% if x.df == 'Y' %} background-color: green; {% elif x.df == 'P' %} background-color: red; {% elif x.df == 'R' %} background-color: orange; {% else %} background-color: grey; {% endif %}" title="Division Finance">DF</button>
+
+                    
+                </div>
+                 <div class="button-container" style="display: flex; justify-content: center;font-size: 20px;">
+                        <button type="button" class="btn btn-secondary hf-btn" style="pointer-events: none; {% if proposal.hf == 'Y' %} background-color: green; {% elif proposal.hf == 'P' %} background-color: red; {% elif proposal.hf == 'R' %} background-color: orange; {% else %} background-color: grey; {% endif %}" title="Headquarter Finance">HF</button>
+
+
+                        <button type="button" class="btn btn-secondary hf-btn" style="pointer-events: none; {% if proposal.df == 'Y' %} background-color: green; {% elif proposal.df == 'P' %} background-color: red; {% elif proposal.df == 'R' %} background-color: orange; {% else %} background-color: grey; {% endif %}" title="Division Finance">DF</button>
+
+                        
+                    </div>
+                    <br>
+                    {% if proposal.update_status == ' - ' or proposal.update_status == None %}
+                    -
+                   {% else %}
+                   <i  onclick="funDocumentDetails('/workflow_pdf','{{proposal.workflow_id}}')" title="Click to see File Movement" style="cursor: pointer;color:brown;font-weight: bold;" >{{proposal.update_status}}</i>
+                   {% endif %}
+
+                </td>
+                <td>
+                    <!-- Action Button (Down Arrow) -->
+                    {% if proposal.proposal_id %}
+                        <a href="{% url 'proposal_data_view' financial_year=proposal.financial_year proposal_id=proposal.proposal_id %}" class="btn btn-secondary btn-sm">
+                            <i class="fa fa-chevron-down"></i>
+                        </a>
+                    {% else %}
+                        <span class="text-muted">No Items</span> 
+                    {% endif %}
+
+                    <button class="btn btn-sm btn-primary pdf-button" onclick="funGeneratePdf('{{ proposal.id_key}}')">
+                        <i class="fa fa-file-pdf" aria-hidden="true" style="font-size: 18px;"></i>
+                    </button>
+                    
+                </td>
+                
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="11" class="text-center">No proposals found</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div><br>
+
+
+
+
+    <!-- Pagination controls -->
+    <nav aria-label="Page navigation">
+        <ul class="pagination justify-content-center">
+            {% if page_obj.has_previous %}
+            <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.previous_page_number }}" aria-label="Previous">
+                    <span aria-hidden="true">&laquo;</span>
+                </a>
+            </li>
+            {% endif %}
+
+            {% for num in page_obj.paginator.page_range %}
+            <li class="page-item {% if page_obj.number == num %}active{% endif %}">
+                <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+            </li>
+            {% endfor %}
+
+            {% if page_obj.has_next %}
+            <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.next_page_number }}" aria-label="Next">
+                    <span aria-hidden="true">&raquo;</span>
+                </a>
+            </li>
+            {% endif %}
+        </ul>
+    </nav>
+
+    <!-- Initiate Button -->
+    <!-- <div class="d-flex justify-content-center mt-3">
+        <button id="initiate-btn" class="btn btn-success">Initiate</button>
+    </div>
+    <div class="d-flex" style="margin-left: 40%;margin-top: 1%;">
+        <button class="btn btn-sm btn-primary pdf-button" id="pdf-button" style="margin-left: 5px;">
+          <i class="fa fa-file-pdf" aria-hidden="true"></i> Comparison
+        </button>
+        <button class="btn btn-sm btn-warning pdf-button" id="pdf-button-pdf24" style="margin-left: 5px;"
+          data-toggle="modal" data-target="#modal-id24">
+          <i class="fa fa-file-pdf" aria-hidden="true"></i> Generate PDF
+        </button>
+
+      </div> -->
+
+    <!-- Modal -->
+    
+  <!-- End Modal -->
+      
+</div>
+
+
+<div class="tab-pane  fade  " id="replacement">
+  <div class="table-container">
+    <table class="table table-bordered table-striped table-hover table-data"  id="myTable8">
+        <thead>
+            <tr>
+                <!-- <th>Select</th>  -->
+                <th>S No.</th>
+                <th>Proposal No.</th>
+                <th>Financial Year</th>
+                <th>Date</th>
+                <th >ZR/PU</th>
+                <th >DIV/UNIT</th>
+                <th>Created By</th>
+                <th>Items Count</th>
+                <th>Total Cost (₹)</th>
+                <!-- <th>Status</th> -->
+                <th>Pending With</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody class="tableBody">
+            {% for proposal in sanction %}
+            <tr>
+                <!-- Checkbox for selecting proposals -->
+                <!-- <td>
+                    <input type="checkbox" class="content-checkbox" name="vehicle1" value="{{ proposal.proposal_id }}">
+                    <input type="checkbox" class="proposal-checkbox" name="proposal_checkbox" value="{{ proposal.proposal_id }}">
+                </td> -->
+                
+                <!-- Auto-incrementing serial number adjusted for pagination -->
+                <td>{{ forloop.counter0|add:page_obj.start_index }}</td>
+                <td>{{ proposal.proposal_id }}</td>
+                <td>{{ proposal.financial_year }}</td>
+                <td>{{ proposal.date|date:"d/m/y" }}</td>
+                <td>{{ proposal.obj_railway|default:''}}</td>
+                    <td>{{ proposal.obj_division|default:''}}</td>
+                    <td>{{ proposal.created_by_id }}</td>
+                    <td>{{ proposal.no_of_items|default:"-"  }}</td> 
+                    <td>{{ proposal.totalcost |default:"-" }}</td> 
+                    <!-- <td>{{ proposal.status|default:"Draft" }}</td> -->
+                    <td>{{ proposal.update_pending |default:"-" }}</td>
+                    <td>
+                         <div class="button-container" style="display: flex; justify-content: center;font-size: 20px;">
+                        <button type="button" class="btn btn-secondary hf-btn" style="pointer-events: none; {% if proposal.hf == 'Y' %} background-color: green; {% elif proposal.hf == 'P' %} background-color: red; {% elif proposal.hf == 'R' %} background-color: orange; {% else %} background-color: grey; {% endif %}" title="Headquarter Finance">HF</button>
+
+
+                        <button type="button" class="btn btn-secondary hf-btn" style="pointer-events: none; {% if proposal.df == 'Y' %} background-color: green; {% elif proposal.df == 'P' %} background-color: red; {% elif proposal.df == 'R' %} background-color: orange; {% else %} background-color: grey; {% endif %}" title="Division Finance">DF</button>
+
+                        
+                    </div>
+                    <br>
+                    {% if proposal.update_status == ' - ' or proposal.update_status == None %}
+                    -
+                   {% else %}
+                   <i  onclick="funDocumentDetails('/workflow_pdf','{{proposal.workflow_id}}')" title="Click to see File Movement" style="cursor: pointer;color:brown;font-weight: bold;" >{{proposal.update_status}}</i>
+                   {% endif %}
+
+                </td>
+                <td>
+                    <!-- Action Button (Down Arrow) -->
+                    {% if proposal.proposal_id %}
+                        <a href="{% url 'proposal_data_view' financial_year=proposal.financial_year proposal_id=proposal.proposal_id %}" class="btn btn-secondary btn-sm">
+                            <i class="fa fa-chevron-down"></i>
+                        </a>
+                    {% else %}
+                        <span class="text-muted">No Items</span> 
+                    {% endif %}
+
+                    <button class="btn btn-sm btn-primary pdf-button" onclick="funGeneratePdf('{{ proposal.id_key}}')">
+                        <i class="fa fa-file-pdf" aria-hidden="true" style="font-size: 18px;"></i>
+                    </button>
+                    
+                </td>
+                
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="11" class="text-center">No proposals found</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div><br>
+
+
+
+
+    <!-- Pagination controls -->
+    <nav aria-label="Page navigation">
+        <ul class="pagination justify-content-center">
+            {% if page_obj.has_previous %}
+            <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.previous_page_number }}" aria-label="Previous">
+                    <span aria-hidden="true">&laquo;</span>
+                </a>
+            </li>
+            {% endif %}
+
+            {% for num in page_obj.paginator.page_range %}
+            <li class="page-item {% if page_obj.number == num %}active{% endif %}">
+                <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+            </li>
+            {% endfor %}
+
+            {% if page_obj.has_next %}
+            <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.next_page_number }}" aria-label="Next">
+                    <span aria-hidden="true">&raquo;</span>
+                </a>
+            </li>
+            {% endif %}
+        </ul>
+    </nav>
+
+    <!-- Initiate Button -->
+    <!-- <div class="d-flex justify-content-center mt-3">
+        <button id="initiate-btn" class="btn btn-success">Initiate</button>
+    </div>
+    <div class="d-flex" style="margin-left: 40%;margin-top: 1%;">
+        <button class="btn btn-sm btn-primary pdf-button" id="pdf-button" style="margin-left: 5px;">
+          <i class="fa fa-file-pdf" aria-hidden="true"></i> Comparison
+        </button>
+        <button class="btn btn-sm btn-warning pdf-button" id="pdf-button-pdf24" style="margin-left: 5px;"
+          data-toggle="modal" data-target="#modal-id24">
+          <i class="fa fa-file-pdf" aria-hidden="true"></i> Generate PDF
+        </button>
+
+      </div> -->
+
+    <!-- Modal -->
+    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true"
+    data-backdrop="false">
+    <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">Add New Item</h5>
+        </div>
+        <form method="POST" enctype="multipart/form-data" autocomplete="off">
+        <div class="card-body">
+            <table class="table table-striped table-bordered table-data" id="table1">
+            <tr>
+                <td>
+                <div class="form-group">
+                    <label for="complno">Financial Year<span class="required"></span></label><br>
+                    <input type="text" class="form-control" name="year" id="year" placeholder="Add year" readonly>
+                    <!-- <select id="year" name="year" style="width: 100%; height:35px;" required>
+                                            <option value="">Select Year</option>
+                                            {% for year in years %}
+                                            <option value="{{ year }}">{{ year }}</option>
+                                            {% endfor %}
+                                        </select> -->
+                </div>
+                </td>
+                <td>
+                <div class="form-group">
+                    <label>Description<span class="required"></span></label>
+                    <input type="text" class="form-control" name="des" id="des" placeholder="Add Description"
+                    oninput="limitInput(this, 50)" readonly>
+                </div>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                <div class="form-group">
+                    <label for="">Quantity<span class="required"></span></label>
+                    <input type="text" class="form-control" name="qua" id="qua" placeholder="Add Quantity"
+                    oninput="validateInput1(this)" maxlength="2" readonly>
+
+                    <!-- <input type="text" class="form-control" name="qua" id="qua"> -->
+                </div>
+                </td>
+                <td>
+                <div class="form-group">
+                    <label>Procured Through<span class="required"></span></label>
+                    <input type="text" class="form-control" name="pro" id="pro" placeholder="Add Procured Through "
+                    oninput="limitInput(this,5)" readonly>
+                    <!-- <select class="form-control sel-list" id="pro" readonly>
+                                        <option>  Select</option>
+                                        {% for purchase in purchases %}
+                                            <option>{{ purchase }}</option>
+                                        {% endfor %}
+                                    </select> -->
+                </div>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                <div class="form-group">
+                    <label for="">Allocation<span class="required"></span></label>
+                    <input type="text" class="form-control" name="allo" id="allo"
+                    placeholder="Add Procured Through " oninput="limitInput(this,5)" readonly>
+                    <!-- <select class="form-control sel-list" id="allo" readonly>
+                                            <option>Select</option>
+                                            {% for allocation in allocations %}
+                                                <option>{{ allocation }}</option>
+                                            {% endfor %}
+                                        </select> -->
+                </div>
+                </td>
+                <td>
+                <form method="POST">
+                    {% csrf_token %}
+                    <label for="current_status">Current Status:<span class="required"></span></label>
+                    <br>
+                    <select id="current_status" name="current_status" style="width: 100%; height: 35px" required>
+                    <option value="" selected>None</option>
+                    <!-- <option value="">Select Status</option> -->
+                    {% for status in statuses %}
+                    <option value="{{ status }}">{{ status }}</option>
+                    {% endfor %}
+                    </select>
+                </form>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                <div class="form-group">
+                    <label for="">Consignee <span class="required"></span> </label>
+                    <input type="text" class="form-control" name="con1" id="con1" placeholder="consignee"
+                    maxlength="10" readonly>
+                </div>
+                </td>
+
+                <td>
+                <div class="form-group">
+                    <label for="">Sanctioned Cost(Rs.)<span class="required"></span></label>
+                    <input type="text" class="form-control" name="san" id="san" placeholder="Add sanction cost"
+                    oninput="validateInput1(this)" maxlength="9" readonly>
+                    <!-- <input type="text" class="form-control" name="san" id="san"> -->
+                </div>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                <div class="form-group">
+                    <label for="">Above 2.5 Crore<span class="required"></span></label><br>
+                    <label class="checkbox-inline">
+                    <input type="checkbox" id="aboYes" name="above25" value="Yes">Yes
+                    </label>
+                    &nbsp;
+                    &nbsp;
+                    &nbsp;
+                    &nbsp;
+                    &nbsp;&nbsp;&nbsp;&nbsp;
+                    &nbsp;
+                    &nbsp;
+                    &nbsp;
+                    &nbsp;
+                    &nbsp;&nbsp;&nbsp;&nbsp;
+                    <label class="checkbox-inline">
+                    <input type="checkbox" id="aboNo" name="above25" value="No">No
+                    </label>
+
+                </div>
+                </td>
+
+
+                <td>
+                <div class="form-group">
+                    <label>Latest Anticipated (Rs.)<span class="required"></span></label>
+                    <input type="text" class="form-control" name="lat" id="lat" placeholder="Add Anticipation"
+                    oninput="validateInput1(this)" maxlength="6" readonly>
+                    <!-- <input type="text" class="form-control" name="lat" id="lat"> -->
+                </div>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                <div class="form-group">
+                    <label for="">Total Expenditure incurred (Rs.)<span class="required"></span></label>
+                    <input type="text" class="form-control" name="tot" id="tot" value="0" readonly>
+                </div>
+
+                </td>
+                <td>
+                <div class="form-group">
+                    <label>Balance to Complete Work (Rs.)<span class="required"></span></label>
+                    <input type="text" class="form-control" name="bal" id="bal" placeholder="Add balance "
+                    oninput="validateInput1(this)" maxlength="4" readonly>
+                </div>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                <div class="form-group">
+                    <label for="">Remarks</label>
+                    <input type="text" class="form-control" name="rem" id="rem" placeholder="Add remark"
+                    oninput="limitInput(this,10)">
+                </div>
+                </td>
+                <td>
+                <div class="form-group">
+                    <label>Status :<span class="required"></span></label>
+                    <input type="text" class="form-control" name="stat" id="stat" value="Under Process" readonly>
+                </div>
+
+                <!-- <select class="form-control sel-list" id="stat" required>
+                                            <option>  Select</option>
+                                            {% for prog in progs %}
+                                            <option>{{ prog }}</option>
+                                            {% endfor %}
+                                            </select> -->
+                <!-- </div> -->
+                </td>
+            </tr>
+            <tr>
+                <td>
+                <div class="form-group">
+                    <label>Proposal Number<span class="required"></span></label>
+                    <input type="text" class="form-control" name="prop" id="prop" placeholder="Add Proposal_no"
+                    oninput="validateInput1(this)" maxlength="9" readonly>
+                </div>
+                </td>
+                <td>
+                <div class="form-group">
+                    <label>Raliway<span class="required"></span></label>
+                    <input type="text" class="form-control" name="rly" id="rly" placeholder="rly_code"
+                    oninput="validateInput1(this)" maxlength="5" readonly>
+                </div>
+                </td>
+            </tr>
+
+            </table>
+            </center>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" id="closeButton" data-dismiss="modal">Close</button>
+            <button type="button" class="btn btn-info bnt" onclick="mysave1()">Submit</button>
+        </div>
+        </form>
+    </div>
+    </div>
+</div>
+
+<!-- Modalpdf -->
+<div class="modal fade" id="modal-id8" role="dialog" tabindex="-1" aria-labelledby="ModalLabel" aria-hidden="true"
+    data-backdrop="false">
+    <div class="modal-dialog" role="document">
+    <div class="modal-content">
+        <div class="modal-header">
+        <h5 class="modal-title" id="ModalLabel">Print Options</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+        </button>
+        </div>
+        <div class="modal-body">
+        <div class="mb-3">
+            <label for="select-all-checkbox">
+            <input class="" type="checkbox" name="select-all" id="select-all-checkbox" required>
+            Select All
+            </label>
+        </div>
+        <div class="row checkboxes-list">
+            <div class="col-6">
+            <input name="checkbox-input" id="checkbox" type="checkbox" value="/cpd" />
+            <label for="checkbox" required>Created Proposal</label>
+            </div>
+            <div class="col-6">
+            <input name="checkbox-input" id="checkboxu" type="checkbox" value="/Itemcostdetail" required />
+            <label for="checkboxu">Replacement</label>
+            </div>
+            <div class="col-6">
+            <input name="checkbox-input" id="checkbox-id3" type="checkbox" value="/Quantitydetails" required />
+            <label for="checkbox-id3">Proposal Justification</label>
+            </div>
+            <div class="col-6">
+            <input name="checkbox-input" id="checkbox-id4" type="checkbox" value="/listofcp" required />
+            <label for="checkbox-id4">Cost Details</label>
+            </div>
+            <div class="col-6">
+            <input name="checkbox-input" id="checkbox-id5" type="checkbox" value="/RORR" required />
+            <label for="checkbox-id5">Quantity Details</label>
+            </div>
+            <div class="col-6">
+            <input name="checkbox-input" id="checkbox-id4" type="checkbox" value="/proposaljustification"
+                required />
+            <label for="checkbox-id4">Vehicle Justification</label>
+            </div>
+        </div>
+        </div>
+        <div class="modal-footer">
+        <button type="button" class="btn btn-primary" onclick="mergePages(this.data)">PDF Print</button>
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+        </div>
+    </div>
+    </div>
+</div>
+  <!-- End Modal -->
+      
+</div>
+</div>
+</div>
+
+
+<!-- <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" ></script> -->
+
+
+<script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+<script>
+  function funDocumentDetails(doc_url,id)
+  {
+       doc_url = doc_url + '/'+id+'/';
+       window.open(doc_url+'?_blank');
+  } 
+
+
+  document.addEventListener('DOMContentLoaded', function() {
+    const searchInput = document.getElementById('searchInput');
+    const tableBodies = document.querySelectorAll('.tableBody'); // Select all tbody elements with class "tableBody"
+    
+    // Filter function for the search box
+    searchInput.addEventListener('input', function() {
+        const searchTerm = this.value.toLowerCase();
+
+        tableBodies.forEach(tableBody => {
+            const rows = tableBody.querySelectorAll('tr');  // Get all rows in each table
+
+            rows.forEach(row => {
+                const serialNo = row.cells[1].textContent.toLowerCase();  // Serial No
+                const proposalId = row.cells[2].textContent.toLowerCase();  // Proposal ID
+                const financialYear = row.cells[3].textContent.toLowerCase();  // Financial Year
+                const date = row.cells[4].textContent.toLowerCase();  // Date
+                const createdBy = row.cells[5].textContent.toLowerCase();  // Created By
+                const noOfItems = row.cells[6].textContent.toLowerCase();  // Items Count
+                const totalCost = row.cells[7].textContent.toLowerCase();  // Total Cost
+                const pendingWith = row.cells[8].textContent.toLowerCase();  // Pending With
+                const status = row.cells[9].textContent.toLowerCase();  // Status
+
+                // Check if any of the columns contain the search term
+                if (serialNo.includes(searchTerm) || proposalId.includes(searchTerm) || financialYear.includes(searchTerm) ||
+                    date.includes(searchTerm) || createdBy.includes(searchTerm) || noOfItems.includes(searchTerm) ||
+                    totalCost.includes(searchTerm) || pendingWith.includes(searchTerm) || status.includes(searchTerm)) {
+                    row.style.display = '';  // Show row if match is found
+                } else {
+                    row.style.display = 'none';  // Hide row if no match
+                }
+            });
+        });
+    });
+});
+
+
+  function funWorkflowInitiate(module, status, id, doc, url,proposal,description)
+  {
+    $.ajax({
+      url: "{% url 'workflow_application_call' %}",
+      dataType: 'JSON',
+      method: "GET",
+      data: { ajax_type: 'Initiate', module : module, status : status, id : id, doc: doc, url: url, proposal: proposal,description:description},
+      success: function (response) {
+        alert(response);
+        window.location.reload();
+      },
+      error : function(){
+        alert('Something Went Wrong, Contact Admin')
+      }
+    });
+  }
+  </script>
+  <!-- Workflow Initiate Ajax start-->
+
+  <script>
+      $("#myTabs a").click(function (e) {
+
+// Deactivate all tabs and contents
+  $('#myTabs .nav-link').removeClass('active');
+  $('#myTabs .nav-item').removeClass('active');
+  $('.tab-content .tab-pane').removeClass('show active');
+
+  // Activate the clicked tab link and its parent nav-item
+  $(this).addClass('active');
+  $(this).closest('.nav-item').addClass('active');
+  currentTabIndex = $(this).parent().index();
+  // Activate the corresponding tab content
+  var target = $(this).attr('href');
+  $(target).addClass('show active');
+});
+
+
+$(function () {
+  $.fn.dataTable.ext.type.order['custom-date-pre'] = function (dateString) {
+          // Convert date from dd-mm-yyyy to yyyy-mm-dd for proper sorting
+          var parts = dateString.split('-');
+          return new Date(parts[2], parts[1] - 1, parts[0]).getTime();
+      };
+
+
+  document.querySelectorAll('.truncate-30').forEach(function (element) {
+              const text = element.textContent;
+              if (text.length > 30) {
+                  element.textContent = text.substring(0, 30) + '...';
+              }
+          });
+          $('[data-toggle="tooltip"]').tooltip();
+      });
+
+      function funGeneratePdf(id) {
+          const url = "{% url 'misc_document_pdf' 0 %}".replace(/\/0\/$/, `/${id}/`);
+          window.open(url, "_blank");
+      } 
+
+      $(document).ready(function () {
+ 
+
+        $('#myTable1').DataTable({
+          'pageLength': 10,
+          "order": [] ,
+          'columnDefs': [
+                        {
+                            'targets': 1, // Index of the column to sort
+                            'type': "custom-date"
+                        }
+                    ]
+        });
+        $('#myTable2').DataTable({
+          'pageLength': 10,
+          "order": [] ,
+          'columnDefs': [
+                        {
+                            'targets': 1, // Index of the column to sort
+                            'type': "custom-date"
+                        }
+                    ]
+        });
+        $('#myTable3').DataTable({
+          'pageLength': 10,
+          "order": [] ,
+          'columnDefs': [
+                        {
+                            'targets': 1, // Index of the column to sort
+                            'type': "custom-date"
+                        }
+                    ]
+        });
+       
+        $('#myTable4').DataTable({
+          'pageLength': 10,
+          "order": [] ,
+          'columnDefs': [
+                        {
+                            'targets': 1, // Index of the column to sort
+                            'type': "custom-date"
+                        }
+                    ]
+        });
+        $('#myTable5').DataTable({
+          'pageLength': 10,
+          "order": [] ,
+          'columnDefs': [
+                        {
+                            'targets': 1, // Index of the column to sort
+                            'type': "custom-date"
+                        }
+                    ]
+        });
+        $('#myTable6').DataTable({
+          'pageLength': 10,
+          "order": [] ,
+          'columnDefs': [
+                        {
+                            'targets': 1, // Index of the column to sort
+                            'type': "custom-date"
+                        }
+                    ]
+        });
+        $('#myTable7').DataTable({
+          'pageLength': 10,
+          "order": [] ,
+          'columnDefs': [
+                        {
+                            'targets': 1, // Index of the column to sort
+                            'type': "custom-date"
+                        }
+                    ]
+        });
+        $('#myTable8').DataTable({
+          'pageLength': 10,
+          "order": [] ,
+          'columnDefs': [
+                        {
+                            'targets': 1, // Index of the column to sort
+                            'type': "custom-date"
+                        }
+                    ]
+        });
+
+
+});
+function funceditdraft(id) {
+  var val = "editcall"
+  window.open("{% url 'miscproposals' %}" + "?submit=" + val + "&id=" + id, "&_blank")
+
+} 
+function funceditworkflow(id) {
+  var val = "WorkflowEdit"
+  window.open("{% url 'miscproposals' %}" + "?submit=" + val + "&id=" + id, "&_blank")
+
+}
+function fundeletenotallowed(id) {
+  alert(`You cannot delete these proposal as it is present in workflow, if you want to delete then reject it from workflow application.`);
+
+} 
+function funceditworkflownotallowed(id) {
+  alert(`You Cannot edit these proposal as it is pending with ${id}`);
+
+} 
+
+function deleteview3(ID) {
+  $.ajax({
+    url: "{% url 'miscproposals' %}",
+    dataType: 'JSON',
+    method: "GET",
+    data: { 'id_key': ID, 'op':'DeleteDraft' },
+    success: function (response) {
+      alert(response);
+      window.location.reload();
+    }
+  })
+}
+
+  </script>
+
+</body>
+{% endblock %}

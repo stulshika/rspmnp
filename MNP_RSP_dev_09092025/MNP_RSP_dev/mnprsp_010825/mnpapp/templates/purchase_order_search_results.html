@@ -1,0 +1,40 @@
+{% if orders %}
+  <table>
+    <thead>
+      <tr>
+        <th>PO Number</th>
+        <th>PO Serial</th>
+        <th>PO Date</th>
+        <th>Description</th>
+        <th>Railway</th>
+        <th>PL Number</th>
+        <th>Attachment</th>
+        <th>Download</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for order in orders %}
+      <tr>
+        <td>{{ order.mav_prchordrnum }}</td>
+        <td>{{ order.mav_prchordrsr }}</td>
+        <td>{{ order.mat_prchordrdate|date:"Y-m-d" }}</td>
+        <td>{{ order.mav_desc }}</td>
+        <td>{{ order.mav_rly }}</td>
+        <td>{{ order.mav_plnum }}</td>
+        <td>
+          {% if order.attachment %}
+            <a href="{{ order.attachment.url }}" target="_blank" class="btn-open">Open</a>
+          {% else %}
+            -
+          {% endif %}
+        </td>
+        <td>
+          <a href="{% url 'export_single_order_excel' order.id %}" class="btn btn-sm btn-outline-success">⬇️ Excel</a>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <p>No purchase orders found matching your criteria.</p>
+{% endif %}

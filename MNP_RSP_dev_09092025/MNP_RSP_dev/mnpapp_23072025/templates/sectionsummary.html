@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <script src="script.js"></script>
+</head>
+  <style>
+     table {
+      border-collapse: collapse;
+      width: 100%;
+    }
+    
+    th, td {
+      border: 1px solid black;
+      padding: 8px;
+    }
+    
+    th {
+      background-color: #f2f2f2;
+    }
+    .container {
+      display: flex;
+      flex-direction: row;
+    }
+    
+    .column {
+      margin-right: 20px;
+    }
+  </style>
+
+<body>
+    <center>
+  <br>
+        <table>
+          <tr>
+            <th colspan="2"><div id="data-container" class="container"></div></th>
+          </tr>
+        </table>
+      </center>
+      <br>
+  <center>
+  
+    <table>
+      <tr>
+        <th colspan="2">List of Departments</th>
+      </tr>
+      <tr>
+        <th>Department Name</th>
+        <th>No. of Proposals</th>
+      </tr>
+      <tr>
+        <td><center><a href="/mech">Mech</a></center></td>
+        <td><center>18</center></td>
+      </tr>
+    </table>
+  </center>
+</body>
+<script>
+    // Assuming your row data is an object
+    const rowData = { ProposalNo: '1', proposaltype: 25, date: '13-06-2023' };
+    
+    // Fetch the data container element
+    const container = document.getElementById('data-container');
+    
+    // Loop through each property in the row data
+    for (const property in rowData) {
+      // Create a column div for each property
+      const columnDiv = document.createElement('div');
+      columnDiv.classProposalNo = 'column';
+      
+      // Create a span element for the property ProposalNo
+      const propertyProposalNo = document.createElement('span');
+      propertyProposalNo.textContent = property;
+      
+      // Create a span element for the property value
+      const propertyValue = document.createElement('span');
+      propertyValue.textContent = rowData[property];
+      
+      // Append the spans to the column div
+      columnDiv.appendChild(propertyProposalNo);
+      columnDiv.appendChild(propertyValue);
+      
+      // Append the column div to the container
+      container.appendChild(columnDiv);
+    }
+    </script> 
+</html>
+
+
+
+
+
+

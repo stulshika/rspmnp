@@ -1,0 +1,3061 @@
+{% extends 'base1.html' %}
+{% block content %}
+{% load static %}
+
+
+ <!-- include libraries(jQuery, bootstrap) -->
+ <link href="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css" rel="stylesheet">
+ <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+
+ <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/css/bootstrap-datepicker.min.css">
+ <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/js/bootstrap-datepicker.min.js"></script>
+
+
+ <script src="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+ 
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.10/js/select2.min.js"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.10/css/select2.min.css" rel="stylesheet" />
+
+
+
+<!-- include summernote css/js -->
+<link href="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote.min.js"></script>
+
+
+<!-- for encrypt/decrypt -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+
+<!-- for excel and pdf -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.6.0/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.21/jspdf.plugin.autotable.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.2/html2pdf.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.0/xlsx.full.min.js"></script>
+
+
+
+
+
+<!-- button style -->
+ <style>
+    /* Basic button style */
+.buttonT1 {
+    display: inline-block;
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+    color: #ffffff;
+    background-color: #007bff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+    margin-bottom: 5px;
+}
+
+.buttonT1:hover {
+    background-color: rgb(89, 5, 5);
+}
+
+.buttonT1:active {
+    background-color: #004080;
+    transform: scale(0.98);
+}
+
+.buttonT1:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(38, 143, 255, 0.5);
+}
+
+.buttonT2 {
+    display: inline-block;
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+    color: #ffffff;
+    background-color: orange;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+    margin-bottom: 5px;
+}
+
+.buttonT2:hover {
+    background-color: rgb(89, 5, 5);
+}
+
+.buttonT2:active {
+    background-color: #004080;
+    transform: scale(0.98);
+}
+
+.buttonT2:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(38, 143, 255, 0.5);
+}
+
+
+ </style>
+
+/* Container for the table with scrolling */
+<style>
+.table-container-main {
+            width: 100%; /* Adjust as needed */
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+           
+        }
+    
+    .table-container {
+        position: relative;
+        width: 100%;
+        max-width: 100%;
+        height: 80%; /* Adjust height as needed */
+        overflow: auto; /* Enable scroll */
+        border: 1px solid #ddd;
+    }
+
+    /* Table styles */
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    /* Table header */
+    thead th {
+        position: sticky;
+        top: 0;
+        background-color: #0c6fd1;
+        z-index: 1; /* Ensure header is above table body */
+        border-bottom: 2px solid #ddd;
+    }
+
+    /* Table body */
+    tbody tr {
+        border-bottom: 1px solid #ddd;
+    }
+
+    /* Table cell styles */
+    th, td {
+        padding: 10px;
+        text-align: left;
+    }
+
+    /* Example styles for table to make it look better */
+    th {
+        background-color: #0c6fd1;
+    }
+</style>
+
+<!-- general -->
+<style>
+    .autocomplete-suggestions {
+            border: 1px solid #ccc;
+            max-height: 150px;
+            overflow-y: auto;
+            position: absolute;
+            background: white;
+            z-index: 1000;
+        }
+        .autocomplete-suggestion {
+            padding: 8px;
+            cursor: pointer;
+        }
+        .autocomplete-suggestion:hover {
+            background: #ddd;
+        }
+        .highlight-background {
+            background-color: rgb(245, 245, 130);
+    }
+    .note-editable p {
+            text-align: left !important;
+        }
+      /* Full screen modal */
+      .modal-fullscreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            border: 0;
+            border-radius: 0;
+            z-index: 1050; /* Ensure it’s above other content */
+        }
+        .modal-fullscreen .modal-dialog {
+            margin: 0;
+            max-width: 100%;
+        }
+        .modal-fullscreen .modal-content {
+            height: 100%;
+            border: 0;
+            border-radius: 0;
+        }
+
+        .modal-halfscreen {
+            position: fixed;
+            top: 0;
+            left: 10%;
+            width: 80%;
+            height: 100%;
+            margin: 0;
+            border: 0;
+            border-radius: 0;
+            z-index: 1050; /* Ensure it’s above other content */
+        }
+        .modal-halfscreen .modal-dialog {
+           
+            margin: 0;
+            max-width: 100%;
+        }
+        .modal-halfscreen .modal-content {
+            height: 100%;
+            border: 0;
+            border-radius: 0;
+        }
+     .disabled {
+     opacity: 0.5; /* Make it look faded */
+     pointer-events: none; /* Prevent interaction */
+     cursor: default; /* Change cursor to indicate it's disabled */
+   }
+    input[type=checkbox] {
+          zoom: 1.4;
+        }
+    h3.report_heading {
+     position: relative;
+     padding-bottom: 10px;
+     font-weight: 600;
+     color: #262626 !important;
+     text-transform: uppercase;
+     font-size: 18px;
+     /* margin-left: 2rem; */
+     text-align: center;
+   }
+
+   .report_heading::after {
+     position: absolute;
+     content: "";
+     background: #C20E39;
+     height: 3px;
+     width: 64px;
+     left: 0;
+     right: 0;
+     bottom: 0;
+     margin: 0 auto;
+   }
+   div.dataTables_wrapper {
+    width:100% !important;
+    }
+    html,
+   body {
+        overflow-x: clip !important;
+        position: relative;
+    }
+        .select2-selection__rendered {
+        line-height: 31px !important;
+    }
+
+    .select2-container .select2-selection--single {
+        height: 35px !important;
+
+    }
+
+   .select2-selection__arrow {
+     height: 34px !important;
+
+   }
+</style>
+<!-- loader -->
+<style>
+    
+    .loader123 {
+     --c1: #673b14;
+     --c2: #f8b13b;
+     width: 40px;
+     height: 80px;
+     border-top: 4px solid var(--c1);
+     border-bottom: 4px solid var(--c1);
+     background: linear-gradient(90deg, var(--c1) 2px, var(--c2) 0 5px, var(--c1) 0) 50%/7px 8px no-repeat;
+     display: grid;
+     overflow: hidden;
+     animation: l5-0 2s infinite linear;
+    }
+    
+    .loader123::before,
+    .loader123::after {
+     content: "";
+     grid-area: 1/1;
+     width: 75%;
+     height: calc(50% - 4px);
+     margin: 0 auto;
+     border: 2px solid var(--c1);
+     border-top: 0;
+     box-sizing: content-box;
+     border-radius: 0 0 40% 40%;
+     -webkit-mask:
+         linear-gradient(#000 0 0) bottom/4px 2px no-repeat,
+         linear-gradient(#000 0 0);
+     -webkit-mask-composite: destination-out;
+     mask-composite: exclude;
+     background:
+         linear-gradient(var(--d, 0deg), var(--c2) 50%, #0000 0) bottom /100% 205%,
+         linear-gradient(var(--c2) 0 0) center/0 100%;
+     background-repeat: no-repeat;
+     animation: inherit;
+     animation-name: l5-1;
+    }
+    
+    .loader123::after {
+     transform-origin: 50% calc(100% + 2px);
+     transform: scaleY(-1);
+     --s: 3px;
+     --d: 180deg;
+    }
+    
+    @keyframes l5-0 {
+     80% {
+         transform: rotate(0)
+     }
+    
+     100% {
+         transform: rotate(0.5turn)
+     }
+    }
+    
+    @keyframes l5-1 {
+    
+     10%,
+     70% {
+         background-size: 100% 205%, var(--s, 0) 100%
+     }
+    
+     70%,
+     100% {
+         background-position: top, center
+     }
+    }
+    
+    .loader1234 {
+     width: fit-content;
+     font-weight: bold;
+     font-family: monospace;
+     font-size: 15px;
+     color: #0000;
+     background: linear-gradient(90deg, #000 calc(50% - 0.5ch), #C02942 0 calc(50% + 0.5ch), #000 0) right/calc(200% + 1ch) 100%;
+     -webkit-background-clip: text;
+     background-clip: text;
+     animation: l8 2s infinite steps(25);
+    }
+    
+    .loader1234:before {
+     content: "Loading..."
+    }
+    
+    @keyframes l8 {
+     to {
+         background-position: left
+     }
+    }
+    
+    h3.report_heading
+        {
+        position: relative;
+        padding-bottom: 10px;
+        font-weight: 600;
+        color: #262626 !important;
+        text-transform: uppercase;
+        font-size: 18px;
+        /* margin-left: 2rem; */
+        text-align: center;
+    }
+    .report_heading::after {
+        position: absolute;
+        content: "";
+        background: #C20E39;
+        height: 3px;
+        width: 64px;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        margin: 0 auto;
+    }
+</style>
+  <!-- search box style -->
+  <style>
+    .search-container {
+        position: relative;
+        max-width: 90%; /* Adjust width as needed */
+        margin: 0 auto;
+    }
+    .search-input {
+        width: 100%;
+        padding: 10px 40px 10px 10px; /* Adjust padding to accommodate icon */
+        font-size: 16px;
+        border: 1px solid #ccc;
+        border-radius: 20px;
+        outline: none;
+    }
+    .search-icon {
+        position: absolute;
+        right: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #666;
+    }
+ </style>
+ /* Styles for the custom popup */
+ <style>
+ 
+  .popup_Base1 {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #fff;
+    padding: 20px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    z-index: 100000;
+    display: none;
+    max-width: 80%;
+    width: 600px;
+    text-align: center;
+  }
+  
+  .popup_Base1.show {
+    display: block;
+  }
+  
+  .popup_Base-content1 {
+    padding: 20px;
+  }
+  
+  .popup_Base-buttons1 {
+    margin-top: 15px;
+  }
+  
+  .popup_Base-buttons1 button {
+    padding: 10px 20px;
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    margin: 0 10px;
+  }
+  
+  .popup_Base-buttons1 button:hover {
+    background-color: #0056b3;
+  }
+  
+  .popup_Base-buttons1 button:focus {
+    outline: none;
+  }
+  /* Overlay to prevent interaction with background */
+  .overlay_Base1 {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5); /* Semi-transparent black */
+    z-index: 99999; /* Higher z-index than the popup */
+    display: none;
+  }
+  </style>
+
+
+<!-- Sorting in Table -->
+ <style>
+    .classSort {
+    cursor: pointer;
+    position: relative; /* Make sure relative positioning is applied */
+}
+
+.classSort.sorted-asc::after {
+    content: ' ↑';
+    position: absolute;
+    right: 1px; /* Adjust as needed */
+    top: 50%;
+    transform: translateY(-50%);
+    font-weight: bold;
+    font-size: 2.5em;
+}
+
+.classSort.sorted-desc::after {
+    content: ' ↓';
+    position: absolute;
+    right: 1px; /* Adjust as needed */
+    top: 50%;
+    transform: translateY(-50%);
+    font-weight: bold;
+    font-size: 2.5em;
+}
+/* Optional: Add a default arrow indicator */
+.classSort::after {
+    content: ' ↕'; /* Default arrow to indicate sortable */
+    position: absolute;
+    right: 1px; /* Adjust as needed */
+    top: 50%;
+    transform: translateY(-50%);
+    color: #D3D3D3; 
+    font-weight: bold;
+    font-size: 2.5em;
+}
+
+.classSort.sorted-asc::after {
+    color: #FFA500; /* Darker color for the active sorted state */
+}
+
+.classSort.sorted-desc::after {
+    color: #FFA500; /* Darker color for the active sorted state */
+}
+
+ </style>
+<body>
+    <br>
+    <br>
+    <br>
+    <center>
+        <h3 class="report_heading">Workflow Application</h3>
+    </center>
+
+    <br>
+    
+
+    <form method="POST">
+        {% csrf_token %}
+        <center>
+            <div class="container-fluid" style="width: 90%;justify-content: center;">
+                <ul class="nav nav-tabs" role="tablist">
+                    <li class="nav-item active">
+                        <a class="nav-link active" onclick="fetch_call_data('pending_for_action',0)" data-toggle="tab" href="#pending">Pending for action <span style="color: red;">({{len_pending}})</span></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" onclick="fetch_call_data('pending_for_comments',0)" data-toggle="tab" href="#comments">Pending for comments <span style="color: red;">({{len_comments}})</span></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" onclick="fetch_call_data('forwarded',0)" data-toggle="tab" href="#forwarded">Forwarded/Reverted/Vetting<span style="color: rgb(131, 9, 119);">({{len_forwarded}})</span></a> 
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" onclick="fetch_call_data('rejected',0)" data-toggle="tab" href="#reject">Reject<span style="color: rgb(131, 9, 119);">({{len_rejected}})</span></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" onclick="fetch_call_data('approved',0)" data-toggle="tab" href="#approved">Approved<span style="color: rgb(131, 9, 119);">({{len_approved}})</span></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" onclick="fetch_call_data('sanction',0)" data-toggle="tab" href="#sanction">Sanction<span style="color: rgb(131, 9, 119);">({{len_sanction}})</span></a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" onclick="fetch_call_data('sent_information',0)" data-toggle="tab" href="#sent_information">Sent Info<span style="color: rgb(53, 226, 88);">({{len_sinfo}})</span></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" onclick="fetch_call_data('received_information',0)" data-toggle="tab" href="#received_information">Received Info<span style="color: rgb(53, 226, 88);">({{len_rinfo}})</span></a>
+                    </li>
+                </ul>
+                <div class="tab-content" style="display: none;" id="divDisplay">
+                    <div id="initialloader" style="margin: 10% 50%;">
+                        <div class="loader123"></div>
+                        <div class="loader1234" style="margin-top: 5%;"></div>
+                    </div>
+                    <div id="mainloader">
+                        <div id="list-div">
+                        <div class="row mt-3">
+                            <div class="col-5" style="text-align: left;">
+                                <input type="hidden" value="{{gap}}" id="text-gap" name="text-gap">
+                                <button type="button" class="btn btn-warning" onclick="funRefresh()"><i style="font-size:18px" class="fa">&#xf021;</i> Refresh </button>
+                                <div class="btn-group">
+                                    <a class="btn btn-success" href="#"><i style='font-size:18px' class='fas'>&#xf56e;</i> Export</a>
+                                    <a class="btn btn-success dropdown-toggle" data-toggle="dropdown" href="#">
+                                    </a>
+                                    <ul class="dropdown-menu" style="background-color: #5cb85c;">
+                                        <li ><a href="#" onclick="exportToExcel()"><i style="font-size:16px;color:#003366 ;" class="fa">&#xf1c3;</i> EXCEL</a></li>
+                                        <li ><a href="#" onclick="download_as_pdf_annexure()"><i style="font-size:16px;color:red;" class="fa">&#xf1c1;</i> PDF</a></li>
+                                     </ul>
+                                  </div>
+                                <div class="btn-group">
+                                    <a class="btn btn-info" href="#"><i style="font-size:18px" class="fa">&#xf067;</i> More</a>
+                                    <a class="btn btn-info dropdown-toggle" data-toggle="dropdown" href="#">
+                                    </a>
+                                    <ul class="dropdown-menu" style="background-color: #5bc0de;">
+                                      <li ><a href="#" onclick="funSetGap('10')"><i style="font-size:16px;color: rgb(56, 71, 231);" class="fa">&#xf251;</i>  10 rows</a></li>
+                                      <li ><a href="#" onclick="funSetGap('15')"><i style="font-size:16px;color: rgb(56, 71, 231);" class="fa">&#xf251;</i>  15 rows</a></li>
+                                      <li ><a href="#" onclick="funSetGap('20')"><i style="font-size:16px;color: rgb(56, 71, 231);" class="fa">&#xf251;</i>  20 rows</a></li>
+                                      <li ><a href="#" onclick="funSetGap('25')"><i style="font-size:16px;color: rgb(56, 71, 231);" class="fa">&#xf251;</i>  25 rows</a></li>
+                                      <li ><a href="#" onclick="funSetGap('40')"><i style="font-size:16px;color: rgb(56, 71, 231);" class="fa">&#xf251;</i>  40 Rows</a></li>
+                                      <li ><a href="#" onclick="funSetGap('50')"><i style="font-size:16px;color: rgb(56, 71, 231);" class="fa">&#xf251;</i>  50 Rows</a></li>
+                                      <li class="divider"></li>
+                                      <li ><a href="#" onclick="funSetGap('75')"><i style="font-size:16px;color: red;" class="fa">&#xf254;</i>  75 Rows</a></li>
+                                      <li ><a href="#" onclick="funSetGap('100')"><i style="font-size:16px;color: red;" class="fa">&#xf254;</i>  100 Rows</a></li>
+                                    </ul>
+                                  </div>
+                                <button type="button" class="btn btn-danger" onclick="funAdvancedSearch()"><i style="font-size:18px" class="fa">&#xf0b0;</i> Advanced Search </button>
+
+                            </div>
+                            
+                            <div class="col-5" style="text-align: right;">
+                                <div class="search-container" style="width: 100%;">
+                                    <input type="text" class="search-input" autocomplete="off" id="searchInput" placeholder="Search in the table...">
+                                    <i class="fa fa-search search-icon"></i>
+                                </div>
+                            </div>
+                            <div class="col-2" style="text-align: right;padding-right: 5%;">
+                            
+                               
+
+                            <span class="email-counts">
+                                <span title="Showing Message out of Total Message" style="cursor: pointer;"><span id="showing">{{showing}}</span> of <span id="total">{{total}}</span></span>
+                                <span title="Previous" id="previous_msg" style="margin-left: 3%;cursor: pointer;"><i style="font: size 18px;" class="fa">&#xf060;</i></span>
+                                <span title="Next" id="next_msg" style="margin-left: 2%;cursor: pointer;"><i style="font: size 18px;" class="fa">&#xf061;</i></span>
+                            </span>
+                            </div>
+                        </div>
+                        <div class="mt-2 table-container-main">
+                            <div id="content-to-download-annexure">
+                            <table class="table table-bordered table-sm " id="main-table">
+                                <thead style="background-color: #0066cc;white-space: nowrap;font-size: 1rem; color:white;text-align: center;">
+                                    <tr>   
+                                    
+                                    </tr> 
+                                </thead>
+                                <tbody>
+                                   
+                                </tbody>
+                            </table>
+                        </div>
+                        </div>
+                    </div>
+                        <div id="details-div" class="mt-2">
+                            <table class="table table-bordered table-sm" id="details-div-main-table">
+                                <thead style="background-color: #0066cc;white-space: nowrap;font-size: 1rem; color:white;text-align: center;">
+                                    <tr>   
+                                    
+                                    </tr> 
+                                </thead>
+                                <tbody>
+                                    
+                                </tbody>
+                            </table>
+                            <div class="btn-list">
+                                <span id="span-btn-list"></span>
+                                <!-- intForward,extForward,comments,approve,reject,revert,finalize,sanction,vetting,revise -->
+                                <button type="button" onclick="funChangeColor(this)" id="intForward" class="buttonT1" name="permission">Int Forward</button>
+                                <button type="button" onclick="funChangeColor(this)" id="extForward" class="buttonT1" name="permission">Ext Forward</button>
+                                <button type="button" onclick="funChangeColor(this)" id="comments" class="buttonT1" name="permission">Comments</button>
+                                <button type="button" onclick="funChangeColor(this)" id="approve" class="buttonT1" name="permission">Approve</button>
+                                <button type="button" onclick="funChangeColor(this)" id="reject" class="buttonT1" name="permission">Reject</button>
+                                <button type="button" onclick="funChangeColor(this)" id="revert" class="buttonT1" name="permission">Revert</button>
+                                <button type="button" onclick="funChangeColor(this)" id="finalize" class="buttonT1" name="permission">Finalize</button>
+                                <button type="button" onclick="funChangeColor(this)" id="sanction" class="buttonT1" name="permission">Sanction</button>
+                                <button type="button" onclick="funChangeColor(this)" id="vetting" class="buttonT1" name="permission">Vetting</button>
+                                <button type="button" onclick="funChangeColor(this)" id="revise" class="buttonT1" name="permission">Revise</button>
+                                <button type="button"  onclick="funChangeColor1(this)" id="reply" class="buttonT1" name="permission">Reply</button>
+                                <button type="button"  onclick="funChangeColor1(this)" id="vetted" class="buttonT1" name="permission">Vetted</button>
+
+                            </div>
+<br>
+                            <div id="sent-list">
+                                <div class="row" id="approveNote">
+                                    <div class="col-12">
+                                        <h3><span style="color: red;">Note:*</span></h3>
+                                        <h4 style="color: #C02942;font-weight: bold;"> You can either vet and send it before approval,<br> or send it directly to the coordinator, who will need to vet it if not vetted.</h4>
+                                    </div>
+                                </div>
+                                <div class="row" id="sanctionNote">
+                                    <div class="col-12">
+                                        <h3><span style="color: red;">Note:*</span></h3>
+                                        <h4 style="color: #C02942;font-weight: bold;"> Before Sanction, Check that the Proposal is completed in all respect</h4>
+                                    </div>
+                                </div>
+                                <div class="row" id="finalizeNote">
+                                    <div class="col-12">
+                                        <h3><span style="color: red;">Note:*</span></h3>
+                                        <h4 style="color: #be0b29;font-weight: bold;"> Before Finalizing, Check that the document is completed in all respect, By clicking "Open as Draft".</h4>
+                                    </div>
+                                </div>
+
+                                <div class="row" id="vettedRowOnly" >
+                                    
+                                    <div class="col-3"></div>
+                                    <div class="col-3">
+                                        <div class="form-group">
+                                            <label for="vetted_qty">Vetted Quantity<span style="color: red;">*</span></label>
+                                            <input class="form-control" placeholder="Enter Vetted Quantity" id="vetted_qty" type="text" maxlength="20" oninput="validatePositiveFloatInput(event)" />
+                                        </div>
+                                    </div>
+                                
+                                    <div class="col-3">
+                                        <div class="form-group">
+                                            <label for="vetted_cost">Vetted Cost<span style="color: red;">*</span></label>
+                                            <input class="form-control" placeholder="Enter Vetted Cost" id="vetted_cost" type="text" maxlength="20" oninput="validatePositiveFloatInput(event)" />
+
+                                        </div>
+                                    
+                                    </div>
+                                </div>
+
+                                <div class="row" id="sanctionRowOnly" >
+                                    
+                                    <div class="col-3"></div>
+                                    <div class="col-3">
+                                        <div class="form-group">
+                                            <label for="sanction_qty">Sanction Quantity<span style="color: red;">*</span></label>
+                                            <input class="form-control" placeholder="Enter Sanction Quantity" id="sanction_qty" type="text" maxlength="20" oninput="validatePositiveFloatInput(event)" />
+                                        </div>
+                                    </div>
+                                
+                                    <div class="col-3">
+                                        <div class="form-group">
+                                            <label for="sanction_cost">Sanction Cost<span style="color: red;">*</span></label>
+                                            <input class="form-control" placeholder="Enter Sanction Cost"  id="sanction_cost" type="text" maxlength="20" oninput="validatePositiveFloatInput(event)" />
+                                        </div>
+                                    
+                                    </div>
+                                </div>
+
+
+                                <div class="row" id="intForRowOnly" >
+                                    <div class="col-3"></div>
+                                    <div class="col-3">
+                                        <div class="form-group">
+                                            <label for="intForPurpose">Purpose of Forwarding:<span style="color: red;">*</span></label>
+                                            <select class="form-control" id="intForPurpose" style="width: 100%;">
+                                                <option value="" selected disabled hidden>Select Purpose of Forwarding</option>
+                                                <option value="A">For Approve</option>
+                                                <option value="S">For Sanction</option>
+                                                <option value="R">For Review</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                
+                                    
+                                </div>
+
+
+                                <div class="row">
+                                    <div class="col-3">
+                                        <div id="officer-div">
+                                            <label for="recipient-name" class="col-form-label">Designation</label>&nbsp;&nbsp; <input type="checkbox" id="radio-all" onclick="funChangeShowAll()"><label for="radio-all">Show All</label>
+                                                <select class="form-control" id="recipient-name" style="width: 100%;">
+                                                </select>
+
+                                                
+                                        </div>
+                                        <br>
+                                        <div class="form-group">
+                                            <label for="myfile">Select a file:</label>
+                                            <input class="form-control" type="file" id="attachement" name="attachement" accept="image/*, .pdf">
+                                        </div>
+                                        <br>
+                                        
+                                        <div style="align-items: center;">
+                                            <button type="button" id="btn-add-one" onclick="funSubmitDetails()" class="btn btn-success">Done</button>
+                                            <button style="display: none;" id="btn-add-more" type="button" onclick="funSubmitDetailsMore()" class="btn btn-success">Done</button>
+                                        </div>
+                                    </div>
+                                    <div class="col-9">
+                                        <span style="font-weight: bold;">Give Your Remarks/Comments: </span><br>
+                                        <div id="editor" style="height: 100%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                        </div>
+                </div>
+            </div>
+            </div>
+        </center>
+    </form>
+
+    <div id="overlay_Base1" class="overlay_Base1"></div>
+    <div id="customPopup_Base1" class="popup_Base1">
+    <div class="popup_Base-content1">
+        <h2 style="color: orange;"></h2>
+        <p style="font-weight: bold;font-size: large;" id="popup_message1"></p>
+        <div class="popup_Base-buttons1">
+        <button type="button" onclick="hidePopup1()">Close</button>
+        </div>
+    </div>
+    </div>
+
+    <!-- modal for Information send -->
+  <button type="button" data-toggle="modal" data-target="#modal-sent-info" id="btn-modal-sent-info" hidden> </button>
+  <div class="modal fade" id="modal-sent-info"  role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-xl" role="document" >
+    <div class="modal-content">
+      <div class="modal-header" style="width: 100%;">
+        <h4 class="modal-title" style="text-align: left !important;">Send Information</h4>
+        <button type="button" class="close"  data-dismiss="modal" style="text-align: right;float: right;color: red;margin-left: 0px;padding-left: 0px;">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="txt-modal-sent-info" value="">
+        <div class="row">
+            <div class="col-12">
+            <span id="span-previous" style="color: #C02942;font-weight: bold;"></span>
+        </div>
+        </div>
+        <div class="row">
+            <div class="col-12">
+                <div class="form-group">
+                    <label for="sent-info" class="col-form-label">Select Designation</label>
+                    <select class="form-control" id="sent-info" multiple style="width: 100%;">
+                      {% for i in designation %}
+                      <option value="{{i.MAV_userid}}">{{i.MAV_userdesig}}</option>
+                      {% endfor %}
+                    </select>
+                  </div>
+                
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12">
+                <span style="font-weight: bold;">Give Your Remarks/Comments: </span><br>
+                <div id="sent-editor" style="height: 100%;"></div>
+            </div>
+        </div>
+         
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-success" onclick="funSaveInfo()" >Send</button>
+        <button type="button" class="btn btn-secondary" data-dismiss="modal" >Close</button>
+      </div>
+    </div>
+  </div>
+  </div>
+
+ <!-- modal for History -->
+  <button type="button" id="btn-file-movement" data-toggle="modal" data-target="#modal-file-movement" hidden></button>
+    <div class="modal fade modal-halfscreen" id="modal-file-movement"  role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div id="modal-file-movement-switch" class="modal-dialog" role="document" style="width: 100%;">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h4 class="modal-title" id="exampleModalLabel">File Movement</h4>
+          
+          <span style="margin-left:75%">
+          <i class="fa fa-expand" style="cursor: pointer;color: blue;" onclick="funExpandModal('modal-file-movement')" ></i>
+          <i class="fa fa-times" style="cursor: pointer;color: red;margin-left: 5px;" onclick="funShrinkModal('modal-file-movement')" ></i>
+        </span>
+          <button type="button" class="close" hidden id="modal-file-movement-close" data-dismiss="modal" style="color: red;margin-left: 0px;padding-left: 0px;" onclick="funShrinkModal('modal-file-movement')" >
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+            <span id="span-modal-pdf"></span>
+            <div class="table-container">
+                <table class="table table-bordered" id="file-movement-table">
+                    <thead style="background-color: #0c6fd1;white-space: nowrap;font-size: 1rem; color:white;text-align: center;">
+                        <tr>   
+                            <th style="width: 5%;"><h5>Slno.</h5></th>
+                            <th style="width: 10%;"><h5>Refrence No.</h5></th>
+                            <th style="width: 10%;"><h5>Date and Time</h5></th>
+                            <th style="width: 10%;"><h5>By Officer</h5></th>
+                            <th style="width: 10%;"><h5>To Officer</h5></th>
+                            <th style="width: 10%;"><h5>Status</h5></th>
+                            <th style="width: 5%;"><h5>Read By Receiver</h5></th>
+                            <th style="width: 35%;"><h5>Remark</h5></th>
+                            <th style="width: 5%;"><h5>Attachement</h5></th>
+                        </tr> 
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td colspan="8" style="text-align: center;color: #C02942;">No Data is Present</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-dismiss="modal" onclick="funShrinkModal('modal-file-movement')">Close</button>
+        </div>
+      </div>
+    </div>
+    </div>
+
+
+<!-- modal for Advanced Search -->
+  <button type="button" data-toggle="modal" data-target="#modal-advanced-search" id="btn-modal-advanced-search" hidden> </button>
+  <div class="modal fade" id="modal-advanced-search"  role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-xl" role="document" >
+    <div class="modal-content">
+      <div class="modal-header" style="width: 100%;">
+        <h3 class="modal-title" style="text-align: left !important;">Advanced Search</h3>
+        <button type="button" class="close"  data-dismiss="modal" style="text-align: right;float: right;color: red;margin-left: 0px;padding-left: 0px;">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        
+        <div class="row" id="divDate">
+            <div class="col-6">
+                <div class="form-group">
+                    <label for="search-from-date" class="col-form-label">From Date</label>
+                    <input placeholder="Select From Date" type="text" id="search-from-date" class="form-control" readonly style="width: 100%;height: 42px;background-color: white;">
+                  </div>
+            </div>
+            <div class="col-6">
+                <div class="form-group">
+                    <label for="search-to-date" class="col-form-label">To Date</label>
+                    <input placeholder="Select To Date" type="text" id="search-to-date" class="form-control" readonly style="width: 100%;height: 42px;background-color: white;">
+                  </div>
+            </div>
+        </div>
+
+        <div class="row" id="divType">
+            <div class="col-6">
+                <div class="form-group">
+                    <label for="search-activity-name" class="col-form-label">Activity Name</label>
+
+                    <select class="form-control" id="search-activity-name" multiple style="width: 100%;">
+                        
+                      </select>
+                  </div>
+            </div>
+            <div class="col-6">
+                <div class="form-group">
+                    <label for="search-railway" class="col-form-label">Railway/Type</label>
+                    <select class="form-control" id="search-railway" multiple style="width: 100%;">
+                        
+                      </select>
+                  </div>
+            </div>
+        </div>
+
+        <div class="row" id="divFile">
+            <div class="col-6">
+                <div class="form-group">
+                    <label for="search-file-id" class="col-form-label">File Id</label>
+                    <select class="form-control" id="search-file-id" multiple style="width: 100%;">
+                    </select>
+                  </div>
+            </div>
+            <div class="col-6">
+                <div class="form-group">
+                    <label for="search-status" class="col-form-label">Status</label>
+                    <select class="form-control" id="search-status" multiple style="width: 100%;">
+                        
+                    </select>
+                   
+                </div>
+            </div>
+        </div>
+
+        <div class="row" id="divDesignation">
+            <div class="col-6">
+                <div class="form-group">
+                    <label for="search-sent-by" class="col-form-label">By Officer</label>
+                    <select class="form-control" id="search-sent-by" multiple style="width: 100%;">
+                        
+                      </select>
+                  </div>
+            </div>
+            <div class="col-6">
+                <div class="form-group">
+                    <label for="search-sent-to" class="col-form-label">To Officer</label>
+                    <select class="form-control" id="search-sent-to" multiple style="width: 100%;">
+                       
+                      </select>
+                  </div>
+            </div>
+        </div>
+
+        <div class="row" id="divDescription">
+            <div class="col-12">
+                <div class="form-group">
+                    <label for="search-file-desc" class="col-form-label">File Desc</label>
+                    <input placeholder="Type Description To serach" autocomplete="off" type="text" id="search-file-desc" class="form-control" style="width: 100%;height: 42px;">
+                    <div id="suggestions" class="autocomplete-suggestions"></div>
+                  </div>
+            </div>
+          
+        </div>
+       
+         
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-success" onclick="funSearch()" >Search</button>
+        <button type="button" class="btn btn-secondary" data-dismiss="modal" id="search-modal-close">Close</button>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  
+
+<!-- Search in table -->
+ <script>
+
+document.getElementById('searchInput').addEventListener('input', function() {
+    const searchValue = this.value.toLowerCase();
+    const rows = document.querySelectorAll('#main-table tbody tr');
+
+    rows.forEach(row => {
+        let rowContainsSearchValue = false;
+        const cells = row.querySelectorAll('td');
+        const columnCount = cells.length;
+
+        cells.forEach((cell, index) => {
+            // Check if cell index is within the searchable range
+            if (index < columnCount - 4) {
+                if (searchValue.length > 0 && cell.textContent.toLowerCase().includes(searchValue)) {
+                    rowContainsSearchValue = true;
+                    cell.classList.add('highlight-background');
+                } else {
+                    cell.classList.remove('highlight-background');
+                }
+            } else {
+                cell.classList.remove('highlight-background'); // Ensure no highlighting in the last 4 columns
+            }
+        });
+
+        // Display row if search value matches or input is empty
+        row.style.display = (searchValue.length === 0 || rowContainsSearchValue) ? '' : 'none';
+    });
+});
+
+
+ </script>
+
+ <!-- Sorting in Table -->
+ <script>
+    function sortTable(){
+    const table = document.getElementById('main-table');
+    const headers = table.querySelectorAll('th');
+    const tbody = table.querySelector('tbody');
+    let sortDirection = {}; 
+
+    headers.forEach((header, index) => {
+        header.addEventListener('click', () => {
+            const columnName = header.textContent.trim();
+            const direction = sortDirection[columnName] === 'asc' ? 'desc' : 'asc';
+            sortTable(columnName, direction);
+            sortDirection[columnName] = direction; // Save sort direction
+        });
+    });
+
+    function parseDate(dateStr) {
+        // Convert date in dd-mm-yyyy format to a Date object
+        const [day, month, year] = dateStr.split('-').map(Number);
+        return new Date(year, month - 1, day); // Note: Month is zero-indexed
+    }
+
+    function sortTable(columnName, direction) {
+        const rows = Array.from(tbody.querySelectorAll('tr'));
+        const columnIndex = getColumnIndex(columnName);
+
+        const sortedRows = rows.sort((a, b) => {
+            const aCellText = a.querySelector(`td:nth-child(${columnIndex + 1})`).textContent.trim();
+            const bCellText = b.querySelector(`td:nth-child(${columnIndex + 1})`).textContent.trim();
+
+            let comparison = 0;
+            if (isDateColumn(columnName)) {
+                // Parse dates and compare
+                const aDate = parseDate(aCellText);
+                const bDate = parseDate(bCellText);
+                comparison = aDate - bDate;
+            } else {
+                // For other columns (e.g., text, numbers)
+                comparison = aCellText.localeCompare(bCellText, undefined, { numeric: true });
+            }
+
+            return direction === 'asc' ? comparison : -comparison;
+        });
+
+        // Clear existing rows
+        tbody.innerHTML = '';
+
+        // Append sorted rows
+        sortedRows.forEach(row => tbody.appendChild(row));
+
+        // Remove previous sorting classes
+        headers.forEach(header => {
+            header.classList.remove('sorted-asc', 'sorted-desc');
+        });
+
+        // Add sorting class to the active header
+        const activeHeader = Array.from(headers).find(header => header.textContent.trim() === columnName);
+        if (activeHeader) {
+            activeHeader.classList.add(`sorted-${direction}`);
+        }
+    }
+
+    function getColumnIndex(columnName) {
+        // Find the column index based on the column name
+        const header = Array.from(headers).find(header => header.textContent.trim() === columnName);
+        return header ? Array.from(headers).indexOf(header) : -1;
+    }
+
+    function isDateColumn(columnName) {
+        // Determine if the column is for dates based on column name
+        const dateColumns = ['Date']; // List columns with dates
+        return dateColumns.includes(columnName);
+    }
+}
+
+</script>
+
+ <!-- Advanced Search -->
+  <script>
+    function funSearch(){
+        document.getElementById('search-modal-close').click();
+        let from_date = $('#search-from-date').val();
+        let to_date = $('#search-to-date').val();
+        let activity = $('#search-activity-name').val();
+        let railway = $('#search-railway').val();
+        let file_id = $('#search-file-id').val();
+        let status = $('#search-status').val();
+        let sent_by = $('#search-sent-by').val();
+        let sent_to = $('#search-sent-to').val();
+        let desc = $('#search-file-desc').val();
+        let text_gap = document.getElementById('text-gap').value;
+        let call_type1 = call_type;
+        start = 0;
+        let start1 = start;
+        $('#mainloader').hide();
+        $('#initialloader').show();
+        $('#details-div').hide();
+        $('#list-div').show();
+        let data ={
+                ajax_type:'SearchData',
+                call_type:call_type,
+                start:start,
+                text_gap: text_gap,
+                from_date:from_date,
+                to_date:to_date,
+                activity:JSON.stringify(activity),
+                railway:JSON.stringify(railway),
+                file_id:JSON.stringify(file_id),
+                status:JSON.stringify(status),
+                sent_by:JSON.stringify(sent_by),
+                sent_to:JSON.stringify(sent_to),
+                desc:desc,
+                csrfmiddlewaretoken:"{{csrf_token}}"
+            }
+            console.log(data)
+            $.ajax({
+            method: "POST",
+            url: "{% url 'workflow_application' %}",
+            dataType: 'json',
+            data: data,
+            
+            success: function (response) {
+            let row = '', gap = parseInt(response.gap), cdesig = response.cdesig, end = response.end, tbody = response.data, total = response.total, thead = response.thead;
+            start = response.start;
+            const thead_len = thead.length;
+            if(String(end) == '0')
+            {
+                start1 = -1
+            }
+            else{
+                start1 = start
+            }
+            let showing = String(parseInt(start1) + 1) + ' - ' + String(end);
+            $('#showing').text(showing);
+            $('#total').text(total);
+
+            let elementname = document.getElementById('previous_msg');
+            if(parseInt(start) == 0)
+            {
+                elementname.classList.add("disabled")
+            } 
+            else{
+                elementname.setAttribute("onclick",`fetch_call_data('${call_type}','${start - gap}')`);
+                elementname.classList.remove("disabled")
+            }
+            elementname = document.getElementById('next_msg');
+            if(parseInt(total) == parseInt(end))
+            {
+                elementname.classList.add("disabled")
+            }
+            else{
+                elementname.setAttribute("onclick",`fetch_call_data('${call_type}','${end}')`);
+                elementname.classList.remove("disabled")
+            }
+            
+
+            if(call_type1 == 'received_information' || call_type1 == 'sent_information')
+            {
+                $('#main-table thead').empty();
+                row += `<tr>`;
+                
+                for(let i=0;i<thead.length;i++)
+                {
+                    row += `<th ${i < 7 && i != 4 ? 'class="classSort" style="padding-right: 15px !important;"' : '' }><h5>${thead[i]}</h5></th>`;
+                }
+                row += `</tr>`;
+                $('#main-table thead').append(row);
+                $('#main-table tbody').empty();
+                row = '';
+                if(tbody.length == 0)
+                {
+                    row += `<tr>
+                                    <td colspan="${thead_len}" style="text-align: center;color: #C02942;">No Data is Present</td>
+                                </tr>`;
+                }
+                else{  
+                    for(let i=0;i<tbody.length;i++){
+                        row += `<tr>`;
+                        row += `
+                            <td>${tbody[i].trans_id_id__workflow_id_id__type_id_id__type_name}</td>
+                            <td>${chkNull(tbody[i].trans_id_id__workflow_id_id__railway)}</td>
+                            <td>${tbody[i].trans_id_id__workflow_id_id__mod_name}</td>
+                            <td title="${chkNull(tbody[i].trans_id_id__workflow_id_id__desc)}">${truncate30(chkNull(tbody[i].trans_id_id__workflow_id_id__desc))}</td>
+                            <td style="text-align:center;">
+                            `
+                            if(tbody[i].trans_id_id__workflow_id_id__doc_url == null){ 
+                                row += ' - ';
+                            }
+                            else{
+                                row += `<i onclick="funDocumentDetails('${tbody[i].trans_id_id__workflow_id_id__doc_url}','${tbody[i].trans_id_id__workflow_id_id__mod_id}')" title="Click to see detail of the Document"  style="cursor: pointer;font-size:24px;color:red" class="fa">&#xf1c1;</i> </td>`;
+                            }
+                            row +=   `</td>
+                            <td>${tbody[i].to_user_id__MAV_userdesig}</td>
+                            <td>${convertISODate(tbody[i].date,'D')}</td>
+                            <td style="text-align:center;"> 
+                            <i onclick="funFileMovements('${tbody[i].trans_id_id__workflow_id}')" title="Click to see File Movement"  style="cursor: pointer;font-size:24px;color:#003366" class="fa">&#xf1da;</i> 
+                            </td>
+                            <td>${decryptWithAES(tbody[i].remarks)}</td>`
+                                
+                            row += `</tr>`
+                    }
+                }
+                $('#main-table tbody').append(row);
+            }
+            else
+            {
+            $('#main-table thead').empty();
+            row += `<tr>`;
+            if(call_type1 == 'pending_for_action')
+            {
+                sortStart = 1;
+                sortEnd = 9;
+            }
+            else{
+                sortStart = 0;
+                sortEnd = 8;
+            }
+            for(let i=0;i<thead.length;i++)
+            {
+                row += `<th ${ i >= sortStart && i < sortEnd ? 'class="classSort" style="padding-right: 15px !important;"' : ''} ><h5>${thead[i]}</h5></th>`;
+            }
+            row += `<th><h5>Info</h5></th></tr>`;
+            $('#main-table thead').append(row);
+            $('#main-table tbody').empty();
+            row = '';
+            if(tbody.length == 0)
+            {
+                row += `<tr>
+                                <td colspan="${thead_len + 1}" style="text-align: center;color: #C02942;">No Data is Present</td>
+                            </tr>`;
+            }
+            else{  
+                for(let i=0;i<tbody.length;i++){
+                    if(tbody[i].read_flag == true){
+                        row += `<tr>`;
+                    }
+                    else{
+                        row += `<tr style="background-color:#ecedef;">`;
+                    }
+                    if(call_type1 == 'pending_for_action')
+                    {
+                        row += `<td ><input value="${tbody[i].workflow_id_id__type_id}" style="display: none;" type="checkbox" id="${tbody[i].trans_id}" name="secondaryCheckBox" class="selectAllCheckBox" onclick="funShowPermission(this);"></td> `;
+                    }
+                    row += `
+                        <td>${tbody[i].workflow_id_id__type_id_id__type_name}</td>
+                        <td>${chkNull(tbody[i].workflow_id_id__railway)}</td>
+                        <td>${tbody[i].workflow_id_id__mod_name}</td>
+                        <td title="${chkNull(tbody[i].workflow_id_id__desc)}">${truncate30(chkNull(tbody[i].workflow_id_id__desc))}</td>
+                        <td>${tbody[i].status_id__status_name}</td>
+                        <td>`
+                            
+                            let sentBy = '';
+                            if(tbody[i]['status'] == 0)
+                            {
+                                if(cdesig == tbody[i]['by_user_id__MAV_userdesig']){
+                                    row += `Self`;
+                                }
+                                else{
+                                    sentBy = chkNull(tbody[i]['by_user_id__MAV_userdesig']);
+                                    row += `${chkNull(tbody[i]['by_user_id__MAV_userdesig'])}`;
+                                }
+                                
+                            }
+                            else{
+                                    sentBy = chkNull(tbody[i]['by_user_id__MAV_userdesig']);
+                                    row += `${chkNull(tbody[i]['by_user_id__MAV_userdesig'])}`;
+                            }
+                            
+                        row += `</td>`;
+                        if(call_type1 == 'forwarded')
+                        {
+                            row += `<td>${chkNull(tbody[i].to_user_id__MAV_userdesig)}</td>`
+
+                        }
+                        else{
+                            row += `<td>${chkNull(tbody[i].workflow_id_id__pending_with_id__MAV_userdesig)}</td>`
+                        }
+                        row += `<td>${convertISODate(tbody[i].date, 'D')}</td>
+                        <td style="text-align:center;">
+                            `
+                            if(tbody[i].workflow_id_id__doc_url == null){
+                                row += ' - ';
+                            }
+                            else{
+                                row += `<i onclick="funDocumentDetails('${tbody[i].workflow_id_id__doc_url}','${tbody[i].workflow_id_id__mod_id}')" title="Click to see detail of the Document"  style="cursor: pointer;font-size:24px;color:red" class="fa">&#xf1c1;</i> </td>`;
+                            }
+                            row +=   `
+                        <td style="text-align:center;"> 
+                            <i onclick="funFileMovements('${tbody[i].workflow_id}')" title="Click to see File Movement"  style="cursor: pointer;font-size:24px;color:#003366" class="fa">&#xf1da;</i> 
+                            
+                        </td>`
+                        
+                        if((call_type1 == 'sanction' || call_type1 == 'rejected'))
+                        {
+                            row += `<td  style="text-align:center;"> - </td>
+                            `;
+                        }
+                        else if((call_type1 == 'forwarded' || call_type1 == 'approved') ){
+                            if( call_type1 == 'forwarded' && tbody[i].read_flag == false && cdesig != tbody[i].workflow_id_id__pending_with_id__MAV_userdesig){
+                                row += `<td  style="text-align:center;"> <button type="button" onclick="funPullBack('${tbody[i].trans_id}')" class="btn btn-success">Pull Back</button></td>
+                            `;
+                            }
+                            else if( call_type1 == 'approved' && cdesig == sentBy && tbody[i].read_flag == false && cdesig != tbody[i].workflow_id_id__pending_with_id__MAV_userdesig){
+                                row += `<td  style="text-align:center;"> <button type="button" onclick="funPullBack('${tbody[i].trans_id}')" class="btn btn-success">Pull Back</button></td>
+                            `;
+                            }
+                            else{
+                                row += `<td  style="text-align:center;"> - </td>
+                            `;
+                            }
+                        }
+                        else{
+                            row += `<td  style="text-align:center;"><i onclick="funExpandDetails('${tbody[i].trans_id}')" title="Click To View Details" style="cursor: pointer;font-size:24px;color:blue" class="fa">&#xf358;</i></td>
+                        `;
+                        }
+                        
+                        row += `<td><i onclick="funSendInfo('${tbody[i].trans_id}')" title="Click To send Information" style="cursor: pointer;font-size:24px;color:green;" class="fa">&#xf05a;</i></button></td></tr>`
+                }
+            }
+            $('#main-table tbody').append(row);
+            }
+
+            $('#initialloader').hide();
+            $('#mainloader').show();
+            $('#details-div').hide();
+            $('#list-div').show();
+            sortTable();
+        },
+        error: function(err)
+        {
+            $('#initialloader').hide();
+            $('#mainloader').show();
+            $('#details-div').hide();
+            $('#list-div').show();
+            showPopUpMessage1('Some error occured, please try after some time');
+        }
+    });
+ 
+    }
+    
+    function funAdvancedSearch()
+    {
+        resetModal();
+        document.getElementById('btn-modal-advanced-search').click();
+        let data ={
+                ajax_type:'AdvancedSearch',
+                call_type:call_type,
+            }
+            $.ajax({
+                method: "GET",
+                url: "{% url 'workflow_application_call' %}",
+                dataType: 'json',
+                data: data,
+                success: function (response) {
+                    let row = '', activity = response.activity,railwayName = response.railwayName,fileName = response.fileName,statusName = response.statusName,by_user = response.by_user,to_user = response.to_user;
+                    
+                    for(let i=0;i<activity.length;i++){
+                        row += `<option value="${activity[i].id}">${activity[i].name}</option>`;
+                    }
+                    $('#search-activity-name').empty();
+                    $('#search-activity-name').append(row);
+
+                    row = '';
+                    for(let i=0;i<statusName.length;i++){
+                        row += `<option value="${statusName[i].id}">${statusName[i].name}</option>`;
+                    }
+                    $('#search-status').empty();
+                    $('#search-status').append(row);
+
+                    row = '';
+                    for(let i=0;i<by_user.length;i++){
+                        row += `<option value="${by_user[i].id}">${by_user[i].name}</option>`;
+                    }
+                    $('#search-sent-by').empty();
+                    $('#search-sent-by').append(row);
+
+                    row = '';
+                    for(let i=0;i<to_user.length;i++){
+                        row += `<option value="${to_user[i].id}">${to_user[i].name}</option>`;
+                    }
+                    $('#search-sent-to').empty();
+                    $('#search-sent-to').append(row);
+
+                    row = '';
+                    for(let i=0;i<railwayName.length;i++){
+                        row += `<option value="${railwayName[i].name}">${railwayName[i].name}</option>`;
+                    }
+                    $('#search-railway').empty();
+                    $('#search-railway').append(row);
+
+                    row = '';
+                    for(let i=0;i<fileName.length;i++){
+                        row += `<option value="${fileName[i].name}">${fileName[i].name}</option>`;
+                    }
+                    $('#search-file-id').empty();
+                    $('#search-file-id').append(row);
+                   
+                },
+                error:function(err){
+                    showPopUpMessage1('Some error occured, please try after some time');
+                }
+            });
+      
+    }
+    
+    document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.getElementById('search-file-desc');
+            const suggestionsBox = document.getElementById('suggestions');
+
+            searchInput.addEventListener('input', function() {
+                const query = searchInput.value;
+
+                if (query.length > 2) { 
+                    fetch(`/workflow_search_desc/?q=${encodeURIComponent(query)}&call_type=${encodeURIComponent(call_type)}`)
+                        .then(response => response.json())
+                        .then(data => {
+                            suggestionsBox.innerHTML = '';
+                            data.forEach(item => {
+                                const suggestion = document.createElement('div');
+                                suggestion.classList.add('autocomplete-suggestion');
+                                suggestion.textContent = item;
+                                suggestion.addEventListener('click', () => {
+                                    searchInput.value = item;
+                                    suggestionsBox.innerHTML = '';
+                                });
+                                suggestionsBox.appendChild(suggestion);
+                            });
+                        })
+                        .catch(error => console.error('Error fetching suggestions:', error));
+                } else {
+                    suggestionsBox.innerHTML = '';
+                }
+            });
+        });
+  
+    function resetModal() {
+        const select2Elements = [
+            '#search-activity-name',
+            '#search-railway',
+            '#search-file-id',
+            '#search-status',
+            '#search-sent-by',
+            '#search-sent-to'
+        ];
+        select2Elements.forEach(selector => {
+            $(selector).val(null).trigger('change'); // Reset Select2 elements
+        });
+
+        document.getElementById('search-file-desc').value = '';
+
+        const suggestionsDiv = document.getElementById('suggestions');
+        if (suggestionsDiv) {
+            suggestionsDiv.innerHTML = '';
+        }
+}
+
+  </script>
+
+    <!-- all history scripts -->
+     <script>
+        function funExpandModal(id)
+        {
+            var myDiv = document.getElementById(id);
+            if (myDiv.classList.contains('modal-fullscreen')) {
+                myDiv.classList.remove('modal-fullscreen');
+                myDiv.classList.add('modal-halfscreen');
+            } else {
+                myDiv.classList.remove('modal-halfscreen');
+                myDiv.classList.add('modal-fullscreen');
+                
+            }
+           
+        }
+        function funShrinkModal(id)
+        {
+            var myDiv = document.getElementById(id);
+            if (myDiv.classList.contains('modal-fullscreen')) {
+                myDiv.classList.remove('modal-fullscreen');
+                myDiv.classList.add('modal-halfscreen');
+            }
+                document.getElementById('modal-file-movement-close').click();
+        }
+        function funFileMovements(workflow_id)
+        {
+            document.getElementById('btn-file-movement').click();  //file-movement-table
+            let data ={
+                ajax_type:'FileMovement',
+                workflow_id:workflow_id,
+            }
+            $.ajax({
+                method: "GET",
+                url: "{% url 'workflow_application_call' %}",
+                dataType: 'json',
+                data: data,
+                success: function (response) {
+                    if(response.length > 0){
+                        let row = '';
+                        $('#file-movement-table tbody').empty();
+                        for(let i=0;i<response.length;i++){
+                            row += `<tr> 
+                                <td>${(i+1)}</td>
+                                <td>${response[i].trans_id}</td>
+                                <td>${convertISODate(response[i].date, 'DT')}</td>
+                                <td>${chkNull(response[i].by_user_id__MAV_userdesig)}</td>
+                                <td>${chkNull(response[i].to_user_id__MAV_userdesig)}</td>
+                                <td>`
+                                    if(response[i].status_id__status_name == 'Int. Forward'){
+                                        let res_status = '-'
+                                        if(response[i].purpose_int_for == 'R')
+                                        {res_status = 'For Review'}
+                                        else if(response[i].purpose_int_for == 'A')
+                                        {res_status = 'For Approve'}
+                                        if(response[i].purpose_int_for == 'S')
+                                        {res_status = 'For Sanction'}
+                                        row += `${response[i].status_id__status_name}(${res_status})`
+                                    }
+                                    else{
+                                        row += `${response[i].status_id__status_name}${response[i].ref_no}`
+                                    }
+                                    row += `    </td>
+                                <td>${chkSeen(response[i].read_flag)}</td>
+                                <td>`;
+                                if(response[i].status_id__status_name == 'Vetted')
+                                    row += `Vetted Quantity:- ${response[i].vetted_qty}<br>
+                                            Vetted Cost:- ${response[i].vetted_cost}<br>`;
+                                else if(response[i].status_id__status_name == 'Sanction')
+                                    row += `Sanction Quantity:- ${response[i].vetted_qty}<br>
+                                    Sanction Cost:- ${response[i].vetted_cost}<br>`;
+                                 
+                                row +=     `${decryptWithAES(response[i].remarks)}</td>
+                                <td><a href='/media/${response[i].doc}' target="blank">${response[i].doc}</a>
+                                    </td>
+                                </tr>`;
+                        }
+                        $('#file-movement-table tbody').append(row);
+
+                        $('#span-modal-pdf').empty();
+                        $('#span-modal-pdf').append(`
+                        <button onclick="funDocumentDetails('/workflow_pdf','${workflow_id}')" class="btn btn-success" style="margin:10px;"><i style="font-size:24px;color:red;" class="fa">&#xf1c1;</i> PDF</button>
+                        `);
+                    }
+                },
+                error:function(err){
+                    showPopUpMessage1('Some error occured, please try after some time');
+                }
+            });
+        }
+     </script>
+
+<!-- For information -->
+ <script>
+    function funSendInfo(transid){
+        $('#txt-modal-sent-info').val(transid);
+        document.getElementById('btn-modal-sent-info').click();
+        
+        let data ={
+            ajax_type:'previousInfo',
+            transid:transid,
+        }
+        $.ajax({
+        method: "GET",
+        url: "{% url 'workflow_application_call' %}",
+        dataType: 'json',
+        data: data,
+        
+        success: function (response) {
+            if(response == '')
+            document.getElementById('span-previous').innerText = '';
+            else
+            document.getElementById('span-previous').innerText = 'Previously sent To: '+ response;
+        }
+        });
+
+    }
+    function funSaveInfo()
+    {
+        let officer_id = $('#sent-info').val();
+        let transid = $('#txt-modal-sent-info').val();
+        var htmlContent = $('#sent-editor').summernote('code');
+        var isEmpty = !htmlContent.trim() || htmlContent === '<p style="text-align: left;"><br></p>';
+        if(officer_id.length == 0)
+        {
+            showPopUpMessage1('Select Designation to Forward Info.');
+            return false;
+        }
+        if (isEmpty) {
+            showPopUpMessage1('Give Your Remarks/Comments');
+            return false;
+        };
+        if(confirm('Are you sure to Send for information'))
+        {
+            let remarks = encryptWithAES(htmlContent);
+            var data= new FormData();
+            data.append('csrfmiddlewaretoken',"{{csrf_token}}");
+            data.append('ajax_type',"SaveInfo");
+            data.append('remarks',remarks); 
+            data.append('officer_id',JSON.stringify(officer_id)); 
+            data.append('trans_id',transid);
+            $.ajax({
+                method: "POST",
+                url: "{% url 'workflow_application' %}",
+                dataType: 'json',
+                processData:false,
+                contentType: false,
+                mimeType: 'multipart/form-data',
+                data: data,
+                success: function (response){
+                    alert(response);
+                    window.location.reload();
+                    
+                },
+                error : function(err)
+                {
+                    showPopUpMessage1('Some error exists, contact Admin.');
+                }
+            });
+        }
+        
+    }
+
+ </script>
+
+<!-- select all -->
+ <script>
+    function funEnableType(val)
+    {
+        $('#details-div').hide(); 
+        globalTypeId = val;
+        globalSelectAll = 1;
+        $(".selectAllCheckBox").prop("checked", false);
+        let arr = document.getElementsByName('secondaryCheckBox');
+        if(val == '0')
+        {
+            for(let i=0;i<arr.length;i++)
+            {
+                arr[i].style.display = "none"
+            }
+        }
+        else{
+            for(let i=0;i<arr.length;i++)
+            {
+                let id = String(arr[i].id);
+                var value = $("#"+ id).val();
+                if(value == val){
+                    arr[i].style.display = "block";
+                }
+                else{
+                        arr[i].style.display = "none"
+                }
+                
+            }
+        }
+        
+    }
+    function funCheckAll(th)
+    {
+        $('#sent-list').hide();
+        let buttons = document.getElementsByName('permission');
+        buttons.forEach(function(button) {
+            if (button.classList.contains('buttonT2')) {
+                button.classList.remove('buttonT2');
+                button.classList.add('buttonT1');
+            }
+        });
+        if ($(th).is(':checked')) {
+            $(".selectAllCheckBox").prop("checked", true);
+           $('#details-div').show();
+           $('#details-div-main-table').hide();
+        }
+        else{
+            $(".selectAllCheckBox").prop("checked", false);
+            $('#details-div').hide();
+            
+        }
+    }
+    
+    function funShowPermission(th)
+    {
+        $('#sent-list').hide();
+        let buttons = document.getElementsByName('permission');
+        buttons.forEach(function(button) {
+            if (button.classList.contains('buttonT2')) {
+                button.classList.remove('buttonT2');
+                button.classList.add('buttonT1');
+            }
+        });
+        let arr = document.getElementsByName('secondaryCheckBox');
+        var arrCount = 0;
+        for(let i=0;i<arr.length;i++)
+        {
+            if(arr[i].checked == true){
+                arrCount ++;
+                break;
+            }
+            
+        }
+
+        let trans_id = th.id;
+
+        if(arrCount == 1)
+        {
+            $('#details-div').show();
+            $('#details-div-main-table').hide();
+            funExpandDetails_All(trans_id);
+        }
+        else{
+            $('#details-div').hide(); 
+        }
+        
+    }
+    function funExpandDetails_All(trans_id)
+    {
+        $("#span-btn-list").empty();
+        globalSelectAll = 1;
+        let buttons = document.getElementsByName('permission');
+        buttons.forEach(function(button) {
+            if (button.classList.contains('buttonT2')) {
+                button.classList.remove('buttonT2');
+                button.classList.add('buttonT1');
+            }
+        });
+        let data ={
+            ajax_type:'ExpandDetails',
+            trans_id:trans_id,
+        }
+        $.ajax({
+            method: "GET",
+            url: "{% url 'workflow_application_call' %}",
+            dataType: 'json',
+            data: data,
+            success: function (response) {
+                let row = '', cdesig = response.cdesig, tbody = response.data, thead = response.thead, permission = response.permission;
+                const thead_len = thead.length;
+                $('#intForward').hide();
+                $('#extForward').hide();
+                $('#comments').hide();
+                $('#approve').hide();
+                $('#reject').hide();
+                $('#revert').hide();
+                $('#finalize').hide();
+                $('#sanction').hide();
+                $('#vetting').hide();
+                $('#revise').hide();
+                $('#reply').hide();
+                $('#vetted').hide();
+                //$('#vettedRowOnly').hide();
+                if(tbody.length > 0){
+                    if(tbody[0].status == '10'){
+                        $('#vetted').show();
+                        //$('#vettedRowOnly').show();
+                    }
+                }
+                if(call_type == 'pending_for_comments')
+                {
+                    $('#reply').show();
+                }
+                    
+                if(permission.length > 0)
+                {
+                    if(permission[0].approve){
+                        $('#approve').show();
+                    }
+                    if(permission[0].reject){
+                        $('#reject').show();
+                    }
+                    if(permission[0].intforward){
+                        $('#intForward').show();
+                    }
+                    if(permission[0].extforward){
+                        $('#extForward').show();
+                    }
+                    if(permission[0].revert){
+                        $('#revert').show();
+                    }
+                    if(permission[0].finalize){
+                        $('#finalize').show();
+                    }
+                    if(permission[0].sanction){
+                        $('#sanction').show();
+                    }
+                    if(permission[0].vetting){
+                        $('#vetting').show();
+                    }
+                    if(permission[0].comment){
+                        $('#comments').show();
+                    }
+                    // if(permission[0].revise){
+                    //     $('#revise').show();
+                    // }
+
+                }
+
+               
+            }
+        });
+            
+    }
+   
+ </script>
+
+<!-- fetch data -->
+ <script>
+
+    
+
+    function fetch_call_data(call_type1,start1){
+        document.getElementById('searchInput').value = '';
+        call_type = call_type1; 
+        let text_gap = document.getElementById('text-gap').value;
+        $('#mainloader').hide();
+        $('#initialloader').show();
+        $('#details-div').hide();
+        $('#list-div').show();
+        let data ={
+            ajax_type:call_type,
+            start:start1,
+            text_gap: text_gap
+        }
+        $.ajax({
+        method: "GET",
+        url: "{% url 'workflow_application_call' %}",
+        dataType: 'json',
+        data: data,
+        
+        success: function (response) {
+            let row = '', gap = parseInt(response.gap), cdesig = response.cdesig, end = response.end, tbody = response.data, total = response.total, thead = response.thead;
+            start = response.start;
+            const thead_len = thead.length;
+            if(String(end) == '0')
+            {
+                start1 = -1
+            }
+            else{
+                start1 = start
+            }
+            let showing = String(parseInt(start1) + 1) + ' - ' + String(end);
+            $('#showing').text(showing);
+            $('#total').text(total);
+
+            let elementname = document.getElementById('previous_msg');
+            if(parseInt(start) == 0)
+            {
+                elementname.classList.add("disabled")
+            } 
+            else{
+                elementname.setAttribute("onclick",`fetch_call_data('${call_type}','${start - gap}')`);
+                elementname.classList.remove("disabled")
+            }
+            elementname = document.getElementById('next_msg');
+            if(parseInt(total) == parseInt(end))
+            {
+                elementname.classList.add("disabled")
+            }
+            else{
+                elementname.setAttribute("onclick",`fetch_call_data('${call_type}','${end}')`);
+                elementname.classList.remove("disabled")
+            }
+            
+
+            if(call_type1 == 'received_information' || call_type1 == 'sent_information')
+            {
+                $('#main-table thead').empty();
+                row += `<tr>`;
+                
+                for(let i=0;i<thead.length;i++)
+                {
+                    row += `<th ${i < 7 && i != 4 ? 'class="classSort" style="padding-right: 15px !important;"' : '' }><h5>${thead[i]}</h5></th>`;
+                }
+                row += `</tr>`;
+                $('#main-table thead').append(row);
+                $('#main-table tbody').empty();
+                row = '';
+                if(tbody.length == 0)
+                {
+                    row += `<tr>
+                                    <td colspan="${thead_len}" style="text-align: center;color: #C02942;">No Data is Present</td>
+                                </tr>`;
+                }
+                else{  
+                    for(let i=0;i<tbody.length;i++){
+                        row += `<tr>`;
+                        row += `
+                            <td>${tbody[i].trans_id_id__workflow_id_id__type_id_id__type_name}</td>
+                            <td>${chkNull(tbody[i].trans_id_id__workflow_id_id__railway)}</td>
+                            <td>${tbody[i].trans_id_id__workflow_id_id__mod_name}</td>
+                            <td title="${chkNull(tbody[i].trans_id_id__workflow_id_id__desc)}">${truncate30(chkNull(tbody[i].trans_id_id__workflow_id_id__desc))}</td>
+                            <td style="text-align:center;">
+                            `
+                            if(tbody[i].trans_id_id__workflow_id_id__doc_url == null){
+                                row += ' - ';
+                            }
+                            else{
+                                row += `<i onclick="funDocumentDetails('${tbody[i].trans_id_id__workflow_id_id__doc_url}','${tbody[i].trans_id_id__workflow_id_id__mod_id}')" title="Click to see detail of the Document"  style="cursor: pointer;font-size:24px;color:red" class="fa">&#xf1c1;</i> </td>`;
+                            }
+                            row +=   `</td>
+                            <td>${tbody[i].to_user_id__MAV_userdesig}</td>
+                            <td>${convertISODate(tbody[i].date,'D')}</td>
+                            <td style="text-align:center;"> 
+                            <i onclick="funFileMovements('${tbody[i].trans_id_id__workflow_id}')" title="Click to see File Movement"  style="cursor: pointer;font-size:24px;color:#003366" class="fa">&#xf1da;</i> 
+                            </td>
+                            <td>${decryptWithAES(tbody[i].remarks)}</td>`
+                                
+                            row += `</tr>`
+                    }
+                }
+                $('#main-table tbody').append(row);
+            }
+            else
+            {
+            $('#main-table thead').empty();
+            row += `<tr>`;
+            if(call_type1 == 'pending_for_action')
+            {
+                sortStart = 1;
+                sortEnd = 9;
+            }
+            else{
+                sortStart = 0;
+                sortEnd = 8;
+            }
+            for(let i=0;i<thead.length;i++)
+            {
+                row += `<th ${ i >= sortStart && i < sortEnd ? 'class="classSort" style="padding-right: 15px !important;"' : ''} ><h5>${thead[i]}</h5></th>`;
+            }
+            row += `<th><h5>Info</h5></th></tr>`;
+            $('#main-table thead').append(row);
+            $('#main-table tbody').empty();
+            row = '';
+            if(tbody.length == 0)
+            {
+                row += `<tr>
+                                <td colspan="${thead_len + 1}" style="text-align: center;color: #C02942;">No Data is Present</td>
+                            </tr>`;
+            }
+            else{  
+                for(let i=0;i<tbody.length;i++){
+                    if(tbody[i].read_flag == true){
+                        row += `<tr>`;
+                    }
+                    else{
+                        row += `<tr style="background-color:#ecedef;">`;
+                    }
+                    if(call_type1 == 'pending_for_action')
+                    {
+                        row += `<td ><input value="${tbody[i].workflow_id_id__type_id}" style="display: none;" type="checkbox" id="${tbody[i].trans_id}" name="secondaryCheckBox" class="selectAllCheckBox" onclick="funShowPermission(this);"></td> `;
+                    }
+                    row += `
+                        <td>${tbody[i].workflow_id_id__type_id_id__type_name}</td>
+                        <td>${chkNull(tbody[i].workflow_id_id__railway)}</td>
+                        <td>${tbody[i].workflow_id_id__mod_name}</td>
+                        <td title="${chkNull(tbody[i].workflow_id_id__desc)}">${truncate30(chkNull(tbody[i].workflow_id_id__desc))}</td>
+                        <td>${tbody[i].status_id__status_name}</td>
+                        <td>`
+                            
+                            let sentBy = '';
+                            if(tbody[i]['status'] == 0)
+                            {
+                                if(cdesig == tbody[i]['by_user_id__MAV_userdesig']){
+                                    row += `Self`;
+                                }
+                                else{
+                                    sentBy = chkNull(tbody[i]['by_user_id__MAV_userdesig']);
+                                    row += `${chkNull(tbody[i]['by_user_id__MAV_userdesig'])}`;
+                                }
+                                
+                            }
+                            else{
+                                    sentBy = chkNull(tbody[i]['by_user_id__MAV_userdesig']);
+                                    row += `${chkNull(tbody[i]['by_user_id__MAV_userdesig'])}`;
+                            }
+                            
+                        row += `</td>`;
+                        if(call_type1 == 'forwarded')
+                        {
+                            row += `<td>${chkNull(tbody[i].to_user_id__MAV_userdesig)}</td>`
+
+                        }
+                        else{
+                            row += `<td>${chkNull(tbody[i].workflow_id_id__pending_with_id__MAV_userdesig)}</td>`
+                        }
+                        row += `<td>${convertISODate(tbody[i].date, 'D')}</td>
+                        <td style="text-align:center;">
+                            `
+                            if(tbody[i].workflow_id_id__doc_url == null){
+                                row += ' - ';
+                            }
+                            else{
+                                row += `<i onclick="funDocumentDetails('${tbody[i].workflow_id_id__doc_url}','${tbody[i].workflow_id_id__mod_id}')" title="Click to see detail of the Document"  style="cursor: pointer;font-size:24px;color:red" class="fa">&#xf1c1;</i> </td>`;
+                            }
+                            row +=   `
+                        <td style="text-align:center;"> 
+                            <i onclick="funFileMovements('${tbody[i].workflow_id}')" title="Click to see File Movement"  style="cursor: pointer;font-size:24px;color:#003366" class="fa">&#xf1da;</i> 
+                            
+                        </td>`
+                        
+                        if((call_type1 == 'sanction' || call_type1 == 'rejected'))
+                        {
+                            row += `<td  style="text-align:center;"> - </td>
+                            `;
+                        }
+                        else if((call_type1 == 'forwarded' || call_type1 == 'approved') ){
+                            if( call_type1 == 'forwarded' && tbody[i].read_flag == false && cdesig != tbody[i].workflow_id_id__pending_with_id__MAV_userdesig){
+                                row += `<td  style="text-align:center;"> <button type="button" onclick="funPullBack('${tbody[i].trans_id}')" class="btn btn-success">Pull Back</button></td>
+                            `;
+                            }
+                            else if( call_type1 == 'approved' && cdesig == sentBy && tbody[i].read_flag == false && cdesig != tbody[i].workflow_id_id__pending_with_id__MAV_userdesig){
+                                row += `<td  style="text-align:center;"> <button type="button" onclick="funPullBack('${tbody[i].trans_id}')" class="btn btn-success">Pull Back</button></td>
+                            `;
+                            }
+                            else{
+                                row += `<td  style="text-align:center;"> - </td>
+                            `;
+                            }
+                        }
+                        else{
+                            row += `<td  style="text-align:center;"><i onclick="funExpandDetails('${tbody[i].trans_id}')" title="Click To View Details" style="cursor: pointer;font-size:24px;color:blue" class="fa">&#xf358;</i></td>
+                        `;
+                        }
+                        
+                        row += `<td><i onclick="funSendInfo('${tbody[i].trans_id}')" title="Click To send Information" style="cursor: pointer;font-size:24px;color:green;" class="fa">&#xf05a;</i></button></td></tr>`
+                }
+            }
+            $('#main-table tbody').append(row);
+            }
+
+            $('#initialloader').hide();
+            $('#mainloader').show();
+            $('#details-div').hide();
+            $('#list-div').show();
+            sortTable();
+        },
+        error: function(err)
+        {
+            $('#initialloader').hide();
+            $('#mainloader').show();
+            $('#details-div').hide();
+            $('#list-div').show();
+            showPopUpMessage1('Some error occured, please try after some time');
+        }
+    });
+ 
+ }
+</script>
+
+<!-- expand details -->
+ 
+ <script>
+    var revise_url = null;
+    function funShrinkDetails()
+    {
+        fetch_call_data(call_type,start);
+    }
+     function funExpandDetails(trans_id)
+    {
+        revise_url = null;
+        $("#span-btn-list").empty();
+        globalSelectAll = 0;
+        $('#details-div-main-table').show();
+        $('#sent-list').hide();
+        let buttons = document.getElementsByName('permission');
+        buttons.forEach(function(button) {
+            if (button.classList.contains('buttonT2')) {
+                button.classList.remove('buttonT2');
+                button.classList.add('buttonT1');
+            }
+        });
+        globalTransId = trans_id;
+                $('#initialloader').show();
+                $('#mainloader').hide();
+                $('#details-div').hide();
+                $('#list-div').show();
+        let data ={
+            ajax_type:'ExpandDetails',
+            trans_id:trans_id,
+        }
+        $.ajax({
+            method: "GET",
+            url: "{% url 'workflow_application_call' %}",
+            dataType: 'json',
+            data: data,
+            success: function (response) {
+                let row = '', cdesig = response.cdesig, tbody = response.data, thead = response.thead, permission = response.permission;
+                const thead_len = thead.length;
+                revise_url = response.revise_url;
+
+                $('#details-div-main-table thead').empty();
+                row += `<tr>`;
+                for(let i=0;i<thead.length;i++)
+                {
+                    row += `<th><h5>${thead[i]}</h5></th>`;
+                }
+                row += `</tr>`;
+                $('#details-div-main-table thead').append(row);
+                $('#details-div-main-table tbody').empty();
+                row = '';
+                if(tbody.length == 0)
+                {
+                    row += `<tr>
+                                    <td colspan="${thead_len}" style="text-align: center;color: #C02942;">No Data is Present</td>
+                                </tr>`;
+                }
+                else{  
+                    globalUrl = tbody[0].workflow_id_id__url;
+                    globalTypeId = tbody[0].workflow_id_id__type_id;
+                    for(let i=0;i<tbody.length;i++){
+                        row += `<tr>
+                            <td>${tbody[i].workflow_id_id__type_id_id__type_name}</td>
+                            <td>${chkNull(tbody[i].workflow_id_id__railway)}</td>
+                            <td>${tbody[i].workflow_id_id__mod_name}</td>
+                            <td>${chkNull(tbody[i].workflow_id_id__desc)}</td>
+                            <td>${tbody[i].status_id__status_name}</td>
+                            <td>`
+                                if(tbody[i]['status'] == 0)
+                                {
+                                    if(cdesig == tbody[i]['by_user_id__MAV_userdesig']){
+                                        row += `Self`;
+                                    }
+                                    else{
+                                        row += `${chkNull(tbody[i]['by_user_id__MAV_userdesig'])}`;
+                                    }
+                                    
+                                }
+                                else{
+                                    
+                                        row += `${chkNull(tbody[i]['by_user_id__MAV_userdesig'])}`;
+                                    
+
+                                }
+                                
+                            row += `</td>
+                            <td>${chkNull(tbody[i].workflow_id_id__pending_with_id__MAV_userdesig)}</td>
+                            <td>${convertISODate(tbody[i].date, 'D')}</td>
+                            <td style="text-align:center;">
+                                `
+                                if(tbody[i].workflow_id_id__doc_url == null){
+                                    row += ' - ';
+                                }
+                                else{
+                                    row += `<i onclick="funDocumentDetails('${tbody[i].workflow_id_id__doc_url}','${tbody[i].workflow_id_id__mod_id}')" title="Click to see detail of the Document"  style="cursor: pointer;font-size:24px;color:red" class="fa">&#xf1c1;</i> </td>`;
+                                }
+                                row +=   `
+                            <td style="text-align:center;"> 
+                                <i onclick="funFileMovements('${tbody[i].workflow_id}')" title="Click to see File Movement"  style="cursor: pointer;font-size:24px;color:#003366" class="fa">&#xf1da;</i> 
+                                
+                            </td style="text-align:center;">
+                            <td  style="text-align:center;"><i onclick="funShrinkDetails('${tbody[i].trans_id}')" title="Click To View List" style="cursor: pointer;font-size:24px;color:blue" class="fa">&#xf35b;</i></td>
+                        </tr>`;
+                    }
+                }
+                
+                $('#details-div-main-table tbody').append(row);
+                $('#intForward').hide();
+                $('#extForward').hide();
+                $('#comments').hide();
+                $('#approve').hide();
+                $('#reject').hide();
+                $('#revert').hide();
+                $('#finalize').hide();
+                $('#sanction').hide();
+                $('#vetting').hide();
+                $('#revise').hide();
+                $('#reply').hide();
+                $('#vetted').hide();
+                //$('#vettedRowOnly').hide();
+                if(tbody.length > 0){
+                    if(tbody[0].status == '10'){
+                        $('#vetted').show();
+                        //$('#vettedRowOnly').show();
+                    }
+                }
+                if(call_type == 'pending_for_comments')
+                {
+                    $('#reply').show();
+                }
+                
+                if(response.draft_per)
+                {
+                    $("#span-btn-list").append(`
+                    <a type="button" class="btn btn-link" target="_blank" href="${response.href}" >Open As Draft</a>
+                    `);
+                }
+                if(permission.length > 0)
+                {
+                   
+                    if(permission[0].approve){
+                        $('#approve').show();
+                    }
+                    if(permission[0].reject){
+                        $('#reject').show();
+                    }
+                    if(permission[0].intforward){
+                        $('#intForward').show();
+                    }
+                    if(permission[0].extforward){
+                        $('#extForward').show();
+                    }
+                    if(permission[0].revert){
+                        $('#revert').show();
+                    }
+                    if(permission[0].finalize){
+                        $('#finalize').show();
+                    }
+                    if(permission[0].sanction){
+                        $('#sanction').show();
+                    }
+                    if(permission[0].vetting){
+                        $('#vetting').show();
+                    }
+                    if(permission[0].comment){
+                        $('#comments').show();
+                    }
+                    if(permission[0].revise){
+                        $('#revise').show();
+                    }
+
+                }
+
+                $('#initialloader').hide();
+                $('#mainloader').show();
+                $('#details-div').show();
+                $('#list-div').hide();
+            },
+            error: function(err){
+                $('#initialloader').hide();
+                $('#mainloader').show();
+                $('#details-div').hide();
+                $('#list-div').show();
+                showPopUpMessage1('Some error occured, please try after some time');
+            }
+        });
+            
+    }
+   
+ </script>
+
+<!-- permission button -->
+<script>
+    function funPullBack(trans_id)
+    {
+        let data ={
+                ajax_type:'PullBack',
+                trans_id:trans_id,
+            }
+            $.ajax({
+                method: "GET",
+                url: "{% url 'workflow_application_call' %}",
+                dataType: 'json',
+                data: data,
+                success: function (response) {
+                    alert(response);
+                    window.location.reload();
+                }
+            });
+    }
+    function funChangeShowAll()
+    {
+     if(document.getElementById('radio-all').checked == true)
+    {
+        showAll = 1;
+    }   
+    else{
+        showAll = 0;
+    }
+    
+        document.getElementById(globalBtnValue).click();
+    }
+    function funChangeColor1(th)
+    {
+        $('#approveNote').hide(); 
+        $('#finalizeNote').hide(); 
+        $('#sanctionNote').hide();
+
+        globalBtnValue = th.id;
+        let buttons = document.getElementsByName('permission');
+        buttons.forEach(function(button) {
+            if (button.classList.contains('buttonT2')) {
+                button.classList.remove('buttonT2');
+                button.classList.add('buttonT1');
+            }
+        });
+        th.classList.remove('buttonT1');
+        th.classList.add('buttonT2');
+         $('#sent-list').show();
+         $('#officer-div').hide();
+
+        $('#vettedRowOnly').hide();  
+        $('#sanctionRowOnly').hide();  
+
+        $('#intForRowOnly').hide();
+         if(th.id == 'vetted')
+            {
+                $('#vettedRowOnly').show();
+            }
+            if(th.id == 'sanction')
+            {
+                $('#sanctionRowOnly').show();
+            } 
+    }
+    function funChangeColor(th){
+        $('#vettedRowOnly').hide();
+        $('#sanctionRowOnly').hide();
+        $('#intForRowOnly').hide();
+        $('#sent-list').hide();
+        $('#approveNote').hide();
+        $('#finalizeNote').hide();
+        $('#sanctionNote').hide();
+        let buttons = document.getElementsByName('permission');
+        buttons.forEach(function(button) {
+            if (button.classList.contains('buttonT2')) {
+                button.classList.remove('buttonT2');
+                button.classList.add('buttonT1');
+            }
+        });
+        th.classList.remove('buttonT1');
+        th.classList.add('buttonT2');
+        let btnId = th.id, allBtn = ['intForward','extForward','comments','approve','reject','revert','finalize','sanction','vetting'];
+        let officerBtn = ['intForward','extForward','comments','vetting','approve'];
+        
+        if(btnId == 'comments'){
+            document.getElementById('btn-add-more').style.display = 'block';
+            document.getElementById('btn-add-one').style.display = 'none';
+        }
+        else{
+            document.getElementById('btn-add-more').style.display = 'none';
+            document.getElementById('btn-add-one').style.display = 'block';
+        }
+        if(allBtn.includes(btnId))
+        {
+            $('#sent-list').show();
+        }
+        $('#officer-div').hide(); 
+        if(btnId == 'finalize')
+            {
+                $('#finalizeNote').show();
+            } 
+            if(btnId == 'intForward'){
+                $('#intForRowOnly').show();
+            }
+            
+        if(btnId == 'sanction')
+            {
+                $('#sanctionNote').show();
+                $('#sanctionRowOnly').show();
+            } 
+        if(officerBtn.includes(btnId)){
+            
+            $('#officer-div').show();
+            $('#initialloader').show();
+            $('#mainloader').hide();
+            if(btnId == 'approve')
+            {
+                $('#approveNote').show();
+            }
+            
+            let data ={
+                ajax_type:'GetOfficer',
+                btn_id:btnId,
+                show_all:showAll,
+                type_id:globalTypeId,
+            }
+            $.ajax({
+                method: "GET",
+                url: "{% url 'workflow_application_call' %}",
+                dataType: 'json',
+                data: data,
+                success: function (response) {
+                    let row = '', tbody = response.data;
+                    
+                    $('#recipient-name').empty();
+                    row += `<option selected disabled hidden value=""></option>`;
+                    for(let i=0;i<tbody.length;i++){
+                        row += `<option value="${tbody[i].MAV_userid}">${tbody[i].MAV_userdesig}</option>`;
+                    }
+                    $('#recipient-name').append(row);
+
+
+
+                    $('#initialloader').hide();
+                    $('#mainloader').show();
+                   
+                },
+                error: function(err){
+                    $('#initialloader').hide();
+                    $('#mainloader').show();
+                    
+                    showPopUpMessage1('Some error occured, please try after some time');
+                }
+            });
+
+        }
+        globalBtnValue = btnId;
+        
+        if(btnId == 'revise'){
+            window.open(revise_url+'&_blank');
+        }
+
+    
+    }
+</script>
+
+<!-- submit details -->
+ <script>
+    function funSubmitDetails()
+    {
+       
+        var htmlContent = $('#editor').summernote('code');
+        var isEmpty = !htmlContent.trim() || htmlContent === '<p style="text-align: left;"><br></p>';
+
+        if (isEmpty) {
+            showPopUpMessage1('Give Your Remarks/Comments');
+            return false;
+        };
+        let remarks = encryptWithAES(htmlContent);
+        let officer_id = $('#recipient-name').val();
+        let officerBtn = ['intForward','extForward','comments','vetting','approve'];
+
+        let vetted_qty = $('#vetted_qty').val();
+        let vetted_cost = $('#vetted_cost').val();
+
+        let intForPurpose = $('#intForPurpose').val();
+        if(intForPurpose == null && globalBtnValue == 'intForward'){
+            showPopUpMessage1('Please Select Purpose of Forwarding');
+                return false;
+        }
+
+
+        
+
+        
+
+        if(vetted_qty == '' && globalBtnValue == 'vetted'){
+                showPopUpMessage1('Please Enter Vetted Quantity.');
+                return false;
+        }
+        else if(vetted_cost == '' && globalBtnValue == 'vetted'){
+                showPopUpMessage1('Please Enter Vetted Cost.');
+                return false;
+        }
+
+        let sanction_qty = $('#sanction_qty').val();
+        let sanction_cost = $('#sanction_cost').val();
+        if(sanction_qty == '' && globalBtnValue == 'sanction'){
+                showPopUpMessage1('Please Enter Sanction Quantity.');
+                return false;
+        }
+        else if(sanction_cost == '' && globalBtnValue == 'sanction'){
+                showPopUpMessage1('Please Enter Sanction Cost.');
+                return false;
+        }
+        
+
+        if(officerBtn.includes(globalBtnValue))
+        {
+            // if(officer_id == null && globalBtnValue != 'approve')
+            if(officer_id == null){
+                showPopUpMessage1('Select Designation');
+                return false;
+            }
+            else if(officer_id == null){
+                officer_id = '';
+            }
+        }
+        else{
+            officer_id = '';
+        }
+        if(confirm('Are You Sure to Submit Data'))
+        {
+            if(globalBtnValue == 'sanction'){
+                vetted_qty = sanction_qty;
+                vetted_cost = sanction_cost;
+            }
+        var data= new FormData();
+            data.append('file',$('#attachement')[0].files[0])
+            data.append('csrfmiddlewaretoken',"{{csrf_token}}");
+            data.append('purpose_int_for',intForPurpose); 
+            data.append('remarks',remarks); 
+            data.append('officer_id',officer_id); 
+            data.append('globalBtnValue',globalBtnValue); 
+
+            data.append('vetted_qty',vetted_qty); 
+            data.append('vetted_cost',vetted_cost); 
+
+            if(globalSelectAll == 0){ 
+                data.append('ajax_type',"SaveMessage");
+                data.append('globalTransId',globalTransId);
+                $.ajax({
+                    method: "POST",
+                    url: "{% url 'workflow_application' %}",
+                    dataType: 'json',
+                    processData:false,
+                    contentType: false,
+                    mimeType: 'multipart/form-data',
+                    data: data,
+                    success: function (response){
+                        alert(response);
+                        window.location.reload();
+                        
+                    },
+                    error : function(err)
+                    {
+                        showPopUpMessage1('Some error exists, contact Admin.');
+                    }
+                });
+            }
+            else{
+                data.append('ajax_type',"SaveMessageAll");
+                let tr_id = '';
+                let arr = document.getElementsByName('secondaryCheckBox');
+                for(let i=0;i<arr.length;i++)
+                {
+                    if(arr[i].checked == true){
+                        let id = arr[i].id;
+                        if(tr_id != ''){
+                            tr_id += ','
+                        }
+                        tr_id += id;
+                    }
+                }
+                data.append('globalTransId',tr_id);
+                
+                $.ajax({
+                    method: "POST",
+                    url: "{% url 'workflow_application' %}",
+                    dataType: 'json',
+                    processData:false,
+                    contentType: false,
+                    mimeType: 'multipart/form-data',
+                    data: data,
+                    success: function (response){
+                        alert(response);
+                        window.location.reload();
+                        
+                    },
+                    error : function(err)
+                    {
+                        showPopUpMessage1('Some error exists, contact Admin.');
+                    }
+                });
+
+            }
+        
+        }
+    }
+    function funSubmitDetailsMore()
+    {
+        var htmlContent = $('#editor').summernote('code');
+        var isEmpty = !htmlContent.trim() || htmlContent === '<p style="text-align: left;"><br></p>';
+
+        if (isEmpty) {
+            showPopUpMessage1('Give Your Remarks/Comments');
+            return false;
+        };
+        let remarks = encryptWithAES(htmlContent);
+        let officer_id = $('#recipient-name').val();
+        let officerBtn = ['intForward','extForward','comments','vetting','approve'];
+        let vetted_qty = $('#vetted_qty').val();
+        let vetted_cost = $('#vetted_cost').val();
+
+        let intForPurpose = $('#intForPurpose').val();
+        if(intForPurpose == null  && globalBtnValue == 'intForward'){
+            showPopUpMessage1('Please Select Purpose of Forwarding');
+                return false;
+        }
+        
+
+        if(vetted_qty == '' && globalBtnValue == 'vetted'){
+                showPopUpMessage1('Please Enter Vetted Quantity.');
+                return false;
+        }
+        else if(vetted_cost == '' && globalBtnValue == 'vetted'){
+                showPopUpMessage1('Please Enter Vetted Cost.');
+                return false;
+        }
+
+        let sanction_qty = $('#sanction_qty').val();
+        let sanction_cost = $('#sanction_cost').val();
+        if(sanction_qty == '' && globalBtnValue == 'sanction'){
+                showPopUpMessage1('Please Enter Sanction Quantity.');
+                return false;
+        }
+        else if(sanction_cost == '' && globalBtnValue == 'sanction'){
+                showPopUpMessage1('Please Enter Sanction Cost.');
+                return false;
+        }
+        
+        if(officerBtn.includes(globalBtnValue))
+        {
+            if(officer_id == null){
+                showPopUpMessage1('Select Designation');
+                return false;
+            }
+            else if(officer_id == null){
+                officer_id = '';
+            }
+        }
+        else{
+            officer_id = '';
+        }
+        if(confirm('Are You Sure to Submit Data'))
+        {
+            if(globalBtnValue == 'sanction'){
+                vetted_qty = sanction_qty;
+                vetted_cost = sanction_cost;
+            }
+        var data= new FormData();
+            data.append('file',$('#attachement')[0].files[0])
+            data.append('csrfmiddlewaretoken',"{{csrf_token}}");
+
+            
+            data.append('purpose_int_for',intForPurpose); 
+            
+            data.append('remarks',remarks); 
+            data.append('officer_id',officer_id); 
+            data.append('globalBtnValue',globalBtnValue); 
+            data.append('vetted_qty',vetted_qty); 
+            data.append('vetted_cost',vetted_cost); 
+
+
+            if(globalSelectAll == 0){  
+                data.append('ajax_type',"SaveMessage");
+                data.append('globalTransId',globalTransId);
+                $.ajax({
+                method: "POST",
+                url: "{% url 'workflow_application' %}",
+                dataType: 'json',
+                processData:false,
+                contentType: false,
+                mimeType: 'multipart/form-data',
+                data: data,
+                success: function (response){
+                    showPopUpMessage1(response);
+                    funChangeShowAll();
+                    
+                },
+                error : function(err)
+                {
+                    showPopUpMessage1('Some error exists, contact Admin.');
+                }
+            });
+            }
+            else{
+                data.append('ajax_type',"SaveMessageAll");
+                let tr_id = '';
+                let arr = document.getElementsByName('secondaryCheckBox');
+                for(let i=0;i<arr.length;i++)
+                {
+                    if(arr[i].checked == true){
+                        let id = arr[i].id;
+                        if(tr_id != ''){
+                            tr_id += ','
+                        }
+                        tr_id += id;
+                    }
+                }
+                data.append('globalTransId',tr_id);
+                
+                $.ajax({
+                    method: "POST",
+                    url: "{% url 'workflow_application' %}",
+                    dataType: 'json',
+                    processData:false,
+                    contentType: false,
+                    mimeType: 'multipart/form-data',
+                    data: data,
+                    success: function (response){
+                        showPopUpMessage1(response);
+                    funChangeShowAll();
+                        
+                    },
+                    error : function(err)
+                    {
+                        showPopUpMessage1('Some error exists, contact Admin.');
+                    }
+                });
+
+            }
+        
+        }
+    }
+ 
+ </script>
+
+<!-- main scripts -->
+ <script>
+
+    // Global variable declaration 
+    var globalSelectAll = 0, call_type = 'pending_for_action', start = 0, globalBtnValue = '', globalUrl = '', showAll = 0, globalTypeId = '', globalTransId = null;
+
+    $(document).ready(function(){
+        document.getElementById('pending-inbox-count').innerHTML = '{{menu_pending|safe}}';
+        $('#initialloader').hide(); 
+        $('#details-div').hide();
+        $('#sent-list').hide();
+        
+        $('#search-file-id').select2({
+                placeholder: "Select File Id.",allowClear: true
+            });
+        $('#search-status').select2({
+                placeholder: "Select File Id.",allowClear: true
+            });
+        $('#search-sent-by').select2({
+                placeholder: "Select Sent By.",allowClear: true
+            });
+        $('#search-sent-to').select2({
+                placeholder: "Select Sent To.",allowClear: true
+            });
+        $('#search-activity-name').select2({
+                placeholder: "Select Activity Type.",allowClear: true
+            });
+        $('#search-railway').select2({
+                placeholder: "Select Railway/Type.",allowClear: true
+            });
+
+        $('#recipient-name').select2({
+                placeholder: "Select Designation."
+                // minimumInputLength: 2,
+                // maximumSelectionSize: 3
+            });
+        $('#sent-info').select2({
+            placeholder: "Select Officer To Send Information",allowClear: true,
+            minimumInputLength: 2,
+            maximumSelectionSize: 5
+        });
+
+        $('#editor').summernote({
+            placeholder: 'Write your content here...',
+            height: 100,
+            disableDragAndDrop : true,
+            toolbar: [
+            ['misc', ['undo', 'redo', 'highlight', 'horizontalLine']],
+                ['style', ['style']],
+                ['font', ['bold','italic', 'underline', 'clear', 'strikethrough','superscript', 'subscript']],
+                ['fontname', ['fontname']],
+                ['fontsize', ['fontsize']],
+                ['color', ['color']],
+                ['para', ['ul', 'ol', 'paragraph','height']],
+                ['table', ['table']],
+                ['view', ['fullscreen']],
+            ],
+            fontsizeUnits: ['px', 'pt', 'em', 'rem'],
+            callbacks: {
+                onInit: function() {
+                    // Ensure all paragraphs are aligned to the left on initialization
+                    var editor = $(this).summernote('code');
+                    $('.note-editable p').css('text-align', 'left');
+                }
+            }
+        });
+    
+        $('#sent-editor').summernote({
+                placeholder: 'Write your content here...',
+                height: 200,
+                disableDragAndDrop : true,
+                toolbar: [
+                ['misc', ['undo', 'redo', 'highlight', 'horizontalLine']],
+                    ['style', ['style']],
+                    ['font', ['bold','italic', 'underline', 'clear', 'strikethrough','superscript', 'subscript']],
+                    ['fontname', ['fontname']],
+                    ['fontsize', ['fontsize']],
+                    ['color', ['color']],
+                    ['para', ['ul', 'ol', 'paragraph','height']],
+                    ['table', ['table']],
+                    ['view', ['fullscreen']],
+                ],
+                fontsizeUnits: ['px', 'pt', 'em', 'rem'],
+                callbacks: {
+                    onInit: function() {
+                        // Ensure all paragraphs are aligned to the left on initialization
+                        var editor = $(this).summernote('code');
+                        $('.note-editable p').css('text-align', 'left');
+                    }
+                }
+            });
+        
+        document.getElementById('divDisplay').style.display = 'block';
+        fetch_call_data(call_type,start);
+
+        $("#search-from-date").datepicker({
+                    format: 'dd-mm-yyyy',
+                    endDate: '0d',
+                    autoclose: true
+            }).datepicker('setDate', convertISODate('2024-08-01','D'));;
+            $("#search-to-date").datepicker({
+                    format: 'dd-mm-yyyy',
+                    endDate: '0d',
+                    autoclose: true
+            }).datepicker('setDate', convertISODate(new Date(),'D'));
+            
+    
+            $('.nav-link').on('click', function() {
+            $('.nav-item').removeClass('active');
+            $('.nav-link').removeClass('active');
+            $(this).addClass('active');
+            $(this).closest('.nav-item').addClass('active');
+            });
+        });
+    
+    function funRefresh()
+    {
+        fetch_call_data(call_type,start);
+
+    }
+
+    function funSetGap(val)
+    {
+        document.getElementById('text-gap').value = val;
+        fetch_call_data(call_type,start);
+    }
+
+    function formatDateTime(date) {
+            const day = String(date.getDate()).padStart(2, '0');
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const year = date.getFullYear();
+            const hours = String(date.getHours()).padStart(2, '0');
+            const minutes = String(date.getMinutes()).padStart(2, '0');
+            const seconds = String(date.getSeconds()).padStart(2, '0');
+            return `${day}-${month}-${year} ${hours}:${minutes}:${seconds}`;
+        }
+
+   
+    function hidePopup1() {
+            var popup = document.getElementById("customPopup_Base1");
+            var overlay = document.getElementById("overlay_Base1");
+            popup.classList.remove("show");
+            overlay.style.display = "none";
+        }
+    function showPopUpMessage1(msg)
+    {
+        document.getElementById('popup_message1').innerText = msg;
+        var popup = document.getElementById("customPopup_Base1");
+        var overlay = document.getElementById("overlay_Base1");
+        popup.classList.add("show");
+        overlay.style.display = "block";
+    }
+    function convertISODate(isoDateString,ty)
+ {
+    const date = new Date(isoDateString);
+    const day = String(date.getUTCDate()).padStart(2, '0');
+    const month = String(date.getUTCMonth() + 1).padStart(2, '0'); // getUTCMonth() is zero-based
+    const year = date.getUTCFullYear();
+    const hours = String(date.getUTCHours()).padStart(2, '0');
+    const minutes = String(date.getUTCMinutes()).padStart(2, '0');
+    const seconds = String(date.getUTCSeconds()).padStart(2, '0');
+    const formattedDate = `${day}-${month}-${year}`;
+    const formattedDateTime = `${day}-${month}-${year} ${hours}:${minutes}:${seconds}`;
+    if(ty == 'D'){
+        return formattedDate;
+    }
+    else{
+        return formattedDateTime;
+    }
+ }
+ 
+    function chkNull(val)
+    {
+        if(val == null)
+            return ' - '
+        else
+            return val
+    }
+    
+    function truncate30(val)
+    {
+        if(val.length > 30)
+        {
+            return (val.substring(0,28) + ' ...')
+        }
+        else{
+            return val
+        }
+    }
+    
+    function chkSeen(val){
+        if(val == true)
+            return ' YES '
+        else
+            return ' NO '
+    }
+ 
+    function encryptWithAES(message)
+{
+    var key ='AAAAAAAAAAAAAAAA'
+    key = CryptoJS.enc.Utf8.parse(key);
+    var iv = CryptoJS.enc.Utf8.parse('BBBBBBBBBBBBBBBB')
+    var encrypted = CryptoJS.AES.encrypt(message, key, { iv: iv, mode: CryptoJS.mode.CBC});
+    encrypted =encrypted.toString();
+    return (encrypted)
+}
+
+    function decryptWithAES(Base64CBC)
+    {
+        var iv = CryptoJS.enc.Utf8.parse('BBBBBBBBBBBBBBBB');
+        var key ='AAAAAAAAAAAAAAAA'
+        key = CryptoJS.enc.Utf8.parse(key);
+        var decrypted =  CryptoJS.AES.decrypt(Base64CBC, key, { iv: iv, mode: CryptoJS.mode.CBC});
+        decrypted = decrypted.toString(CryptoJS.enc.Utf8);
+        return (decrypted);   
+    }
+
+ </script>
+
+<!-- show document  -->
+<script>
+    function funDocumentDetails(doc_url,id)
+   {
+        doc_url = doc_url + '/'+id+'/';
+        window.open(doc_url+'?_blank');
+   } 
+   
+</script>
+
+<!-- export to pdf excel -->
+<script>
+function exportToExcel() {
+            // Create a new workbook and worksheet
+            const wb = XLSX.utils.book_new();
+            const wsData = [];
+
+            // Add two lines of heading
+            wsData.push(['Workflow Application']);
+            wsData.push(['Type: ' + call_type]);
+            wsData.push([`Generated on: ${formatDateTime(new Date())}`]);
+            wsData.push([]);
+
+            // Get table data
+            const table = document.getElementById('main-table');
+            const rows = table.querySelectorAll('tr');
+
+            rows.forEach((row, index) => {
+                const rowData = [];
+                row.querySelectorAll('th, td').forEach(cell => {
+                    rowData.push(cell.textContent);
+                });
+                wsData.push(rowData);
+            });
+
+            // Add datetime to sheet
+            wsData.push([]);
+            
+
+            // Create the worksheet and add it to the workbook
+            const ws = XLSX.utils.aoa_to_sheet(wsData);
+            XLSX.utils.book_append_sheet(wb, ws, 'Sheet1');
+
+            // Write the workbook to a file
+            XLSX.writeFile(wb, 'table-export.xlsx');
+        }
+
+    
+function download_as_pdf_annexure() {
+    const now = new Date();
+    const year = now.getFullYear();
+    let month = now.getMonth() + 1;
+    let day = now.getDate();
+    let hours = now.getHours();
+    let minutes = now.getMinutes();
+    let seconds = now.getSeconds();
+    
+    // Format the date and time
+    const formatDate = (num) => (String(num).length === 1 ? '0' + num : num);
+    const dateTime = `${formatDate(day)}-${formatDate(month)}-${year} ${formatDate(hours)}:${formatDate(minutes)}:${formatDate(seconds)}`;
+
+    // Update page counter
+    document.querySelectorAll('.page-counter').forEach(header => {
+        header.innerHTML = `PAGE 1`; // Adjust if you need multiple pages
+    });
+
+    const element = document.getElementById('content-to-download-annexure');
+
+    // // Remove last four columns from the table
+    // const rows = element.querySelectorAll('tr');
+    // rows.forEach(row => {
+    //     const cells = row.querySelectorAll('td, th'); // Select both data and header cells
+        
+    //     let cellsLength = cells.length;
+        
+    //     if(call_type == 'pending_for_action')
+    //     {
+    //         cells[0].remove(); 
+    //     }
+    //     cells[cells.length - 1].remove(); 
+    //     cells[cells.length - 2].remove(); 
+    //     cells[cells.length - 3].remove(); 
+    //     cells[cells.length - 4].remove(); 
+        
+    // });
+
+    // Generate PDF
+    html2pdf()
+        .from(element)
+        .set({
+            margin: 0.5,
+            filename: 'workflow_application.pdf',
+            html2canvas: { scale: 3, useCORS: true },
+            jsPDF: { orientation: 'landscape', unit: 'in', format: 'a4', compressPDF: true }
+        })
+        .toPdf()
+        .get('pdf')
+        .then(function (pdf) {
+            const totalPages = pdf.internal.getNumberOfPages();
+            
+            for (let page = 1; page <= totalPages; page++) {
+                pdf.setPage(page);
+                pdf.setFont('Helvetica', 'normal'); // Set font to Helvetica
+                pdf.setFontSize(8); // Set font size to 8
+                pdf.setTextColor(128, 128, 128); // Set font color to grey
+                pdf.text(dateTime, 0.5, 0.4);
+                pdf.text('Workflow Application', 5.5, 0.2);
+                pdf.text(call_type, 5.5, 0.3);
+            }
+
+            pdf.save('workflow_application.pdf'); // Trigger the download
+        });
+}
+
+
+function validatePositiveFloatInput(event) {
+      const input = event.target;
+      const value = input.value;
+
+      // Allow only digits and one optional decimal point
+      if (!/^\d*\.?\d*$/.test(value)) {
+        input.value = value.slice(0, -1); // remove last character if invalid
+      }
+    }
+</script>
+
+
+   
+</body>
+
+{% endblock %}

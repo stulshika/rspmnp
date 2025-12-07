@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% include 'base.html' %}
+    <title>Log In</title>
+    <link rel="stylesheet" type="text/css" href="{% static 'css/login.css' %}">
+    <script src="{% static '/js/crypto-js/4.1.1/crypto-js.min.js' %}"></script>
+</head>
+<style>
+    .eye-icon {
+        padding: 10px;
+        /* Adjust the padding as needed */
+        cursor: pointer;
+        border: none;
+    }
+</style>
+
+<script>
+    function goBack() {
+        window.history.back();
+    }
+</script>
+
+<body onload="createCaptcha()">
+    <div class="demo form-bg">
+        <div class="myFormCard">
+            <div class="flex-container">
+
+                <div class="my-heading" style="color:#800000;">
+                    <span style="color: #800000;"></span>
+                    <div class="my-heading1 ">
+                        <center>
+                            <h2>IRMNP</h2>
+                        </center>
+                    </div>
+                    <span style="color: #fbbc05"></span>
+                </div>
+            </div>
+            <center>
+                <h2 style="text-align:center;">Sign in</h2>
+            </center>
+            <br>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="row">
+                    <div class="col-sm">
+                        <label for="email" class="lbl-caption">UserName</label>
+                        <input type="text" id="username" name="username" class="form-control" maxlength="20"
+                            placeholder="UserName" required>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm">
+                        <label for="password" class="lbl-caption">Password</label><br>
+                        <div class="input-group mb-3">
+                            <input type="password" id="password" name="password" class="form-control" maxlength="254"
+                                placeholder="Password" onchange="trimTextField(this);" required>
+                            {% comment %} <span class="input-group-text eye-icon  input-group-append"
+                                onclick="seePassword(this);"><i class="fa fa-eye" id="togglePassword"></i></span> {%
+                            endcomment %}
+                            <span class="input-group-text eye-icon  input-group-append" id="basic-addon1"><i
+                                    onmouseover="showPass(this)" onmouseout="hidePass(this)" class="fa fa-eye"
+                                    id="togglePassword"></i></span>
+
+                        </div>
+
+                    </div>
+                </div>
+                <!-- new changes above -->
+                <br>
+                <div class="captcha-area">
+                    <div class="captcha-img">
+
+
+
+                        <img src="\static\images\refresh_icon.png"
+                            style="color:black; margin-left:150px;width:40px;height:30px;" onclick="createCaptcha()">
+
+                        <div id="captcha" style="margin-top:-40px;margin-left:20px;margin-bottom:auto;"><canvas
+                                id="captcha" width="105" height="50"></canvas></div>
+                    </div>
+
+                </div>
+                <input type="text" class="form-control" placeholder="Enter captcha shown above" id="cpatchaTextBox"
+                    autocomplete="off">
+                <p id="error" style="font-size: 20; color: #b32400;font-weight: 600;"></p>
+                {% if messages %}
+                {% for message in messages %}
+                {% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}
+                <p style="font-size: 20; color: #b32400;font-weight: 600;">{{message}}</p>
+                {% elif message.level == DEFAULT_MESSAGE_LEVELS.SUCCESS %}
+                <p style="font-size: 20; color: #b32400;font-weight: 600;">{{message}}</p>
+                {% endif %}
+                {% endfor %}
+                {% endif %}
+                <div class="row">
+                    <div class="col-sm">
+                        <button type="button" class="button-5" onclick="return validateCaptcha()">LogIn</button>
+                        <input type="submit" name="submit" id="logsubmit" hidden>
+                    </div>
+                </div>
+            </form>
+
+        </div>
+    </div>
+    <script>
+        function function_authenticate() {
+            window.location.href = ""
+        }
+        var code;
+        function createCaptcha() {
+            //clear the contents of captcha div first 
+            document.getElementById('captcha').innerHTML = "";
+            var charsArray = "12348765";
+            var lengthOtp = 6;
+            var captcha = [];
+            for (var i = 0; i < lengthOtp; i++) {
+                //below code will not allow Repetition of Characters
+                var index = Math.floor(Math.random() * charsArray.length + 1); //get the next character from the array
+                if (captcha.indexOf(charsArray[index]) == -1)
+                    captcha.push(charsArray[index]);
+                else i--;
+            }
+            var canv = document.createElement("canvas");
+            canv.id = "captcha";
+            canv.width = 120;
+            canv.height = 50;
+            var ctx = canv.getContext("2d");
+            ctx.font = "25px Georgia";
+            ctx.strokeText(captcha.join(""), 0, 30);
+            ctx.moveTo(0, 23);
+            ctx.lineTo(100, 20);
+            ctx.moveTo(2, 1);
+            ctx.lineTo(150, 50);
+            ctx.stroke();
+            //storing captcha so that can validate you can save it somewhere else according to your specific requirements
+            code = captcha.join("");
+            document.getElementById("captcha").appendChild(canv); // adds the canvas to the body element
+        }
+
+        function validateCaptcha() {
+            //alert("1")
+            if (document.getElementById("cpatchaTextBox").value != '') {
+                // alert("2")
+                if (document.getElementById("cpatchaTextBox").value == code) {
+                    //    alert("3")
+                    $.ajax({
+                        url: '{% url "get_key" %}',
+                        method: 'GET',
+                        type: 'json',
+                        data: {},
+                        success: function (key) {
+                            //    alert("4")
+                            key = CryptoJS.enc.Utf8.parse(key);
+                            // console.log('1',key)
+                            message = $('#password').val();
+                            var encrypted = CryptoJS.AES.encrypt(message, key, { mode: CryptoJS.mode.ECB });
+                            // console.log('2',encrypted)
+                            encrypted = encrypted.toString();
+                            // console.log('3',encrypted)
+                            $('#password').val(encrypted);
+                            $('#logsubmit').click();
+                            // console.log('4',encrypted)
+                            return true;
+                        }
+                    });
+                    // alert("5")
+
+                }
+                else {
+                    document.getElementById("error").innerHTML = "Invalid Captcha ,Please Read it Carefully.";
+                    createCaptcha();
+                    return false;
+                }
+            }
+            else {
+                document.getElementById("error").innerHTML = "<br/>" + "Kindly enter captcha ";
+                createCaptcha();
+                return false;
+            }
+        }
+
+        function showPass(el) {
+            const password = document.querySelector("#password");
+            if (password.getAttribute("type") === 'password') {
+
+                password.setAttribute("type", 'text')
+                el.classList.toggle('fa-eye')
+                el.classList.toggle('fa-eye-slash')
+            }
+
+        }
+        function hidePass(el) {
+            const password = document.querySelector("#password");
+            if (password.getAttribute("type") != 'password') {
+                password.setAttribute("type", "password")
+                el.classList.toggle('fa-eye-slash')
+                el.classList.toggle('fa-eye')
+            }
+        }
+
+        function trimTextField(el) {
+            el.value = String(el.value).trim();
+        }
+        const password = document.querySelector('#password');
+        function seePassword(el) {
+            // toggle the type attribute
+            const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
+            password.setAttribute('type', type);
+            // toggle the eye slash icon
+            const clas = el.classList.contains("fa-eye");
+            if (clas) {
+                el.classList.add("fa-eye")
+                el.classList.remove("fa-eye");
+            } else {
+                el.classList.add("fa-eye");
+                el.classList.remove("fa-eye")
+
+            }
+
+        }
+    </script>
+</body>
+
+</html>

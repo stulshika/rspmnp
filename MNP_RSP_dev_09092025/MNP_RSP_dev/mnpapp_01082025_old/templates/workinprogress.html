@@ -1,0 +1,179 @@
+{% extends 'base1.html' %}
+{% load static %}
+{% block header %}
+
+
+{% endblock header %}
+{% block content %}
+
+
+      <section class="home-section">
+      <div class="container-fluid data-parent">
+      <center>        
+          <h5 class="rprt-head" style="margin-top:120px">Indian Railways- Work in Progress- Summary</h5>
+          <h5 class="rprt-head" >Report for Work-in-Progress</h5> 
+          <br>
+      </center>
+      <script src="app.js"></script>
+      <script src="https://unpkg.com/xlsx/dist/xlsx.full.min.js"></script>
+                
+      <div class="category" style="margin-left:5%"> <label>Category</label><select id="category">
+            <option value="electronics">Choose category</option>
+            <option value="electronics">Central Railway</option>
+            <option value="clothing">Southern Railway</option>
+            <option value="books">Western Railway</option>
+            <option value="books">East Coast Railway</option>
+            <option value="books">Ministry of Railways</option>
+            <option value="books">Rail Wheel Factory</option>
+          </select>
+          </div>
+
+          <div>
+            <center>
+          <button type="button" id="exportButton">Export to Excel</button>
+            </center>
+          </div>
+
+      <div class="table-responsive col-md-12" style="margin-left:5%">
+           <table class="table table-striped table-bordered table-hover table-data" id="table1">
+              <thead>
+                  <tr><h6>Work Costing</h6></tr>
+                  <tr>
+                      <th>Sr.No.</th>
+                      <th>Railway Name</th>
+                      <th>Cap</th>
+                      <th>DRF</th>
+                      <th>WMS</th>
+                      <th>DF-2</th>
+                      <th>DF-3</th>
+                      <th>DF-4</th>
+                      <th>RRSK</th>
+                      <th>Total</th>
+                  </tr>
+              </thead>
+              <tbody>
+                  <tr>
+                      <td>1</td>
+                      <td>Central Railway</td>
+                      <td>11173</td>
+                      <td>69902</td>
+                      <td>0</td>
+                      <td>0</td>
+                      <td>24426</td>
+                      <td>0</td>
+                      <td>102308</td>
+                      <td>207809</td>
+                  </tr>
+                  <tr>
+                      <td>2</td>
+                      <td>Eastern Railway</td>
+                      <td>36001</td>
+                      <td>86320</td>
+                      <td>0</td>
+                      <td>0</td>
+                      <td>0</td>
+                      <td>0</td>
+                      <td>269631</td>
+                      <td>391952</td>
+                  </tr>
+                  <tr>
+                      <td>3</td>
+                      <td>Northern Railway</td>
+                      <td>35895</td>
+                      <td>71336</td>
+                      <td>0</td>
+                      <td>0</td>
+                      <td>0</td>
+                      <td>0</td>
+                      <td>34353</td>
+                      <td>141584</td>
+                  </tr>
+                  <tr>
+                      <td>4</td>
+                      <td>North Eastern Railway</td>
+                      <td>23690</td>
+                      <td>46764</td>
+                      <td>0</td>
+                      <td>0</td>
+                      <td>15714</td>
+                      <td>0</td>
+                      <td>35409</td>
+                      <td>121577</td>
+                  </tr>
+                  <tr>
+                      <td>5</td>
+                      <td>Northeast Frontier Railway</td>
+                      <td>100000</td>
+                      <td>2000</td>
+                      <td>0</td>
+                      <td>0</td>
+                      <td>0</td>
+                      <td>0</td>
+                      <td>240000</td>
+                      <td>342000</td>
+                  </tr>
+                  <tr>
+                      <td>6</td>
+                      <td>Southern Railway</td>
+                      <td>45028</td>
+                      <td>747</td>
+                      <td>0</td>
+                      <td>0</td>
+                      <td>0</td>
+                      <td>0</td>
+                      <td>395</td>
+                      <td>46170</td>
+                  </tr>
+                  <tr>
+                      <td>7</td>
+                      <td>South Central Railway</td>
+                      <td>3</td>
+                      <td>174434</td>
+                      <td>0</td>
+                      <td>0</td>
+                      <td>0</td>
+                      <td>0</td>
+                      <td>330902</td>
+                      <td>505339</td>
+                  </tr>
+                  <tr>
+                      <td>8</td>
+                      <td>South Eastern Railway</td>
+                      <td>18588</td>
+                      <td>1501</td>
+                      <td>0</td>
+                      <td>0</td>
+                      <td>600</td>
+                      <td>0</td>
+                      <td>55601</td>
+                      <td>76290</td>
+                  </tr>
+              </tbody>
+              </table>
+              </div>
+        
+     </section>
+
+     <script>
+        document.getElementById("exportButton").addEventListener("click", function() {
+          // Create a new workbook
+          var workbook = XLSX.utils.book_new();
+      
+          // Generate data for the workbook (sample hardcoded data)
+          var data = [
+            ["Name", "Email", "Phone"],
+            ["Central Railway", "john@example.com", "123456789"],
+            ["Eastern Railway", "jane@example.com", "987654321"]
+          ];
+      
+          // Create a new worksheet
+          var worksheet = XLSX.utils.aoa_to_sheet(data);
+      
+          // Add the worksheet to the workbook
+          XLSX.utils.book_append_sheet(workbook, worksheet, "Sheet1");
+      
+          // Export the workbook to an Excel file
+          XLSX.writeFile(workbook, "data.xlsx");
+        });
+      </script>
+{% endblock content %}

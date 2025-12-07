@@ -1,0 +1,229 @@
+{% extends 'base1.html' %}
+{% load static %}
+{% block header %}
+  <style>
+          .heading{
+      color: green;
+     
+    }
+    .container1 {
+      width: 1245px;
+      height: 600px;
+      overflow: scroll;
+            }
+    table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+        
+        th, td {
+            text-align: left;
+            padding: 8px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background-color: #f2f2f2;
+        }
+  </style>
+{% endblock header %}
+{% block content %}
+  <section class="home-section">
+    <center>
+      <h2 class="heading" style=" margin-top: 100px;"><b>Plan Head 41
+        Work in Progress-2023-2024
+        Summary
+        (Figure in Thousands)</b></h2>
+      <p><b>Work in Progress (2023-2024) </b> </p>
+      <div class="container">
+        <label for="filter">Railway:</label>
+        <select id="filter">
+          <option value="select">Select</option>
+         <option value="select">Banaras Locomotive Works </option>
+         <option value="central">Central Railway</option>
+        <option value="select">Chittranjan Locomotive Works</option>
+        <option value="select">East Central Railway</option>
+        <option>East Coast Railway</option>
+        <option>Eastern Railway</option>
+        <option>Integral Coach Factory</option>
+        <option>Metro Rail Kolkata</option>
+        <option>Ministry of Railways</option>
+        <option>Modern Coach Factory-Raebareli</option>
+        <option>North Central Railway</option>
+        <option>North Eastern Railway</option>
+        <option>North Western Railway</option>
+        <option>Southern Railway</option>
+        <option>Western Railway</option>
+                                    
+        </select>
+    <div class="container1">
+    <table>
+      <tr>
+          <th>Allocation</th>
+          <th>Latest Sanctioned Cost</th>
+          <th>Actual Expenditure till 31/03/2022</th>
+          <th>Expenditure expected upto 2022-2023</th>
+          <th>Outlay proposed for 2023-2024</th>
+          <th>Balance to Complete Work</th>
+      </tr>
+      <tr>
+          <td>CAP</td>
+          <td>70446</td>
+          <td>18061</td>
+          <td>6965</td>
+          <td>12660</td>
+          <td>32760</td>
+      </tr>
+      <tr>
+          <td>DRF</td>
+          <td>63112</td>
+          <td>4290</td>
+          <td>654</td>
+          <td>29569</td>
+          <td>28599</td>
+      </tr>
+      <tr>
+          <td>RRSK</td>
+          <td>19408</td>
+          <td>14140</td>
+          <td>3594</td>
+          <td>1</td>
+          <td>1673</td>
+      </tr>
+      <tr>
+          <th>Sub Total</th>
+          <th>152966</th>
+          <th>36491</th>
+          <th>11213</th>
+          <th>42230</th>
+          <th>63032</th>
+      </tr>
+  </table>
+
+  <h2>Table III: GM's Out of Turn</h2>
+  <table>
+      <tr>
+          <th>Allocation</th>
+          <th>Latest Sanctioned Cost</th>
+          <th>Actual Expenditure till 31/03/2022</th>
+          <th>Expenditure expected upto 2022-2023</th>
+          <th>Outlay proposed for 2023-2024</th>
+          <th>Balance to Complete Work</th>
+      </tr>
+      <tr>
+          <td>CAP</td>
+          <td>67143</td>
+          <td>11641</td>
+          <td>28523</td>
+          <td>20966</td>
+          <td>6013</td>
+      </tr>
+      <tr>
+          <td>DRF</td>
+          <td>12042</td>
+          <td>1600</td>
+          <td>3089</td>
+          <td>5</td>
+          <td>7348</td>
+      </tr>
+      <tr>
+          <th>Sub Total</th>
+          <th>79185</th>
+          <th>13241</th>
+          <th>31612</th>
+          <th>20971</th>
+          <th>13361</th>
+      </tr>
+  </table>
+
+  <h2>Table IV: (II+III) Works Costing Less Than Rs.2.5 crores Each</h2>
+  <table>
+      <tr>
+          <th>Allocation</th>
+          <th>Latest Sanctioned Cost</th>
+          <th>Actual Expenditure till 31/03/2022</th>
+          <th>Expenditure expected upto 2022-2023</th>
+          <th>Outlay proposed for 2023-2024</th>
+          <th>Balance to Complete Work</th>
+      </tr>
+      <tr>
+          <td>CAP</td>
+          <td>137589</td>
+          <td>29702</td>
+          <td>35488</td>
+          <td>33626</td>
+          <td>38773</td>
+      </tr>
+      <tr>
+          <td>DRF</td>
+          <td>75154</td>
+          <td>5890</td>
+          <td>3743</td>
+          <td>29574</td>
+          <td>35947</td>
+      </tr>
+      <tr>
+          <td>RRSK</td>
+          <td>19408</td>
+          <td>14140</td>
+          <td>3594</td>
+          <td>1</td>
+          <td>1673</td>
+      </tr>
+      <tr>
+          <th>Sub Total</th>
+          <th>232151</th>
+          <th>49732</th>
+          <th>42825</th>
+          <th>63201</th>
+          <th>76393</th>
+      </tr>
+  </table>
+
+  <h2>Table V: (I+II+III) Total WIP</h2>
+  <table>
+      <tr>
+          <th>Allocation</th>
+          <th>Latest Sanctioned Cost</th>
+          <th>Actual Expenditure till 31/03/2022</th>
+          <th>Expenditure expected upto 2022-2023</th>
+          <th>Outlay proposed for 2023-2024</th>
+          <th>Balance to Complete Work</th>
+      </tr>
+      <tr>
+          <td>CAP</td>
+          <td>389283</td>
+          <td>136409</td>
+          <td>181716</td>
+          <td>33628</td>
+          <td>37530</td>
+      </tr>
+      <tr>
+          <td>DRF</td>
+          <td>833657</td>
+          <td>43202</td>
+          <td>10798</td>
+          <td>29577</td>
+          <td>750080</td>
+      </tr>
+      <tr>
+          <td>RRSK</td>
+          <td>180200</td>
+          <td>96020</td>
+          <td>25163</td>
+          <td>47727</td>
+          <td>11290</td>
+      </tr>
+      <tr>
+          <th>Sub Total</th>
+          <th>1403140</th>
+          <th>275631</th>
+          <th>217677</th>
+          <th>110932</th>
+          <th>798900</th>
+      </tr>
+  </table>
+</div>
+  </section>
+  
+{% endblock content %}

@@ -1,0 +1,642 @@
+{% extends 'base1.html' %} {% block content %}
+{% load static %}
+
+
+<head>
+    <link rel="stylesheet" type="text/css" href="{% static 'css/user_info.css' %}">
+
+</head>
+<style>
+    .home-section {
+        position: relative;
+        height: 100vh;
+        left: 200px;
+        top: 48px;
+        width: calc(100% - 260px);
+        transition: all 0.5s ease;
+    }
+
+    .home-section .home-content .bx-menu,
+    .home-section .home-content .text {
+        color: #11101d;
+        font-size: 35px;
+    }
+
+    .home-section .home-content .bx-menu {
+        margin: 0 0%;
+        cursor: pointer;
+    }
+
+    .home-section .home-content .text {
+        font-size: 26px;
+        font-weight: 600;
+    }
+
+
+    .read-only-field {
+        background-color: #f7f7f7;
+        /* Light gray color */
+    }
+</style>
+
+<body>
+
+    <div class="myFormCard" id="myFormCard">
+        <div class="row toggle-heading-row">
+
+            <label class="switch">
+                <input type="checkbox" id="editSwitch" onchange="toggleEditMode()">
+                <span class="slider round"></span>
+            </label>
+            <label for="editSwitch" class="toggle-label">Edit</label>
+
+
+
+            <h5 class="title" style="margin-left: 25%;">User Personal Information</h5>
+
+
+        </div>
+        <form name="myForm" id="myForm" method="POST">
+            {% csrf_token %}
+            <div style="margin:auto;">
+
+
+                <div class="row mt-1">
+                    <div class="col-sm-4">
+
+                        <label>Username</label><span style="color:red;font-weight:bold">*</span><br>
+                        <input type="text" id="userid" name="userid" class="form-control" maxlength="15"
+                            placeholder="----maximum 15 char----" {% if obj2 and obj2.MAV_username %}
+                            value="{{ obj2.MAV_username }}" {% endif %} readonly>
+
+                    </div>
+
+                    <div class="col-sm-4 form-group">
+                        <label>Designation</label><span style="color:red;font-weight:bold">*</span><br>
+                        <input type="text" name="desig" class="form-control" id="desig" class="form-control"
+                            placeholder="---DESIGNATION---" maxlength="50" {% if obj2 and obj2.MAV_userdesig %}
+                            value="{{ obj2.MAV_userdesig }}" {% endif %} readonly>
+
+                        </select>
+                    </div>
+
+                    <div class="col-sm-4 form-group">
+                        <label>HRMS ID</label><span style="color:red;font-weight:bold">*</span><br>
+                        <input type="text" name="desig" class="form-control" id="desig" class="form-control"
+                            placeholder="---HRMS I'D---" maxlength="50" {% if obj2 and obj2.hrms %}
+                            value="{{ obj2.hrms }}" {% endif %} readonly>
+
+                        </select>
+                    </div>
+
+                </div>
+                <div class="row mt-1">
+
+
+                    <div class="col-sm-4 form-group">
+                        <label>First Name</label><br>
+                        <input type="text" id="fname" name="fname" class="form-control" maxlength="20" Placeholder=""
+                            maxlength="20" oninput="validateFirstName(this);" {% if obj2 and obj2.MAV_fname %}
+                            value="{{ obj2.MAV_fname }}" {% endif %} readonly>
+
+                    </div>
+
+                    <div class="col-sm-4 form-group">
+                        <label>Middle Name</label></span><br>
+                        <input type="text" id="mname" name="mname" class="form-control" maxlength="20" placeholder=""
+                            maxlength="20" oninput="validateFirstName(this);" {% if obj2 and obj2.Mav_mname %}
+                            value="{{ obj2.Mav_mname }}" {% endif %} readonly>
+
+                    </div>
+
+                    <div class="col-sm-4 form-group">
+                        <label>Last Name</label><br>
+                        <input type="text" id="lname" name="lname" class="form-control" maxlength="20" placeholder=""
+                            maxlength="20" oninput="validateFirstName(this);" {% if obj2 and obj2.Mav_lname %}
+                            value="{{ obj2.Mav_lname }}" {% endif %} readonly>
+                    </div>
+
+                </div>
+
+                <div class="row mt-1">
+                    <div class="col-sm-4 form-group">
+                        <label>Department</label><br>
+                        <input type="text" id="dept" name="dept" class="form-control" maxlength="15"
+                            placeholder="----Department----" {% if desig %} value="{{ desig.MAVDEPT }}" {% endif %}
+                            readonly>
+                    </div>
+
+                    <!-- <div class="col-sm-4 ">
+                        <label>Office Name</label><br>
+                        <input type="text" id="offname" name="offname" class="form-control" maxlength="15"
+                            placeholder="----Office Name----" maxlength="50" {% if obj3 and obj3.MAV_offaddr1 %}
+                            value="{{ obj3.MAV_offaddr1 }}" {% endif %} readonly>
+
+                    </div>
+
+                    <div class="col-sm-4">
+                        <label>Room No</label></span><br>
+                        <input type="text" id="roomno" name="roomno" class="form-control" maxlength="10"
+                            placeholder="----Room No----" oninput="validateRoomNo(this);" {% if obj3 and obj3.MAV_offaddr2 %} value="{{ obj3.MAV_offaddr2 }}" {% endif %} readonly>
+                    </div>
+ -->
+                    <div class="col-sm-4 form-group">
+                        <label>Official Mobile number</label></span><br>
+                        <input type="tel" id="off_mobile_number" name="off_mobile_number" class="form-control" maxlength="10" placeholder="----Official Phone No.----"
+                            oninput="validateRoomNo(this);" {% if desig %} value="{{ desig.MAVCONTNUM }}" {% endif %}
+                            readonly>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        <label>Official Mail I'D</label></span><br>
+                        <input type="text" id="off_mailid" name="off_mailid" class="form-control" 
+                            placeholder="----Official Mail I'D----" oninput="validateRoomNo(this);" {% if desig %} value="{{ desig.MAVOFCLMAILID }}" {% endif %} readonly>
+                    </div>
+                </div>
+
+                <div class="row mt-1">
+                    <div class="col-sm-4 form-group">
+                        <label>Employee I'D</label><br>
+                        <input type="text" id="employee_id" name="employee_id" class="form-control"  placeholder="----Employee I'D----"
+                             {% if hrms %} value="{{ hrms.ipas_employee_id }}" {% endif %} readonly>
+                    
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        <label>Sub-department</label><br>
+                        <input type="tel" id="sub_department" name="employee_id" class="form-control" 
+                            placeholder="----Sub-department----"  {% if hrms %}
+                            value="{{ hrms.sub_department }}" {% endif %} readonly>
+                    
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        <label>Bill Unit</label><br>
+                        <input type="text" id="billunit" name="billunit" class="form-control" 
+                            placeholder="----Bill Unit----"  {% if hrms %} value="{{ hrms.billunit }}" {% endif %} readonly>
+                    
+                    </div>
+                    
+                </div>
+                <div class="row mt-1">
+                    <div class="col-sm-4 form-group">
+                        <label>Current Zone</label><br>
+                        <input type="text" id="current_zone" name="current_zone" class="form-control" placeholder="----Current Zone----" {% if hrms %} value="{{ hrms.current_zone }}" {% endif %} readonly>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        <label>Current Unit Division</label><br>
+                        <input type="text" id="current_unit_division" name="current_unit_division" class="form-control"
+                            placeholder="----Current Unit Division----" {% if hrms %} value="{{ hrms.current_unit_division }}" {% endif %}
+                            readonly>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        <label>Pay Level</label><br>
+                        <input type="text" id="paylevel" name="paylevel" class="form-control" placeholder="----Pay Level----" {% if hrms %}
+                            value="{{ hrms.paylevel }}" {% endif %} readonly>
+                    
+                    </div>
+                </div>
+                <!-- <div class="row mt-1">
+                    <div class="col-sm-4 form-group">
+                        <label>Office Direct Phone</label><br>
+                        <input type="tel" id="offdph" name="offdph" class="form-control" maxlength="10"
+                            placeholder="----Office Direct Phone----" oninput="validatePhoneNumber(this);" {% if obj3 and obj3.MAV_wrkphno1%} value="{{ obj3.MAV_wrkphno1 }}" {% endif %} readonly>
+
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        <label>Office PA Phone</label><br>
+                        <input type="tel" id="offpph" name="offpph" class="form-control" maxlength="10"
+                            placeholder="----Office PA Phone----" oninput="validatePhoneNumber(this);" {% if obj3 and obj3.MAV_wrkphno2 %} value="{{ obj3.MAV_wrkphno2 }}" {% endif %} readonly>
+                    </div>
+
+                    <div class="col-sm-4 form-group">
+                        <label>Railway Office Phone</label><br>
+                        <input type="tel" id="rlyoffph" name="rlyoffph" class="form-control" maxlength="10"
+                            placeholder="----Railway office Phone----" oninput="validatePhoneNumber(this);" {% if obj3 and obj3.MAV_wrkphno3 %} value="{{ obj3.MAV_wrkphno3 }}" {% endif %} readonly>
+                    </div>
+                    </div> -->
+                    <div class="row mt-1">
+                    <div class="col-sm-4 form-group">
+
+                        <label>Charge</label><br>
+                        <select id="state" class="custom-select" name='state'>
+                            <option selected>--Select--</option>
+
+                            <option value="P">Primary </option>
+                            <option value="D">Dual</option>
+                        </select>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        <label>Mobile No</label><span style="color:red;font-weight:bold">*</span><br>
+                        <input type="tel" id="mobno" name="mobno" class="form-control" minlength="10"
+                            placeholder="----Mobile No----" oninput="validatePhoneNumber(this);" {% if hrms %} value="{{ hrms.official_mobile_no }}" {% endif %} readonly>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        <label>Email ID</label><span style="color:red;font-weight:bold">*</span><br>
+                        <input type="email" id="email" name="email" class="form-control" maxlength="50"
+                            placeholder="----Email Id----" {% if hrms %} value="{{ hrms.official_email_id }}"
+                            {% endif %} readonly>
+                    </div>
+
+                </div>
+                <div class="row mt-1">
+                    <div class="col-sm-4 form-group">
+                        <label>State</label><br>
+                        <select id="state" class="custom-select" name='state'>
+                            <option selected>--Select--</option>
+                            {% for i in state %}
+                            <option>{{i.name}} </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        <label>City</label><br>
+                        <input type="text" id="city" name="city" class="form-control" maxlength="50"
+                            placeholder="----City----" oninput="validateCity(this);" {% if obj3 and obj3.MAV_offaddr3 %}
+                            value="{{ obj3.MAV_offaddr3 }}" {% endif%} readonly>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        <label>Office Pin Code</label><br>
+                        <input type="text" id="offpincode" name="offpincode" class="form-control" maxlength="6"
+                            placeholder="----Office Pin Code----" oninput="validatePinCode(this);" {% if obj3 and obj3.MAV_offpin %} value="{{ obj3.MAV_offpin }}" {% endif %} readonly>
+                    </div>
+
+                </div>
+                <div class="row mt-1">
+                    <div class="col-sm-4 form-group">
+                        <label>Submitted to</label><span style="color:red;font-weight:bold">*</span><br>
+                        <input type="tel" id="submitted_to" name="submitted_to" class="form-control" minlength="10"
+                            placeholder="----Submitted to----" oninput="validatePhoneNumber(this);" {% if obj2 and obj2.MAV_rprtto %} value="{{ obj3.MAV_rprtto }}" {% endif %} readonly>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        <label>Account Associate</label><span style="color:red;font-weight:bold">*</span><br>
+                        <input type="tel" id="acc_associate" name="acc_associate" class="form-control" minlength="10"
+                            placeholder="----Account Associate----" {% if obj2 and obj2.MAV_finid %}
+                            value="{{ obj3.MAV_finid }}" {% endif %} readonly>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        <label>Fax No</label><br>
+                        <input type="fax" id="fax" name="fax" class="form-control" maxlength="15"
+                            onclick="validateFax();" placeholder="----Fax----" oninput="validateFax(this);" {% if obj3 and obj3.MAV_faxno %} value="{{ obj3.MAV_faxno }}" {% endif %} readonly>
+                    </div>
+                </div>
+
+                <br><br><br>
+
+                <div class="footer" style="display: flex; justify-content: center;">
+                    <button type="submit" id="saveButton" class="btn btn-success"
+                        style="width: 15%; height: 50px;">Save</button>
+                    &nbsp;
+                    &nbsp;&nbsp;&nbsp;&nbsp;
+                    <!-- <button type="button" id="editButton" class="btn btn-primary" onclick="editUser()"  style="width: 15%; height: 50px; margin-right:1%; margin-left:1%">Edit/Enter Info</button> -->
+                    <button type="button" id="button1" class="btn btn-danger"
+                        style="width: 15%; height: 50px;">Close</button>
+                </div>
+
+            </div>
+            
+        </form>
+        <br>
+    </div>
+
+
+
+
+    <script>
+        $("#button1").click(function () {
+            $("#myFormCard").hide();
+        });
+        var editMode = false; // Initialize edit mode to false
+
+        function toggleEditMode() {
+            editMode = !editMode; // Toggle edit mode
+            // var formElements = document.querySelectorAll('#myForm input, #myForm select');
+            var formElements = document.querySelectorAll('#myForm input:not(#userid), #myForm select');
+            var editSlider = document.querySelector('.slider');
+
+            formElements.forEach(function (element) {
+                element.readOnly = !editMode;
+            });
+
+            // Show/hide Save and Edit buttons based on editMode
+            if (editMode) {
+                $("#saveButton").show();
+                $("#editButton").hide();
+            } else {
+                $("#saveButton").hide();
+                $("#editButton").show();
+            }
+        }
+
+        $(document).ready(function () {
+            // Hide the Save button initially
+            $("#saveButton").hide();
+
+        });
+        // Set up the Edit button click event
+        $("#editButton").click(function () {
+            toggleEditMode();
+        });
+
+        $("#button1").click(function () {
+            $("#myFormCard").hide();
+        });
+
+        // $(document).on('submit','#myForm',function(e){
+        // e.preventDefault();
+        // alert('saved')
+        $(document).on('submit', '#myForm', function (e) {
+            e.preventDefault();
+
+            var newPassword = $("#password").val();
+            var confirmPassword = $("#cpassword").val();
+
+            if (newPassword !== confirmPassword) {
+                alert("Password does not match the confirm password.");
+                return;
+            }
+            $.ajax({
+                type: 'POST',
+                url: "{% url 'user_personalinfo' %}",
+                data: {
+                    userid: $('#userid').val(),
+                    password: $("#password").val(),
+                    cpassword: $("#cpassword").val(),
+                    desig: $("#desig").val(),
+                    fname: $("#fname").val(),
+                    mname: $("#mname").val(),
+                    lname: $("#lname").val(),
+                    offname: $("#offname").val(),
+                    roomno: $("#roomno").val(),
+                    city: $("#city").val(),
+                    state: $("#state").val(),
+                    offdph: $("#offdph").val(),
+                    offpph: $("#offpph").val(),
+                    rlyoffph: $("#rlyoffph").val(),
+                    mobno: $("#mobno").val(),
+                    email: $("#email").val(),
+                    fax: $("#fax").val(),
+                    offpincode: $("#offpincode").val(),
+                    houseno: $("#houseno").val(),
+                    street: $("#street").val(),
+                    city: $("#city").val(),
+                    state: $("#state").val(),
+                    rlyresph: $("#rlyresph").val(),
+                    resph: $("#resph").val(),
+                    respincode: $("#respincode").val(),
+                    csrfmiddlewaretoken: $('input[name=csrfmiddlewaretoken]').val()
+
+
+                },
+                success: function (data) {
+                    if (toggleEditMode()) {
+                        $("#saveButton").hide();
+                        $("#editButton").show();
+                    };
+                    // $("#saveButton").hide();
+
+                    alert("Data saved successfully!");
+
+                },
+                error: function (xhr, textStatus, errorThrown) {
+                    alert("An error occurred while saving data.");
+
+                    $('#editButton').hide();
+                }
+
+            });
+
+
+
+        });
+
+        function trimTextField(el) {
+            el.value = String(el.value).trim();
+        }
+
+
+        $(document).ready(function () {
+            // Initialize Select2 on the designation dropdown
+            $('#desig').select2({
+                placeholder: 'Search designation...',
+                allowClear: true,
+                width: '100%'
+            });
+        });
+
+
+
+
+        //     function validateForm() {
+        //     if (_password.value !== _confirmPassword.value) {
+        //         _confirmPassword.focus();
+        //         alert("Passwords do not match.");
+        //         return false;
+        //     }
+
+        //     if (!validatePassword(_password.value)) {
+        //         alert("Password must have:\n" +
+        //             "- 8 to 15 characters\n" +
+        //             "- At least one lowercase letter and one uppercase letter\n" +
+        //             "- One numeric digit and one special character");
+        //         return false;
+        //     }
+
+        //     return true;
+        // }
+
+
+
+        function validateFax(checkField) {
+            if (checkField.value.length > 0) {
+                var faxRegEx = /[\+? *[1-9]+]?[0-9 ]+/;
+                if (!checkField.value.match(faxRegEx)) {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        function phonenumber(inputtxt) {
+            var phoneno = /^\+?([0-9]{2})\)?[-. ]?([0-9]{4})[-. ]?([0-9]{4})$/;
+            if ((inputtxt.value.match(phoneno))) {
+                return true;
+            }
+            else {
+                alert("message");
+                return false;
+            }
+        }
+
+        function emailToLowerCase() {
+            let email = document.getElementById('email').value;
+            email = email.toLowerCase();
+            document.getElementById('email').value = email;
+        }
+
+
+        function editUser() {
+            var uid = $('#userid').val();
+            alert('Honeyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy')
+            if (!uid) {
+                // If user id is not filled, show an alert
+                alert('Please enter the User ID.');
+                return; // Stop further processing
+            }
+
+            $.ajax({
+                method: 'GET',
+                url: "{% url 'editUser' %}",
+                dataType: 'JSON',
+                data: { 'uid': uid },
+                success: function (response) {
+                    if (response.userObj.length > 0) {
+                        alert('DATA FETCHED SUCCESFULLY');
+                        alert(response)
+                        alert(response.userObj[0]['MAV_mail'])
+                        $("#desig").val(response.userObj[0]['MAV_userdesig'])
+                        // response.obj[0].institute_code
+                        $("#email").val(response.userObj[0]['MAV_mail']).prop("readonly", true);
+
+                        $("#offname").val(response.userObj[0]['MAV_offaddr1'])
+                        $("#roomno").val(response.userObj[0].MAV_offaddr2)
+                        $("#city").val(response.userObj[0].MAV_offaddr3)
+                        $("#state").val(response.userObj[0].MAV_offaddr4)
+                        $("#offdph").val(response.userObj[0].MAV_wrkphno1)
+                        $("#offpph").val(response.userObj[0].MAV_wrkphno2)
+                        $("#rlyoffph").val(response.userObj[0].MAV_wrkphno3)
+                        $("#mobno").val(response.userObj[0].MAV_mobno)
+                        $("#fax").val(response.userObj[0].MAV_faxno)
+                        $("#offpincode").val(response.userObj[0].MAV_offpin)
+                        $("#rlyresph").val(response.userObj[0].MAV_offpaph)
+                        $.ajax({
+                            method: 'GET',
+                            url: "{% url 'fetchUserDataFromMEM' %}", // Adjust the URL as needed
+                            dataType: 'JSON',
+                            data: { 'uid': uid },
+                            success: function (userData) {
+                                console.log(userData)
+                                if (userData.length > 0) {
+                                    // Populate fields from REM_usersn table
+                                    $("#desig").val(userData[0]['MAV_userdesig']).prop("readonly", true);
+                                    $("#fname").val(userData[0]['MAV_fname']).prop("readonly", true);
+                                    $("#mname").val(userData[0]['MAV_mname']).prop("readonly", true);
+                                    $("#lname").val(userData[0]['Mav_lname']).prop("readonly", true);
+
+                                }
+                            }
+                        });
+                    }
+                }
+
+            });
+        }
+    </script>
+
+    <script>
+        function validateFirstName(input) {
+            // Get the current value of the input field
+            let inputValue = input.value;
+
+            // Remove any non-alphabet characters (digits, special characters)
+            inputValue = inputValue.replace(/[^A-Za-z]/g, '');
+
+            // Truncate the input to a maximum length of 20 characters
+            if (inputValue.length > 20) {
+                inputValue = inputValue.substring(0, 20);
+            }
+
+            // Update the input field value with the cleaned and truncated value
+            input.value = inputValue;
+        }
+    </script>
+
+    <script>
+        function validateRoomNo(input) {
+            // Get the current value of the input field
+            let inputValue = input.value;
+
+            // Remove any non-digit characters
+            inputValue = inputValue.replace(/\D/g, '');
+
+            // Truncate the input to a maximum length of 15 characters
+            if (inputValue.length > 50) {
+                inputValue = inputValue.substring(0, 50);
+            }
+
+            // Update the input field value with the cleaned and truncated value
+            input.value = inputValue;
+        }
+    </script>
+
+    <script>
+        function validateCity(input) {
+            // Get the current value of the input field
+            let inputValue = input.value;
+
+            // Remove any digits
+            inputValue = inputValue.replace(/[0-9]/g, '');
+
+            // Truncate the input to a maximum length of 100 characters
+            if (inputValue.length > 50) {
+                inputValue = inputValue.substring(0, 50);
+            }
+
+            // Update the input field value with the cleaned and truncated value
+            input.value = inputValue;
+        }
+    </script>
+    <script>
+        function validatePhoneNumber(input) {
+            // Get the current value of the input field
+            let inputValue = input.value;
+
+            // Remove any non-digit characters
+            inputValue = inputValue.replace(/\D/g, '');
+
+            // Truncate the input to a maximum length of 10 digits
+            if (inputValue.length > 10) {
+                inputValue = inputValue.substring(0, 10);
+            }
+
+            // Update the input field value with the cleaned and truncated value
+            input.value = inputValue;
+        }
+    </script>
+
+    <script>
+        function validateFax(input) {
+            // Get the current value of the input field
+            let inputValue = input.value;
+
+            // Remove any non-digit characters
+            inputValue = inputValue.replace(/\D/g, '');
+
+            // Truncate the input to a maximum length of 15 digits
+            if (inputValue.length > 15) {
+                inputValue = inputValue.substring(0, 15);
+            }
+
+            // Update the input field value with the cleaned and truncated value
+            input.value = inputValue;
+        }
+    </script>
+
+    <script>
+        function validatePinCode(input) {
+            // Get the current value of the input field
+            let inputValue = input.value;
+
+            // Remove any non-digit characters
+            inputValue = inputValue.replace(/\D/g, '');
+
+            // Truncate the input to a maximum length of 6 digits
+            if (inputValue.length > 6) {
+                inputValue = inputValue.substring(0, 6);
+            }
+
+            // Update the input field value with the cleaned and truncated value
+            input.value = inputValue;
+        }
+    </script>
+
+
+</body>
+{% endblock content %}

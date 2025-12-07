@@ -1,0 +1,574 @@
+{% extends 'base1.html' %}
+{% load static %}
+{% block content %}
+<head>
+  <script>
+    $(document).ready(function () {
+      $("input").keyup(function () {  
+        $(this).val($(this).val().toUpperCase());  
+      });
+      $('input').blur(function () {                     
+        $(this).val(
+            $.trim($(this).val())
+        );
+      });
+      $('#table2 thead tr')       
+            .clone(true)
+            .addClass('filters123')
+            .appendTo('#table2 thead');
+      })
+  </script>
+  
+    <script>
+        $(document).ready(function(){ 
+          $("#formbutton").click(function(){
+              $("#Form1").toggle();
+            });
+            $('#buttontoggle').click(function(){
+              $('#Form2').toggle();
+            });
+        });
+    </script>
+    
+    <title>Department Master</title>
+   
+  
+    
+  </head>
+  <div class="container-fluid"><br><br><br><br>
+    <center> <h2>Department Master</h2></center><br>
+      <!--This form is for Submission purpose-->
+      <div class="container" >
+        <div id="forminput" style="display:None;">
+          <div class="row">
+              <div class="col-md-6 offset-md-4">
+                  <form>
+                      <div class="form-group" hidden>
+                          <b>Department code</b><span style="color:red;font-weight:bold">*</span>
+                          <input type="text" name="dc" id="dc" placeholder='Department Code' readonly value="{{deptcode}}" class="form-control" onkeypress="return allowOnlyNumbers(event)"; maxlength="3">
+                      </div>
+                      <div class="form-group">
+                          <b>Department Name</b><span style="color:red;font-weight:bold">*</span>
+                          <input type="text" name="dn" id="dn" onchange="funcheckdept(this.value);" placeholder='Department Name' class="form-control" maxlength='50'>
+                      </div>
+                      <div class="form-group">
+                          <b>Department Short Name</b><span style="color:red;font-weight:bold">*</span>
+                          <input type="text" name="dsn" id="dsn" onchange="funcheckshrtdept(this.value);" placeholder='Department Short Name' class="form-control" maxlength='10'>
+                      </div>
+                      <div class="form-group row">
+                          <div class="col-md-4 mx-auto">
+                              <button type="button" onclick="mysave()" class="btn btn-primary btn-block">Submit</button>
+                        
+                      </div>
+                      <div class="col-md-4 mx-auto">
+                        <button type="button" onclick="resetForm()" class="btn btn-warning btn-block">Reset</button>
+                    </div>
+                  </form>
+              </div>
+          </div>
+        </div>
+    </div>
+        <br><br>
+    <button class="btn btn-success" type="button" onclick="funcshow()"; id="buttonform">Add Department</button>
+    <div class="table-responsive col-md-12" style=" margin-right: 10%; margin-bottom: 5%;font-family:'Lato', sans-serif">
+      <table class="table table-striped table-bordered table-sm" width="100%" id="table2">
+        <thead style="background-color: #0066cc;white-space: nowrap;font-size: 1rem; color:white;text-align: center;">
+        <tr>
+          <th>Department Code</th>       
+          <th>Department Name</th>
+          <th>Department Short Name</th>
+          <th>Update</th>
+          <th>Enable/Disable</th>
+        </tr>
+      </thead> 
+      <tbody>
+
+        {% for i in obj %}
+          <tr id="{{ i.MACDEPTCODE }}">            
+            <td>{{i.MACDEPTCODE}}</td>
+            <td>{{i.MAVDEPTNAME}}</td>
+            <td>{{i.MAVDEPT}}</td>
+            <td>
+              <button class="btn btn-primary" data-toggle="modal" data-target="#exampleModal" onclick="updatedata('{{i.MACDEPTCODE}}')">Edit</button>
+              
+            </td>
+            <td>
+              {%if i.MABDELTFLAG == True%}
+              <span id="delbut{{i.MACDEPTCODE}}"><button type="button" class="btn btn-success" onclick="deleteedata('{{i.MACDEPTCODE}}','enable')">Enable</button></span>
+              {%else%}
+              <span id="delbut{{i.MACDEPTCODE}}"><button type="button" class="btn btn-danger" onclick="deleteedata('{{i.MACDEPTCODE}}','disable')">Disable</button></span>
+              {%endif%}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+        </div>
+      </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+  
+<!--This is modal open after clicking on edit button-->
+
+<div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">Modal title</h5>
+        <button type="button" id="modalclose" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form method="post">
+          {% csrf_token %}
+          <div class="form-group">
+            <label for="dcode">Department code</label>
+            <input type="text" name="d" id="dcode" placeholder="Department code" readonly class="form-control">
+          </div>
+          <div class="form-group">
+            <label for="dname">Department Name</label>
+            <input id="dname" class="form-control" placeholder="Department Name" type="text">
+          </div>
+          <div class="form-group">
+            <label for="dsname">Department Short Name</label>
+            <input id="dsname" class="form-control" placeholder="Department Short Name" type="text">
+          </div>
+          <div class="form-group">
+            <input id="ids" value="0" class="form-control" placeholder="" type="hidden">
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary" onclick="submitModalsData()">Save changes</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+  
+  <script>
+  var tablemain;
+  $(document).ready(function(){
+   // $('#Form2').show();       //modal show
+    
+    $('#table2 thead tr:eq(1) th').each( function () {
+                var title = $('#table2 thead tr:eq(0) th').eq( $(this).index() ).text();
+                $(this).html( '<input type="text" class="form-control ll" placeholder="Search '+title+'" />' );
+            } );
+          
+            tablemain = $('#table2').DataTable({
+                orderCellsTop: true,
+                searching:true,
+                "lengthChange":false,
+
+            });
+          
+            // Apply the search
+            tablemain.columns().every(function (index) {
+                $('#table2 thead tr:eq(1) th:eq(' + index + ') input').on('keyup change', function () {
+                    tablemain.column($(this).parent().index() + ':visible')
+                        .search(this.value)
+                        .draw();
+                });
+            });
+        
+          
+          $("#altno,#ealtno,#jfdn,#ejfdn").keyup(function () {  
+              $(this).val($(this).val().toUpperCase());  
+            });
+           
+  })
+  
+  
+  
+  function detailss(el)
+          {
+              var _id = el;
+              data={
+                  '_id':_id,
+              }
+              $.ajax({
+                      type:'GET',
+                      dataType:'json',
+                      url:'{% url "detailss" %}',
+                      data:data,
+                      success : function(response){
+                        if(o=[]){
+                        window.location.href = window.location.href;
+                        }
+                      }
+                  })
+          }
+
+  
+  $('#savehq').on('click', function(){
+    var deptcode= document.getElementById("shortcode1").value;
+
+    
+    $.ajax({
+      type:'GET',
+      dataType:'json',
+      url:'{% url "savehqq" %}',
+      data:{"deptc":deptcode},
+      success : function(response){
+        if(response.deptname===true){
+          alert("present")
+        }
+        else{
+          alert("absent")
+        }
+          window.location.reload();
+  
+      }
+  
+   })
+  
+  })
+  
+  //save function
+  $('#save').on('click', function(){
+    var deptname= document.getElementById("shortcode").value;
+
+    
+    $.ajax({
+      type:'GET',
+      dataType:'json',
+      url:'{% url "save" %}',
+      data:{"deptn":deptname},
+      success : function(response){
+        if(response.deptname===true){
+          alert("present")
+        }
+        else{
+          alert("absent")
+        }
+          window.location.reload();
+  
+      }
+  
+   })
+  
+  })
+  
+  
+  
+  $(document).ready(function(){
+    if($('#result') != null){
+        Read();
+    }
+    $('#create').on('click', function(){
+        $firstname = $('#firstname').val();
+        $lastname = $('#lastname').val();
+  
+        if($firstname == "" || $lastname == ""){
+            alert("Please complete the required field");
+        }else{
+            $.ajax({
+                url: 'create',
+                type: 'POST',
+                data: {
+                    firstname: $firstname,
+                    lastname: $lastname,
+                    csrfmiddlewaretoken: $('input[name=csrfmiddlewaretoken]').val()
+                },
+                success: function(){
+                    Read();
+                    $('#firstname').val('');
+                    $('#lastname').val('');
+                }
+            });
+        }
+    });
+  
+  
+         
+  
+    $(document).on('click', '.edit', function(){
+        $id = $(this).attr('name');
+        window.location = "edit/" + $id;
+    });
+  
+    $('#update').on('click', function(){
+        $firstname = $('#firstname').val();
+        $lastname = $('#lastname').val();
+  
+        if($firstname == "" || $lastname == ""){
+            alert("Please complete the required field");
+        }else{
+            $id = $('#member_id').val();
+            $.ajax({
+                url: 'update/' + $id,
+                type: 'POST',
+                data: {
+                    firstname: $firstname,
+                    lastname: $lastname,
+                    csrfmiddlewaretoken: $('input[name=csrfmiddlewaretoken]').val()
+                },
+                success: function(){
+                    window.location = '/';
+                    alert('Updated!');
+                }
+            });
+        }
+  
+    });
+  
+    $(document).on('click', '.delete', function(){
+        $id = $(this).attr('name');
+        $.ajax({
+            url: 'delete/' + $id,
+            type: 'POST',
+            data: {
+              csrfmiddlewaretoken: $('input[name=csrfmiddlewaretoken]').val()
+              },
+              success: function(){
+                  Read();
+                  alert("Deleted!");
+              }
+          });
+      });
+   
+  });
+   
+  
+  </script>
+  <script>
+
+    function resetForm() {
+      // Clear the input fields
+      document.getElementById("dc").value = "";
+      document.getElementById("dn").value = "";
+  }
+
+
+
+    function mysave() {
+      var dc = document.getElementById("dc").value;
+      var dn = document.getElementById("dn").value;
+      var dsn = document.getElementById("dsn").value;
+      if (dn=="")
+      {
+        alert("Please enter Department Name")
+        $('#dn').focus();
+        return false;
+      }
+      else if (dsn=="")
+      {
+        alert("Please enter Department Short Name")
+        $('#dsn').focus();
+        return false;
+        
+      }
+      else
+      {
+      $.ajax({
+          url: "{% url 'savee' %}",
+          dataType: 'JSON',
+          method: "GET",
+          data: {"dc": dc, 'dn': dn, 'dsn': dsn},
+          success: function (response) {
+              if (response.deptname) {
+                  alert("Department code already exists!");
+              } else {
+                  alert("Department saved successfully!");
+                  // Clear input fields
+                  ndc=parseInt(dc)+1
+                  document.getElementById("dc").value = ndc;
+                  document.getElementById("dn").value = "";
+                  document.getElementById("dsn").value = "";
+  
+                  // Add a new row to the table
+                  var tab = document.getElementById("table2");
+                  tablemain.destroy();
+                  var newRow = tab.insertRow();
+                  newRow.id=dc
+                  var cell1 = newRow.insertCell(0);
+                  var cell2 = newRow.insertCell(1);
+                  var cell3 = newRow.insertCell(2);
+                  cell1.textContent = dc;
+                  cell2.textContent = dn;
+                  cell3.textContent = dsn;
+  //                 // Add buttons to the new row
+                  var editButton = '<button class="btn btn-primary" data-toggle="modal" data-target="#exampleModal" onclick="updatedata(\'' + dc + '\')">Edit</button>';
+                  var deleteButton = '<span id="delbut'+dc+'"><button type="button" class="btn btn-danger" onclick="deleteedata(\'' + dc + '\',\'disable\')">Disable</button></span>';
+                  
+                  newRow.insertCell(3).innerHTML = editButton;
+                  newRow.insertCell(4).innerHTML = deleteButton;
+                  $('#dc').val(response.data)
+                  //var row='';
+                  //row=row+'<tr id="'+dc+'"><td>'+dc+'</td><td>'+dn+'</td><td><button class="btn btn-primary" data-toggle="modal" data-target="#exampleModal" onclick="updatedata('+dc+')">Edit</button></td><td><button type="button" class="btn btn-danger" onclick="deleteedata('+dn+')">Delete</button></td></tr>'
+                  //alert(row)
+                  //tablemain.destroy();
+                  //$('#table2 tbody').append(row);
+                  //tablemain = $('#table2').DataTable({
+                  //  orderCellsTop: true,
+                  //  searching:true,
+                  //  "lengthChange":false,
+    //
+                //});
+                  tablemain = $('#table2').DataTable();  
+                  $('#forminput').hide();
+                  $('#buttonform').show();
+                    
+                  
+              }
+          }
+      });
+  
+      return false; // Prevent default form submission
+      }
+  }
+  
+  
+  function deleteedata(DepartmentCode,key) {
+    $.ajax({
+        url: "{% url 'deletee' %}",
+        dataType: 'JSON',
+        method: "GET",
+        data: {"department_code": DepartmentCode,"key":key},
+        success: function (response) {
+          if (response.data=='1') {
+            alert("Department Disabled")
+            var a="delbut"+DepartmentCode
+            $('#'+a).html('<button type="button"  class="btn btn-success" onclick="deleteedata(`'+DepartmentCode+'`,`enable`)">Enable</button>')
+                                   
+          } 
+          else 
+          {
+            alert("Department Enabled")
+            var a="delbut"+DepartmentCode
+            $('#'+a).html('<button type="button"  class="btn btn-danger" onclick="deleteedata(`'+DepartmentCode+'`,`disable`)">Enable</button>')             
+               
+          }
+              
+            }
+    })
+
+    return false;
+}
+
+function updatedata(DepartmentCode) {
+  var row = document.getElementById(DepartmentCode);
+  var cells = row.getElementsByTagName('td');
+  var DepartmentCode = cells[0].textContent;
+  var DepartmentName = cells[1].textContent;
+  var DepartmentshrtName = cells[2].textContent;
+
+  document.getElementById("dcode").value = DepartmentCode;
+  document.getElementById("dname").value = DepartmentName;
+  document.getElementById("dsname").value = DepartmentshrtName;
+}
+
+
+
+
+
+
+
+
+function submitModalsData() {
+  var DepartmentCode = document.getElementById("dcode").value;
+  var DepartmentName = document.getElementById("dname").value;
+  var DepartmentshtName = document.getElementById("dsname").value;
+ if (DepartmentName=="")
+ {
+    alert('Please Enter Department Name')
+    $('#dname').focus();
+    return false;
+ }
+ else if(DepartmentshtName=="")
+ {
+  alert('Please Enter Department Short Name')
+  $('#dsname').focus();
+  return false;
+ }
+ else
+ {
+  $.ajax({
+    url: "{% url 'updatedata' %}",
+    dataType: 'JSON',
+    method: "GET",
+    data: {"dcode":DepartmentCode , "dname": DepartmentName, "dsname": DepartmentshtName},
+    success: function (response) {
+        if (response.success) {
+          var row = document.getElementById(DepartmentCode);
+          var cells = row.getElementsByTagName('td');
+          cells[0].textContent  =  DepartmentCode;  
+          cells[1].textContent = DepartmentName;
+          cells[2].textContent = DepartmentshtName;            
+          alert("Data successfully updated");
+          $('#exampleModal').modal('hide');
+
+        } else {
+            alert("Data not updated");
+        }
+        console.log(response);
+
+        $('#modalclose').click();
+    }
+  });
+}
+
+  
+}
+function allowOnlyNumbers(event) {
+  // Get the input field value and the key code of the pressed key
+  var input = event.target;
+  var charCode = (event.which) ? event.which : event.keyCode;
+
+  // Check if the pressed key is a number or a special key (e.g., backspace, delete)
+  if (charCode > 31 && (charCode < 48 || charCode > 57)) {
+    // Prevent the default behavior of the key press
+    event.preventDefault();
+  }
+}
+function funcheckdept(val)
+{
+  var op="checkdept"
+  $.ajax({
+    url: "{% url 'submit_department' %}",
+    dataType: 'JSON',
+    method: "GET",
+    data: {"val":val,"op":op },
+    success: function (response) {
+        if (response.data=='2') {
+          alert("The Department name is already Present...");
+          $('#dn').val('')
+          $('#dn').focus()
+    }
+    }
+  })
+}
+function funcheckshrtdept(val)
+{
+  var op="checksdept"
+  $.ajax({
+    url: "{% url 'submit_department' %}",
+    dataType: 'JSON',
+    method: "GET",
+    data: {"val":val,"op":op },
+    success: function (response) {
+        if (response.data=='2') {
+          alert("The Department short name is already Present...");
+          $('#dsn').val('')
+          $('#dsn').focus()
+         
+    }
+    }
+  })
+}
+function funcshow()
+{
+  $('#forminput').show();
+  $('#buttonform').hide();
+}
+</script>
+
+  </body>
+  {% endblock content %}

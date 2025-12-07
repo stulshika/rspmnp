@@ -1,0 +1,100 @@
+{% extends 'base1.html' %}
+{% load static %}
+{% block header %}
+
+<script>
+    $(document).ready(function () {
+        setDataTablePlugin();
+    });
+
+    function setDataTablePlugin() {
+        $('#program').DataTable({
+            'scrollX': true,
+            "scrollY": "65vh",
+            /*"scrollCollapse": true,*/
+
+            "pagingType": "full_numbers"
+
+        });
+    }
+</script>
+
+{% endblock header %}
+{% block content %}
+<section class="home-section">
+     <center>
+        <h3 class="heading">SUMMARY OF M&P PROPOSAL 2023-2024</h3>
+        <br><br>
+
+    </center> 
+    <div class="table-container">
+        <!--<input type="text" class="search-bar" placeholder="Search...">-->
+        <table class="table" id="program">
+            <!--<thead>
+                <tr>
+                    <td colspan="10">
+                      <input type="text" class="search" placeholder="Search...">
+                      <div class="dropdown-container">
+                        <label for="show-dropdown">Show</label>
+                        <select id="show-dropdown" class="dropdown">
+                          <option value="Select">Select</option>
+                          <option value="1">1</option>
+                          <option value="2">2</option>
+                          <option value="3">3</option>
+                          <option value="4">4</option>
+                        </select>
+                         <label for="Entries">Entries</label> 
+                      </div>
+                      
+                    </td>
+                  </tr>-->
+                  <thead>
+                    <tr>
+                        <th>S.No</th>
+                        <th>Railway</th>
+                        <th colspan="2">Submitted</th>
+                        <th colspan="2">Noting</th>
+                        <th colspan="2">Recommended</th>
+                        <th colspan="2">RB.Finance</th>
+                    </tr>
+                    <tr>
+                        <th></th>
+                        <th></th>
+                        <th>No.</th>
+                        <th>Values</th>
+                        <th>No.</th>
+                        <th>Values</th>
+                        <th>No.</th>
+                        <th>Values</th>
+                        <th>No.</th>
+                        <th>Values</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+                         
+                        <tr>
+                          <td></td>
+                          <td></td>
+                          <td></td>
+                          <td></td>
+                          <td></td>
+                          <td></td>
+                          <td></td>
+                          <td></td>
+                          <td></td>
+                          <td></td>
+                         
+                        </tr>
+                      
+                  </tbody>  
+            </table>
+            <div class="btn-container">
+                <button type="button" class="btn btn-info bnt" style="margin-right: 18px; margin-bottom: 10px;" >Add Details</button>
+                <button type="button" class="btn btn-danger btn" style="margin-right: 5px;">PDF</button>
+                <button type="button" class="btn btn-success btn" style="margin-right: 5px;">Excel</button>
+              </div>
+        </div>
+</section>
+
+{% endblock content %}

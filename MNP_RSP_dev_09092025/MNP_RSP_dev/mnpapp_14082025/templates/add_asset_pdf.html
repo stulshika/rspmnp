@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <title>Asset Register</title>
+
+
+    <style>
+        td {
+            padding: 3px;
+        }
+
+        #officer_id {
+            margin-left: 50px;
+        }
+
+        @page {
+            size: A4;
+            margin: 1cm;
+
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 18px;
+            margin-top: 0px;
+            color: darkblue;
+            margin-bottom: 5px;
+        }
+
+        table {
+            margin-top: 10px;
+        }
+
+        .table-cell {
+            inline-size: 50%;
+            word-break: break-all;
+            /* overflow-wrap: break-word; */
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+        }
+
+        .header img:first-child {
+            margin-right: auto;
+        }
+
+        .header img:last-child {
+            margin-left: auto;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header">
+        <img src="{{abs_path}}" width="900px" height="120px">
+        <!-- <img src="{{abs_path1}}" width="100px" height="100px" > -->
+        <b>
+            <h1 style="text-align: center; font-size: 18px; padding-top: 0px;">Asset Register</h1>
+        </b>
+    </div>
+    <!-- <center><button class="button" onclick="window.print()" style="height:40px; width:90px;"></button></center> -->
+    <b>
+        <h3 style="text-align: center; font-size: 18px; padding-top: 0px;"></h3>
+    </b>
+    <div>
+        <table border="1">
+            <thead>
+                <tr>
+
+                    <th style="background-color: rgb(99, 99, 251); color: rgb(254, 247, 247);">Sr No.</th>
+                    <th style="background-color: rgb(99, 99, 251); color: rgb(254, 247, 247);">Category</th>
+                    <th style="background-color: rgb(99, 99, 251); color: rgb(254, 247, 247);">Local Plant No.</th>
+                    <th style="background-color: rgb(99, 99, 251); color: rgb(254, 247, 247);"> Year of Purchase</th>
+                    <th style="background-color: rgb(99, 99, 251); color: rgb(254, 247, 247);">Cost</th>
+                    <th style="background-color: rgb(99, 99, 251); color: rgb(254, 247, 247);">Expected Life</th>
+                    <th style="background-color: rgb(99, 99, 251); color: rgb(254, 247, 247);">Division</th>
+                    <th style="background-color: rgb(99, 99, 251); color: rgb(254, 247, 247);">Department</th>
+                    <th style="background-color: rgb(99, 99, 251); color: rgb(254, 247, 247);">Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for data in obj%}
+
+                <tr>
+
+                    <td class="table-cell" style="color: darkblue;">{{forloop.counter}}</td>
+                    <td class="table-cell" style="color: darkblue;">{{data.MAV_ITEMNAME}}</td>
+                    <td class="table-cell" style="color: darkblue;">{{data.MAVITEMCODE}}</td>
+                    <td class="table-cell" style="color: darkblue;">{{data.MAIYEARPURC}}</td>
+
+                    <td class="table-cell" style="color: darkblue;">{{data.MAICOST}}</td>
+                    <td class="table-cell" style="color: darkblue;">{{data.MAIEXPLIFE}}</td>
+                    <td class="table-cell" style="color: darkblue;">{{data.MAVDVSNCODE}}</td>
+                    <td class="table-cell" style="color: darkblue;">{{data.MAVDEPTCODE}}</td>
+                    <td class="table-cell" style="color: darkblue;">{{data.STATUS}}</td>
+                </tr>
+                {% endfor %}
+
+
+            </tbody>
+        </table>
+
+    </div>
+</body>
+
+</html>

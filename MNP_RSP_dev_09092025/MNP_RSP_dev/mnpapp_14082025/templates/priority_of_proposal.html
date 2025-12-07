@@ -1,0 +1,229 @@
+{% extends 'base1.html' %}
+{% load static %}
+{% block header %}
+
+<style>
+ 
+  .ch1{
+    width: 50px;
+ height: 50px;
+  }
+</style>
+{% endblock header %}
+{% block content %}
+<section class="home-section">
+    <center>
+        <h3 class="heading" style="margin-top:150px">Priority of proposals</h3>
+        <br>
+        
+        <nav class="navbar navbar-expand-md navbar-dark bg-dark" style="margin-left:5%">
+          <div class="container-xl">
+  
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+              <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+              <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                  <a class="nav-link active" aria-current="page">All</a>
+                </li>
+                
+                <li class="nav-item">
+                  <a class="nav-link">Draft</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link">Completed</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="#">Vetted</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link">Unvetted</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link">Sanctioned</a>
+                </li>
+              </ul>
+  
+  
+            </div>
+          </div>
+        </nav>
+
+
+
+
+        <br>
+    </center>
+    <br>
+    <script src="app.js"></script>
+    <div class="table-responsive col-md-12"  style="margin-left:5%">
+        <table class="table table-striped table-bordered table-hover table-data" id="table">
+
+          <thead>
+           <tr>
+            <th rowspan="2">Select</th>
+            <th rowspan="2">Proposal No.</th>
+            <th rowspan="2">Div/Rly</th>
+            
+            <th rowspan="2">Item No.</th>
+            <th rowspan="2">Description</th>
+
+            <th rowspan="2">Category</th> 
+            <th rowspan="2">Allocation</th>
+            <th rowspan="2">Cost</th>
+
+            <th rowspan="2">Consignee</th>
+            <th>Action </th>
+            <th colspan="3">Status</th>
+           </tr>
+        </thead>
+       
+        <tbody>
+          <tr>
+            <td><input type="checkbox" id="ch1"></td>
+            <td>1188</td>
+            <td>Southern</td>
+            <td>118759</td>
+            <td>Humphrey Field Analyzer 3</td>
+            
+
+            <td>MEDICAL</td>
+            <td>DRF</td>
+            <td> 5344847.00</td>
+            <td>Dy.CMM/SD</td>
+            <td>
+
+            <button type="button" class="btn btn-success">Submit</button>
+            <button type="button" class="btn btn-warning">Vett</button>
+            <button type="button" class="btn btn-primary">Priority</button>
+            <button type="button" class="btn btn-danger">Edit</button>
+            <button type="button" class="btn btn-info">View</button>
+            </td>
+            <td>
+
+                <button type="button" class="btn btn-success">HF</button>
+                <button type="button" class="btn btn-warning">DF</button>
+                <button type="button" class="btn btn-primary">Status Type</button>
+            </td>
+
+           
+        </tr>
+        <tr>
+            <td><input type="checkbox"></td>
+            <td>1188</td>
+            <td>Southern</td>
+            <td>118759</td>
+            <td>Humphrey Field Analyzer 3</td>
+            
+
+            <td>MEDICAL</td>
+            <td>DRF</td>
+            <td> 5344847.00</td>
+            <td>Dy.CMM/SD</td>
+            <td>
+
+            <button type="button" class="btn btn-success">Submit</button>
+            <button type="button" class="btn btn-warning">Vett</button>
+            <button type="button" class="btn btn-primary">Priority</button>
+            <button type="button" class="btn btn-danger">Edit</button>
+            <button type="button" class="btn btn-info">View</button>
+            </td>
+            <td>
+
+                <button type="button" class="btn btn-success">HF</button>
+                <button type="button" class="btn btn-warning">DF</button>
+                <button type="button" class="btn btn-primary">Status Type</button>
+            </td>
+            
+        </tr>
+        <tr>
+            <td><input type="checkbox" id="vehicle1" name="vehicle1" value="Bike"></td>
+            <td>1188</td>
+            <td>Southern</td>
+            <td>118759</td>
+            <td>Humphrey Field Analyzer 3</td>
+            
+
+            <td>MEDICAL</td>
+            <td>DRF</td>
+            <td> 5344847.00</td>
+            <td>Dy.CMM/SD</td>
+            <td>
+
+            <button type="button" class="btn btn-success">Submit</button>
+            <button type="button" class="btn btn-warning">Vett</button>
+            <button type="button" class="btn btn-primary">Priority</button>
+            <button type="button" class="btn btn-danger">Edit</button>
+            <button type="button" class="btn btn-info">View</button>
+            </td>
+            <td>
+
+                <button type="button" class="btn btn-success">HF</button>
+                <button type="button" class="btn btn-warning">DF</button>
+                <button type="button" class="btn btn-primary">Status Type</button>
+            </td>
+        </tr>
+        <tr>
+            <td><input type="checkbox"></td>
+            <td>1188</td>
+            <td>Southern</td>
+            <td>118759</td>
+            <td>Humphrey Field Analyzer 3</td>
+            
+
+            <td>MEDICAL</td>
+            <td>DRF</td>
+            <td> 5344847.00</td>
+            <td>Dy.CMM/SD</td>
+            <td>
+
+            <button type="button" class="btn btn-success">Submit</button>
+            <button type="button" class="btn btn-warning">Vett</button>
+            <button type="button" class="btn btn-primary">Priority</button>
+            <button type="button" class="btn btn-danger">Edit</button>
+            <button type="button" class="btn btn-info">View</button>
+            </td>
+            <td>
+
+                <button type="button" class="btn btn-success">HF</button>
+                <button type="button" class="btn btn-warning">DF</button>
+                <button type="button" class="btn btn-primary">Status Type</button>
+            </td>
+        </tr>
+        <tr>
+            <td><input type="checkbox"></td>
+            <td>1188</td>
+            <td>Southern</td>
+            <td>118759</td>
+            <td>Humphrey Field Analyzer 3</td>
+            
+
+            <td>MEDICAL</td>
+            <td>DRF</td>
+            <td> 5344847.00</td>
+            <td>Dy.CMM/SD</td>
+            <td>
+
+            <button type="button" class="btn btn-success">Submit</button>
+            <button type="button" class="btn btn-warning">Vett</button>
+            <button type="button" class="btn btn-primary">Priority</button>
+            <button type="button" class="btn btn-danger">Edit</button>
+            <button type="button" class="btn btn-info">View</button>
+            </td>
+            <td>
+
+                <button type="button" class="btn btn-success">HF</button>
+                <button type="button" class="btn btn-warning">DF</button>
+                <button type="button" class="btn btn-primary">Status Type</button>
+            </td>
+        </tr>
+        </tbody>
+       
+        </table>
+    </div>
+    
+</section>
+
+
+{% endblock content %}

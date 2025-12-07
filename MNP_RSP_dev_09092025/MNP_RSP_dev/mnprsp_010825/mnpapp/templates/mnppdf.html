@@ -1,0 +1,135 @@
+<html>
+  <head></head>
+  <body>
+    <div id="printableArea">
+      <h1>Print me</h1>
+    </div>
+    <!-- <button onclick="window.print()">Print this page</button> -->
+
+     <input type="button" onclick="printDiv('printableArea')" value="print a div!" /> 
+  </body>
+   <script>
+     function printDiv(divName) {
+
+var printContents = document.getElementById(divName).innerHTML;
+w = window.open();
+w.document.write(printContents);
+
+w.document.close(); // necessary for IE >= 10
+w.focus(); // necessary for IE >= 10
+
+setTimeout(function () { // necessary for Chrome
+    w.print();
+    w.close();
+}, 0);
+
+return true;
+}
+  </script>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- <html>
+<head>
+  <title>Merge HTML Pages and Print to PDF</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.4.0/jspdf.umd.min.js"></script>
+</head>
+<body>
+  <div class="col-6">
+    <input name="checkbox-input" id="section1" class="content-checkbox" type="checkbox" value="/listofcreatedproposal" /><label for="checkbox">Created Proposal</label>
+  </div>
+
+  <input name="checkbox-input" id="checkboxu" type="checkbox"  value="/proposalstatus" /> <label for="checkboxu">
+    Proposal Status</label>
+ </div>
+  <button onclick="printToPdf()">Print to PDF</button>
+
+ 
+</body>
+
+<script>
+  function printToPdf() {
+    const doc = new jsPDF();
+
+    // Get all the HTML elements with IDs starting with 'page'
+    const pages = document.querySelectorAll('[id^="page"]');
+
+    pages.forEach((page, index) => {
+      if (index > 0) {
+        doc.addPage();
+      }
+
+      const elementHandler = {
+        '#ignorePDF': function (element, renderer) {
+          return true;
+        }
+      };
+
+      doc.fromHTML(page, 15, 15, {
+        'elementHandlers': elementHandler
+      });
+    });
+
+    // Save the PDF file
+    doc.save('merged_pages.pdf');
+  }
+</script>
+
+<script>
+  function mergePages() {
+var pagesToMerge = document.querySelectorAll('input[type="checkbox"]:checked');
+var mergedHTML = '';
+for (var i = 0; i < pagesToMerge.length; i++) {
+  var pageURL = pagesToMerge[i].value;
+  var xhr = new XMLHttpRequest();
+  xhr.open('GET', pageURL, false);
+  xhr.send();
+  if (xhr.status === 200) {
+    mergedHTML += xhr.responseText;
+  }
+}
+var mergedWindow = window.open();
+mergedWindow.document.write(mergedHTML);
+mergedWindow.document.close();
+}
+</script>
+</html> -->

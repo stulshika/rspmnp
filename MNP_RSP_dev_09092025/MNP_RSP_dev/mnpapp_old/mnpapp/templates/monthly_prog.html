@@ -1,0 +1,175 @@
+{% extends 'base1.html' %}
+{% load static %}
+
+{% block header %}
+    <title>Monthly Progress</title>
+    <style>
+        .home-section {
+            position: relative;
+            margin-top: 50%;
+            margin-left: 20%;
+            height: 100vh;
+            top: 48px;
+            width: calc(100% - 260px);
+            transition: all 0.5s ease;
+        }
+
+        .home-section .home-content .bx-menu,
+        .home-section .home-content .text {
+            color: #11101d;
+            font-size: 35px;
+        }
+
+        .home-section .home-content .bx-menu {
+            margin: 0 0%;
+            cursor: pointer;
+        }
+
+        .home-section .home-content .text {
+            font-size: 26px;
+            font-weight: 600;
+        }
+    </style>
+{% endblock header %}
+
+{% block content %}
+<body>
+    <section class="home-section">
+        <div id="div1">
+            <center>
+                <h5 class="rly-head" style="margin-top: 7%;"><b>Southern Railway</b></h5>
+                <h5 class="rprt-head"><b>Machinery & Plant Program: 2023 - 2024</b></h5>
+                <h6 class="monthly-heading"><b>Monthly Progress Report</b></h6>
+            </center>
+            <br>
+            <br>
+            <center>
+            <div class="dropdown-container" style="margin-left: 13%">
+                <form method="GET">
+                    <label for="year-dropdown">Year:</label>
+                    <select id="year-dropdown" name="year" style="width: 200px; height: 35px;">
+                        <option value="">Select Year</option>
+                        {% for year in years %}
+                        <option value="{{ year }}">{{ year }}</option>
+                        {% endfor %}
+                    </select>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                    <label for="month-dropdown">Month:</label>
+                    <select id="month-dropdown" name="month" class="dropdown" style="width: 200px; height: 35px;">
+                        <option value="">Select Month</option>
+                        <option value="January">January</option>
+                        <option value="February">February</option>
+                        <option value="March">March</option>
+                        <option value="April">April</option>
+                        <option value="May">May</option>
+                        <option value="June">June</option>
+                        <option value="July">July</option>
+                        <option value="August">August</option>
+                        <option value="September">September</option>
+                        <option value="October">October</option>
+                        <option value="November">November</option>
+                        <option value="December">December</option>
+                    </select>
+                </form>
+            </div>
+        </div>
+    </section>
+</center>
+<br>
+<br>
+     
+            <div class="table-container" style="margin-left: 13%;margin-right:1%">
+            <table class="table table-striped table-bordered table-hover table-data" id="myTable">
+                <!-- <thead style="background-color: #3c5a97; color: #fafafd;"> -->
+                <thead style="background-color: #0066cc; color: #ffff;text-align: center;">
+
+                    <tr>
+                        <th colspan="1">Year</th>
+                          <th colspan="2">Yearly Target</th>
+                          <th colspan="2">Actual upto April' 23</th>
+                          <th colspan="2">Yearly Target</th>
+                          <th colspan="2">Actual upto April' 23</th>
+                          <th colspan="2">Actual upto April' 23</th>
+                          <!-- <th colspan="2">RB Finance</th> -->
+                      </tr>
+                      <tr>
+                        <th style="background-color: #a9d1f8; color: black;"></th>
+                          <th style="background-color: #a9d1f8; color: black;">No.of machines to be supplied by COFMOW</th>
+                          <th style="background-color: #a9d1f8; color: black;">Expendt. on COFMOW M/cs. (Rs. in lakhs)</th>
+                          <th style="background-color: #a9d1f8; color: black;">No.of machines supplied by COFMOW</th>
+                          <th style="background-color: #a9d1f8; color: black;">Expendt. on COFMOW M/cs. (Rs. in lakhs)</th>
+                          <th style="background-color: #a9d1f8; color: black;">No.of machines to be supplied by COS</th>
+                          <th style="background-color: #a9d1f8; color: black;">Expendt. on COS M/cs. (Rs. in lakhs)</th>
+                          <th style="background-color: #a9d1f8; color: black;">No.of machines supplied by COFMOW</th>
+                          <th style="background-color: #a9d1f8; color: black;">Expendt. on COFMOW M/cs. (Rs. in lakhs)</th>
+                          <th style="background-color: #a9d1f8; color: black;">Total No. of machines received (3+7)</th>
+                          <th style="background-color: #a9d1f8; color: black;">Total Expendt. booked (Rs. in lakhs) (4+8)</th>
+                      </tr>
+                      <tr>
+                          <th>1</th>
+                          <th>2</th>
+                          <th>3</th>
+                          <th>4</th>
+                          <th>5</th>
+                          <th>6</th>
+                          <th>7</th>
+                          <th>8</th>
+                          <th>9</th>
+                          <th>10</th>
+                          <th>11</th>
+                      </tr>
+                  </thead>
+                <tbody>
+                    {% for data in obj%}
+                   
+                    <tr>
+                      <td>{{data.fyear}}</td>
+                      <!-- <td>{{forloop.counter}}</td> -->
+                      <td>{{data.MacCof}}</td>
+                      <td>{{data.MacCofExp}}</td>
+                      <td>{{data.MacSuppCof}}</td>
+                      <td>{{data.MacSuppCofExp}}</td>
+                      <td>{{data.MacCos}}</td>
+                      <td>{{data.MacCosExp}}</td>
+                      <td>{{data.MacSuppCos}}</td>
+                      <td>{{data.MacSuppCosExp}}</td>
+                      <td>{{ data.MacSuppCof|add:data.MacSuppCos }}</td> <!-- Add column 3 and 7 -->
+                      <td>{{ data.MacSuppCofExp|add:data.MacSuppCosExp }}</td> <!-- Add column 4 and 8 -->
+                     
+                    </tr>
+                    {% empty %}
+                  <tr>
+                      <td colspan="10">No data available for the selected year.</td>
+                  </tr>
+                  {% endfor %}
+              </tbody>
+          
+              <!-- Add your table body rows here -->
+          </table>
+      </div>
+        </body>
+        {% endblock %}
+
+        {% block footer %}
+        <script>
+            // Function to handle the selection change event
+            function handleSelectionChange() {
+              var selectedYear = document.getElementById('year-dropdown').value;
+              var selectedMonth = document.getElementById('month-dropdown').value;
+              var tableContainer = document.getElementsByClassName('table-container')[0];
+        
+              if (selectedYear && selectedMonth) {
+                tableContainer.style.display = 'block';
+              } else {
+                tableContainer.style.display = 'none';
+              }
+            }
+            // Add event listeners to the dropdowns
+            var yearDropdown = document.getElementById('year-dropdown');
+            yearDropdown.addEventListener('change', handleSelectionChange);
+        
+            var monthDropdown = document.getElementById('month-dropdown');
+            monthDropdown.addEventListener('change', handleSelectionChange);
+          </script>
+    {% endblock %}
+    

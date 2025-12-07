@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DRS Form</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 2200px;
+            margin: auto;
+            padding: 20px;
+            background-color: #fff;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #007bff;
+        }
+
+        .form-group label {
+            margin-bottom: 5px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 15px;
+        }
+
+        table,
+        th,
+        td {
+            border: 1px solid #dee2e6;
+        }
+
+        th,
+        td {
+            padding: 8px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #007bff;
+            color: #fff;
+        }
+
+        .actions {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .actions button {
+            padding: 10px 20px;
+            background-color: #28a745;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .actions button:hover {
+            background-color: #218838;
+        }
+
+        .remove-row {
+            background-color: #dc3545;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+
+        .remove-row:hover {
+            background-color: #c82333;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        .action-row {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        .image-preview {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .image-preview img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+        }
+
+        .qty-rate {
+            width: 150px;
+            /* Adjust width as needed */
+        }
+
+        .elemt {
+            width: 120px;
+            /* Adjust width as needed */
+            height: 30px;
+            /* Adjust width as needed */
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>Theft / Deficiency in Rolling Stock (DRS) - Joint Inspection with RPF</h2>
+        <form id="coachForm" coach_form_id="123456" method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="form-row">
+                <div class="col-md-1 text-center">
+                    <label for="username">User Name:</label>
+                </div>
+                <div class="col-md-2 text-center">
+                    <input type="text" class="form-control" id="username" name="username" value='{{username}}' required>
+                </div>
+                <div class="col-md-1 text-center">
+                    <label for="department">Department:</label>
+                </div>
+                <div class="col-md-2 text-center">
+                    <input type="text" class="form-control" id="department" name="department" value='{{department}}'
+                        required>
+                </div>
+                <div class="col-md-1 text-center">
+                    <label for="booking_place">Depot:</label>
+                </div>
+                <div class="col-md-2 text-center">
+                    <input type="text" class="form-control" id="booking_place" name="booking_place" value='{{depot}}'
+                        required>
+                </div>
+
+                <div class="col-md-1 text-center">
+                    <label for="rpf_post">RPF Post:</label>
+                </div>
+                <div class="col-md-2 text-center">
+                    <input type="text" class="form-control" id="rpf_post" name="rpf_post" value='{{rpfpost}}' required>
+                </div>
+            </div>
+            <br>
+            <div class="form-row">
+                <div class="form-group col-md-2">
+                    <label for="coach_no">Coach No.:</label>
+                    <input type="text" class="form-control" id="coach_no" name="coach_no" required>
+                </div>
+                <div class="form-group col-md-2">
+                    <label for="coach_type">Coach Type:</label>
+                    <input type="text" class="form-control" id="coach_type" name="coach_type" required>
+                </div>
+
+                <div class="form-group col-md-2">
+                    <label for="last_poh">Last POH:</label>
+                    <input type="date" class="form-control" id="last_poh" name="last_poh" required>
+                </div>
+                <div class="form-group col-md-2">
+                    <label for="last_ioh">Last IOH:</label>
+                    <input type="date" class="form-control" id="last_ioh" name="last_ioh" required>
+                </div>
+
+                <div class="form-group col-md-2">
+                    <label for="return_date">Return Date:</label>
+                    <input type="date" class="form-control" id="return_date" name="return_date" required>
+                </div>
+
+                <div class="form-group col-md-2">
+                    <label for="booking_datetime">Date & Time:</label>
+                    <input type="datetime-local" class="form-control" id="booking_datetime" name="booking_datetime"
+                        required>
+                </div>
+            </div>
+
+            <h2>Theft / Deficiency Details</h2>
+            <div class="table-responsive">
+                <table id="dataTable" class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Sr. No</th>
+                            <th>Description of Materials/Amenities</th>
+                            <th class="qty-rate">Unit</th>
+                            <th class="qty-rate">Qty Defective</th>
+                            <th class="qty-rate">Qty Deficient</th>
+                            <th class="qty-rate">Qty Theft</th>
+                            <th>Make/Model</th>
+                            <th class="qty-rate">Rate</th>
+                            <th class="qty-rate">Value</th>
+                            <th>Special Remarks</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="sr-no">1</td>
+                            <td><input type="text" id="description" name="description[]" class="form-control" required>
+                                <input hidden type="text" id="part_nos" name="part_nos[]" class="form-control"
+                                    value="NA">
+                            </td>
+                            <td>
+                                <select name="measuring_units[]" class="form-control">
+                                    <option value="Number">Number</option>
+                                    <option value="Pieces">Pieces</option>
+                                    <option value="Kilograms">Kilogram</option>
+                                    <option value="Liters">Liters</option>
+                                    <option value="Meters">Meters</option>
+                                    <option value="Feet">Feet</option>
+                                </select>
+                            </td>
+                            <td><input type="number" name="qty_defective[]" value="0" class="form-control" required>
+                            </td>
+                            <td><input type="number" name="qty_deficient[]" value="0" class="form-control" required>
+                            </td>
+                            <td><input type="number" name="qty_theft[]" value="0" class="form-control" required></td>
+                            <td><input type="text" name="make_model[]" class="form-control" required></td>
+                            <td><input type="number" name="rate[]" step="0.01" value="0.0" class="form-control"
+                                    required></td>
+                            <td><input type="number" name="value[]" step="0.01" value="0.0" class="form-control"
+                                    required></td>
+                            <td><input type="text" name="remarks[]" class="form-control" required></td>
+                            <td>
+                                <div class="action-row">
+                                    <select name="action[]" class="elemt">
+                                        <option value="Allow to Run">Allow to Run</option>
+                                        <option value="Item Replaced">Item Replaced</option>
+                                    </select>
+                                    <input type="file" name="photos[]" multiple class="elemt fileInput"
+                                        onchange="previewImages(this)">
+                                    <div class="image-preview"></div>
+                                    <button type="button" class="remove-row btn btn-danger">-</button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div id="destinationpreviewContainer" hidden>
+              hello
+            </div>
+           
+            <div class="actions">
+                <button type="button" class="add-row btn btn-success">+</button>
+            </div>
+            <div class="form-group">
+                <label for="additional_requirements">Additional General Remarks</label>
+                <textarea id="additional_requirements" name="additional_requirements" rows="4" class="form-control"
+                    placeholder="Additional Requirements" required></textarea>
+            </div>
+            <div class="form-group">
+                <label for="upload_document">Upload Joint Inspection</label>
+                <input type="file" id="upload_document" name="upload_document" class="form-control" required>
+            </div>
+            <div class="text-center">
+                <input type="button" class="btn btn-primary" value="Submit" onclick="copyFiles()">
+
+                <input type="submit" class="btn btn-primary" id="finalSubmit" value="Submit" hidden>
+            </div>
+        </form>
+    </div>
+
+    <script>
+
+function copyFiles() {
+    $('#destinationpreviewContainer').empty();
+        var fileInputs = document.querySelectorAll('.fileInput');
+        previewContainer = document.getElementById('destinationpreviewContainer');
+        var count = 0;
+        fileInputs.forEach(function(input) {
+                count++;
+                var files = input.files;
+                const destinationInput = document.createElement('input');
+                destinationInput.type = 'file';
+                destinationInput.name = 'destinationFiles[]';
+                //destinationInput.style.display = 'none'; 
+                destinationInput.multiple = true;
+                previewContainer.appendChild(destinationInput);
+                const dt = new DataTransfer();
+                for (let i = 0; i < files.length; i++) {
+                    const file = files[i];
+                    const renamedFileName = `${count}_${file.name}`;
+                    const reader = new FileReader();
+                    reader.onload = function (e) {
+                        const blob = new Blob([e.target.result], { type: file.type });
+                        const renamedFile = new File([blob], renamedFileName, { type: file.type });
+                        dt.items.add(renamedFile);
+                        if (i === files.length - 1) {
+                            destinationInput.files = dt.files;
+                        }
+                    };
+                    reader.readAsArrayBuffer(file);
+                }
+
+        
+    });
+
+    setTimeout(function() {
+          callSubmit();
+      }, 2000);
+    }
+
+    function callSubmit()
+    {
+        document.getElementById('finalSubmit').click();
+    }
+
+ 
+
+
+        window.onload = function () {
+            var keyvalue = '{{ username|safe }}';
+            if (keyvalue === '8882709100') {
+                alert('Logged on Using Test User');
+            }
+        };
+        let now = new Date();
+        now.setHours(now.getHours() + 5);
+        now.setMinutes(now.getMinutes() + 30);
+        let formattedDateTime = now.toISOString().slice(0, 16);
+        document.getElementById('booking_datetime').value = formattedDateTime;
+
+
+
+        const apiUrl = 'http://127.0.0.1:8000/api/coach_partdesc/';
+        const rawInput = {
+            "version": "v1",
+            "built_date": "2018-12-22",
+            "purly": "23"
+        };
+
+        function getCookie(name) {
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                const cookies = document.cookie.split(';');
+                for (let i = 0; i < cookies.length; i++) {
+                    const cookie = cookies[i].trim();
+                    if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+
+        const csrftoken = getCookie('csrftoken');
+
+        function fetchData() {
+            return []
+        }
+
+        $('#description').autocomplete({
+            source: function (request, response) {
+                fetchData().then(function (data) {
+                    if (Array.isArray(data.Data)) {
+                        const searchTerm = request.term.toLowerCase();
+                        const filteredResults = data.Data.filter(item => item.rsc_item_desc.toLowerCase().includes(searchTerm)).map(item => ({
+                            label: item.rsc_item_desc,
+                            value: item.rsc_item_desc,
+                            description: item.item_code
+                        }));
+                        response(filteredResults);
+                    } else {
+                        console.error("Data is not an array:", data);
+                        response([]);
+                    }
+                });
+            },
+            select: function (event, ui) {
+                $('#part_nos').val(ui.item.description);
+            },
+            minLength: 4
+        });
+
+
+
+        document.getElementById('coach_no').addEventListener('input', function () {
+            let coachNo = document.getElementById('coach_no').value;
+            let rawInput = {
+                "coachId": coachNo,
+            };
+
+
+            fetch('http://127.0.0.1:8000/api/get_coach_pro/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ coach_no: coachNo, raw_input: rawInput })
+            })
+                .then(response => response.json())
+                .then(data => {
+                    // Handle the API response data
+                    console.log(data);
+                    let coachType = data.l_main.coachType
+                    let dates = {
+                        pohDate: data.l_main.pohDate,
+                        returnDate: data.l_main.returnDate,
+                        iohDate: data.l_main.iohDate
+                    };
+
+                    for (let key in dates) {
+                        if (dates[key]) {
+                            let parts = dates[key].split('/');
+                            if (parts.length === 3) {
+                                dates[key] = `${parts[2]}-${parts[1]}-${parts[0]}`;
+                            }
+                        } else {
+                            dates[key] = '';  // Handle case where date is null or undefined
+                        }
+                    }
+
+                    // Set the values of the respective input elements to the formatted dates
+                    document.getElementById('last_poh').value = dates.pohDate;
+                    document.getElementById('return_date').value = dates.returnDate;
+                    document.getElementById('last_ioh').value = dates.iohDate;
+                    document.getElementById('coach_type').value = coachType;
+
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                });
+        });
+
+
+       
+        // Function to initialize autocomplete
+        function initializeAutocomplete(rowNumber) {
+            $('#description_' + rowNumber).autocomplete({
+                source: function (request, response) {
+                    fetchData().then(function (data) {
+                        if (Array.isArray(data.Data)) {
+                            const searchTerm = request.term.toLowerCase();
+                            const filteredResults = data.Data.filter(item => item.rsc_item_desc.toLowerCase().includes(searchTerm)).map(item => ({
+                                label: item.rsc_item_desc,
+                                value: item.rsc_item_desc,
+                                description: item.item_code
+
+                            }));
+                            response(filteredResults);
+                        } else {
+                            console.error("Data is not an array:", data);
+                            response([]);
+                        }
+                    }).catch(function (error) {
+                        console.error("Error fetching data:", error);
+                        response([]);
+                    });
+                },
+                select: function (event, ui) {
+                    // alert(ui.item.description);
+                    $('#part_nos' + rowNumber).val(ui.item.description);
+                },
+                minLength: 4
+            });
+        }
+
+        document.querySelectorAll('.remove-row').forEach(function (button) {
+            button.addEventListener('click', function () {
+                this.closest('tr').remove();
+                updateSerialNumbers();
+            });
+        });
+
+        function updateSerialNumbers() {
+            document.querySelectorAll('#dataTable .sr-no').forEach(function (element, index) {
+                element.textContent = index + 1;
+            });
+        }
+
+
+        var rowNumber = null;
+        document.querySelector('.add-row').addEventListener('click', function () {
+           
+            let table = document.getElementById('dataTable').getElementsByTagName('tbody')[0];
+            let newRow = table.insertRow();
+            let cells = [
+                '<td class="sr-no"></td>',
+                '<td><input type="text" id="description_' + table.rows.length + '" name="description[]" class="form-control" required>  <input hidden type="text"  id="part_nos' + table.rows.length + '" name="part_nos[]" class="form-control" value="NA"></td>',
+                '<td><select name="measuring_units[]" class="form-control"><option value="Number">Number</option><option value="Pieces">Pieces</option><option value="Kilograms">Kilogram</option><option value="Liters">Liters</option><option value="Meters">Meters</option><option value="Feet">Feet</option></select></td>',
+                '<td><input type="number" name="qty_defective[]" value="0" class="form-control" required></td>',
+                '<td><input type="number" name="qty_deficient[]" value="0" class="form-control" required></td>',
+                '<td><input type="number" name="qty_theft[]" value="0" class="form-control" required></td>',
+                '<td><input type="text" name="make_model[]" class="form-control" required></td>',
+                '<td><input type="number" name="rate[]" step="0.01" value="0.0" class="form-control" required></td>',
+                '<td><input type="number" name="value[]" step="0.01" value="0.0" class="form-control" required></td>',
+                '<td><input type="text" name="remarks[]" class="form-control" required></td>',
+                '<td>' +
+                '<div class="action-row">' +
+                '<select name="action[]" class="elemt">' +
+                '<option value="Allow to Run">Allow to Run</option>' +
+                '<option value="Item Replaced">Item Replaced</option>' +
+                '</select>' +
+                '<input type="file" name="photos[]" multiple class="elemt fileInput" onchange="previewImages(this)">' +
+                '<div class="image-preview"></div>' +
+                '<button type="button" class="remove-row btn btn-danger">-</button>' +
+                '</div>' +
+                '</td>'
+            ];
+            newRow.innerHTML = cells.join('');
+            updateSerialNumbers();
+
+            newRow.querySelector('.remove-row').addEventListener('click', function () {
+                this.closest('tr').remove();
+                updateSerialNumbers();
+            });
+
+            // Initialize autocomplete for the new row
+            initializeAutocomplete(table.rows.length);
+
+            const fileInputs = document.querySelectorAll('.fileInput');
+            console.log(fileInputs)
+            fileInputs.forEach((input, index) => {
+                input.addEventListener('click', function () {
+                    rowNumber = index + 1; 
+
+                });
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const fileInputs = document.querySelectorAll('.fileInput');
+            console.log(fileInputs)
+            fileInputs.forEach((input, index) => {
+                input.addEventListener('click', function () {
+                    rowNumber = index + 1; 
+
+                });
+            });
+        });
+
+        function previewImages(input) {
+            let previewContainer = input.nextElementSibling;
+            previewContainer.innerHTML = ''; // Clear previous previews
+
+            if (input.files) {
+                if (input.files.length > 2) {
+                    alert('You can only upload a maximum of 2 photos.');
+                    input.value = ''; // Clear the input
+                    return;
+                }
+
+            
+                // const files = input.files;
+                // const destinationInput = document.createElement('input');
+                // destinationInput.type = 'file';
+                // destinationInput.name = 'destinationFiles[]';
+                // destinationInput.accept = 'image/*';
+                // destinationInput.multiple = true;
+                // destinationInput.style.display = 'none'; 
+                // previewContainer.appendChild(destinationInput);
+                // const dt = new DataTransfer();
+                // for (let i = 0; i < files.length; i++) {
+                //     const file = files[i];
+                //     const renamedFileName = `${rowNumber}_${file.name}`;
+                //     const reader = new FileReader();
+                //     reader.onload = function (e) {
+                //         const blob = new Blob([e.target.result], { type: file.type });
+                //         const renamedFile = new File([blob], renamedFileName, { type: file.type });
+                //         dt.items.add(renamedFile);
+                //         if (i === files.length - 1) {
+                //             destinationInput.files = dt.files;
+                //         }
+                //     };
+                //     reader.readAsArrayBuffer(file);
+                // }
+
+
+                Array.from(input.files).forEach((file, index) => {
+                    let reader = new FileReader();
+                    reader.onload = function (e) {
+                        let img = document.createElement('img');
+                        img.src = e.target.result;
+                        previewContainer.appendChild(img);
+                    };
+                    reader.readAsDataURL(file);
+                });
+            }
+        }
+
+    </script>
+</body>
+
+</html>

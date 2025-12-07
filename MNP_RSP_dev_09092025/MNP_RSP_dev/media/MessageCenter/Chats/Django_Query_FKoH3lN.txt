@@ -1,0 +1,47 @@
+1. Window function
+            last_messages = list(
+                    workflow_chat_center.objects
+                    .filter(Q(sender=by_user) | Q(receiver=by_user), group_id_id__workflow_chat_group_member__group_member=by_user)
+                    .annotate(
+                        last_date=Max('date'),
+                        last_time=Max('time'),
+                        unread_msg_count=Count('chat_id', filter=Q(receiver=by_user, read_flag=False))
+                    )
+                    .annotate(
+                            row_number=Window(
+                                expression=RowNumber(),
+                                partition_by=F('group_id'),
+                                order_by=(F('date').desc(), F('time').desc())
+                            )
+                        ).values(
+                    'group_id',
+                    'group_id_id__workflow_chat_group_member__group_name',
+                    'last_date',
+                    'last_time',
+                    'message',
+                    'unread_msg_count','row_number'
+                    )
+                )
+
+2. outer reference 
+
+	starred_msg_ids = set(workflow_message_center.objects.filter(
+                Q(by_user=ms.sender_details(request), star_flag=True, del_flag=False) | 
+                Exists(
+                    workflow_message_center_forward.objects.filter(
+                        msg_id=OuterRef('msg_id'),to_user = ms.sender_details(request),
+                        star_flag=True,
+                        del_flag=False
+                    )
+                )
+            ).values_list('msg_id', flat=True))
+
+3. subquery 
+
+	from django.db.models import Count, OuterRef, Subquery
+
+	# Create a subquery to count the orders for each product
+	order_count_subquery = Order.objects.filter(product=OuterRef('pk')).values('product').annotate(count=Count('id')).values('count')
+
+	# Query to find products that have been ordered more than 5 times
+	popular_products = Product.objects.annotate(order_count=Subquery(order_count_subquery)).filter(order_count__gt=5)

@@ -1,0 +1,110 @@
+{% extends 'base1.html' %}
+{% block content %}
+{% load static %}
+
+
+
+<link rel="stylesheet" type="text/css" media="screen" href="{% static '/css/forms_common.css' %}">
+<style>
+    h3.report_heading {
+     position: relative;
+     padding-bottom: 10px;
+     font-weight: 600;
+     color: #262626 !important;
+     text-transform: uppercase;
+     font-size: 18px;
+     /* margin-left: 2rem; */
+     text-align: center;
+   }
+
+   .report_heading::after {
+     position: absolute;
+     content: "";
+     background: #C20E39;
+     height: 3px;
+     width: 64px;
+     left: 0;
+     right: 0;
+     bottom: 0;
+     margin: 0 auto;
+   }
+ </style>
+<body>
+    <br>
+    <br>
+    <br>
+    <center>
+        <h3 class="report_heading">Set Your Preferences</h3>
+    </center>
+
+    <br>
+    <div class="container" id="container1">
+        {% if messages %}
+        {% for message in messages %}
+        {% if message.tags == 'success' %}
+        <div class="alert alert-success">
+            <strong>Success </strong>{{ message }}
+        </div>
+        {% elif message.tags == 'error' %}
+        <div class="alert alert-danger">
+            <strong>Error </strong>{{ message }}
+        </div>
+        {% elif message.tags == 'info' %}
+        <div class="alert alert-info">
+            <strong>Info </strong>{{ message }}
+        </div>
+        {% else %}
+
+        {% endif %}
+
+
+        {% endfor %}
+        {% endif %}
+    </div>
+
+    <form method="POST">
+        {% csrf_token %}
+        <div class="container">
+            <div class="inpt-container" id="container1" style="padding-bottom: 10px;">
+                <div class="row" style="text-align: left; margin-left: 2em;">
+
+                    <div class="col">
+                        <label for="preference_for" class="lbl-caption">Preference For</label>
+                        <select class="form-control" name="preference_for" required id="preference_for"
+                            class="custom-select" style="max-width:100%;height:3em;">
+                            <option selected disabled hidden value="">Select Preference</option>
+                            <option value="1" {%if preference_type == 1 %} selected {%endif%}>Dashboard</option>
+                        </select>
+                    </div>
+
+
+                    <div class="col">
+                        <label for="preference_value" class="lbl-caption">Preference Value</label>
+                        <select class="form-control" required name="preference_value" id="preference_value"
+                            class="custom-select" data-placeholder="Select zone.." style="max-width:100%;height:3em;">
+                            <option value="" selected disabled hidden>Select Preference Value</option>
+                            <option value="1" {%if preference == 1 %} selected {%endif%}>M&P</option>
+                            <option value="2" {%if preference == 2 %} selected {%endif%}>RSP</option>
+                        </select>
+                    </div>
+
+
+
+                    <div class="col">
+                        <div class="btn-toolbar" role="toolbar" style="margin-top:30px;">
+                            <div class="btn-group mr-2" role="group">
+                                <button type="submit" value="set" name="submit" style="height:3em;"
+                                    class="btn btn-warning btn-sm" >Set Preference</button> &nbsp;
+                               
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </form>
+   
+</body>
+
+{% endblock %}

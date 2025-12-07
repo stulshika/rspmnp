@@ -1,0 +1,1046 @@
+{% extends 'base1.html' %} {% block content %}
+{% load static %}
+
+
+<head>
+    <link rel="stylesheet" type="text/css" href="{% static 'css/user_info.css' %}">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.10/js/select2.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.10/css/select2.min.css" rel="stylesheet" />
+
+</head>
+<style>
+    .home-section {
+        position: relative;
+        height: 100vh;
+        left: 200px;
+        top: 48px;
+        width: calc(100% - 260px);
+        transition: all 0.5s ease;
+    }
+
+    .home-section .home-content .bx-menu,
+    .home-section .home-content .text {
+        color: #11101d;
+        font-size: 35px;
+    }
+
+    .home-section .home-content .bx-menu {
+        margin: 0 0%;
+        cursor: pointer;
+    }
+
+    .home-section .home-content .text {
+        font-size: 26px;
+        font-weight: 600;
+    }
+
+    .read-only-field {
+        background-color: #f7f7f7;
+        /* Light gray color */
+    }
+</style>
+<style>
+     html,
+    body {
+      overflow-x: clip !important;
+      position: relative;
+    }
+     .select2-selection__rendered {
+      line-height: 31px !important;
+    }
+
+    .select2-container .select2-selection--single {
+      height: 35px !important;
+
+    }
+
+    .select2-selection__arrow {
+      height: 34px !important;
+
+    }
+</style>
+<style>
+.overlay-top {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5); /* Semi-transparent background */
+    z-index: 2000; /* High z-index to cover everything */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.myFormCard1 {
+   
+    z-index: 2001; /* Higher z-index than overlay */
+
+   
+  width: 70%;
+  border: 1px solid;
+  margin: auto;
+  height: auto; /* Ensure it remains auto */
+  background: linear-gradient(#cce3fc, #FFFFFF);
+  border: 2px solid #555555; /* Add border */
+  border-radius: 10px; /* Add border radius */
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Add box shadow */
+  padding: 20px; /* Add padding */
+}
+
+
+</style>
+<body>
+    <div class="myFormCard" id="myFormCard">
+        {% if hrms_modal != 'YES' %}    
+        <h5 class="title" style="margin-left: 30%;">User Personal Information</h5>
+        <div class="row toggle-heading-row">
+            {% if is_admin != 'YES' %}   
+            <label class="switch">
+                <input type="checkbox" id="editSwitch" onchange="toggleEditMode()">
+                <span class="slider round"></span>
+            </label>
+            <label for="editSwitch" class="toggle-label">Edit</label>
+            <a style="margin-left: 10px;" href="/default_file_movement/" class="btn btn-info">Default File Movement</a>
+            <button style="margin-left: 10px;" type="button" onclick="funDeleteHrmsId()" class="btn btn-secondary">Remove Hrms Id</button>
+
+            {% endif %}
+
+            
+        </div>
+
+       
+        <form name="myForm" id="myForm" method="POST">
+            {% csrf_token %}
+            <input type="text" id="userlevel11" name="userlevel11" value="{{ obj2.MAV_userlvlcode }}" hidden>
+            <input type="text" id="user_id" name="user_id" value="{{ obj2.MAV_userid }}" hidden>
+            <div style="margin:auto;">
+                <div class="row mt-1">
+                    <div class="col-sm-4 form-group">
+                        <label>Username</label><span style="color:red;font-weight:bold">*</span><br>
+                        <input type="text" id="username" name="username" class="form-control" maxlength="15"
+                            placeholder="----maximum 15 char----" 
+                            {% if obj2 and obj2.MAV_username %}
+                            value="{{ obj2.MAV_username }}" 
+                            {% endif %} readonly>
+                    </div>
+
+                    <div class="col-sm-4 form-group">
+                        <label>HRMS ID</label><span style="color:red;font-weight:bold">*</span><br>
+                        <input type="text" name="hrms" class="form-control" id="hrms" class="form-control"
+                            list="partlist" placeholder="---HRMS I'D---" maxlength="50" 
+                            {% if obj2 and obj2.hrms %}
+                            value="{{ obj2.hrms }}"
+                             {% endif %} readonly oninput="hrmsfunction();">
+                        <datalist id="partlist" style="background-color: white;"></datalist>
+                    </div>
+
+                    <div class="col-sm-4 form-group">
+                        <label>Employee Name</label><br>
+                        <input type="text" id="employee_name" name="employee_name" class="form-control" maxlength="20"
+                            Placeholder="" maxlength="20"  
+                            {% if obj2 and obj2.name %}
+                            value="{{ obj2.name }}" 
+                            {% endif %} readonly>
+                    </div>
+                </div>
+
+                <div class="row mt-1">
+                    <div class="col-sm-4 form-group">
+                        <label>Designation</label><span style="color:red;font-weight:bold">*</span><br>
+                        <input type="text" id="desig" name="desig" class="form-control" id="desig" class="form-control"
+                            placeholder="---DESIGNATION---" maxlength="50" 
+                            {% if obj2 and obj2.MAV_userdesig %}
+                            value="{{ obj2.MAV_userdesig }}"
+                             {% endif %} readonly>
+                        </select>
+                    </div>
+
+                    <div class="col-sm-4 form-group">
+                        <label>Charge</label><br>
+                        <select id="charge" class="custom-select" name='charge' disabled style="color: black;">
+                            <option value="" selected disabled hidden>--Select--</option>
+                            <option value="P" {% if desig.MAVSTTS == 'P' %} selected {% endif%}>Primary </option>
+                            <option value="D"{% if desig.MAVSTTS == 'D' %} selected {% endif%}>Dual</option>
+                        </select>
+                    </div>
+
+                    <div class="col-sm-4 form-group">
+                        <label>Department</label><br>
+                        <input type="text" id="dept" name="dept" class="form-control" 
+                            placeholder="----Department----"
+                              value="{{ obj2.MAV_deptcode__MAVDEPTNAME }}" 
+                             
+                            readonly>
+                    </div>
+                </div>
+
+                <div class="row mt-1">
+                    <div class="col-sm-4 form-group">
+                        <label>Rly/ORG</label><br>
+                        <input type="text" id="rly" name="rly" class="form-control" maxlength="15"
+                            placeholder="----Railway----"
+                              value="{{ obj2.railway }}" 
+                             
+                            readonly>
+                    </div>
+
+
+
+                    <div class="col-sm-4 form-group">
+                        <label>DIV/WS</label><br>
+                        <input type="text" id="div_ws" name="div_ws" class="form-control" maxlength="15"
+                            placeholder="----Division----" maxlength="50" 
+                            {% if obj2 %} value="{{ obj2.division }}" 
+                            {%endif %} readonly>
+                    </div>
+
+                    <div class="col-sm-4 form-group">
+                        <label>Unit</label><br>
+                        <select id="unit" name="unit" class="form-control" style="width: 100%;" disabled >
+                            <option selected disabled hidden value="">Select Unit</option>
+                            {% for i in obj2.other_location %}
+                                {% if i.location_code == obj2.other %}
+                                <option value="{{i.rly_unit_code}}" selected>{{i.location_code}}</option>
+                                {% else %}
+                                <option value="{{i.rly_unit_code}}" >{{i.location_code}}</option>
+                                {% endif %}
+                            {% endfor %}
+
+                            </select>
+                    </div>
+                </div>
+                <div class="row mt-1">
+                    <div class="col-sm-4 form-group">
+                        <label>Userlevel</label></span><br>
+                        <input type="text" id="userlevel" name="userlevel" class="form-control" maxlength="20"
+                            placeholder="UserLevel" maxlength="20" 
+                            {% if obj2 %} value="{{ obj2.MAV_userlvlcode__MAV_userlvlname }}"
+                             {% endif %} readonly>
+
+                             <input type="text" id="userlevel11" name="userlevel11" class="form-control" maxlength="20"
+                            placeholder="UserLevel" maxlength="20" 
+                            {% if obj2 %} value="{{ obj2.MAV_userlvlcode }}"
+                             {% endif %} hidden>
+
+                    </div>
+
+                    <div class="col-sm-4 form-group">
+                        <label>Official Mobile number</label></span><br>
+                        <input type="tel" id="off_mobile_number" name="off_mobile_number" class="form-control"
+                            maxlength="10" placeholder="----Official Phone No.----" oninput="validatePhoneNumber(this);" 
+                            onkeypress="return isNumber(event)"
+                            {% if desig %} value="{{ desig.MAVCONTNUM }}"
+                             {% endif %} readonly>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        <label>Official Mail I'D</label></span><br>
+                        <input type="text" id="off_mailid" name="off_mailid" class="form-control"
+                            placeholder="----Official Mail I'D----" oninput="validateemail(this);" 
+                            {% if desig %}
+                            value="{{ desig.MAVOFCLMAILID }}" 
+                            {% endif %} readonly>
+                    </div>
+
+                </div>
+
+                {% if is_admin != 'YES' %}
+                <div class="row mt-1">
+
+                    <div class="col-sm-4 form-group">
+                        <label>Submitted to</label><span style="color:red;font-weight:bold">*</span><br>
+                        <select id="submitted_to" name="submitted_to" class="form-control" disabled style="color: black;width: 100%;">
+                            <option value="">----Submitted to----</option>
+                            {% for item in obj2.submit_proposal_to %}
+                            <option value="{{ item.MAV_userid }}" 
+                            {% if item.MAV_userid == obj2.MAV_rprtto %} 
+                            selected {% endif %}>{{ item.MAV_userdesig }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    <div class="col-sm-4 form-group">
+                        <label>Account Associate</label><span style="color:red;font-weight:bold">*</span><br>
+                        <select id="acc_associate" name="acc_associate" class="form-control" disabled style="color: black;width: 100%;">
+                            <option value="">----Account Associated----</option>
+                            {% for item in obj2.finance_officer %}
+                            <option value="{{ item.MAV_userid }}" {% if item.MAV_userid == obj2.MAV_finid %} selected {% endif %}>
+                                {{ item.MAV_userdesig }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        <label>Coordinator</label><br>
+                        <input type="tel" id="coordinator" name="coordinator" class="form-control" minlength="10"
+                            placeholder="----Coordinator----" 
+                            {% if obj2.coordinator %} 
+                            value="YES" {% else %} value="NO"
+                             {% endif %}
+                            readonly>
+                    </div>
+                </div>
+                <div class="row mt-1">
+                    <div class="col-12 form-group" id="addIntExt1" style="display:block;">
+                        <table style="width: 100%;" id="tbl-int-ext1" >
+                            <thead>
+                                <tr>
+                                    <td>Workflow Name</td>
+                                    <td>Internal Forward</td>
+                                    <td>External Forward</td>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            {% for i in frd_list %}
+                            <tr>
+                                <td style="width:34%;">{{i.type_name}}</td>
+                                <td style="width:33%;">{{i.int_desig}}</td>
+                                <td style="width:33%;">{{i.ext_desig}}</td>
+                            </tr>
+                            {% endfor %}
+                
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="col-12 form-group" id="addIntExt" style="display:none;">
+                        <button type="button" onclick="addRowForIntExt()" class="btn btn-primary">Add Internal/Forward Officer</button>
+                        <button type="button" onclick="RemoveRowForIntExt()" class="btn btn-danger">Remove Last Added</button>
+                        <table style="width: 100%;" id="tbl-int-ext">
+                            <tbody>
+                            {% for i in frd_list %}
+                            <tr>
+                                <td style="width:34%;">
+                                        <select onchange="funCheckPrevious(this)" class="form-control select2F" id="w_type{{i.count}}" name="w_type{{i.count}}" style="width: 100%;">
+                                        <option selected disabled hidden value="">Select Workflow Name</option>
+                                        {% for j in all_workflow_type %}
+                                            <option value="{{j.type_id}}" {% if i.type_id == j.type_id %} selected {% endif %}>{{j.type_name}}</option>
+                                        {% endfor %}               
+                                    </select>
+                                </td>
+                                <td style="width:33%;">
+                                    <select class="form-control select2F2" multiple id="int_data{{i.count}}" name="int_data{{i.count}}" style="width: 100%;">
+                                    {% for j in int_data %}
+                                        <option value="{{j.MAV_userid}}" {% if j.MAV_userid in i.int_id  %} selected {% endif %} >{{j.MAV_userdesig}}</option>
+                                    {% endfor %}              
+                                    </select>
+                                </td>
+                                <td style="width:33%;">
+                                    <select class="form-control select2F1" multiple id="ext_data{{i.count}}" name="ext_data{{i.count}}" style="width: 100%;">
+                                        {% for j in ext_data %}
+                                            <option value="{{j.MAV_userid}}" {% if j.MAV_userid in i.ext_id  %} selected {% endif %}>{{j.MAV_userdesig}}</option>
+                                        {% endfor %}               
+                                    </select>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                {% endif %}
+                <br><br><br>
+                <div class="footer" style="display: flex; justify-content: center;">
+                    <button type="submit" id="saveButton" class="btn btn-success"
+                        style="width: 15%; height: 50px;">Save</button>
+                    &nbsp;
+                    &nbsp;&nbsp;&nbsp;&nbsp;
+                    <button type="button" id="button1" class="btn btn-danger"
+                        style="width: 15%; height: 50px;" hidden>Close</button>
+                       
+                        <a href="" class="btn btn-info" style="width: 15%; height: 50px;" onclick="dummy(0);return false;" >Reset</a>
+                </div>
+
+            </div>
+
+        </form>
+        {% else %}
+        <div class="overlay-top">
+            <div class=" myFormCard1">
+        <form  method="POST">
+            {% csrf_token %}
+            <div class="row">
+                <div class="col-sm-2 form-group"></div>
+                <div class="col-sm-8 form-group">
+                    <span style="color: red;">
+                        Your HRMS id is not linked. Please link to proceed further.
+                    </span>
+                </div>
+                </div>
+            <div class="row">
+                <div class="col-sm-2 form-group"></div>
+            <div class="col-sm-4 form-group">
+                <label>HRMS ID</label><span style="color:red;font-weight:bold">*</span><br>
+                <input type="text" name="hrms" class="form-control" id="hrms" 
+                    list="partlist" placeholder="---HRMS I'D---" maxlength="6" 
+                    {% if obj2 and obj2.hrms %}
+                    value="{{ obj2.hrms }}"
+                     {% endif %} oninput="hrmsfunction();" required>
+                <datalist id="partlist" style="background-color: white;"></datalist>
+            </div>
+            <div class="col-sm-4 form-group">
+                <label>Employee Name</label><br>
+                <input type="text" id="employee_name" name="employee_name" class="form-control" maxlength="20"
+                    Placeholder="" maxlength="20"  
+                    {% if obj2 and obj2.name %}
+                    value="{{ obj2.name }}" 
+                    {% endif %} readonly>
+            </div>
+            </div>
+            
+            <input type="text" id="userlevel11" name="userlevel11" value="{{ obj2.MAV_userlvlcode }}" hidden>
+            <input type="text" id="user_id" name="user_id" value="{{ obj2.MAV_userid }}" hidden>
+            <center>
+            <button class="btn btn-success" name="submit" value="Link HRMS id">Link HRMS id</button>
+            <a href='/logout_request' onclick='return logoutConfirm();' class="btn btn-warning">Logout</a>
+        </center>
+        </form>
+        </div>
+        </div>
+        <br>
+        {% endif %}
+    </div>
+
+    <script>
+        
+        function hrmsfunction() {
+            var hrms = $('#hrms').val();
+            if (hrms.length == 6) {
+                get_hrms_detail();
+            }
+            else {
+                fetch_hrms();
+            }
+        }
+        function fetch_hrms(inputField) {
+            var hrms = $('#hrms').val();
+            var userlevel = $('#userlevel11').val();
+            $('#partlist').empty();
+            if (hrms.length >= 3) {
+                $.ajax({
+                    url: "{% url 'get_hrms' %}",
+                    dataType: 'JSON',
+                    method: 'GET',
+                    data: { 'hrms': hrms ,'userlevel':userlevel},
+                    success: function (data) {
+                        $('#partlist').empty();
+                        $.each(data.hrms_id, function (index, item) {
+                            $('#partlist').append($('<option>', {
+                                value: item.hrms_employee_id,
+                                text: item.hrms_employee_id
+                            }));
+                        });
+                    }
+                });
+            }
+        }
+        function get_hrms_detail() {
+            var hrms = $('#hrms').val();
+            var charge = $('#charge').val();
+            data = {
+                'hrms': hrms,
+                'charge':charge
+            }
+            $.ajax({
+                url: "{% url 'check_hrms' %}",
+                dataType: 'JSON',
+                method: 'GET',
+                data: data,
+                success: function (data) {
+                    if (data.exists == true) {
+                        alert("HRMS ID: " + hrms + " is already linked.");
+                    }
+                    else {
+                        $('#hrms-input').val(hrms);
+                        $.ajax({
+                            url: "{% url 'hrms_emp' %}",
+                            dataType: 'JSON',
+                            method: 'GET',
+                            data: { 'hrms': hrms },
+                            success: function (data) {
+                                let name = data.employee_first_name;
+                                $('#employee_name').val(name);
+                            }
+                        });
+                    }
+                }
+            })
+
+        }
+
+        $("#button1").click(function () {
+            $("#myFormCard").hide();
+        });
+        var editMode = false; // Initialize edit mode to false
+
+        function toggleEditMode() {
+            const div = document.getElementById('addIntExt');
+            const div1 = document.getElementById('addIntExt1');
+            if (div.style.display === 'none') {
+                div.style.display = 'block';
+                div1.style.display = 'none';
+            } else {
+                div.style.display = 'none';
+                div1.style.display = 'block';
+            }
+            editMode = !editMode; 
+            var formElements = document.querySelectorAll('#myForm input:not(#username, #employee_name, #desig, #dept, #rly, #div_ws, #coordinator, #userlevel), #myForm select');
+            var editSlider = document.querySelector('.slider');
+            var selectElement = document.getElementById('charge');
+            selectElement.disabled = !selectElement.disabled;
+            $("#charge").css("color", "black");
+
+            let coordinator ='{{coordinator|safe}}';
+            let other_chk ='{{other_chk|safe}}';
+            if(other_chk == 'YES' && coordinator == 'NO')
+            {
+                    var submitelement = document.getElementById('unit');
+                    submitelement.disabled = !submitelement.disabled;
+            }
+
+
+            var submitelement = document.getElementById('submitted_to');
+            submitelement.disabled = !submitelement.disabled;
+            $("#submitted_to").css("color", "black");
+            var accelement = document.getElementById('acc_associate');
+            accelement.disabled = !accelement.disabled;
+            $("#acc_associate").css("color", "black");
+            formElements.forEach(function (element) {
+                element.readOnly = !editMode;
+            });
+
+            if (editMode) {
+                $("#saveButton").show();
+                $("#editButton").hide();
+            } else {
+                $("#saveButton").hide();
+                $("#editButton").show();
+            }
+        }
+
+        $(document).ready(function () {
+            // Hide the Save button initially
+            $("#saveButton").hide();
+        });
+        // Set up the Edit button click event
+        $("#editButton").click(function () {
+            toggleEditMode();
+        });
+
+        $("#button1").click(function () {
+            $("#myFormCard").hide();
+        });
+
+        $(document).on('submit', '#myForm', function (e) {
+            e.preventDefault();
+            let int_officer = {}, ext_officer = {}, w_type = [];
+            for(let i=0;i<globalcount;i++){
+                let a = $(`#w_type${i}`).val();
+                let b = $(`#int_data${i}`).val();
+                let c = $(`#ext_data${i}`).val();
+                if(a == null){
+                    continue
+                }
+                w_type.push(a)
+                if(b.length > 0)
+                    int_officer[[a]] = b.join(',');
+                if(c.length > 0)
+                    ext_officer[[a]] = c.join(',');
+                
+            }
+            
+            let user_id = document.getElementById('user_id').value;
+            var username = $('#username').val();
+            var desig = $('#desig').val();
+
+            var hrms = $('#hrms').val();
+            if(hrms.length < 6)
+            {
+                alert('Please fill hrms id.');
+                $('#hrms').focus();
+                return false;
+            }
+            var charge = $('#charge').val();
+            var unit = $('#unit').val();
+            var mobileno = $('#off_mobile_number').val();
+            var mailid = $('#off_mailid').val();
+            var submitted_to = $('#submitted_to').val();
+            var acc_associate = $('#acc_associate').val();
+            let userlevel11 = $('#userlevel11').val();
+            
+            data = {
+                'w_type' : JSON.stringify(w_type),
+                'int_officer' : JSON.stringify(int_officer),
+                'ext_officer' : JSON.stringify(ext_officer),
+                'userlevel11':userlevel11,
+                'user_id':user_id,
+                'username': username,
+                'hrms': hrms,
+                'desig': desig,
+                'charge': charge,
+                'unit': unit,
+                'mobileno': mobileno,
+                'mailid': mailid,
+                'submitted_to': submitted_to,
+                'acc_associate': acc_associate,
+                csrfmiddlewaretoken: $('input[name=csrfmiddlewaretoken]').val()
+            }
+
+            $.ajax({
+                dataType: 'JSON',
+                method: 'POST',
+                url: "{% url 'user_personalinfo' %}",
+                data: data,
+                success: function (response) {
+                    
+                    alert(response);
+                    window.location.href = '/userinfo/';
+                    
+
+                },
+                error: function (xhr, textStatus, errorThrown) {
+                    alert("An error occurred while saving data.");
+
+                    $('#editButton').hide();
+                }
+
+            });
+
+
+
+        });
+
+        function trimTextField(el) {
+            el.value = String(el.value).trim();
+        }
+
+
+        $(document).ready(function () {
+            $('#submitted_to').select2();
+            $('#acc_associate').select2();
+            $('#unit').select2();
+            
+        });
+
+
+
+
+
+        function validateFax(checkField) {
+            if (checkField.value.length > 0) {
+                var faxRegEx = /[\+? *[1-9]+]?[0-9 ]+/;
+                if (!checkField.value.match(faxRegEx)) {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        function phonenumber(inputtxt) {
+            var phoneno = /^\+?([0-9]{2})\)?[-. ]?([0-9]{4})[-. ]?([0-9]{4})$/;
+            if ((inputtxt.value.match(phoneno))) {
+                return true;
+            }
+            else {
+                alert("message");
+                return false;
+            }
+        }
+
+        function emailToLowerCase() {
+            let email = document.getElementById('email').value;
+            email = email.toLowerCase();
+            document.getElementById('email').value = email;
+        }
+
+
+        function editUser() {
+            var uid = $('#userid').val();
+            if (!uid) {
+                // If user id is not filled, show an alert
+                alert('Please enter the User ID.');
+                return; // Stop further processing
+            }
+
+            $.ajax({
+                method: 'GET',
+                url: "{% url 'editUser' %}",
+                dataType: 'JSON',
+                data: { 'uid': uid },
+                success: function (response) {
+                    if (response.userObj.length > 0) {
+                        alert('DATA FETCHED SUCCESFULLY');
+                        alert(response)
+                        alert(response.userObj[0]['MAV_mail'])
+                        $("#desig").val(response.userObj[0]['MAV_userdesig'])
+                        // response.obj[0].institute_code
+                        $("#email").val(response.userObj[0]['MAV_mail']).prop("readonly", true);
+
+                        $("#offname").val(response.userObj[0]['MAV_offaddr1'])
+                        $("#roomno").val(response.userObj[0].MAV_offaddr2)
+                        $("#city").val(response.userObj[0].MAV_offaddr3)
+                        $("#state").val(response.userObj[0].MAV_offaddr4)
+                        $("#offdph").val(response.userObj[0].MAV_wrkphno1)
+                        $("#offpph").val(response.userObj[0].MAV_wrkphno2)
+                        $("#rlyoffph").val(response.userObj[0].MAV_wrkphno3)
+                        $("#mobno").val(response.userObj[0].MAV_mobno)
+                        $("#fax").val(response.userObj[0].MAV_faxno)
+                        $("#offpincode").val(response.userObj[0].MAV_offpin)
+                        $("#rlyresph").val(response.userObj[0].MAV_offpaph)
+                        $.ajax({
+                            method: 'GET',
+                            url: "{% url 'fetchUserDataFromMEM' %}", // Adjust the URL as needed
+                            dataType: 'JSON',
+                            data: { 'uid': uid },
+                            success: function (userData) {
+                                console.log(userData)
+                                if (userData.length > 0) {
+                                    // Populate fields from REM_usersn table
+                                    $("#desig").val(userData[0]['MAV_userdesig']).prop("readonly", true);
+                                    $("#fname").val(userData[0]['MAV_fname']).prop("readonly", true);
+                                    $("#mname").val(userData[0]['MAV_mname']).prop("readonly", true);
+                                    $("#lname").val(userData[0]['Mav_lname']).prop("readonly", true);
+
+                                }
+                            }
+                        });
+                    }
+                }
+
+            });
+        }
+    </script>
+
+    <script>
+
+        function validateFirstName(input) {
+            // Get the current value of the input field
+            let inputValue = input.value;
+
+            // Remove any non-alphabet characters (digits, special characters)
+            inputValue = inputValue.replace(/[^A-Za-z]/g, '');
+
+            // Truncate the input to a maximum length of 20 characters
+            if (inputValue.length > 20) {
+                inputValue = inputValue.substring(0, 20);
+            }
+
+            // Update the input field value with the cleaned and truncated value
+            input.value = inputValue;
+        }
+    </script>
+
+    <script>
+        function validateRoomNo(input) {
+            // Get the current value of the input field
+            let inputValue = input.value;
+
+            // Remove any non-digit characters
+            inputValue = inputValue.replace(/\D/g, '');
+
+            // Truncate the input to a maximum length of 15 characters
+            if (inputValue.length > 50) {
+                inputValue = inputValue.substring(0, 50);
+            }
+
+            // Update the input field value with the cleaned and truncated value
+            input.value = inputValue;
+        }
+    </script>
+
+    <script>
+        function validateCity(input) {
+            // Get the current value of the input field
+            let inputValue = input.value;
+
+            // Remove any digits
+            inputValue = inputValue.replace(/[0-9]/g, '');
+
+            // Truncate the input to a maximum length of 100 characters
+            if (inputValue.length > 50) {
+                inputValue = inputValue.substring(0, 50);
+            }
+
+            // Update the input field value with the cleaned and truncated value
+            input.value = inputValue;
+        }
+    </script>
+    <script>
+          function isNumber(evt) {
+    evt = (evt) ? evt : window.event;
+    var charCode = (evt.which) ? evt.which : evt.keyCode;
+    if (charCode > 31 && (charCode < 48 || charCode > 57)) {
+      return false;
+    }
+    return true;
+  }
+        function validatePhoneNumber(input) {
+            
+            // Get the current value of the input field
+            let inputValue = input.value;
+
+            // Remove any non-digit characters
+            inputValue = inputValue.replace(/\D/g, '');
+
+            // Truncate the input to a maximum length of 10 digits
+            if (inputValue.length > 10) {
+                inputValue = inputValue.substring(0, 10);
+            }
+
+            // Update the input field value with the cleaned and truncated value
+            // input.value = inputValue;
+            var phane = $('#off_mobile_number').val();
+            var charge = $('#charge').val();
+            data = {
+                'phone': inputValue,
+                'charge': charge
+            }
+            $.ajax({
+                url: "{% url 'check_phone' %}",
+                dataType: 'JSON',
+                method: 'GET',
+                data: data,
+                success: function (data) {
+                    if (data.exists == true) {
+                        alert("Phone No: " + phone + " is already linked.");
+                        inputValue="";
+                        input.value = inputValue;
+                    }
+                    else {
+                        $('#off_mobile_number').val(inputValue);
+                    }
+                }
+            })
+
+        }
+    </script>
+
+    <script>
+        function validateFax(input) {
+            // Get the current value of the input field
+            let inputValue = input.value;
+
+            // Remove any non-digit characters
+            inputValue = inputValue.replace(/\D/g, '');
+
+            // Truncate the input to a maximum length of 15 digits
+            if (inputValue.length > 15) {
+                inputValue = inputValue.substring(0, 15);
+            }
+
+            // Update the input field value with the cleaned and truncated value
+            input.value = inputValue;
+        }
+    </script>
+
+    <script>
+        function validatePinCode(input) {
+            // Get the current value of the input field
+            let inputValue = input.value;
+
+            // Remove any non-digit characters
+            inputValue = inputValue.replace(/\D/g, '');
+
+            // Truncate the input to a maximum length of 6 digits
+            if (inputValue.length > 6) {
+                inputValue = inputValue.substring(0, 6);
+            }
+
+            // Update the input field value with the cleaned and truncated value
+            input.value = inputValue;
+        }
+
+
+
+
+        function save_user_info() {
+            var username = $('#username').val();
+            alert(username);
+            var hrms = $('#hrms').val();
+            alert(hrms);
+            var charge = $('#charge').val();
+            alert(charge);
+            var unit = $('#unit').val();
+            alert(unit);
+            var mobileno = $('#off_mobile_number').val();
+            alert(mobileno);
+            var mailid = $('#off_mailid').val();
+            alert(mailid);
+            var offname = $('#offname').val();
+            alert(offname);
+            var offpincode = $('#offpincode').val();
+            alert(offpincode);
+            var submitted_to = $('#submitted_to').val();
+            alert(submitted_to);
+            var acc_associate = $('#acc_associate').val();
+            alert(acc_associate);
+            data = {
+                'username': username,
+                'hrms': hrms,
+                'charge': charge,
+                'unit': unit,
+                
+                'mobileno': mobileno,
+                'mailid': mailid,
+                'offname': offname,
+                'offpincode': offpincode,
+                'submitted_to': submitted_to,
+                'acc_associate': acc_associate
+            };
+            $.ajax({
+                method: 'POST',
+                url: "{% url 'editUserinfo' %}",
+                dataType: 'JSON',
+                data: data,
+                success: function (response) {
+
+                }
+            });
+        }
+        function validateemail(){
+            var email = $('#off_mailid').val();
+            data = {
+                'email': email,
+            }
+            $.ajax({
+                url: "{% url 'check_email' %}",
+                dataType: 'JSON',
+                method: 'GET',
+                data: data,
+                success: function (data) {
+                    if (data.exists == true) {
+                        alert("Email id No: " + email + " is already linked.");
+                        $('#off_mailid').val("");
+                    }
+                    else {
+                        $('#off_mailid').val(email);
+                    }
+                }
+            })
+        }
+    </script>
+
+    <script>
+        var globalcount = parseInt('{{global_count|safe}}');
+        var maxWorkflowName = parseInt('{{max_workflow_name|safe}}')
+        $('.select2F').select2();
+        $('.select2F1').select2(
+            {
+                placeholder: "Select External Designation."
+            }
+        );
+        $('.select2F2').select2({
+            placeholder: "Select Internal Designation."
+        });
+
+        function addRowForIntExt()
+        {
+            if(maxWorkflowName == globalcount){
+            alert('Maximum Limit reached to Add Internal/External Officer.');
+            return false;
+        }
+            let data ={
+            
+        }
+        $.ajax({
+            method: "GET",
+            url: "{% url 'user_personalinfo' %}",
+            dataType: 'json',
+            data: data,
+            success: function (response) {
+                let int_data = response.int_data, ext_data = response.ext_data, w_type = response.w_type, row = '';
+
+                row +=`<tr>
+                    <td style="width:34%;">
+                        <select onchange="funCheckPrevious(this)" class="form-control select2F" id="w_type${globalcount}" name="w_type${globalcount}" style="width: 100%;">
+                        <option selected disabled hidden value="">Select Workflow Name</option>`;
+                        for(let i = 0; i<w_type.length;i++)
+                        {
+                            row += `<option value="${w_type[i].type_id}">${w_type[i].type_name}</option>`;
+                        }                
+                row +=`</select></td>
+                <td style="width:33%;">
+                    <select class="form-control select2F2" multiple id="int_data${globalcount}" name="int_data${globalcount}" style="width: 100%;">
+                    `;
+                    for(let i = 0; i<int_data.length;i++)
+                    {
+                        row += `<option value="${int_data[i].MAV_userid}">${int_data[i].MAV_userdesig}</option>`;
+                    }                
+                row +=`</select></td>
+                <td style="width:33%;">
+                    <select class="form-control select2F1" multiple id="ext_data${globalcount}" name="ext_data${globalcount}" style="width: 100%;">
+                    `;
+                    for(let i = 0; i<ext_data.length;i++)
+                    {
+                        row += `<option value="${ext_data[i].MAV_userid}">${ext_data[i].MAV_userdesig}</option>`;
+                    }                
+                row +=`</select></td>
+                    </tr>`
+
+                    $('#tbl-int-ext tbody').append(row);
+                    $('.select2F').select2();
+                    $('.select2F1').select2(
+                        {
+                            placeholder: "Select External Designation."
+                        }
+                    );
+                    $('.select2F2').select2({
+                        placeholder: "Select Internal Designation."
+                    });
+
+
+                    globalcount++;
+                    console.log(globalcount);
+            }
+            
+        });
+            
+        }
+        function RemoveRowForIntExt()
+        {
+            
+            if(globalcount == 0)
+            {
+                alert('Nothing To delete');
+                return false;
+            }
+            globalcount--;
+            const table = document.getElementById('#tbl-int-ext');
+            $('#tbl-int-ext tr:last').remove();
+        }
+
+        function funCheckPrevious(th){
+            const val = th.value;
+            const id = th.id;
+            for(let i=0;i<globalcount;i++){
+                let id1 = 'w_type'+String(i);
+                let val1 = $('#'+id1).val();
+                if(id1 != id){
+                    if(val == val1){
+                        alert(`Workflow Name is already Present in the Selected List`);
+                        $('#'+id).val(null).trigger('change');
+                    }
+                }
+            }
+        }
+    
+        function funDeleteHrmsId()
+        {
+            if(confirm('Are you sure to remove HRMS Id from your account?')){
+                $.ajax({
+                    url : '{% url "remove_hrms_id" %}',
+                    method : 'GET',
+                    success : (data)=>{
+                            alert('Removed Successfully.');
+                            window.location.href = '/userinfo/';
+                    },
+                    error: (err)=>{
+                         alert('Something went wrong, contact Admin.')
+                    }
+                })
+            }
+        }
+    
+    </script>
+</body>
+{% endblock content %}

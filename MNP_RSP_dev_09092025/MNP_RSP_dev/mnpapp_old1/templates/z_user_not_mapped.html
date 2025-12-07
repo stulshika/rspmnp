@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Not Mapped</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f9f9f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .card {
+            background: #ffffff;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+        }
+
+        h1 {
+            color: #e74c3c;
+            margin-bottom: 15px;
+        }
+
+        p {
+            font-size: 16px;
+            margin-bottom: 25px;
+        }
+
+        input[type="text"] {
+            padding: 10px;
+            font-size: 16px;
+            width: 100%;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            box-sizing: border-box;
+        }
+
+        input[type="text"]:invalid {
+            border-color: #e74c3c;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: #3498db;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>User Not Mapped</h1>
+        <p>The username <strong>{{ mu_username }}</strong> is not mapped to any account of M&P, enter HRMS Id to Map.</p>
+        {% if messages %}
+        {% for message in messages %}
+        {% if message.tags == 'success' %}
+        <div class="alert alert-success">
+            <strong>Success </strong>{{ message }}
+        </div>
+        {% elif message.tags == 'error' %}
+        <div class="alert alert-danger" style="color: red;">
+            <strong>Error </strong>{{ message }}
+        </div>
+        {% elif message.tags == 'info' %}
+        <div class="alert alert-info">
+            <strong>Info </strong>{{ message }}
+        </div>
+        {% else %}
+
+        {% endif %}
+
+
+        {% endfor %}
+        {% endif %}
+        <form method="post" action="{% url 'request_user_mapping' %}">
+            {% csrf_token %}
+            <input type="hidden" name="login_id" value="{{ mu_username }}">
+            <input type="text" name="requested_id" autocomplete="off"  placeholder="Enter Your HRMS Id to Map" maxlength="6" minlength="6" required pattern="[A-Za-z0-9]{6}">
+            <button type="submit">Request Mapping</button>
+        </form>
+    </div>
+</body>
+</html>

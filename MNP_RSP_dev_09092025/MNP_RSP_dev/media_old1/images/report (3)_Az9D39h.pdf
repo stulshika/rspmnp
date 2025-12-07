@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head><script type="text/javascript" src="/___vscode_livepreview_injected_script"></script>
+    <!-- other page -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="../pivot/css/bootstrap.min.css">
+
+    <script src="../pivot/js/jquery.min.js"></script>
+    <script src="../pivot/js/popper.min.js"></script>
+    <script src="../pivot/js/bootstrap.min.js"></script>
+    <script src="../pivot/js/jquery-ui.min.js"></script>
+
+    <!-- other page -->
+
+    <!-- header file start -->
+    <link rel="shortcut icon" type="image/x-icon" href="../images/indianrailways.ico">
+    <script src="../global.js"></script>
+    <link rel="stylesheet" href="../css/bootstrapv5_3.css">
+    <script src="../js/bootstrapv5_3.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="../css/basestyle.css">
+    <script src="../js/includehtml.js"></script>
+    <!-- header file end -->
+    <style>
+        body {
+            font-family: Helvetica, Arial, sans-serif;
+        }
+        table {
+                text-align: center;
+            }
+            th{
+                border: 1px solid grey;
+                padding: 2px;
+                font-family: Helvetica, Arial, sans-serif;
+                font-size: 10px;
+                font-weight: bold;
+            }
+            td {
+                border: 1px solid grey;
+                padding: 0px;
+                font-family: Helvetica, Arial, sans-serif;
+                font-size: 8px;
+                font-weight: bold;
+            }
+            .header-report{
+                font-family: Helvetica, Arial, sans-serif;
+                font-size: 12px;
+                font-weight: bold;
+            }
+            .page-break-before {
+                page-break-before: always;
+            }
+            .page-break-after {
+                page-break-after: always;
+            }
+            thead{
+                background-color: rgb(231, 229, 229);
+            }
+            .highlight {
+            background-color: #ffdcc4 !important;
+            
+        }
+
+    </style>
+
+
+</head>
+
+<body style="background-color:#fff4ea;">
+    <!-- <div w3-include-html="../header.html"></div>
+    <script>includeHTML();</script>
+ -->
+
+
+    <div class="container-fluid mt-5">
+        <div id="initialloader" style="margin: 10% 50%">
+            <div class="loader123"></div>
+            <div class="loader1234" style="margin-top: 5%;"></div>
+        </div>
+
+        <div id="mainloader">
+            <div class="container-fluid mt-4" style="width:99%;">
+                <div class="row mt-3">
+                    <div style="width: 80%;padding-right: 0px;padding-left: 0px;margin-left: 10%;margin-bottom: 10px;">
+                        <button style="float: right;" class="btn btn-info" onclick="download_as_pdf()">PDF</button>
+                        &nbsp;
+                        <button hidden style="float: right;" class="btn btn-info" id="export-button">Excel</button>
+                        &nbsp;
+                        <button hidden style="float: right;" class="btn btn-info" id="download-pdf">Print</button>
+                    </div>
+
+                    
+                        <div id="content-to-download">
+                            <div class="row ">
+                                <div class="col-12" style="text-align: left;">
+                                    <span class="header-report">6) Wagon</span>
+                                </div>
+                            </div>
+                            <div class="row ">
+                                <div class="col-12" style="text-align: left;">
+                                    <span class="header-report">a. Run examination Overdue</span>
+                                </div>
+                            </div>
+                            <br>
+                            <center> 
+                                <div>
+                                    <table id="main-table" style="page-break-inside: 180px;width: 60%;">
+                                        <thead >
+                                            <tr>
+                                                <th>Railway</th>
+                                                <th>KMS Overrun</th>
+                                                <th>No. of Days</th>
+                                                <th>No. of Loading</th>
+                                                <th>Total</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <br>
+                                <div>
+                                    <table style="page-break-inside: 180px;width: 60%;">
+                                        <thead >
+                                            <tr>
+                                                <th>Parameters</th>
+                                                <th>Units</th>
+                                                <th>Explanation</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>KMS Overrun</td>
+                                                <td>No Of Rakes</td>
+                                                <td>No of CC Rakes running invalid on the basis of kms overrun.</td>
+                                            </tr>
+                                            <tr>
+                                                <td>No of Days</td>
+                                                <td>No Of Rakes</td>
+                                                <td>No of CC and PREMIUM Rakes running invalid on the basis of days overrun.</td>
+                                            </tr>
+                                            <tr>
+                                                <td>No of Loading</td>
+                                                <td>No Of Rakes</td>
+                                                <td>No of End To End rakes running invalid due to more than one loading.</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                            </center>
+                            <br>
+                            <div class="row ">
+                                <div class="col-12" style="text-align: left;">
+                                    <span class="header-report">Details are provided in the annexure A6.</span>
+                                </div>
+                            </div>
+                        </div>
+            </div>
+        </div>
+
+        <div id="error-exists">
+            <label style="color:red; margin-top: 20%;margin-left: 40%; font-weight: bold;font-size: 20px;">Something
+                Went Wrong, Refresh again</label>
+        </div>
+
+        <script src="js/scheduler.js"></script>
+
+        </div>
+
+
+  
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.6.0/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.21/jspdf.plugin.autotable.min.js"></script>
+<script src="../pivot/js/html2pdf.bundle.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.0/xlsx.full.min.js"></script>
+
+
+<script>
+    function download_as_pdf() {
+        const now = new Date();
+        const year = now.getFullYear();
+        let month = now.getMonth() + 1;
+        let day = now.getDate();
+        let hours = now.getHours();
+        let minutes = now.getMinutes();
+        let seconds = now.getSeconds();
+        if (String(month).length === 1) month = '0' + String(month);
+        if (String(day).length === 1) day = '0' + String(day);
+        if (String(hours).length === 1) hours = '0' + String(hours);
+        if (String(minutes).length === 1) minutes = '0' + String(minutes);
+        if (String(seconds).length === 1) seconds = '0' + String(seconds);
+
+        const dateTime = `${day}-${month}-${year} ${hours}:${minutes}:${seconds}`;
+        document.querySelectorAll('.page-counter').forEach(header => {
+            header.innerHTML = `PAGE 1`; // Adjust if you need multiple pages
+        });
+
+        const element = document.getElementById('content-to-download');
+
+        html2pdf()
+            .from(element)
+            .set({
+                margin: 0.5,
+                filename: 'Safety_Reports_Freight.pdf',
+                html2canvas: { scale: 3, useCORS: true },
+                jsPDF: { orientation: 'portrait', unit: 'in', format: 'a4', compressPDF: true }
+            })
+            .toPdf()
+            .get('pdf')
+            .then(function (pdf) {
+                // Convert PDF to Blob
+                const blob = pdf.output('blob');
+                return blob;
+                
+                // Create FormData and append parameters
+                // const formData = new FormData();
+                // formData.append('file', blob, 'Safety_Reports_Freight.pdf');
+                // formData.append('grp', 'WAGON');
+                // formData.append('sqnc', '7');
+                // formData.append('mediaType', 'application/pdf');
+                // // Send FormData to your API
+                // fetch('https://www.foistest.indianrail.gov.in/uploadfile-1.0-SNAPSHOT/rest/file/upload', {
+                //     method: 'POST',
+                //     body: formData
+                // })
+                // .then(response => response.json())
+                // .then(data => console.log('Success:', data))
+                // .catch(error => console.error('Error:', error));
+            });
+    }
+</script>
+
+
+</body>
+
+</html>

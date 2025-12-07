@@ -1,0 +1,226 @@
+{% extends 'base1.html' %}
+{% load static %}
+{% block header %}
+
+<style>
+  .home-section {
+position: relative;
+margin-top: 50%;
+margin-left: 20%;
+height: 100vh;
+/* left: ; */
+top: 48px;
+width: calc(100% - 260px);
+transition: all 0.5s ease;
+}
+.home-section .home-content .bx-menu,
+.home-section .home-content .text {
+color: #11101d;
+font-size: 35px;
+}
+
+.home-section .home-content .bx-menu {
+margin: 0 0%;
+cursor: pointer;
+}
+
+.home-section .home-content .text {
+font-size: 26px;
+font-weight: 600;
+}
+    </style>
+{% endblock header %}
+{% block content %}
+<section class="home-section">
+    <center>
+        <h3 class="heading" style="margin-top: 8%;">Insert Monthly Progress</h3>
+        <br>
+    </center>
+        <label for="fname">Year</label>
+        <select id="year-dropdown" required>
+            <option value="" disabled selected>Select a year</option>
+            <option value="2023">2023</option>
+            <option value="2022">2022</option>
+            <option value="2021">2021</option>
+            <option value="2021">2020</option>
+            <option value="2021">2019</option>
+            <option value="2021">2018</option>
+            <option value="2021">2017</option>
+            <option value="2021">2016</option>
+            <option value="2021">2015</option>
+            <option value="2021">2014</option>
+            <option value="2021">2013</option>
+            <option value="2021">2012</option>
+            <option value="2021">2011</option>
+            <option value="2021">2010</option>
+            <option value="2021">2009</option>
+            <option value="2021">2008</option>
+            <option value="2021">2007</option>
+            <option value="2021">2006</option>
+            <option value="2021">2005</option>
+            <option value="2021">2004</option>
+            <option value="2021">2003</option>
+            <!-- Add more options for different years -->
+          </select>
+          <br>
+          <br>
+          
+          <p id="selected-year-text" class="hidden" style="margin-left: 14%;">Action Plan for expenditure under Plan Head 41 for the year<span id="selected-year"></span></p>
+          <br>
+          <div class="container1">
+          <div class="container">
+            <div class="card">
+              
+                <div class="card-body">
+                    <table class="table table-col" >
+                        <p class="p1">Yearly Target:
+                        </p>
+                        <tr>
+                            <th>(a) JNo. of machines to be supplied by COFMOW </th>
+                            <th><input type="text" id="field1" required></th>
+                        </tr>
+                        <tr>
+                            <th>(b)  Expendt. on COFMOW M/cs. (Rs. in Lakhs)</th>
+                            <th><input type="text" id="field2" required></th>
+                        </tr>
+                    </table>
+                    
+                    <br>
+                    <br>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="card">
+          
+                <div class="card-body">
+                    <table class="table table-col">
+                        <p class="p1">Actual upto:
+                        </p>
+                        <tr>
+                            <th>(a) No. of machines supplied by COFMOW  </th>
+                            <th><input type="text" id="field3" required></th>
+                        </tr>
+                        <tr>
+                            <th>(b) Expendt. on COFMOW M/cs. (Rs. in Lakhs)</th>
+                            <th><input type="text" id="field4" required></th>
+                        </tr>
+                    </table>
+                    
+                    <br>
+                    <br>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="card">
+               
+                <div class="card-body">
+                    <table class="table table-col">
+                        <p class="p1">Yearly Target:
+                        </p>
+                        <tr>
+                            <th>(a) No. of machines to be supplied by COS</th>
+                            <th><input type="text" id="field5" required></th>
+                        </tr>
+                        <tr>
+                            <th>(b)Expendt. on COS M/cs. (Rs. in Lakhs)</th>
+                            <th><input type="text"id="field6" required></th>
+                        </tr>
+                    </table>
+                    
+                    <br>
+                    <br>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="card">
+           
+                <div class="card-body">
+                    <table class="table table-col">
+                        <p class="p1">No. of similar machines and workload: 
+                        </p>
+                        <tr>
+                            <th>(a) Jobs loaded on load centre  </th>
+                            <th><input type="text" id="field7"required></th>
+                        </tr>
+                        <tr>
+                            <th>(b) Workload in hours/ months</th>
+                            <th><input type="text" id="field8" required></th>
+                        </tr>
+                    </table>
+                    <br>
+                    <center>
+                    <button type="button" class="btn btn-success" id="saveButton" disabled>Save</button>
+                </center>
+                    <br>
+                    <br>
+                    <br>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<script>
+    const yearDropdown = document.getElementById("year-dropdown");
+    const selectedYearText = document.getElementById("selected-year-text");
+    const selectedYear = document.getElementById("selected-year");
+    
+    yearDropdown.addEventListener("change", function() {
+      const selectedOption = yearDropdown.options[yearDropdown.selectedIndex];
+      const selectedValue = selectedOption.value;
+      const selectedText = selectedOption.text;
+    
+      if (selectedValue !== "") {
+        selectedYear.textContent = selectedText;
+        selectedYearText.classList.remove("hidden");
+      } else {
+        selectedYear.textContent = "";
+        selectedYearText.classList.add("hidden");
+      }
+    });
+    </script>
+
+<script>
+    // Get references to the required fields and the save button
+const field1 = document.getElementById('field1');
+const field2 = document.getElementById('field2');
+const field3 = document.getElementById('field3');
+const field4 = document.getElementById('field4');
+const field5 = document.getElementById('field5');
+const field6 = document.getElementById('field6');
+const field7 = document.getElementById('field7');
+const field8 = document.getElementById('field8');
+const saveButton = document.getElementById('saveButton');
+
+// Create a validation function
+function validateFields() {
+  const isField1Filled = field1.value.trim() !== '';
+  const isField2Filled = field2.value.trim() !== '';
+  const isField3Filled = field3.value.trim() !== '';
+  const isField4Filled = field4.value.trim() !== '';
+  const isField5Filled = field5.value.trim() !== '';
+  const isField6Filled = field6.value.trim() !== '';
+  const isField7Filled = field7.value.trim() !== '';
+  const isField8Filled = field8.value.trim() !== '';
+
+  if (isField1Filled && isField2Filled && isField3Filled &&isField4Filled && isField5Filled && isField6Filled && isField7Filled && isField8Filled) {
+    saveButton.disabled = false;
+  } else {
+    saveButton.disabled = true;
+  }
+}
+
+// Attach the validation function to each field's input event
+field1.addEventListener('input', validateFields);
+field2.addEventListener('input', validateFields);
+field3.addEventListener('input', validateFields);
+field4.addEventListener('input', validateFields);
+field5.addEventListener('input', validateFields);
+field6.addEventListener('input', validateFields);
+field7.addEventListener('input', validateFields);
+field8.addEventListener('input', validateFields);
+  </script>
+
+{% endblock content %}

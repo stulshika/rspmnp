@@ -1,0 +1,3015 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <!--<title> Responsive Sidebar Menu  | CodingLab </title>-->
+    <link rel="stylesheet" href="style.css">
+    <!-- Boxicons CDN Link -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/datatables/1.10.11/js/jquery.dataTables.min.js"></script>
+    <link href='https://unpkg.com/boxicons@2.0.7/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/datatables/1.10.11/css/dataTables.bootstrap.min.css"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.3/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+</head>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700&display=swap');
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+    }
+
+    .sidebar {
+        position: absolute;
+        left: 0;
+        top: 80;
+        height: 100%;
+        width: 78px;
+        background: #004080;
+        padding: 6px 14px;
+        z-index: 99;
+        transition: all 0.5s ease;
+    }
+
+    .sidebar.open {
+        width: 250px;
+    }
+
+    .sidebar .logo-details {
+        height: 60px;
+        display: flex;
+        align-items: center;
+        position: relative;
+    }
+
+    .sidebar .logo-details .icon {
+        opacity: 0;
+        transition: all 0.5s ease;
+    }
+
+    .sidebar .logo-details .logo_name {
+        color: #fff;
+        font-size: 20px;
+        font-weight: 600;
+        opacity: 0;
+        transition: all 0.5s ease;
+    }
+
+    .sidebar.open .logo-details .icon,
+    .sidebar.open .logo-details .logo_name {
+        opacity: 1;
+    }
+
+    .sidebar .logo-details #btn {
+        position: absolute;
+        top: 50%;
+        right: 0;
+        transform: translateY(-50%);
+        font-size: 22px;
+        transition: all 0.4s ease;
+        font-size: 23px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.5s ease;
+    }
+
+    .sidebar.open .logo-details #btn {
+        text-align: right;
+    }
+
+    .sidebar i {
+        color: #fff;
+        height: 60px;
+        min-width: 50px;
+        font-size: 28px;
+        text-align: center;
+        line-height: 60px;
+    }
+
+    .sidebar .nav-list {
+        margin-top: 20px;
+        height: 100%;
+    }
+
+    .sidebar li {
+        position: relative;
+        margin: 8px 0;
+        list-style: none;
+    }
+
+    .sidebar li .tooltip {
+        position: absolute;
+        top: -20px;
+        left: calc(100% + 15px);
+        z-index: 3;
+        background: #fff;
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
+        padding: 6px 12px;
+        border-radius: 4px;
+        font-size: 15px;
+        font-weight: 400;
+        opacity: 0;
+        white-space: nowrap;
+        pointer-events: none;
+        transition: 0s;
+    }
+
+    .sidebar li:hover .tooltip {
+        opacity: 1;
+        pointer-events: auto;
+        transition: all 0.4s ease;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+
+    .sidebar.open li .tooltip {
+        display: none;
+    }
+
+    .sidebar input {
+        font-size: 15px;
+        color: #FFF;
+        font-weight: 400;
+        outline: none;
+        height: 50px;
+        width: 100%;
+        width: 50px;
+        border: none;
+        border-radius: 12px;
+        transition: all 0.5s ease;
+        background: #1d1b31;
+    }
+
+    .sidebar.open input {
+        padding: 0 20px 0 50px;
+        width: 100%;
+    }
+
+    .sidebar .bx-search {
+        position: absolute;
+        top: 50%;
+        left: 0;
+        transform: translateY(-50%);
+        font-size: 22px;
+        background: #1d1b31;
+        color: #FFF;
+    }
+
+    .sidebar.open .bx-search:hover {
+        background: #1d1b31;
+        color: #FFF;
+    }
+
+    .sidebar .bx-search:hover {
+        background: #FFF;
+        color: #11101d;
+    }
+
+    .sidebar li a {
+        display: flex;
+        height: 100%;
+        width: 100%;
+        border-radius: 12px;
+        align-items: center;
+        text-decoration: none;
+        transition: all 0.4s ease;
+        background: #11101D;
+    }
+
+    .sidebar li a:hover {
+        background: #FFF;
+    }
+
+    .sidebar li a .links_name {
+        color: #fff;
+        font-size: 15px;
+        font-weight: 400;
+        white-space: nowrap;
+        opacity: 0;
+        pointer-events: none;
+        transition: 0.4s;
+    }
+
+    .sidebar.open li a .links_name {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .sidebar li a:hover .links_name,
+    .sidebar li a:hover i {
+        transition: all 0.5s ease;
+        color: #11101D;
+    }
+
+    .sidebar li i {
+        height: 50px;
+        line-height: 50px;
+        font-size: 18px;
+        border-radius: 12px;
+    }
+
+    .sidebar li.profile {
+        position: fixed;
+        height: 60px;
+        width: 78px;
+        left: 0;
+        bottom: -8px;
+        padding: 10px 14px;
+        background: #1d1b31;
+        transition: all 0.5s ease;
+        overflow: hidden;
+    }
+
+    .sidebar.open li.profile {
+        width: 250px;
+    }
+
+    .sidebar li .profile-details {
+        display: flex;
+        align-items: center;
+        flex-wrap: nowrap;
+    }
+
+    .sidebar li img {
+        height: 45px;
+        width: 45px;
+        object-fit: cover;
+        border-radius: 6px;
+        margin-right: 10px;
+    }
+
+    .sidebar li.profile .name,
+    .sidebar li.profile .job {
+        font-size: 15px;
+        font-weight: 400;
+        color: #fff;
+        white-space: nowrap;
+    }
+
+    .sidebar li.profile .job {
+        font-size: 12px;
+    }
+
+    .sidebar .profile #log_out {
+        position: absolute;
+        top: 50%;
+        right: 0;
+        transform: translateY(-50%);
+        background: #007bff;
+        width: 100%;
+        height: 60px;
+        line-height: 60px;
+        border-radius: 0px;
+        transition: all 0.5s ease;
+    }
+
+    .sidebar.open .profile #log_out {
+        width: 50px;
+        background: none;
+    }
+
+    .home-section {
+        position: relative;
+        background: #E4E9F7;
+        min-height: 100vh;
+        top: 0;
+        left: 78px;
+        width: calc(100% - 78px);
+        transition: all 0.5s ease;
+        z-index: 2;
+    }
+
+    .sidebar.open~.home-section {
+        left: 250px;
+        width: calc(100% - 250px);
+    }
+
+    .home-section .text {
+        display: inline-block;
+        color: #11101d;
+        font-size: 25px;
+        font-weight: 500;
+        margin: 18px
+    }
+
+    @media (max-width: 420px) {
+        .sidebar li .tooltip {
+            display: none;
+        }
+    }
+
+    /* create proposal styles */
+    .navbar {
+        margin-bottom: 0px;
+    }
+
+    .table-data {
+        background: #fff;
+        ;
+    }
+
+    .table-inputs {
+        margin-bottom: 0px
+    }
+
+    .table-inputs td {
+        padding: 4px;
+    }
+
+    .heading {
+        font-weight: 600;
+        color: #fff;
+        font-size: 1.5rem;
+        text-transform: uppercase;
+    }
+
+    h4 {
+        font-weight: 600;
+        color: #fff;
+        font-size: 1.2rem;
+    }
+
+    .header-rmrk {
+        font-weight: 600;
+        color: #4d4d4d;
+        font-size: 1rem;
+    }
+
+    .float-right-goto-link {
+        text-decoration: none;
+        cursor: pointer;
+        color: #fff;
+    }
+
+    .table-inhead td {
+        padding: 4px;
+    }
+
+    .table-span td {
+        width: 33%;
+        border: 0px;
+    }
+
+    .table-span {
+        margin-bottom: 0px;
+    }
+
+    input.right {
+        float: right;
+    }
+
+    .navbar {
+        background: #004080;
+        border-radius: 0px;
+    }
+
+    .navbar p.header {
+        color: #fff;
+        font-size: 2rem;
+        font-weight: 600;
+        margin-bottom: 0px;
+        margin-left: 1rem;
+        margin-top: 10px;
+    }
+
+    .home-section {
+        padding: 1rem;
+    }
+
+    .disableclass {
+        pointer-events: none;
+    }
+
+    .centered-input {
+        text-align: center;
+    }
+
+    .sr {
+        display: inline-block;
+    }
+
+
+    .dropdown-toggle::after {
+        display: inline-block;
+        margin-left: .255em;
+        vertical-align: .255em;
+        content: "";
+        color: white;
+        border-top: .3em solid;
+        border-right: .3em solid transparent;
+        border-bottom: 0;
+        border-left: .3em solid transparent;
+    }
+
+    .dropdown:hover .dropdown-toggle {
+        font-weight: bold;
+        color: white !important;
+    }
+
+    .dropdown:hover {
+        /* background-image: linear-gradient(to bottom right, rgb(98, 98, 245), white); */
+        /* text-transform: uppercase; */
+    }
+
+    .dropdown:hover .dropdown-toggle {
+        font-weight: bold;
+        color: white !important;
+    }
+
+    .dropdown:hover .dropdown-menu {
+        display: block;
+        text-transform: none;
+    }
+
+    .dropdown-menu .dropdown-item:hover {
+        background-image: linear-gradient(to bottom right, rgb(98, 132, 245), white);
+        /* text-transform: uppercase; */
+    }
+
+    .dropdown-menu {
+        margin-top: 0;
+    }
+
+    .menu li {
+        display: inline-block;
+        font-family: Arial;
+        padding-right: 0%;
+    }
+
+    .menu {
+        /* padding:0%; */
+        margin-bottom: 0%;
+    }
+
+    .btn-custom-orange {
+        background-color: orange;
+        color: white;
+    }
+
+    .btn-custom-grey {
+        background-color: #888;
+        color: white;
+    }
+
+    section:last-child {
+        display: flex;
+        justify-content: flex-end;
+    }
+
+    section:last-child button {
+        margin-left: 20px; /* Adjust the value to shift the buttons as desired */
+    }
+</style>
+
+
+<body>
+
+    {% if messages %}
+
+    <ul class="messages">
+        {% for message in messages %}
+        <li{% if message.tags %} class="{{ message.tags }}" {% endif %}>
+            {% if message.level == DEFAULT_MESSAGE_LEVELS.success %}
+            <script>
+                alert('SHUKLA')
+            </script>
+            : {% endif %}
+            {{ message }}
+            </li>
+            {% endfor %}
+    </ul>
+    {% endif %}
+
+    <nav class="navbar navbar-expand-sm bg-primary navbar-primary">
+        <div class="container-fluid">
+            <div class="d-flex justify-content-between align-items-center w-100">
+                <p class="header text-left">INDIAN MACHINARY AND PLANT PORTAL</p>
+                <ul style="padding-left: 0;padding-top:0; padding-bottom:0; padding-right:5px;margin:0; float: right">
+                    <li style="display:inline-block;">
+                        <h4
+                            style="margin:0%;color:#fff; font-family:quicksand,font-weight-bold, sans-serif;font-size:16px;font-weight:600;">
+                            Welcome&nbsp; {{request.session.empname|safe}}</h4>
+                    </li>
+                    <li class="nav-item dropdown" style="display:inline-block;">
+                        <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown"><img
+                                src="/static/images/profile2.webp" class="rounded-circle" style="width: 3.00rem;"
+                                alt="Profile" style="padding: 0 !important;" /></a>
+                        <div class="dropdown-menu dropdown-menu-left" style="left: -90px !important">
+                            {% if request.session.userrole == 'staff' %}
+                            <a href="/viewstaff_profile" class="dropdown-item">View Profile</a>
+                            {% endif %}
+                            <a href="/safety_changePassword" class="dropdown-item">Change Password</a>
+                            <div class="dropdown-divider"></div>
+                            <a href='/inspect_logout' onclick='return logoutConfirm();' class="dropdown-item">Logout</a>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+
+
+    <div class="sidebar bg-primary">
+        <div class="logo-details">
+            <i class='bx bx-menu' id="btn"></i>
+        </div>
+        <ul class="nav-list mt-2">
+            <li>
+                <i class='bx bx-search'></i>
+                <input type="text" placeholder="Search...">
+                <span class="tooltip">Search</span>
+            </li>
+            <li>
+                <a href="#">
+                    <i class='bx bx-folder'></i>
+                    <span class="links_name">User/Division</span>
+                </a>
+                <span class="tooltip">User/Division</span>
+            </li>
+            <li>
+                <a href="#">
+                    <i class='bx bx-folder'></i>
+                    <span class="links_name">Proposal</span>
+                </a>
+                <span class="tooltip">Proposal</span>
+            </li>
+            <li>
+                <a href="#">
+                    <i class='bx bx-folder'></i>
+                    <span class="links_name">Report</span>
+                </a>
+                <span class="tooltip">Report</span>
+            </li>
+            <li>
+                <a href="#">
+                    <i class='bx bx-folder'></i>
+                    <span class="links_name">Programme Details</span>
+                </a>
+                <span class="tooltip">Programme Details</span>
+            </li>
+            <li>
+                <a href="#">
+                    <i class='bx bx-folder'></i>
+                    <span class="links_name">Work in Progress</span>
+                </a>
+                <span class="tooltip">Work in Progress</span>
+            </li>
+            <li>
+                <a href="#">
+                    <i class='bx bx-folder'></i>
+                    <span class="links_name">Out of Turn</span>
+                </a>
+                <span class="tooltip">Out of Turn</span>
+            </li>
+            <li>
+                <a href="#">
+                    <i class='bx bx-folder'></i>
+                    <span class="links_name">Procurement Progress</span>
+                </a>
+                <span class="tooltip">Procurement Progress</span>
+            </li>
+            <li>
+                <a href="#">
+                    <i class='bx bx-user'></i>
+                    <span class="links_name">Profile</span>
+                </a>
+                <span class="tooltip">Profile</span>
+            </li>
+            <li class="profile">
+                <div class="profile-details">
+                    <!--<img src="profile.jpg" alt="profileImg">-->
+
+                </div>
+                <i class='bx bx-log-out' id="log_out"></i>
+            </li>
+        </ul>
+    </div>
+    <section class="home-section">
+        <div >
+            <ul class="nav nav-tabs" id="myTab" role="tablist">
+                <li class="nav-item">
+                    <a class="nav-link active btn btn-secondary" id="tab1-tab" data-toggle="tab" href="#home" role="tab"
+                        aria-controls="home" aria-selected="true">Main</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link btn btn-secondary {% if chk == 'N' %} disableclass {% endif %}" id="profile-tab"
+                        data-toggle="tab" href="#cof" onclick="return funccheckpk();" role="tab" aria-controls="cof" aria-selected="false">Cof/Comp</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link btn btn-secondary {% if chk == 'N' %} disableclass {% endif %}" id="contact-tab"
+                        data-toggle="tab" href="#cost" onclick="return funccheckpk();" role="tab" aria-controls="cost" aria-selected="false">Cost
+                        Details</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link btn btn-secondary {% if chk == 'N' %} disableclass {% endif %}" id="just-tab"
+                        data-toggle="tab" href="#replacement" onclick="return funccheckpk();" role="tab" aria-controls="replacement"
+                        aria-selected="false">Justification</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link btn btn-secondary {% if chk == 'N' %} disableclass {% endif %}" id="ror-tab"
+                        data-toggle="tab" href="#ror" onclick="return funccheckpk();" role="tab" aria-controls="ror" aria-selected="false"
+                        onclick="ror1();">ROR</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link btn btn-secondary" id="justii-tab" data-toggle="tab" href="#justii" role="tab"
+                        aria-controls="justii" onclick="return funccheckpk();" aria-selected="false">ROR-Justification</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link btn btn-secondary {% if chk == 'N' %} disableclass {% endif %}"
+                        id="replacement-tab" data-toggle="tab" onclick="return funccheckpk();" href="#just" role="tab" aria-controls="just"
+                        aria-selected="false">Replacement</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link btn btn-secondary" id="repjust-tab" data-toggle="tab" href="#repjust" role="tab"
+                        aria-controls="repjust" onclick="return funccheckpk();" aria-selected="false">Replacement Justification</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link btn btn-secondary {% if chk == 'N' %} disableclass {% endif %}" id="updoc-tab"
+                        data-toggle="tab" href="#updoc" role="tab" onclick="return funccheckpk();" aria-controls="updoc" aria-selected="false">Upload
+                        Doc</a>
+                </li>
+
+            <!-- <li class="nav-item">
+                    <a class="nav-link btn btn-secondary {% if chk == 'N' %} disableclass {% endif %}" id="comment-tab"
+                        data-toggle="tab" href="#comment" onclick="return funccheckpk();" role="tab" aria-controls="comment"
+                        aria-selected="true">Comment</a>
+                </li> -->
+            </ul>
+        </div>
+        <br>
+        <div class="tab-content" id="myTabContent">
+            <!-- fist -->
+            <div class="tab-pane active" id="home" role="tabpanel" aria-labelledby="tab1-tab">
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <div class="container-fluid">
+                        <div class="card">
+                            <div class="card-header header-rmrk">Select type of proposal (Addition/Replacement),
+                                Indigenous/Imported, COFMOW Compendium Item(Yes/No)
+                            </div>
+                            <div class="card-body">
+                                <table class="table table-striped table-bordered table-data">
+                                    <tr bgColor="#eaf4ff">
+                                        <td style="WIDTH: 152px" id="mop" name="mop1" value="20">
+                                            Regular/Out of turn
+                                        </td>
+                                        <td style="WIDTH: 5px">:</td>
+                                        <td>
+                                            <input type="radio" id="mop3" name="mop3" value="R">
+                                            <label for="mop2">Regular</label>
+                                            <input type="radio" id="mop3" name="mop3" value="O">
+                                            <label for="mop2">Out of turn</label>
+                                        </td>
+                                    </tr>
+                                    <tr bgColor="#eaf4ff">
+                                        <td style="WIDTH: 152px" id="cfy" name="cfy" value="10">
+                                            Financial Year
+                                        </td>
+                                        <td style="WIDTH: 5px">:</td>
+                                        <td>
+                                            <select name="finance_year" id="finance_year" id="cars">
+                                                <option value="">Choose the Year</option>
+                                                {% for i in finyr %}
+                                                <option value={{i}}>{{i}}</option>
+                                                {%endfor%}
+                                            </select>
+                                        </td>
+                                    </tr>
+                                    <tr bgColor="#eaf4ff">
+                                        <td style="WIDTH: 152px" id="replace" name="Replacement" value="10">
+                                            Replacement/Addition
+                                        </td>
+                                        <td style="WIDTH: 5px">:</td>
+                                        <td>
+                                            <input type="radio" id="rep" name="rep" value="R" onclick="replacement()">
+                                            <label for="age1">Replacement</label>
+                                            <input type="radio" id="rep" name="rep" value="A" onclick="ror()">
+                                            <label for="age1">Addition</label>
+                                        </td>
+                                    </tr>
+                                    <tr bgColor="#eaf4ff">
+                                        <td style="WIDTH: 152px" id="Indi" name="Indigenous" value="10">
+                                            Indigenous/Imported
+                                        </td>
+                                        <td style="WIDTH: 5px">:</td>
+                                        <td>
+                                            <input type="radio" id="ind" name="ind" value="Indigenous">
+                                            <label for="age1">Indigenous</label>
+                                            <input type="radio" id="ind" name="ind" value="Non-Indegeneous">
+                                            <label for="age1">Imported</label>
+                                        </td>
+                                    </tr>
+                                    <tr bgColor="#eaf4ff">
+                                        <td style="WIDTH: 152px"  value="10">
+                                            COFMOW Compendium
+                                        </td>
+                                        <td style="WIDTH: 5px">:</td>
+                                        <td>
+                                            <input type="radio" id="yes" name="yes" value="C" onclick="set1()">
+                                            <label id="yes1">Yes</label>
+                                            <input type="radio" id="yes" name="yes" value="N" onclick="set2()">
+                                            <label id="no1">No</label>
+                                        </td>
+                                    </tr>
+                                    <tr bgColor="#eaf4ff">
+                                        <td style="WIDTH: 152px" id="depart" name="depart" value="10">
+                                            Department
+                                        </td>
+                                        <td style="WIDTH: 5px">:</td>
+                                        <td>
+                                            <!-- <input type="radio" name="group1">Medical</input> -->
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                            <div class="card-footer">You can select the item from Frequently used item list, or click on
+                                Create
+                                Proposal button to select item not present in the list.</div>
+                        </div>
+                    </div>
+
+                 
+                    <br>
+                    <center><button type="button" class="btn btn-success" onclick="showProposal()">Save and Continue</button></center>
+                   {% comment %} <section style="text-align: center;">
+                        
+                        <button type="button" class="btn btn-secondary" onclick="myFunction()">Submit</button>
+                        <button type="button" class="btn btn-primary">Update</button>
+                        <button type="button" class="btn btn-warning">Preview</button>
+                    </section>
+                    <section style="text-align: left;">
+                        <button type="button" class="btn btn-custom-orange" id="prevBtn" onclick="gotoprevpage()">Previous</button>
+                        <button type="button" class="btn btn-custom-grey" id="nextBtn" onclick="gotonextpage()">Next</button>
+                    </section> {% endcomment %}
+                </form>
+            </div>
+            <!-- 2nd -->
+            <div class="tab-pane fade" id="cof" role="tabpanel" aria-labelledby="profile-tab">
+                <div id="stepsec">
+                    <div class="container">
+                        <div class="card">
+                            <div class="card-header header-rmrk"></div>
+                            <div class="card-body">
+                                <table class="table table-striped table-bordered table-data">
+                                    <tr>
+                                        <th>Enter Machine ID</th>
+                                        <th><input type="text" id="1fname" name="1fname"></th>
+                                        <th><button type="button" class="btn btn-success" onclick="return funccofcost()">Next</button></th>
+                                    </tr>
+                                </table>
+                                <table class="table table-col">
+                                    <p>Select the Machine by using any of the Selection Criteria below and type the
+                                        Machine
+                                        Id in
+                                        the textbox shown above
+                                        Search By Machine ID, Machine Name and Specification, Again Choose Machine ID
+                                    </p>
+                                    <tr>
+                                        <th>Machine Name</th>
+                                        <th><input type="text" id="fname" name="fname"></th>
+                                        <th><button type="button" class="btn btn-primary">Search</button></th>
+                                    </tr>
+                                    <tr>
+                                        <th>Machine ID</th>
+                                        <th><input type="text" id="fname" name="fname"></th>
+                                        <th><button type="button" class="btn btn-primary"
+                                                onclick="showcofmowdata()">Search</button></th>
+                                    </tr>
+                                    <tr>
+                                        <th>Specification No.</th>
+                                        <th><input type="text" id="fname" name="fname"></th>
+                                        <th><button type="button" class="btn btn-primary">Search</button></th>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="table-responsive col-md-12">
+                    <table class="table table-striped table-bordered table-hover table-data" id="table_cofmow">
+
+                        <thead>
+                            <tr>
+                                <th>Select Machine ID</th>
+                                <th>IsSelected</th>
+                                <th>Machine_ID</th>
+                                <th>item_desc</th>
+                                <th>officer</th>
+                                <th>m_desc1</th>
+                                <th>m_desc2</th>
+                                <th>capacity1</th>
+                                <th>capacity2</th>
+                                <th>COST2223</th>
+                                <th>COST2324</th>
+                                <th>specification_no2324</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <!-- 3rd -->
+            <div class="tab-pane fade" id="cost" role="tabpanel" aria-labelledby="contact-tab">
+                <div id="stepfirst">
+                    <center>
+                        <h4>Proposal Creation Step 2 of 6</h4>
+                    </center>
+                    <div class="container">
+                        <table class="table table-striped table-bordered table-data">
+                            <TR bgColor="#eaf4ff" align="left">
+
+                                <TD style="width: 50px;"><label id="lblitemcode" style="text-align: left;">Item
+                                        Code</label>
+                                </TD>
+                                <td><input type="text" id="fname" name="fname" disabled></td>
+
+                            </TR>
+                            <TR bgColor="#eaf4ff">
+                                <TD><label id="lbldes" runat="server" Font-Names="Verdana" Width="551px"
+                                        Font-Size="8pt">Description</label>
+                                </TD>
+                                <td><input type="text" id="desc" name="desc"></td>
+
+                            </TR>
+                            <TR bgColor="#eaf4ff">
+                                <!--  -->
+                                <TD><label id="lblshdes">Short Description</label></TD>
+
+                                <td><input type="text" id="sdesc" name="sdesc"></td>
+                            </TR>
+                            <br>
+                            <TR bgColor="#FBFBF8">
+                                <th>
+                                    <DIV align="center" style="height: 60px;">Cost Details</FONT><BR>
+                                    </DIV>
+                                    <table>
+                                        <tr>
+                                            <TD width="25%">
+                                                <DIV align="center">
+                                                    <FONT face="Verdana" size="1">Basic Cost</label>
+                                                </DIV>
+                                            </TD>
+                                            <td> <input type="number" id="bcost" onfocus="clearValue()"
+                                                    oninput="validateInput(this.value)" onblur="costcal()" value="0"
+                                                    class="centered-input" name="bcost" required></FONT><BR></td>
+                                        </tr>
+                                        <tr>
+                                            <TD width="25%">
+                                                <DIV align="center">
+                                                    <FONT face="Verdana" size="1">Total Unit Cost</label>
+                                                </DIV>
+                                            </TD>
+                                            <td>
+                                                <input type="text" id="tuc" onblur="costcal()" readonly value="0"
+                                                    class="centered-input" name="tuc"></STRONG></FONT><BR>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <TD width="25%">
+                                                <DIV align="center">
+                                                    <FONT face="Verdana" size="1">Quantity</label>
+                                                </DIV>
+                                            </TD>
+                                            <td><input type="number" onfocus="clearValue1()" onblur="totalcost()"
+                                                    value="1" class="centered-input" id="qty" name="qty" min="1" max="999" onchange="return validateNumber()";></STRONG>
+                                                </FONT><BR>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <TD width="25%">
+                                                <DIV align="center">
+                                                    <FONT face="Verdana" size="1">Total Cost</label></FONT>
+                                                </DIV>
+                                            </TD>
+                                            <td><input type="text" id="tcost" class="centered-input" readonly
+                                                    name="tcost"></STRONG><BR></td>
+                                        </tr>
+                                        <tr>
+                                            <TD width="25%">
+                                                <DIV align="center">
+                                                    <FONT face="Verdana" size="1">Location</label></FONT>
+                                                </DIV>
+                                            </TD>
+                                            <td><input type="text" id="locn" name="locn"  maxlength='50'></STRONG><BR>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <TD width="25%">
+                                                <DIV align="center">
+                                                    <FONT face="Verdana" size="1">Allocation</label></FONT>
+                                                </DIV>
+                                            </TD>
+                                            <td><select class="select1" name="pro" id="pro">
+                                                    <option value="proposal">Search</option>
+                                                </select><BR>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <TD width="25%">
+                                                <DIV align="center">
+                                                    <FONT face="Verdana" size="1">Consinee</label>
+                                                    </FONT>
+                                                </DIV>
+                                            </TD>
+                                            <td><input type="text" id="cnse" name="cnse" maxlength="90"></STRONG><BR>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <TD width="25%">
+                                                <DIV align="center">
+                                                    <FONT face="Verdana" size="1">Department</label>
+                                                    </FONT>
+                                                </DIV>
+                                            </TD>
+                                            <td><select class="select1" name="cat" id="dept">
+                                                    <option value="proposal">Search</option>
+
+                                                </select><BR>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <TD width="25%">
+                                                <DIV align="center">
+                                                    <FONT face="Verdana" size="1">Category</label></FONT>
+                                                </DIV>
+                                            </TD>
+                                            <td><select class="select1" name="cat" id="cat">
+                                                    <option value="proposal">Search</option>
+
+                                                </select><BR>
+                                            </td>
+                                        </tr>
+
+                                        <tr>
+                                            <TD width="25%">
+                                                <DIV align="center">
+                                                    <FONT face="Verdana" size="1">Procuring Agency</label></FONT>
+                                                </DIV>
+                                            </TD>
+                                            <td><select class="select1" name="cars" id="pa">
+                                                    <option value="">Search</option>
+                                                    <option>COS</option>
+                                                    <option>COFMOW</option>
+                                                </select><BR>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <TD width="25%">
+                                                <DIV align="center">
+                                                    <label for="GM Sanction"> GM'S Sanction </label>
+                                                </DIV>
+                                            </TD>
+                                            <td>
+                                                <input type="checkbox" id="scales" name="scales" checked>
+                                            </td>
+
+                                        </tr>
+                                    </table>
+                                </th>
+
+                                <TD>
+                                    <div style="height: 40px;">
+                                        <FONT face="Verdana" color="#000000" size="1"><B>Erection & Commissioning
+                                                Charges
+                                                (Including Foundation and
+                                                other Charges) Divided into Mechanical, Electrical, Engineering and S &
+                                                T
+                                                Sub Estimate</B></FONT>
+                                    </div>
+                                    <table class="table table-striped table-inhead">
+                                        <tr>
+                                            <TD>
+                                                <table class="table table-span">
+                                                    <tr>
+                                                        <td>
+                                                            <div>
+                                                                <FONT face="Verdana" size="1"><B>COST PARAMETERS(IN
+                                                                        RUPEES)</B></FONT><BR>
+                                                            </div>
+                                                        </td>
+                                                        <td>
+                                                            <FONT face="Verdana" size="1"><B>Percentage(%)/Fixed(F)</B>
+                                                            </FONT><BR>
+                                                        </td>
+                                                        <td>
+                                                            <FONT face="Verdana" size="1"><B>Values</B></FONT><BR>
+                                                        </td>
+                                                    </tr>
+                                                </table>
+
+                                            </TD>
+                                        </tr>
+                                        <tr>
+                                            <TD>
+                                                <table class="table table-span">
+                                                    <tr>
+                                                        <td>
+                                                            <div>
+                                                                <FONT face="Verdana" size="1"><input type="checkbox"
+                                                                        id="enableReadonly11"
+                                                                        onchange="toggleReadonly(this.id,'fname11');updateClearValue(this);"
+                                                                        name="vehicle1" value="Bike">Optional
+                                                                    Accessories</FONT><BR>
+                                                            </div>
+                                                        </td>
+                                                        <td>
+                                                            <input type="number" onfocus="clearValue2()" readonly
+                                                                value="0" class="centered-input" id="fname11"
+                                                                name="fname11" onblur="copyText('fname11','fname21')">
+                                                        </td>
+                                                        <td>
+                                                            F<input type="text" readonly value="0"
+                                                                class="centered-input pl" id="fname21" name="fname21">
+                                                        </td>
+                                                    </tr>
+                                                </table>
+
+                                            </TD>
+                                        </tr>
+                                        <tr>
+                                            <TD>
+                                                <table class="table table-span">
+                                                    <tr>
+                                                        <td>
+                                                            <div>
+                                                                <FONT face="Verdana" size="1"><input type="checkbox"
+                                                                        id="enableReadonly12"
+                                                                        onchange="toggleReadonly(this.id,'fname12')"
+                                                                        name="vehicle1" value="Bike">Excise
+                                                                    Duty</FONT><BR>
+                                                            </div>
+                                                        </td>
+                                                        <td>
+                                                            <input type="number" onfocus="clearValue3()"
+                                                                onblur='excisedutycal()' readonly value="0"
+                                                                class="centered-input" id="fname12" name="fname12">
+                                                        </td>
+                                                        <td>
+                                                            % <input type="text" readonly value="0"
+                                                                class="centered-input" id="excsduty" name="excsduty">
+                                                        </td>
+                                                    </tr>
+                                                </table>
+                                            </TD>
+                                        </tr>
+                                        <tr>
+                                            <TD>
+                                                <table class="table table-span">
+                                                    <tr>
+                                                        <td>
+                                                            <div>
+                                                                <FONT face="Verdana" size="1"><input type="checkbox"
+                                                                        id="enableReadonly13"
+                                                                        onchange="toggleReadonly(this.id,'fname13')"
+                                                                        name="vehicle1" value="Bike">CST
+                                                                </FONT><BR>
+                                                            </div>
+                                                        </td>
+                                                        <td>
+                                                            <input type="number" onfocus="clearValue4()"
+                                                                onchange='cstcal()' readonly value="0"
+                                                                class="centered-input" id="fname13" name="fname13">
+                                                        </td>
+                                                        <td>
+                                                            % <input type="text" readonly value="0"
+                                                                class="centered-input" id="cst1" name="cst1">
+                                                        </td>
+                                                    </tr>
+                                                </table>
+                                            </TD>
+                                        </tr>
+                                        <tr>
+                                            <TD>
+                                                <table class="table table-span">
+                                                    <tr>
+                                                        <td>
+                                                            <div>
+                                                                <FONT face="Verdana" size="1"><input type="checkbox"
+                                                                        id="enableReadonly14"
+                                                                        onchange="toggleReadonly(this.id,'fname14')"
+                                                                        name="vehicle1" value="Bike">Freigt
+                                                                </FONT><BR>
+                                                            </div>
+                                                        </td>
+                                                        <td>
+                                                            <input type="number" onfocus="clearValue5()" readonly
+                                                                value="0" class="centered-input" id="fname14"
+                                                                name="fname14" onblur="copyText('fname14','fname24')">
+                                                        </td>
+                                                        <td>
+                                                            F <input type="text" readonly value="0"
+                                                                class="centered-input pl" id="fname24" name="fname24">
+                                                        </td>
+                                                    </tr>
+                                                </table>
+                                            </TD>
+                                        </tr>
+                                        <tr>
+                                            <TD>
+                                                <table class="table table-span">
+                                                    <tr>
+                                                        <td>
+                                                            <div>
+                                                                <FONT face="Verdana" size="1"><input type="checkbox"
+                                                                        id="enableReadonly15"
+                                                                        onchange="toggleReadonly(this.id,'fname15')"
+                                                                        name="vehicle15" value="Bike">Insurance
+                                                                </FONT><BR>
+                                                            </div>
+                                                        </td>
+                                                        <td>
+                                                            <input type="number" onfocus="clearValue6()"
+                                                                onchange='inscal()' readonly value="0"
+                                                                class="centered-input" id="fname15" name="fname15">
+                                                        </td>
+                                                        <td>
+                                                            % <input type="text" readonly value="0"
+                                                                class="centered-input" id="insrnc" name="insrnc">
+                                                        </td>
+                                                    </tr>
+                                                </table>
+                                            </TD>
+                                        </tr>
+                                        <tr>
+                                            <TD>
+                                                <table class="table table-span">
+                                                    <tr>
+                                                        <td>
+                                                            <div>
+                                                                <FONT face="Verdana" size="1"><input type="checkbox"
+                                                                        id="enableReadonly16"
+                                                                        onchange="toggleReadonly(this.id,'fname16')"
+                                                                        name="vehicle1" value="Bike">Contingencies
+                                                                </FONT><BR>
+                                                            </div>
+                                                        </td>
+                                                        <td>
+                                                            <input type="number" onfocus="clearValue7()"
+                                                                onchange='contingencical()' readonly value="0"
+                                                                class="centered-input" id="fname16" name="fname16">
+                                                        </td>
+                                                        <td>
+                                                            % <input type="text" readonly value="0"
+                                                                class="centered-input" id="conting5" name="conting5">
+                                                        </td>
+                                                    </tr>
+                                                </table>
+                                            </TD>
+                                        </tr>
+                                        <tr>
+                                            <TD>
+                                                <table class="table table-span">
+                                                    <tr>
+                                                        <td>
+                                                            <div>
+                                                                <FONT face="Verdana" size="1"><input type="checkbox"
+                                                                        id="enableReadonly17"
+                                                                        onchange="toggleReadonly(this.id,'fname17')"
+                                                                        name="gmsntn" value="yes/no">Mech.Sub
+                                                                    Estimate</FONT><BR>
+                                                            </div>
+                                                        </td>
+                                                        <td>
+                                                            <input type="number" onfocus="clearValue8()"
+                                                                onblur="copyText('fname17','fname27')" readonly
+                                                                value="0" class="centered-input" id="fname17"
+                                                                name="fname17">
+                                                        </td>
+                                                        <td>
+                                                            F <input type="text" readonly value="0"
+                                                                class="centered-input pl" id="fname27" name="fname27">
+                                                        </td>
+                                                    </tr>
+                                                </table>
+                                            </TD>
+                                        </tr>
+                                        <tr>
+                                            <TD>
+                                                <table class="table table-span">
+                                                    <tr>
+                                                        <td>
+                                                            <div>
+                                                                <FONT face="Verdana" size="1"><input type="checkbox"
+                                                                        id="enableReadonly18"
+                                                                        onchange="toggleReadonly(this.id,'fname18')"
+                                                                        name="vehicle1" value="Bike">Electrical Sub
+                                                                    Estimate</FONT><BR>
+                                                            </div>
+                                                        </td>
+                                                        <td>
+                                                            <input type="number" onfocus="clearValue9()"
+                                                                onblur="copyText('fname18','fname28')" readonly
+                                                                value="0" class="centered-input" id="fname18"
+                                                                name="fname18">
+                                                        </td>
+                                                        <td>
+                                                            F <input type="text" readonly value="0"
+                                                                class="centered-input pl" id="fname28" name="fname28">
+                                                        </td>
+                                                    </tr>
+                                                </table>
+                                            </TD>
+                                        </tr>
+                                        <tr>
+                                            <TD>
+                                                <table class="table table-span">
+                                                    <tr>
+                                                        <td>
+                                                            <div>
+                                                                <FONT face="Verdana" size="1"><input type="checkbox"
+                                                                        id="enableReadonly19"
+                                                                        onchange="toggleReadonly(this.id,'fname19')"
+                                                                        name="vehicle1" value="Bike">Eng
+                                                                    Sub
+                                                                    Estimate</FONT><BR>
+                                                            </div>
+                                                        </td>
+                                                        <td>
+                                                            <input type="number" onfocus="clearValue10()"
+                                                                onblur="copyText('fname19','fname29')" readonly
+                                                                value="0" class="centered-input" id="fname19"
+                                                                name="fname19">
+                                                        </td>
+                                                        <td>
+                                                            F <input type="text" readonly value="0"
+                                                                class="centered-input pl" id="fname29" name="fname29">
+                                                        </td>
+                                                    </tr>
+                                                </table>
+                                            </TD>
+                                        </tr>
+                                        <tr>
+                                            <TD>
+                                                <table class="table table-span">
+                                                    <tr>
+                                                        <td>
+                                                            <div>
+                                                                <FONT face="Verdana" size="1"><input type="checkbox"
+                                                                        id="enableReadonly20"
+                                                                        onchange="toggleReadonly(this.id,'fname20')"
+                                                                        name="vehicle1" value="Bike">S % T
+                                                                    Sub
+                                                                    Estimate</FONT><BR>
+                                                            </div>
+                                                        </td>
+                                                        <td>
+                                                            <input type="number" onfocus="clearValue11()"
+                                                                onblur="copyText('fname20','fname30')" readonly
+                                                                value="0" class="centered-input" id="fname20"
+                                                                name="fname20">
+                                                        </td>
+                                                        <td>
+                                                            F <input type="text" readonly value="0"
+                                                                class="centered-input pl" id="fname30" name="fname30">
+                                                        </td>
+                                                    </tr>
+                                                </table>
+                                            </TD>
+                                        </tr>
+                                        <tr>
+                                            <TD>
+                                                <table class="table table-span">
+                                                    <tr>
+                                                        <td>
+                                                            <div>
+                                                                <FONT face="Verdana" size="1"><input type="checkbox"
+                                                                        id="enableReadonly31"
+                                                                        onchange="toggleReadonly(this.id,'fname31')"
+                                                                        name="vehicle1" value="Bike">Other
+                                                                    Charges</FONT><BR>
+                                                            </div>
+                                                        </td>
+                                                        <td>
+                                                            <input type="number" onfocus="clearValue12()"
+                                                                onblur="copyText('fname31','fname41')" readonly
+                                                                value="0" class="centered-input" id="fname31"
+                                                                name="fname31">
+                                                        </td>
+                                                        <td>
+                                                            F <input type="text" readonly value="0"
+                                                                class="centered-input pl" id="fname41" name="fname42">
+                                                        </td>
+                                                    </tr>
+                                                </table>
+                                            </TD>
+                                        </tr>
+                                        <tr>
+                                            <TD>
+                                                <table class="table table-span">
+                                                    <tr>
+                                                        <td>
+                                                            <div>
+                                                                <FONT face="Verdana" size="1"><input type="checkbox"
+                                                                        id="enableReadonly22"
+                                                                        onchange="toggleReadonly(this.id,'fname32')"
+                                                                        name="vehicle1" value="Bike">D&G
+                                                                </FONT><BR>
+                                                            </div>
+                                                        </td>
+                                                        <td>
+                                                            <input type="number" onchange='dngcal()' readonly value="0"
+                                                                onfocus="clearValue13()" class="centered-input"
+                                                                id="fname32" name="fname32">
+                                                        </td>
+                                                        <td>
+                                                            % <input type="text" readonly value="0"
+                                                                class="centered-input" id="fname42" name="fname42">
+                                                        </td>
+                                                    </tr>
+                                                </table>
+                                            </TD>
+                                        </tr>
+                                        <tr>
+                                            <TD>
+                                                <table class="table table-span">
+                                                    <tr>
+                                                        <td>
+                                                            <div>
+                                                                <FONT face="Verdana" size="1"><input type="checkbox"
+                                                                        id="enableReadonly33"
+                                                                        onchange="toggleReadonly(this.id,'fname33')"
+                                                                        name="vehicle1" value="Bike">GST
+                                                                </FONT><BR>
+                                                            </div>
+                                                        </td>
+                                                        <td>
+                                                            <input type="number" onfocus="clearValue14()"
+                                                                onblur="copyText('fname33','fname43')" readonly
+                                                                value="0" class="centered-input" id="fname33"
+                                                                name="fname33">
+                                                        </td>
+                                                        <td>
+                                                            F <input type="text" readonly value="0"
+                                                                class="centered-input pl" id="fname43" name="fname43">
+                                                        </td>
+                                                    </tr>
+                                                </table>
+                                            </TD>
+                                        </tr>
+                                    </table>
+                                </TD>
+                            </TR>
+                        </table>
+                    </div>
+                </div>
+                <section style="text-align: center;">
+                    <button type="submit" class="btn btn-success" onclick="save()">Save and Continue</button>
+                    <button type="button" class="btn btn-secondary" onclick="myFunction()">Submit</button>
+                    <button type="button" class="btn btn-primary">Update</button>
+                    <button type="button" class="btn btn-warning">Preview</button>
+                </section>
+            </div> 
+            <div class="tab-pane fade" id="just" role="tabpanel" aria-labelledby="just-tab">
+                <div class="container">
+                    <div class="card">
+                        <div class="card-header header-rmrk"></div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-6">
+                                    <label for="complno">Category</label>
+                                    <select name="catg" id="catg" class="form-control">
+                                        <option value="">Select Category</option>
+                                        {% for s in z %}
+                                        <option value="{{s.0}}">{{s.1}}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                                <div class="row">
+                                    <div class="col-6">
+                                        <label for="complno">Local Plant No.</label>
+                                        <input type="text" class="form-control" name="localplantno" id="localplantno">
+                                    </div>
+                                    <div class="col-6">
+                                        <label>Year of Purchase</label>
+                                        <input type="number" class="form-control" name="yofpurch" id="yofpurch">
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-6">
+                                        <h6><label for="">Description</label></h6>
+                                        <input type="text" class="form-control" name="descr" id="descr">
+                                    </div>
+                                    <div class="col-6">
+                                        <label>Cost(in Rs.)</label>
+                                        <input type="number" class="form-control" name="costrs" id="costrs">
+                                    </div>
+                                </div>
+
+                                <div class="col-6">
+                                    <label>Expected Life</label>
+                                    <input type="number" class="form-control" name="explife" id="explife">
+                                </div>
+                            </div>
+                            <br>
+                            <center>
+                                <button type="button" class="btn btn-success" onclick="replacementsaving()">Save and
+                                    Continue</button>
+                                <button type="button" class="btn btn-secondary" data-dismiss="modal">Back</button>
+                            </center>
+                            <br>
+                            <br>
+                            <div class="table-responsive col-md-12">
+                                <table class="table table-striped table-bordered table-hover table-data"
+                                    id="table_replace">
+
+                                    <thead>
+                                        <tr>
+                                            <th>Proposal No.</th>
+                                            <th>Category</th>
+                                            <th>Local Plant No.</th>
+                                            <th>Year of Purchase</th>
+                                            <th>Description</th>
+                                            <th>Cost(in Rs.)</th>
+                                            <th>Expected Life</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <script type="text/javascript"
+                                src="http://ajax.googleapis.com/ajax/libs/jquery/1.7.2/jquery.min.js"></script>
+
+                        </div>
+                    </div>
+                </div>
+            </div>           
+            <div class="tab-pane fade" id="replacement" role="tabpanel" aria-labelledby="replacement-tab">
+                <div class="container">
+                    <div class="card">
+                        <div class="card-header header-rmrk"></div>
+                        <div class="card-body">
+
+                            <div class="form-group">
+                                <!-- <table>
+                                <tr>
+                                  <td><label for="sr">Sr no.</label><br>
+                                  <input type="text" id="sr_no" name="sr no" style="width:30%;"></td>
+                                  <td><label for="sr">Add Justification</label><br>
+                                    <input type="text" id="sr_no" name="sr no"></td>
+                                    <!-- &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; -->
+                                <!-- <td></td>
+                                    <td></td>
+                                    <td><input type="button" class="btn btn-primary" value="ADD" onclick="add_vet();" style="margin-top: 30px; float:right;"></td>
+                                  <td><input type="button" class="btn btn-primary" value="RESET" onclick="add_vet();" style="margin-top: 30px; float:right;"></td>
+                                
+                                </tr>
+                                  </table> -->
+                                <div class="row">
+
+                                    <div class="col-sm-4">
+                                        <!-- <label for="sr">Sr no.</label> -->
+                                        <!-- <input type="text" id="sr_no" name="sr no" Style="width:80px ;"> -->
+                                        <label for="sr" id="sr">Add Justification</label>
+                                        <!-- <input type="text" id="sr_no" name="sr no"> -->
+                                        <!-- <textarea rows="1" cols="30"></textarea> -->
+                                        <textarea id="justfcn" name="justfcn" rows="5" cols="100" maxlength='150'></textarea>
+
+
+                                    </div>
+                                    <div class="col-sm-1"></div>
+                                    <div class="col-sm-2">
+                                        <!-- <label for="sr">Add Justification</label><br>
+                                        <input type="text" id="sr_no" name="sr no">
+                                        <textarea rows="1" cols="30"></textarea>
+                                        <textarea id="rordet" name="=rordet" rows="4" cols="50"></textarea> -->
+                                    </div>
+                                    <div class="col-sm-2"></div>
+                                    <div class="col-sm-10">
+                                        <input type="button" class="btn btn-primary" value="ADD"
+                                            onclick="add_justntext();">
+                                        <input type="button" class="btn btn-primary" value="RESET" class="right"
+                                            onclick="reset_jsfn();">
+
+                                    </div>
+                                </div>
+
+
+                            </div>
+                            <br>
+                            <div class="table-responsive col-md-12">
+                                <table class="table table-striped table-bordered table-hover table-data"
+                                    id="tablejstfn">
+
+                                    <thead>
+                                        <tr>
+                                            <th>Sr No.</th>
+                                            <th>Add Justification</th>
+                                            <th>Edit</th>
+                                            <th>Delete</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- {% for i in obj %}
+                                           <tr>
+                                               <td>{{i.srno}}</td>
+                                               <td>{{i.MATJSFN}}</td>
+                                               <td>{{i.edit}}</td>
+                                               <td>{{i.delete}}</td>
+                                            </tr>
+                                        {% endfor %} -->
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <script type="text/javascript"
+                                src="http://ajax.googleapis.com/ajax/libs/jquery/1.7.2/jquery.min.js"></script>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tab-pane fade" id="repjust" role="tabpanel" aria-labelledby="repjust-tab">
+                <div id="stepsec">
+                    <center>
+                        <h3 class="heading1">Replacement Justification</h3>
+                    </center>
+                    <div class="container">
+                        <div class="card">
+                            <div class="card-header header-rmrk"></div>
+                            <div class="card-body">
+                                <table class="table table-col">
+                                    <tr>
+                                        <th>No. of shifts machines working regulary</th>
+                                        <th><input type="text" id="shiftmchn" onkeypress="return allowOnlyNumbers(event)" name="shiftmchn" class="textbox1" maxlength='1'></th>
+                                    </tr>
+                                </table>
+                                <table class="table table-col">
+                                    <p class="p1">No. of similar machines and workload
+                                    </p>
+                                    <tr>
+                                        <th>(a) Jobs loaded on load centre </th>
+                                        <th><input type="text" id="jobloaded" name="jobloaded" onkeypress="return allowOnlyFloat(event)" maxlength="5" class="textbox1"></th>
+                                    </tr>
+                                    <tr>
+                                        <th>(b) Workload in hours/ months</th>
+                                        <th><input type="text" id="wrkload" name="wrkload" onkeypress="return allowOnlyFloat(event)" maxlength="5" class="textbox1"></th>
+                                    </tr>
+                                    <tr>
+                                        <th>(c) Total number of similar machines in load centre</th>
+                                        <th><input type="text" id="simmchn" name="simmchn" onkeypress="return allowOnlyFloat(event)" maxlength="5" class="textbox1"></th>
+                                    </tr>
+                                    <tr>
+                                        <th> (d) Capacity Shortfall</th>
+                                        <th><input type="text" id="cpctsrtfall" name="'cpctsrtfall" onkeypress="return allowOnlyFloat(event)" maxlength="5" class="textbox1">
+                                        </th>
+                                    </tr>
+                                </table>
+                                <table class="table table-col">
+                                    <p class="p1">If machine replacement sought due to frequent/ excessive breakdown :
+                                    </p>
+                                    <tr>
+                                        <th>(a) Average number of breakdown/ month</th>
+                                        <th><input type="text" class="textbox1" id="breakdown" onkeypress="return allowOnlyFloat(event)" maxlength="5" name="breakdown"></th>
+                                    </tr>
+                                    <tr>
+                                        <th> (b) Average percentage of breakdown hours versus total hours per month</th>
+                                        <th><input type="text" class="textbox1" id="perbreakdown" name="perbreakdown" onkeypress="return allowOnlyFloat(event)" maxlength="5">
+                                        </th>
+                                    </tr>
+                                </table>
+                                <table class="table table-col">
+                                    <p class="p1">If machine replacement sought due to loss of accuracy :
+                                    </p>
+                                    <tr>
+                                        <th>(a) Accuracy requirement of job</th>
+                                        <th><input type="text" class="textbox1" id="accuracyrequirement"
+                                                name="accuracyrequirement"></th>
+                                    </tr>
+                                    <tr>
+                                        <th>(b) Actual capability of old machine</th>
+                                        <th><input type="text" id="actlcpct" name="actlcpct" class="textbox1"></th>
+                                    </tr>
+                                </table>
+                                <br>
+                                <br>
+                                <br>
+                                <center>
+                                    <button type="button" class="btn btn-success"
+                                        onclick="replacementjustfnsaving()">Save and Continue</button>
+                                    <button type="button" class="btn btn-secondary"
+                                        data-dismiss="modal">Continue</button>
+                                </center>
+                                <br>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tab-pane fade" id="ror" role="tabpanel" aria-labelledby="ror-tab">
+                <div id="stepsec">
+                    <div class="container">
+                        <div class="card">
+                            <div class="card-header header-rmrk"></div>
+                            <div class="card-body">
+                                <h6>Return on Return (ROR)</h6>
+                                <div class="table-responsive col-md-12">
+                                    <table class="table table-striped table-bordered table-hover table-data"
+                                        id="tableror">
+
+                                        <thead>
+                                            <tr>
+                                                <th rowspan="2">Item No</th>
+                                                <th rowspan="2">Category</th>
+                                                <th rowspan="2">Description</th>
+                                                <th rowspan="2">Quantity</th>
+                                                <th rowspan="2">Allocation</th>
+                                                <th rowspan="2">Cost</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {% for i in chk2 %}
+                                            <tr>
+                                                <!-- <td>{{i.MAVPRSLNO}}</td>
+                                                <td></td>
+                                                <td>{{i.MAVDESC}}</td>
+                                                <td>{{i.MANQTY}}</td>
+                                                <td>{{i.MAVALCNCODE}}</td>
+                                                <td>{{i.MANTTLCOST}}</td> -->
+
+                                                <!-- <th><button type="button" class="btn btn-secondary" data-toggle="modal" data-target="#myModal" onclick="openForm()">View</button></th>
+                                    <th><button type="button" class="btn btn-warning" data-toggle="modal" data-target="#exampleModal">Edit</button></th>
+                                    <th><button type="button" class="btn btn-danger" data-toggle="modal" data-target="#exampleModalLong">Delete</button></th>
+                                    <th><button type="button" class="btn btn-secondary" data-toggle="modal" data-target="#myModal" onclick="openForm()">D</button></th>
+                                    <th><button type="button" class="btn btn-warning" data-toggle="modal" data-target="#exampleModal">HF</button></th>
+                                    <th><button type="button" class="btn btn-danger" data-toggle="modal" data-target="#exampleModalLong">DF</button></th> -->
+                                            </tr>
+                                            <!-- {% endfor %} -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <center>
+                                    <label for="fname">Return on Investment(%)</label><br>
+                                    <input type="text" id="roi" name="roi" onkeypress="return allowOnlyFloat(event)"; maxlength="6"><br><br>
+                                    <h6>Please type or paste ROR details.</h6>
+                                    <textarea id="rordet" name="=rordet" rows="4" cols="50"></textarea>
+                                    <br>
+                                    <button type="button" class="btn btn-success" onclick="return saveror()">Save and
+                                        Continue</button>
+                                    <button type="button" class="btn btn-secondary">Close</button>
+                                </center>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tab-pane fade" id="justii" role="tabpanel" aria-labelledby="justii-tab">
+                <!-- Hello Pratibha.... -->
+                <div id="stepsec">
+                    <center>
+                        <h3 class="heading1">ROR-Justification</h3>
+                    </center>
+                    <div class="container">
+                        <div class="card">
+                            <div class="card-header header-rmrk"></div>
+                            <div class="card-body">
+                                <table class="table table-col">
+                                    <p class="p1">No. of similar machines and workload:
+                                    </p>
+                                    <tr>
+                                        <th>(a) Jobs loaded on load centre </th>
+                                        <th><input type="text" class="textbox1"></th>
+                                    </tr>
+                                    <tr>
+                                        <th>(b) Workload in hours/ months</th>
+                                        <th><input type="text" class="textbox1"></th>
+                                    </tr>
+                                    <tr>
+                                        <th>(c) Total number of similar machines in load centre</th>
+                                        <th><input type="text" class="textbox1"></th>
+                                    </tr>
+                                    <tr>
+                                        <th> (d) Capacity Shortfall</th>
+                                        <th><input type="text" class="textbox1"></th>
+                                    </tr>
+                                </table>
+
+                                <br>
+                                <br>
+                                <br>
+                                <center>
+                                    <button type="button" class="btn btn-success" onclick="justfnprt2saving()">Save and
+                                        Continue</button>
+                                    <button type="button" class="btn btn-secondary"
+                                        data-dismiss="modal">Continue</button>
+                                </center>
+                                <br>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tab-pane fade" id="updoc" role="tabpanel" aria-labelledby="updoc-tab">
+                <div id="stepsecs">
+                    <div class="container">
+                        <div class="card">
+                            <div class="card-header header-rmrk"></div>
+                            <div class="card-body">
+
+                                <span >Title</span>
+                                <input id="titleupload" name="titleupload" class="form-control" maxlength="100" width="30%" type="text" placeholder="Enter the Title"/><br>
+                                <input id="uploadPDF" type="file" name="file" onchange="return checkFile(this)";/>&nbsp;
+                                <span id="boot-icon" class="bi bi-eye"
+                                    style="font-size: 49px; color: rgb(128, 128, 128);"></span>
+                                <input type="button" id="previewimg" value="Preview" class="btn btn-warning" data-toggle="modal" data-target="#previewModal"/>
+                                
+                                <table id="tble">
+                                    <input type="button" value="Add" onclick="save_n_addpdf();"
+                                        class="btn btn-primary" />
+                                    <h6>Note: Please save the file name with (Proposal Id_filename)</h6>
+                                </table>
+                                <hr>
+                                <div class="table-responsive col-md-12">
+                                    <table class="table table-striped table-bordered table-hover table-data" id="pdf_tbl">
+
+                                        <thead>
+                                            <tr>
+                                                <th>Sr No.</th>
+                                                <th>Title</th>
+                                                <th>View</th>
+                                                <th>Delete</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td colspan="4" style="align:center">No data</td>
+                                                
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                <div style="clear:both">
+                                    <iframe id="viewer" frameborder="0" scrolling="no" width="100%"
+                                        height="400"></iframe>
+                                </div>
+                                &emsp;
+
+                                <script type="text/javascript"
+                                    src="http://ajax.googleapis.com/ajax/libs/jquery/1.7.2/jquery.min.js"></script>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tab-pane fade" id="comment" role="tabpanel" aria-labelledby="comment-tab">
+                <div id="stepsec">
+                    <div class="container">
+                        <div class="card">
+                            <div class="card-header header-rmrk"></div>
+                            <div class="card-body">
+                                <table class="table table-striped table-bordered table-data">
+                                    <tr>
+                                        <p>
+                                            Kindly enter comments, in case of more than one comments just enter another
+                                            comments and click the save button.</p>
+                                        <th>Comments</th>
+                                        <th><input type="text" id="comment1" name="comment1" size="90"></th>
+                                        <th><button type="button" class="btn btn-success" onclick="savecomment()">Save
+                                                and Continue</button></th>
+                                        <th><button type="button" class="btn btn-secondary">Close</button></th>
+                                    </tr>
+                                </table>
+                            </div>
+                            <div class="table-responsive col-md-12">
+                                <table class="table table-striped table-bordered table-hover table-data"
+                                    id="tablecomment">
+
+                                    <thead>
+                                        <tr>
+                                            <th>Sr No.</th>
+                                            <th>User</th>
+                                            <th>Date</th>
+                                            <th>Comments</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- <section style="text-align: center;">
+                <button type="button" class="btn btn-secondary" onclick="myFunction()">Submit</button>
+                <button type="submit" class="btn btn-success" onclick="showProposal()">Save and Continue</button>
+                <button type="button" class="btn btn-primary">Update</button>
+                <button type="button" class="btn btn-warning">Preview</button>
+            </section> -->
+
+        </div>
+    </section>
+    &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;<input type="text" id="primaryKey" name="primaryKey">
+    <!-- Modal -->
+    <div class="modal fade" id="previewModal" tabindex="-1" role="dialog" aria-labelledby="previewModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="previewModalLabel">Image Preview</h5>
+              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </div>
+            <div class="modal-body">
+              <img id="previewImage" src="#" alt="Image Preview" style="max-width: 100%;">
+              <span id="iframedata"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    <script>
+        $(document).ready(function () {
+            // $('#table_cofmow').DataTable();
+            $('input').blur(function () {                     
+                $(this).val(
+                    $.trim($(this).val())
+                );
+              });
+            $('textarea').blur(function () {                     
+            $(this).val(
+                $.trim($(this).val())
+            );
+            });
+              
+            $('#uploadPDF').change(function(event) {
+            var file = event.target.files[0];                
+            var reader = new FileReader();
+            reader.onload = function(event) {
+            var ext=file.name.split('.');
+            if (ext[1]=='jpeg' || ext[1]=='JPEG' || ext[1]=='Jpeg' || ext[1]=='JPG' || ext[1]=='jpg' || ext[1]=='Jpg'|| ext[1]=='PNG' || ext[1]=='png' || ext[1]=='Png')
+            {
+                $('#previewImage').attr('src', event.target.result);
+                $('#iframedata').hide();
+                $('#previewImage').show();
+            }
+            else{
+                $('#iframedata').html('<iframe src="'+event.target.result+'" style="width: 100%; height: 500px;"></iframe>')
+                $('#iframedata').show();
+                $('#previewImage').hide();
+            }
+                
+                //$('#previewimg').click();
+            }          
+            reader.readAsDataURL(file);
+            });
+            //hideing all tabs
+            
+
+
+              $('#previewimg').click(function (){
+                if($('#uploadPDF').val() == '')
+                {
+                    alert('Please Select the File first...');
+                    $('#uploadPDF').focus();
+                    return false;
+
+                }
+              });
+            $.ajax({
+                type: 'GET',
+                url: "{% url 'dropdowndata' %}",
+                dataType: 'json',
+                data: { 'insp_number': 'mark_officer_id' },
+                success: function (response) {
+                    console.log(response)
+                    let data = ''
+                    let str = ''
+                    let str1 = ''
+                    for (let i = 0; i < response.activity_obj.length; i++) {
+                        data += '<option value=' + response.activity_obj[i]['MAVALCNCODE'] + '>' + response.activity_obj[i]['MAVALCN'] + '</option>'
+                    }
+                    $('#pro').append(data)
+                    for (let i = 0; i < response.obj.length; i++) {
+                        str += '<option value=' + response.obj[i]['MACCATCODE'] + '>' + response.obj[i]['MAVCATNAME'] + '</option>'
+
+                    }
+                    $('#cat').append(str)
+                    for (let i = 0; i < response.obj2.length; i++) {
+                        str1 += '<option value=' + response.obj2[i]['MACDEPTCODE'] + '>' + response.obj2[i]['MAVDEPTNAME'] + '</option>'
+                    }
+                    $('#dept').append(str1)
+
+
+                }
+            });
+        });
+
+        function set1() {
+            //$('#profile-tab').removeClass('disableclass');
+            //$('#contact-tab').addClass('disableclass');
+            $('#myTab a[href="#cof"]').parent('li').show();
+            $('#profile-tab').show();
+           
+        }
+        function set2() {
+            //$('#profile-tab').addClass('disableclass');
+            $('#myTab a[href="#cof"]').parent('li').hide();
+            $('#profile-tab').hide();
+            
+            //$('#contact-tab').removeClass('disableclass');
+        }
+
+        function replacement() {
+            $('#replacement-tab').removeClass('disableclass');
+            $('#repjust-tab').removeClass('disableclass');
+            $('#ror-tab').addClass('disableclass');
+            $('#justii-tab').addClass('disableclass');
+        }
+        function ror() {
+            $('#replacement-tab').addClass('disableclass');
+            $('#repjust-tab').addClass('disableclass');
+            $('#ror-tab').removeClass('disableclass');
+            $('#justii-tab').removeClass('disableclass');
+        }
+
+
+        let sidebar = document.querySelector(".sidebar");
+        let closeBtn = document.querySelector("#btn");
+        let searchBtn = document.querySelector(".bx-search");
+
+        closeBtn.addEventListener("click", () => {
+            sidebar.classList.toggle("open");
+            menuBtnChange();//calling the function(optional)
+        });
+
+        searchBtn.addEventListener("click", () => { // Sidebar open when you click on the search iocn
+            sidebar.classList.toggle("open");
+            menuBtnChange(); //calling the function(optional)
+        });
+
+        // following are the code to change sidebar button(optional)
+        function menuBtnChange() {
+            if (sidebar.classList.contains("open")) {
+                closeBtn.classList.replace("bx-menu", "bx-menu-alt-right");//replacing the iocns class
+            } else {
+                closeBtn.classList.replace("bx-menu-alt-right", "bx-menu");//replacing the iocns class
+            }
+        }
+
+        function ror1() {
+            pk = document.getElementById('primaryKey').value;
+            $.ajax({
+                type: 'GET',
+                url: "{% url 'rateofreturn' %}",
+                dataType: 'json',
+                data: { 'pk': pk },
+                success: function (data) {
+                    console.log(data, data.length)
+                    let row = '';
+                    for (let i = 0; i < data.length; i++) {
+                        row += `<tr><td>${data[i].MAVPRSLNO}</td><td></td><td>${data[i].MAVDESC}</td><td>${data[i].MANQTY}</td><td>${data[i].MAVALCNCODE__MAVALCN}</td><td>${data[i].MANTTLCOST}</td></tr>`;
+
+                    }
+
+                    $('#tableror tbody').empty();
+                    $('#tableror tbody').append(row);
+
+                }
+            });
+        }
+
+
+        function showcofmowdata() {
+            $.ajax({
+                method: 'GET',
+                url: "{% url 'fetchcofmowdata' %}",
+                dataType: 'json',
+                data: { '123': 123 },
+                success: function (data) {
+                    console.log(data, data.length)
+                    let row = '';
+                    for (let i = 0; i < data.data.length; i++) {
+                        row += '<tr><td><input type="radio" name="mch" id="' + data.data[i].MAV_ITEMDETWDE + '" onclick="fetch_machineid(this.id)"></td><td>False<td>' + data.data[i].MAV_ITEMDETWDE + '</td><td>' + data.data[i].MAV_ITEMDESC + '</td><td>' + data.data[i].MAV_OFCR + '</td><td>' + data.data[i].MAV_MDESC1 + '</td><td>' + data.data[i].MAV_MDESC2 + '</td><td>' + data.data[i].MAV_CPCT1 + '</td><td>' + data.data[i].MAV_CPCT2 + '</td><td>' + data.data[i].MAD_COST2223 + '</td><td>' + data.data[i].MAD_COST2324 + '</td><td>' + data.data[i].MAV_SPFNNO2324 + '</td></tr>';
+                    }
+                    $('#table_cofmow tbody').empty();
+                    $('#table_cofmow tbody').append(row);
+                }
+            });
+        }
+
+        //$(function () {
+        //    $(checkbox).click(function () {
+        //        if ($('#checkbox').is(':checked')) {
+        //            $('#appTimes').find('input').attr('disabled', true);
+        //        } else {
+        //            $('#appTimes').find('input').removeAttr('disabled');
+        //        }
+        //    });
+        //});
+
+        function fetch_machineid(id) {
+            $.ajax({
+                method: 'GET',
+                url: "{% url 'fetch_machineid' %}",
+                dataType: 'json',
+                data: { 'id': id },
+                success: function (response) {
+                    console.log(response)
+                    $('#1fname').val(response.data)
+                    // document.getElementById('1fname').value = response  
+                }
+            });
+        }
+
+        function saveror() {
+            var ror=$('#roi').val();
+            var rordet=$('#rordet').val();
+            var pk=$('#primaryKey').val();
+            if (pk =="")
+            {
+                alert("Please enter the details in the Main page...")
+                return false;
+            }
+            else if (ror=="")
+            {
+                alert("Please enter the Rate of Return Percentage..")
+                $('#roi').focus();
+                return false;
+            }
+            else if (rordet=="")
+            {
+                alert("Please enter the Rate of Return details..")
+                $('#rordet').focus();
+                return false;
+            }
+            else
+            {
+                
+                let pk = document.getElementById('primaryKey').value;
+                let roi = $('#roi').val()
+                let rordet = $('#rordet').val()
+                rordata = { 'pk': pk, 'roi': roi, 'rordet': rordet }
+                $.ajax({
+                    method: 'GET',
+                    url: "{% url 'save_ror' %}",
+                    dataType: 'json',
+                    data: rordata,
+                    successs: function (response) {
+                        alert(response)
+                        alert('ROR data saved successfully !')
+                        console.log(response)
+                    }
+                });
+            }
+        }
+        var globaljustId = '0';
+        function add_justntext() {
+            let pk = document.getElementById('primaryKey').value;
+            let Justification = $('#justfcn').val()
+            if (pk==''){
+                alert('Please enter data in the main page...');
+                return false;
+            }
+            else if (Justification=="")
+            {
+                alert('Please enter the Justification...');
+                $('#justfcn').focus();
+                return false;
+            }
+            else
+            {
+            justndata = { 'pk': pk, 'Justification': Justification, 'globaljustId': globaljustId }
+
+            alert("Add justification to the table");
+
+            $.ajax({
+                method: 'GET',
+                url: "{% url 'add_justntext' %}",
+                dataType: 'json',
+                data: justndata,
+
+                success: function (data) {
+                    console.log(data)
+                    let row = '';
+                    for (let i = 0; i < data.length; i++) {
+                        row += `<tr id="row${data[i].id}"><td>${i + 1}</td><td>${data[i].MATJSFN}</td><td><button onclick="editEntry('${data[i].id}','${data[i].MATJSFN}')">Edit</button></td><td><button onclick="deleteEntry(${data[i].id})">Delete</button></td></tr>`;
+                    }
+                    $('#tablejstfn tbody').empty();
+                    $('#tablejstfn tbody').append(row);
+                    $('#justfcn').val('')
+                },
+                error: function (err) {
+                    alert(err)
+                }
+            });
+        }
+        }
+
+        function deleteEntry(id) {
+            // Remove the row from the table
+            $.ajax({
+                method: 'GET',
+                url: "{% url 'delete_justntext' %}",
+                dataType: 'json',
+                data: { 'id': id },
+
+                success: function (response) {
+
+                    console.log(response);
+                    if (response.status === true) {
+                        $('#row' + id).remove();
+                    }
+                }
+            });
+        }
+
+        function deleteEntry_pdf(id) {
+            // Remove the row from the table
+            $.ajax({
+                method: 'GET',
+                url: "{% url 'delete_pdf' %}",
+                dataType: 'json',
+                data: { 'id': id },
+
+                success: function (response) {
+
+                    console.log(response);
+                    if (response.status === true) {
+                        $('#row' + id).remove();
+                    }
+                }
+            });
+        }
+
+        function editEntry(id, val) {
+            globaljustId = id;
+            $('#justfcn').val(val);
+
+        }
+
+        function reset_jsfn() {
+            globaljustId = '0';
+
+            // Reset the form to its initial state
+            $('#justfcn').val('');
+
+        }
+
+
+        function replacementsaving() {
+            let pk = document.getElementById('primaryKey').value;
+            catg = $('#catg').val()
+            localplantno = $('#localplantno').val()
+            yofpurch = $('#yofpurch').val()
+            descr = $('#descr').val()
+            costrs = $('#costrs').val()
+            explife = $('#explife').val()
+
+            $.ajax({
+                method: 'GET',
+                url: "{% url 'save_replacement' %}",
+                dataType: 'json',
+                data: { 'pk': pk, 'catg': catg, 'localplantno': localplantno, 'yofpurch': yofpurch, 'descr': descr, 'costrs': costrs, 'explife': explife },
+                success: function (data) {
+                    alert('Show replacement data in the table')
+                    data = data.data1;
+                    $('#table_replace tbody').empty();
+                    let row = ''
+                    for (let i = 0; i < data.length; i++) {
+
+                        row += `<tr id="row"><td>${data[i].MAVPRSLNO}</td><td>${data[i].MAVASSTCODE__MAV_ITEM_CODE}</td><td>${data[i].MAVITEMCODE}</td><td>${data[i].MAIYEARPURC}</td><td>${data[i].MAVDESC}</td><td>${data[i].MAICOST}</td><td>${data[i].MAIEXPLIFE}</td></tr>`;
+
+                    }
+                    $('#table_replace tbody').append(row)
+                },
+                error: function (err) {
+                    alert('error')
+                }
+
+            });
+
+        }
+
+
+        function savecomment() {
+            let pk = document.getElementById('primaryKey').value;
+            let comment = document.getElementById('comment1').value;
+
+            $.ajax({
+                method: 'GET',
+                url: "{% url 'save_comment' %}",
+                dataType: 'json',
+                data: { 'pk': pk, 'comment': comment },
+
+                success: function (res) {
+                    alert('Show the comment in the table !')
+                    $('#tablecomment tbody').empty();
+                    let row = ''
+                    for (let i = 0; i < res.data.length; i++) {
+
+                        row += `<tr id="row"><td>${res.data[i].MAVPRSLNO}</td><td>${res.data[i].MAVUSERID}</td><td>${res.data[i].MADRMRKDATETIME}</td><td>${res.data[i].MAVRMRK}</td></tr>`;
+
+                    }
+                    $('#tablecomment tbody').append(row)
+                },
+                error: function (err) {
+                    alert('error')
+                }
+
+            });
+
+
+        }
+
+
+        function replacementjustfnsaving() {
+            let pk = document.getElementById('primaryKey').value;
+            let shiftmchn = $('#shiftmchn').val()
+            let jobloaded = $('#jobloaded').val()
+            let wrkload = $('#wrkload').val()
+            let simmchn = $('#simmchn').val()
+            let cpctsrtfall = $('#cpctsrtfall').val()
+            let breakdown = $('#breakdown').val()
+            let perbreakdown = $('#perbreakdown').val()
+            let accuracyrequirement = $('#accuracyrequirement').val()
+            let actlcpct = $('#actlcpct').val()
+
+            $.ajax({
+                method: 'GET',
+                url: "{% url 'save_replacementjustfn' %}",
+                dataType: 'json',
+                data: { 'pk': pk, 'shiftmchn': shiftmchn, 'jobloaded': jobloaded, 'wrkload': wrkload, 'simmchn': simmchn, 'cpctsrtfall': cpctsrtfall, 'breakdown': breakdown, 'perbreakdown': perbreakdown, 'accuracyrequirement': accuracyrequirement, 'actlcpct': actlcpct },
+
+                success: function (data) {
+                    alert(data.msg)
+                }
+            })
+        }
+
+
+        function justfnprt2saving() {
+            let pk = document.getElementById('primaryKey').value;
+            let jobloaded = $('#jobloaded').val()
+            let wrkload = $('#wrkload').val()
+            let simmchn = $('#simmchn').val()
+            let cpctsrtfall = $('#cpctsrtfall').val()
+
+            $.ajax({
+                method: 'GET',
+                url: "{% url 'justfnprt2saving' %}",
+                dataType: 'json',
+                data: { 'pk': pk, 'jobloaded': jobloaded, 'wrkload': wrkload, 'simmchn': simmchn, 'cpctsrtfall': cpctsrtfall },
+
+                success: function (data) {
+                    alert(data.msg)
+                }
+            })
+        }
+
+
+
+        function save() {
+            
+            pro = $('#pro').val()
+            dept = $('#dept').val()
+            cat = $('#cat').val()
+            pa = $('#pa').val()
+            desc = $('#desc').val()
+            sdesc = $('#sdesc').val()
+            bcost = $('#bcost').val()
+            tuc = $('#tuc').val()
+            tcost = $('#tcost').val()
+            qty = $('#qty').val()
+            tcost = $('#tcost').val()
+            locn = $('#locn').val()
+            cnse = $('#cnse').val()
+            if ($('#primaryKey').val()=="") 
+            {
+                alert("Please enter the details in the Main page... ")
+                return false;
+            }
+            else if (desc=="")
+            {
+                alert("Please enter the Description of the Machine")
+                $('#desc').focus()
+                return false
+            }
+            else if (sdesc=="")
+            {
+                alert("Please enter the Short Description of the Machine")
+                $('#sdesc').focus()
+                return false
+            } 
+            else if (bcost=="")
+            {
+                alert("Please enter the Basic Cost of the Machine")
+                $('#bcost').focus()
+                return false
+            }
+            else if (tuc=="")
+            {
+                alert("Please enter the Total Cost of the Machine")
+                $('#tuc').focus()
+                return false
+            }else if (qty=="")
+            {
+                alert("Please enter the Quantity of the Machine")
+                $('#qty').focus()
+                return false
+            }else if (locn=="")
+            {
+                alert("Please enter the Location of the Machine")
+                $('#locn').focus()
+                return false
+            }else if (pro=="proposal")
+            {
+                alert("Please select the allocation of the Machine")
+                $('#pro').focus()
+                return false
+            }else if (cnse=="")
+            {
+                alert("Please enter the consignee details...")
+                $('#cnse').focus()
+                return false
+            }else if (dept=="")
+            {
+                alert("Please select the department...")
+                $('#dept').focus()
+                return false
+            }else if (cat=="")
+            {
+                alert("Please select the Category...")
+                $('#cat').focus()
+                return false
+            }else if (pa=="")
+            {
+                alert("Please select the Procuring Agency...")
+                $('#pa').focus()
+                return false
+            }
+            else
+            {
+                var main_arr=[]
+                var check1 = ''
+                if (document.getElementById('scales').checked == true) {
+                    check1 = 'Y'
+                }
+                else {
+                    check1 = 'N'
+                }
+
+                main_arr = [];
+                if (document.getElementById('enableReadonly11').checked == true) {
+                    code = '1'
+                    data1 = document.getElementById('fname11').value;
+                    data2 = document.getElementById('fname21').value;
+                    main_arr.push({ 'code': code, 'data1': data1, 'data2': data2 })
+                }
+                main_arr1 = [];
+                if (document.getElementById('enableReadonly12').checked == true) {
+                    code = '2'
+                    data1 = document.getElementById('fname12').value;
+                    data2 = document.getElementById('excsduty').value;
+                    main_arr.push({ 'code': code, 'data1': data1, 'data2': data2 })
+
+                }
+
+                main_arr2 = [];
+                if (document.getElementById('enableReadonly13').checked == true) {
+                    code = '3'
+                    data1 = document.getElementById('fname13').value;
+                    data2 = document.getElementById('cst1').value;
+                    main_arr.push({ 'code': code, 'data1': data1, 'data2': data2 })
+                }
+
+                main_arr3 = [];
+                if (document.getElementById('enableReadonly14').checked == true) {
+                    code = '4'
+                    data1 = document.getElementById('fname14').value;
+                    data2 = document.getElementById('fname24').value;
+                    main_arr.push({ 'code': code, 'data1': data1, 'data2': data2 })
+                }
+
+                main_arr4 = [];
+                if (document.getElementById('enableReadonly15').checked == true) {
+                    code = '5'
+                    data1 = document.getElementById('fname15').value;
+                    data2 = document.getElementById('insrns').value;
+                    main_arr.push({ 'code': code, 'data1': data1, 'data2': data2 })
+                }
+
+                main_arr5 = [];
+                if (document.getElementById('enableReadonly16').checked == true) {
+                    code = '6'
+                    data1 = document.getElementById('fname16').value;
+                    data2 = document.getElementById('conting5').value;
+                    main_arr.push({ 'code': code, 'data1': data1, 'data2': data2 })
+                }
+
+                main_arr6 = [];
+                if (document.getElementById('enableReadonly17').checked == true) {
+                    code = '7'
+                    data1 = document.getElementById('fname17').value;
+                    data2 = document.getElementById('fname27').value;
+                    main_arr.push({ 'code': code, 'data1': data1, 'data2': data2 })
+                }
+
+                main_arr7 = [];
+                if (document.getElementById('enableReadonly18').checked == true) {
+                    code = '8'
+                    data1 = document.getElementById('fname18').value;
+                    data2 = document.getElementById('fname28').value;
+                    main_arr.push({ 'code': code, 'data1': data1, 'data2': data2 })
+                }
+
+                main_arr8 = [];
+                if (document.getElementById('enableReadonly19').checked == true) {
+                    code = '9'
+                    data1 = document.getElementById('fname19').value;
+                    data2 = document.getElementById('fname29').value;
+                    main_arr.push({ 'code': code, 'data1': data1, 'data2': data2 })
+                }
+
+                main_arr9 = [];
+                if (document.getElementById('enableReadonly20').checked == true) {
+                    code = '10'
+                    data1 = document.getElementById('fname20').value;
+                    data2 = document.getElementById('fname30').value;
+                    main_arr.push({ 'code': code, 'data1': data1, 'data2': data2 })
+                }
+
+                main_arr10 = [];
+                if (document.getElementById('enableReadonly31').checked == true) {
+                    code = '11'
+                    data1 = document.getElementById('fname31').value;
+                    data2 = document.getElementById('fname41').value;
+                    main_arr.push({ 'code': code, 'data1': data1, 'data2': data2 })
+                }
+
+                main_arr11 = [];
+                if (document.getElementById('enableReadonly22').checked == true) {
+                    code = '12'
+                    data1 = document.getElementById('fname32').value;
+                    data2 = document.getElementById('fname42').value;
+                    main_arr.push({ 'code': code, 'data1': data1, 'data2': data2 })
+                }
+
+                main_arr12 = [];
+                if (document.getElementById('enableReadonly33').checked == true) {
+                    code = '13'
+                    data1 = document.getElementById('fname33').value;
+                    data2 = document.getElementById('fname43').value;
+                    main_arr.push({ 'code': code, 'data1': data1, 'data2': data2 })
+                }
+                
+                let pk = document.getElementById('primaryKey').value;
+                mydata = { 'primarykey': pk, 'main_arr': JSON.stringify(main_arr), 'main_arr1': JSON.stringify(main_arr1), 'main_arr2': JSON.stringify(main_arr2), 'main_arr3': JSON.stringify(main_arr3), 'main_arr4': JSON.stringify(main_arr4), 'main_arr5': JSON.stringify(main_arr5), 'main_arr6': JSON.stringify(main_arr6), 'main_arr7': JSON.stringify(main_arr7), 'main_arr8': JSON.stringify(main_arr8), 'main_arr9': JSON.stringify(main_arr9), 'main_arr10': JSON.stringify(main_arr10), 'main_arr11': JSON.stringify(main_arr11), 'main_arr12': JSON.stringify(main_arr12), 'pro': pro, 'dept': dept, 'cat': cat, 'pa': pa, 'des': desc, 'sdesc': sdesc, 'bcost': bcost, 'tuc': tuc, 'qty': qty, 'tcost': tcost, 'locn': locn, 'cnse': cnse, 'check1': check1 }
+                //alert("Cost detailed saved successfully ! "+mydata);
+                $.ajax({
+                    method: 'GET',
+                    url: "{% url 'save_records' %}",
+                    dataType: 'json',
+                    data: mydata,
+
+                    successs: function (response) {
+                        alert(response+"rajesh")
+                        let idlink = document.querySelectorAll('.nav-item')
+                        idlink[4].classList.add('active');
+                        idlink = document.querySelectorAll('.tab-pane')
+                        idlink[2].classList.remove('active');
+                        idlink[3].classList.add('active');
+                        idlink[3].classList.add('in');
+                        
+                        console.log(response)
+                    }
+
+                });
+            }
+        }
+
+
+        function toggleReadonly(id, val) {
+            var enableReadonlyCheckbox = document.getElementById(id);
+            var fname1 = document.getElementById(val);
+
+            if (enableReadonlyCheckbox.checked) {
+                fname1.readOnly = false;
+            } else {
+                fname1.readOnly = true;
+            }
+
+        }
+
+
+        function copyText(id1, id2) {
+            var input1 = document.getElementById(id1);
+            var input2 = document.getElementById(id2);
+            var tuc = document.getElementById('tuc').value;
+            var qty = document.getElementById('qty').value;
+            var bcost = document.getElementById('bcost').value;
+            console.log("fcycydyx", tuc, tuc)
+            var inputs = document.querySelectorAll('.pl')
+            console.log(inputs)
+            let cal = 0
+
+            input2.value = input1.value;
+            for (var j of inputs) {
+                console.log('hihi', j.value)
+                cal += parseInt(j.value)
+
+
+            }
+            // var res = (parseInt(input2.value)+parseInt(tuc))
+            let res = cal + parseInt(tuc)
+            console.log(res, '', cal)
+            document.getElementById('tuc').value = 0
+            document.getElementById('tuc').value = parseInt(cal) + parseInt(bcost)
+            tuc = document.getElementById('tuc').value
+            document.getElementById('tcost').value = tuc * parseInt(qty)
+        }
+
+        function excisedutycal() {
+
+            let basccost = parseInt(document.getElementById('bcost').value);
+            let optnlaccesories = parseInt(document.getElementById('fname21').value);
+            let exciseduty = parseInt(document.getElementById('fname12').value);
+            document.getElementById('excsduty').value = Math.round(((basccost + optnlaccesories) * exciseduty) / 100, 2);
+            let excise = parseInt(document.getElementById('excsduty').value);
+            var totalunitcost = parseInt(document.getElementById('tuc').value);
+            var qty = document.getElementById('qty').value;
+            document.getElementById('tuc').value = excise + totalunitcost
+            //    tuc1= document.getElementById('tuc').value
+            document.getElementById('tcost').value = (excise + totalunitcost) * parseInt(qty)
+        }
+
+        function cstcal() {
+
+            let basccost = parseInt(document.getElementById('bcost').value);
+            let optnlaccesories = parseInt(document.getElementById('fname21').value);
+            let exciseduty = parseInt(document.getElementById('excsduty').value);
+            let cst = parseInt(document.getElementById('fname13').value);
+            alert("cst" + cst);
+            document.getElementById('cst1').value = Math.round((basccost + optnlaccesories + exciseduty) * cst / 100, 2);
+            cst1 = parseInt(document.getElementById('cst1').value);
+            var totalunitcost = parseInt(document.getElementById('tuc').value);
+            var qty = document.getElementById('qty').value;
+            document.getElementById('tuc').value = cst1 + totalunitcost
+            document.getElementById('tcost').value = (cst1 + totalunitcost) * parseInt(qty)
+        }
+
+        function inscal() {
+            let basccost = parseInt(document.getElementById('bcost').value);
+            let optnlaccesories = parseInt(document.getElementById('fname21').value);
+            let exciseduty = parseInt(document.getElementById('excsduty').value);
+            let cst = parseInt(document.getElementById('cst1').value);
+            alert("cst" + cst);
+            let frt = parseInt(document.getElementById('fname24').value);
+            let insrnc = parseInt(document.getElementById('fname15').value);
+            document.getElementById('insrnc').value = Math.round((basccost + optnlaccesories + exciseduty + cst + frt) * insrnc / 100, 2);
+            let insrnc1 = parseInt(document.getElementById('insrnc').value);
+            var totalunitcost = parseInt(document.getElementById('tuc').value);
+            var qty = document.getElementById('qty').value;
+            document.getElementById('tuc').value = insrnc1 + totalunitcost
+            document.getElementById('tcost').value = (insrnc1 + totalunitcost) * parseInt(qty)
+        }
+
+        function contingencical() {
+            let basccost = parseInt(document.getElementById('bcost').value);
+            let optnlaccesories = parseInt(document.getElementById('fname21').value);
+            let exciseduty = parseInt(document.getElementById('excsduty').value);
+            let cst = parseInt(document.getElementById('cst1').value);
+            let frt = parseInt(document.getElementById('fname24').value);
+            let insrnc = parseInt(document.getElementById('insrnc').value);
+            let conting = parseInt(document.getElementById('fname16').value);
+            document.getElementById('conting5').value = Math.round((basccost + optnlaccesories + exciseduty + cst + frt + insrnc) * conting / 100, 2);
+            let conting1 = parseInt(document.getElementById('conting5').value);
+            var totalunitcost = parseInt(document.getElementById('tuc').value);
+            var qty = document.getElementById('qty').value;
+            document.getElementById('tuc').value = conting1 + totalunitcost
+            document.getElementById('tcost').value = (conting1 + totalunitcost) * parseInt(qty)
+        }
+
+        function dngcal() {
+            let basccost = parseInt(document.getElementById('bcost').value);
+            let optnlaccesories = parseInt(document.getElementById('fname21').value);
+            let exciseduty = parseInt(document.getElementById('excsduty').value);
+            let cst = parseInt(document.getElementById('cst1').value);
+            let frt = parseInt(document.getElementById('fname24').value);
+            let insrnc = parseInt(document.getElementById('insrnc').value);
+            let conting = parseInt(document.getElementById('conting5').value);
+            let mechsubestimate = parseInt(document.getElementById('fname27').value);
+            let elecsubestimate = parseInt(document.getElementById('fname28').value);
+            let engsubestimate = parseInt(document.getElementById('fname29').value);
+            let stsubestimate = parseInt(document.getElementById('fname30').value);
+            let othchrgs = parseInt(document.getElementById('fname41').value);
+            let dng = parseInt(document.getElementById('fname32').value);
+            document.getElementById('fname42').value = Math.round((basccost + optnlaccesories + exciseduty + cst + frt + insrnc + conting + mechsubestimate + elecsubestimate + engsubestimate + stsubestimate + othchrgs) * dng / 100, 2);
+            let dng1 = parseInt(document.getElementById('fname42').value); var totalunitcost = parseInt(document.getElementById('tuc').value);
+            var qty = document.getElementById('qty').value;
+            document.getElementById('tuc').value = dng1 + totalunitcost
+            document.getElementById('tcost').value = (dng1 + totalunitcost) * parseInt(qty)
+            //document.Form1.txtvdng.value = Math.round((vbasic ) * vpdng / 100, 2);
+
+        }
+
+        function costcal() {
+            let basccost = document.getElementById('bcost').value;
+            document.getElementById('tuc').value = basccost
+            let quantity = document.getElementById('qty').value
+            document.getElementById('tcost').value = basccost * quantity
+        }
+
+        function totalcost() {
+            let totalunitcost = document.getElementById('tuc').value
+            let quantity = document.getElementById('qty').value
+            document.getElementById('tcost').value = totalunitcost * quantity
+        }
+
+
+        function validateInput(input) {
+            if (input != '') {
+                if (!(parseInt(input) <= 999999999999)) {
+                    alert('Value can not be more than 999999999999');
+                    $('#bcost').val('');
+
+                }
+            }
+        }
+
+
+        function clearValue() {
+            var input = document.getElementById('bcost');
+            if (input.value === '0') {
+                input.value = '';
+            }
+        }
+
+
+        function clearValue1() {
+            var input = document.getElementById('qty');
+            if (input.value === '1') {
+                input.value = '';
+            }
+        }
+
+        function updateClearValue(checkbox) {
+            var input = document.getElementById('fname11');
+            if (checkbox.checked) {
+                input.onfocus = function () {
+                    clearValue2(this);
+                };
+            } else {
+                input.onfocus = null;
+            }
+        }
+        function clearValue2() {
+            var input = document.getElementById('fname11');
+            if (input.value === '0') {
+                input.value = '';
+            }
+        }
+
+        function clearValue3() {
+            var input = document.getElementById('fname12');
+            if (input.value === '0') {
+                input.value = '';
+            }
+        }
+
+
+        function clearValue4() {
+            var input = document.getElementById('fname13');
+            if (input.value === '0') {
+                input.value = '';
+            }
+        }
+
+
+        function clearValue5() {
+            var input = document.getElementById('fname14');
+            if (input.value === '0') {
+                input.value = '';
+            }
+        }
+
+
+        function clearValue6() {
+            var input = document.getElementById('fname15');
+            if (input.value === '0') {
+                input.value = '';
+            }
+        }
+
+
+        function clearValue7() {
+            var input = document.getElementById('fname16');
+            if (input.value === '0') {
+                input.value = '';
+            }
+        }
+
+
+        function clearValue8() {
+            var input = document.getElementById('fname17');
+            if (input.value === '0') {
+                input.value = '';
+            }
+        }
+
+        function clearValue9() {
+            var input = document.getElementById('fname18');
+            if (input.value === '0') {
+                input.value = '';
+            }
+        }
+
+
+        function clearValue10() {
+            var input = document.getElementById('fname19');
+            if (input.value === '0') {
+                input.value = '';
+            }
+        }
+
+
+        function clearValue11() {
+            var input = document.getElementById('fname20');
+            if (input.value === '0') {
+                input.value = '';
+            }
+        }
+
+
+        function clearValue12() {
+            var input = document.getElementById('fname31');
+            if (input.value === '0') {
+                input.value = '';
+            }
+        }
+
+
+        function clearValue13() {
+            var input = document.getElementById('fname32');
+            if (input.value === '0') {
+                input.value = '';
+            }
+        }
+
+        function clearValue14() {
+            var input = document.getElementById('fname33');
+            if (input.value === '0') {
+                input.value = '';
+            }
+        }
+
+
+
+        function save_n_addpdf() {
+            var title=$('#titleupload').val();
+            alert(title)
+            var doc=$('#uploadPDF').val();
+            if (title==''){
+                alert("Please enter the title of the document...");
+                $('#titleupload').focus();
+                return false;
+            }
+            else if (doc==""){
+                alert("Please select the file to upload...");
+                $('#uploadPDF').focus();
+                return false;
+            }
+            else
+            {
+                let pk = document.getElementById('primaryKey').value;
+                var data = new FormData();
+                data.append('file11', $('#uploadPDF')[0].files[0])
+                data.append('csrfmiddlewaretoken', "{{csrf_token}}");
+                data.append('pk', pk);
+                data.append('title', title);
+                $.ajax({
+                    type: "POST",
+                    url: "{% url 'save_n_add_pdf' %}",
+                    dataType: 'json',
+                    processData: false,
+                    contentType: false,
+                    mimeType: 'multipart/form-data',
+                    data: data,
+                    success: function (data) {
+                        let response = data.data;
+
+                        let row = '';
+                        for (let i = 0; i < response.length; i++) {
+                            a=response[i].MAVORGPDFNAME.split('/')
+                            row += `<tr id="row${response[i].id}"><td>${i + 1}</td><td>${response[i].MAVPDFNAME}</td><td><a target="_blank" href="/media/${response[i].MAVORGPDFNAME}">View</a></td><td><button onclick="deleteEntry_pdf(${response[i].id})">Delete</button></td></tr>`;
+
+                        }
+                        $('#pdf_tbl tbody').empty();
+                        $('#pdf_tbl tbody').append(row);
+                        alert('Data saved successfully')
+                        $('#titleupload').val('');
+                        $('#uploadPDF').val('');
+                    }
+                });
+            }
+        }
+        function PreviewImagee() {
+            at = 1;
+        }
+        function showProposal()
+        {
+            var mop3=$('#mop3').val();
+            var finance_year=$('#finance_year').val();
+            var rep=$('#rep').val();
+            var ind=$('#ind').val();
+            var yes=$('#yes').val();
+            var depart=$('#depart').val();
+            alert(mop3)
+            if (!$('input[name="mop3"]').is(':checked'))
+            {
+                alert("Please select the option of Regular or Out of Turn");
+                $('#mop3').focus();
+                return false;
+            }
+            else if (finance_year=='')
+            {
+                alert("Please select the Financial Year");
+                $('#finance_year').focus();
+                return false;
+            } 
+            else if (!$('input[name="rep"]').is(':checked'))
+            {
+                alert("Please select the option either Replacement or Addition");
+                $('#rep').focus();
+                return false;
+            }
+            else if (!$('input[name="ind"]').is(':checked'))
+            {
+                alert("Please select the option either Indigenious or Imported");
+                $('#ind').focus();
+                return false;
+            }
+            else if (!$('input[name="yes"]').is(':checked'))
+            {
+                alert("Please select the option either Cofmow Compendium or not");
+                $('#yes').focus();
+                return false;
+            }
+            else
+            {
+            var op="mainpagesave"
+            alert(rep+','+ind+','+yes+','+depart+','+op+','+mop3+','+finance_year)
+            $.ajax({
+                type: 'GET',
+                url: "{% url 'proposal' %}",
+                dataType: 'json',
+                data: { mop3,rep,ind,yes,depart,finance_year,op},
+                success: function (response) {
+                    alert("Data saved Successfully and temporary ID is"+response)
+                    $('#primaryKey').val(response);
+                    if (yes=='C')
+                    {                    
+                        //$('#tab1-tab').removeClass('active');
+                        //$('#home').removeClass('active');
+                        //$('#home').addClass('fade');
+                        //$('#profile-tab').removeClass('fade');
+                        //$('#profile-tab').addClass('active');
+                        //$('#myTab a[href="#cof"]').tab('show');
+                        let idlink = document.querySelectorAll('.nav-item')
+                        idlink[2].classList.add('active');
+                        idlink = document.querySelectorAll('.tab-pane')
+                        idlink[0].classList.remove('active');
+                        idlink[1].classList.add('active');
+                        idlink[1].classList.add('in');
+                        
+                    }
+                    else
+                    {
+                        alert("OK1"+yes)
+                        $('#tab1-tab').removeClass('active');
+                        $('#home').removeClass('active');
+                        $('#contact-tab').addClass('active');
+                        $('#cost').addClass('active');
+                        alert("OK1")
+                    }
+
+                }
+            });
+               
+        }
+        }
+    function funccheckpk() 
+    { 
+       
+        var pk=$('#primaryKey').val();
+        if (pk=="")
+        {
+            alert("Please fill the main page and save, then fill this page!!!");           
+            let idlink = document.querySelectorAll('.nav-item')
+            idlink[1].classList.add('active');
+            idlink = document.querySelectorAll('.tab-pane')
+            //idlink[0].classList.remove('active');
+            idlink[0].classList.add('active');
+            idlink[0].classList.add('in');
+            return false;
+        }
+    }
+    function allowOnlyNumbers(event) {
+        // Get the input field value and the key code of the pressed key
+        var input = event.target;
+        var charCode = (event.which) ? event.which : event.keyCode;
+    
+        // Check if the pressed key is a number or a special key (e.g., backspace, delete)
+        if (charCode > 31 && (charCode < 48 || charCode > 57)) {
+          // Prevent the default behavior of the key press
+          event.preventDefault();
+        }
+      }
+      function allowOnlyFloat(event) {
+        // Get the input field value and the key code of the pressed key
+        var input = event.target;
+        var charCode = (event.which) ? event.which : event.keyCode;
+    
+        // Check if the pressed key is a number, a decimal point, or a special key (e.g., backspace, delete)
+        if ((charCode >= 48 && charCode <= 57) || charCode === 46 || charCode === 8 || charCode === 9) {
+          // Check if the entered value is a valid float
+          var currentValue = input.value;
+          if ((currentValue.indexOf('.') !== -1 && charCode === 46) || (currentValue.indexOf('.') === -1 && charCode === 46 && currentValue.length === 0)) {
+            // Prevent entering more than one decimal point
+            event.preventDefault();
+          }
+        } else {
+          // Prevent the default behavior of the key press
+          event.preventDefault();
+        }
+      }
+      function checkFile(item) {
+        var extension = $(item).val().split('.').pop().toLowerCase();
+        // Create array with the files extensions that we wish to upload
+        var validExtensions = ['jpeg', 'jpg', 'pdf','doc','docx','png'];
+        //Check file extension in the array.if -1 that means the file extension is not in the list.
+        if ($.inArray(extension, validExtensions) == -1) {
+            alert("Failed! Please upload jpg, jpeg, pdf, Doc, Docx file only.");
+            // Clear fileuload control selected file
+            $(item).replaceWith($(item).val('').clone(true));
+            //Disable Submit Button
+            //$('#submit').prop('disabled', true);
+        }
+        else {
+            // Check and restrict the file size to 32 KB.
+            if ($(item).get(0).files[0].size > (512000)) {
+                alert("Failed!! Max allowed file size is 500 kb");
+                // Clear fileuload control selected file
+                $(item).replaceWith($(item).val('').clone(true));
+                //Disable Submit Button
+                //$('#submit').prop('disabled', true);
+            }
+            else {
+                //Clear and Hide message span
+                $('#errormsg').text('').hide();
+                //Enable Submit Button
+                // $('#submit').prop('disabled', false);
+            }
+        }
+    }
+    function funccofcost()
+    {
+        //alert('ok')
+        //var selectedRadioButton = $('input[name="mch"]:checked');      
+        var fname = $('#1fname').val();
+        alert(fname)
+        if (fname != "") 
+        {
+            let idlink = document.querySelectorAll('.nav-item')
+            idlink[2].classList.remove('active');
+            idlink[3].classList.add('active');
+            idlink = document.querySelectorAll('.tab-pane')
+            idlink[1].classList.remove('active');
+            idlink[2].classList.add('active');
+            idlink[2].classList.add('in');
+        } 
+        else 
+        {
+            
+            alert("Please Select a Enter or Select Machine Code...")
+        }
+    }
+    function validateNumber() {
+        var numberInput = document.getElementById("qty");       
+        
+        if (!numberInput.checkValidity()) {
+            alert("Please enter a valid number between 0 and 999.");
+            $('#qty').val('');
+            $('#qty').focus();
+            return false;
+        }
+      }
+    </script>
+   
+</body>
+
+</html>

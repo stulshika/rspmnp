@@ -1,0 +1,2362 @@
+{% extends 'base1.html' %}
+{% load static %}
+{% block header %}
+
+<title>List of Proposal HQ</title>
+<style>
+  .home-section {
+    position: relative;
+    height: 100vh;
+    left: 250px;
+    top: 48px;
+    width: calc(100% - 260px);
+    transition: all 0.5s ease;
+  }
+
+  .home-section .home-content .bx-menu,
+  .home-section .home-content .text {
+    color: #11101d;
+    font-size: 35px;
+  }
+
+  .home-section .home-content .bx-menu {
+    margin: 0 0%;
+    cursor: pointer;
+  }
+
+  .home-section .home-content .text {
+    font-size: 26px;
+    font-weight: 600;
+  }
+</style>
+</head>
+{% endblock header %}
+{% block content %}
+
+<body>
+
+  <section class="home-section">
+    <center>
+      <h3 class="heading">List Of Proposals (HeadQuater)</h3>
+
+      <div class="dropdown-container1">
+        <label class="Date-label">Select Year</label>
+        <form method="post" action="{% url 'list_of_proposal_HQ' %}">
+          {% csrf_token %}
+          <select class="dropdown2" name="selected_year" id="yearSelect">
+            <option value="">Select Year</option>
+            {% for year in years %}
+            <option value="{{ year }}" {% if year==selected_year %} selected {% endif %}>{{ year }}</option>
+
+            {% endfor %}
+          </select>
+          <input type="submit" value="Filter">
+        </form>
+        <!-- </div>   -->
+      </div>
+
+
+
+      <div style="background-color: #d5ebfe;margin-left: 13.5%;">
+        <ul class="nav nav-tabs " id="myTab" role="tablist">
+          <div class="col-12 main-content">
+            <ul class="nav nav-tabs">
+              <li class="nav-item">
+                <a class="nav-link active" href="#Home" data-toggle="tab"><b>All</b></a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#cof" data-toggle="tab"><b>Draft</b></a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link completed" href="#repjust" data-toggle="tab"><b>Completed</b></a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link vetted" data-toggle="tab" href="#cost"><b>Vetted</b></a>
+              </li>
+
+              <li class="nav-item">
+                <a class="nav-link unvetted" data-toggle="tab" href="#repjust2"><b>Unvetted</b></a>
+              </li>
+
+              <li class="nav-item">
+                <a class="nav-link Returned" data-toggle="tab" href="#ror1"><b>Returned</b></a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link Pending" data-toggle="tab" href="#ror2"><b>Pending</b></a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link Approved" data-toggle="tab" href="#ror3"><b>Approved</b></a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link Reject" data-toggle="tab" href="#ror4"><b>Rejected</b></a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link Submitted" data-toggle="tab" href="#cost1"><b>Submitted</b></a>
+              </li>
+
+              <!-- <li class="nav-item ">
+                        <a class="nav-link Submitted" href="#cost1" id="navbarDropdown" 
+                            data-toggle="tab"><b>Submitted</b></a> -->
+              <!-- <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                            <a class="dropdown-item" href="#">HQE</a>
+                            <a class="dropdown-item" href="#">HF</a>
+                            <a class="dropdown-item" href="#">DF</a>
+                            <a class="dropdown-item" href="#">CME PLG</a>
+                            <a class="dropdown-item" href="#">RB</a>
+                        </div> -->
+              <!-- </li> -->
+              <li class="nav-item">
+                <a class="nav-link" data-toggle="tab" href="#ror"><b>GM Power</b></a>
+              </li>
+              <!-- <li class="nav-item">
+                        <a class="nav-link" data-toggle="tab" href="#ror1"><b>Returned</b></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-toggle="tab" href="#ror2"><b>Pending</b></a>
+                    </li>-->
+
+
+            </ul>
+          </div>
+        </ul>
+      </div>
+
+
+
+      <br>
+    </center>
+    <br>
+    <script src="app.js"></script>
+    <div class="tab-content" id="myTabContent">
+      <div class="tab-pane fade active show " id="Home">
+        <!-- <br>
+            <h5 class="heading-top-right"><b>Cost in Thousand</b></h5>
+            <br> -->
+
+
+        <div class="table-container" style="margin-left: 15%;margin-right:1%">
+
+          <table class="table table-striped table-bordered table-hover table-data" id="myTable">
+            <thead>
+              <tr>
+                <!-- <th >Select</th> -->
+                <th>Proposal No.</th>
+                <th>Dated</th>
+                <th>Railway</th>
+                <th>Description</th>
+                <th>Category</th>
+                <th>Allocation</th>
+                <th>Total Cost</th>
+                <th>Creator</th>
+                <th>Presently With</th>
+                <th>Department</th>
+                <th>Action</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for data in obj%}
+              <tr>
+                <!-- <td><input type="checkbox" id="all" name="all" value="all"></td> -->
+                <td>{{ data.MAVPRSLNO }}</td>
+                <td>{{ data.MADVRSNDATETIME|date:"d/m/Y" }}</td>
+                <td>{{ data.MAVRLYCODE__MAV_shrtraildesc }}</td>
+                <td class="description">
+                  <span class="truncated">{{ data.MAVDESC }}</span>
+                  <span class="full">{{ data.MAVDESC }}</span>
+                </td>
+                <!-- <td class="table-cell">{{ data.MAVDESC }}</td> -->
+                <td>{{ data.MAVCATCODE }}</td>
+                <td>{{ data.MAVALCNCODE__MAVALCN }}</td>
+
+                <td>{{ data.MANTTLCOST }}</td>
+                <td>{{ data.MAVCRTRC }}</td>
+                <td>{{ data.MAVPRCHFROM }}</td>
+                <td>{{ data.MAVDEPTCODE_id__MAVDEPTNAME }}</td>
+                <td>
+                  <div class="button-container">
+                    <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#modal-id9"><i
+                        class="fa fa-file-pdf" aria-hidden="true"></i></button>
+                    <button class="btn btn-danger" onclick="deleteview1('{{data.ID}}')">
+                      <i class="fa fa-trash" aria-hidden="true" style="font-size: 18px;"></i></button>
+                    <!-- <button type="button" class="btn btn-primary" >PDF</button> -->
+                    <!-- <button class="btn btn-danger" onclick="deleteview1('{{ data.ID}}')">Dropped</button> -->
+                  </div>
+                </td>
+
+                <td>
+
+                  <!-- <button type="button" class="btn btn-success" disabled>HF</button> -->
+                  <button type="button"
+                    class="btn btn-primary status-button {% if data.status_flag1 == 7%}V{% elif data.status_flag1 == 5 %}U{% elif data.status_flag1 == 4 %}C{% elif data.status_flag1 == 2 %}A{% elif data.status_flag1 == 1 %}P{% elif data.status_flag1 == 3%}R{% elif data.status_flag1 == 6 %}SU{% endif %}">
+                    {% if data.status_flag1 == 7 %}
+                    V
+                    {% elif data.status_flag1 == 5 %}
+                    U
+                    {% elif data.status_flag1 == 4%}
+                    C
+                    {% elif data.status_flag1 == 2%}
+                    A
+                    {% elif data.status_flag1 == 6%}
+                    P
+                    {% elif data.status_flag1 == 3%}
+                    R
+                    {% elif data.status_flag1 == 8%}
+                    SU
+                    {% else %}
+                    D
+                    {% endif %}
+                  </button>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        <!-- Modal -->
+        <div class="modal fade" id="modal-id9" role="dialog" tabindex="-1" aria-labelledby="ModalLabel"
+          aria-hidden="true" data-backdrop="false">
+          <div class="modal-dialog" role="document">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title" id="ModalLabel">Print Options</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                  <span aria-hidden="true">&times;</span>
+                </button>
+              </div>
+              <div class="modal-body">
+                <div class="mb-3">
+                  <label for="select-all-checkbox">
+                    <input class="" type="checkbox" name="select-all" id="select-all-checkbox" required>
+                    Select All
+                  </label>
+                </div>
+                <div class="row checkboxes-list">
+                  <div class="col-6">
+                    <input name="checkbox-input" id="checkbox" type="checkbox" value="/cpd" />
+                    <label for="checkbox" required>Created Proposal</label>
+                  </div>
+                  <div class="col-6">
+                    <input name="checkbox-input" id="checkboxu" type="checkbox" value="/RORR" required />
+                    <label for="checkboxu">Replacement</label>
+                  </div>
+                  <div class="col-6">
+                    <input name="checkbox-input" id="checkbox-id3" type="checkbox" value="/Quantitydetails" required />
+                    <label for="checkbox-id3">Proposal Justification</label>
+                  </div>
+                  <div class="col-6">
+                    <input name="checkbox-input" id="checkbox-id4" type="checkbox" value="/listofcp" required />
+                    <label for="checkbox-id4">Cost Details</label>
+                  </div>
+                  <div class="col-6">
+                    <input name="checkbox-input" id="checkbox-id5" type="checkbox" value="/Itemcostdetail" required />
+                    <label for="checkbox-id5">Quantity Details</label>
+                  </div>
+                  <div class="col-6">
+                    <input name="checkbox-input" id="checkbox-id4" type="checkbox" value="/proposaljustification"
+                      required />
+                    <label for="checkbox-id4">Vehicle Justification</label>
+                  </div>
+                </div>
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-primary" onclick="mergePages()">PDF Print</button>
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- End Modal -->
+      </div>
+
+      <!-- draft -->
+      <div class="tab-pane fade" id="cof">
+        <div class="table-container" style="margin-left: 15%;margin-right:2%; height:80%">
+          <table class="table table-striped table-bordered table-hover table-data" id="myTable1">
+            <thead>
+              <tr>
+                <th>Sr. No.</th>
+                <th>Dated</th>
+                <th>Railway</th>
+                <th>Description</th>
+                <th>Category</th>
+                <th>Allocation</th>
+                <th>Total Cost</th>
+                <th>Creator</th>
+                <th>Presently With</th>
+                <th>Department</th>
+                <th>Action</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for data in obj12%}
+              <tr>
+                <!-- <td><input type="checkbox" id="vetted" name="vetted" value="vetted"></td> -->
+                <td>{{ data.MAVPRSLNO }}</td>
+                <td>{{ data.MADVRSNDATETIME|date:"d/m/Y" }}</td>
+                <td>{{ data.MAVRLYCODE__MAV_shrtraildesc }}</td>
+                <!-- <td class="table-cell">{{ data.MAVDESC }}</td> -->
+                <td class="description">
+                  <span class="truncated">{{ data.MAVDESC }}</span>
+                  <span class="full">{{ data.MAVDESC }}</span>
+                </td>
+                <td>{{ data.MAVCATCODE }}</td>
+                <td>{{ data.MAVALCNCODE__MAVALCN }}</td>
+
+                <td>{{ data.MANTTLCOST }}</td>
+                <td>{{ data.MAVCRTRC }}</td>
+                <td>{{ data.MAVPRCHFROM }}</td>
+                <td>{{ data.MAVDEPTCODE_id__MAVDEPTNAME }}</td>
+
+                <td>
+                  <div class="button-container">
+                    <button value="{{data.ID}}" class="btn btn-info" onclick="return funceditdraft(this.value)"><i
+                        class="fa fa-edit" aria-hidden="true"></i></button>
+                    <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#modal-id8"><i
+                        class="fa fa-file-pdf" aria-hidden="true"></i></button>
+                    <button class="btn btn-danger" onclick="deleteview3('{{data.ID}}')">
+                      <i class="fa fa-trash" aria-hidden="true" style="font-size: 18px;"></i></button>
+                  </div>
+                </td>
+                <td>
+                  <!-- <button type="button" class="btn btn-success" disabled>HF</button> -->
+                  <button type="button"
+                    class="btn btn-primary status-button {% if data.status_flag1 == 7%}V{% elif data.status_flag1 == 5 %}U{% elif data.status_flag1 == 4 %}C{% elif data.status_flag1 == 2 %}A{% elif data.status_flag1 == 1 %}P{% elif data.status_flag1 == 3%}R{% elif data.status_flag1 == 6 %}SU{% endif %}">
+                    {% if data.status_flag1 == 7 %}
+                    V
+                    {% elif data.status_flag1 == 5 %}
+                    U
+                    {% elif data.status_flag1 == 4%}
+                    C
+                    {% elif data.status_flag1 == 2%}
+                    A
+                    {% elif data.status_flag1 == 6%}
+                    P
+                    {% elif data.status_flag1 == 3%}
+                    R
+                    {% elif data.status_flag1 == 8%}
+                    SU
+                    {% else %}
+                    D
+                    {% endif %}
+                  </button>
+                </td>
+              </tr>
+              {% endfor %}
+
+            </tbody>
+          </table>
+        </div>
+        <!-- Modal -->
+        <div class="modal fade" id="modal-id8" role="dialog" tabindex="-1" aria-labelledby="ModalLabel"
+          aria-hidden="true" data-backdrop="false">
+          <div class="modal-dialog" role="document">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title" id="ModalLabel">Print Options</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                  <span aria-hidden="true">&times;</span>
+                </button>
+              </div>
+              <div class="modal-body">
+                <div class="mb-3">
+                  <label for="select-all-checkbox">
+                    <input class="" type="checkbox" name="select-all" id="select-all-checkbox" required>
+                    Select All
+                  </label>
+                </div>
+                <div class="row checkboxes-list">
+                  <div class="col-6">
+                    <input name="checkbox-input" id="checkbox" type="checkbox" value="/cpd" />
+                    <label for="checkbox" required>Created Proposal</label>
+                  </div>
+                  <div class="col-6">
+                    <input name="checkbox-input" id="checkboxu" type="checkbox" value="/RORR" required />
+                    <label for="checkboxu">Replacement</label>
+                  </div>
+                  <div class="col-6">
+                    <input name="checkbox-input" id="checkbox-id3" type="checkbox" value="/Quantitydetails" required />
+                    <label for="checkbox-id3">Proposal Justification</label>
+                  </div>
+                  <div class="col-6">
+                    <input name="checkbox-input" id="checkbox-id4" type="checkbox" value="/listofcp" required />
+                    <label for="checkbox-id4">Cost Details</label>
+                  </div>
+                  <div class="col-6">
+                    <input name="checkbox-input" id="checkbox-id5" type="checkbox" value="/Itemcostdetail" required />
+                    <label for="checkbox-id5">Quantity Details</label>
+                  </div>
+                  <div class="col-6">
+                    <input name="checkbox-input" id="checkbox-id4" type="checkbox" value="/proposaljustification"
+                      required />
+                    <label for="checkbox-id4">Vehicle Justification</label>
+                  </div>
+                </div>
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-primary" onclick="mergePages()">PDF Print</button>
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- End Modal -->
+      </div>
+
+
+
+
+      <!--Second tab Completed-->
+      <div class="tab-pane fade" id="repjust">
+
+        <div class="grid-container">
+          <div class="dropdown" style="margin-left:25%;">
+            <label for="forwardedDropdown" id="forward">Forward:</label>
+            <select class="forwarded-label dropdown-toggle" name="selected_forwarded" id="forwardedDropdown"
+              style="background-color: white;">
+              <option value="">Select</option>
+              <option value="Railway Board">Railway Board</option>
+              <option value="CME Planning">CME Planning</option>
+              <option value="HF">HQF</option>
+              <!-- <option value="Option">HQF</option> -->
+            </select>
+          </div>
+
+          <!-- User dropdown container -->
+
+          <div class="dropdown-container2" id="userDropdownContainer" style="display: none;">
+            <form method="post" action="{% url 'list_of_proposal_divi' %}">
+              {% csrf_token %}
+              <label class="User-label">Select Rly. Brd. Employee</label>
+              <select class="dropdown3" name="selected_user" id="userSelect" style="background-color: white;">
+                <option>Select</option>
+                {% for data in obj10 %}
+                <option>{{ data.MAV_username }} - {{ data.MAV_userdesig }}</option>
+                {% endfor %}
+              </select>
+            </form>
+          </div>
+
+          <!-- CME dropdown container -->
+          <div class="dropdown-container2" id="cmeDropdownContainer" style="display: none;">
+            <form method="post" action="{% url 'list_of_proposal_divi' %}">
+              {% csrf_token %}
+              <label class="CME-label">Select CME</label>
+              <select class="dropdown3" name="selected_cme" id="cmeSelect" style="background-color: white;">
+                <option>Select</option>
+                {% for data in obj11 %}
+                <option>{{ data.MAV_username }} - {{ data.MAV_userdesig }}</option>
+                {% endfor %}
+              </select>
+            </form>
+          </div>
+        </div>
+        <br>
+
+        <div class="table-container" style="margin-left: 15%;margin-right:2%; height:80%">
+          <table class="table table-striped table-bordered table-hover table-data" id="myTable2">
+            <thead>
+              <tr>
+
+                <th style="width: 0% !important;">Select</th>
+                <th style="width: 0% !important;">Prop No.</th>
+                <th style="width: 0% !important;">Dated</th>
+                <th style="width: 0% !important;">Rly</th>
+                <th class="description" style="width:0% !important;">Description</th>
+                <th style="width: 0% !important;">Ctgy</th>
+                <th style="width: 0% !important;">Allocation</th>
+                <th style="width: 0% !important;">Ttl Cost</th>
+                <th style="width: 0% !important;">Creator</th>
+                <th style="width: 0% !important;">Presently With</th>
+                <th style="width: 0% !important;">Dept</th>
+                <th style="width: 0% !important;">Action</th>
+                <th style="width: 0% !important;">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for data in obj1%}
+              <tr>
+                <td><input type="checkbox" id="vehicle{{forloop.counter}}" name="vehicle1" value="{{ data.ID }}"
+                    onclick="updateSubmitButtonState()"></td>
+                <td>{{ data.MAVPRSLNO }}</td>
+                <td>{{ data.MADVRSNDATETIME|date:"d/m/Y" }}</td>
+                <td>{{ data.MAVRLYCODE__MAV_shrtraildesc }}</td>
+                <!-- <td class="table-cell">{{ data.MAVDESC }}</td> -->
+                <td class="description">
+                  <span class="truncated">{{ data.MAVDESC }}</span>
+                  <span class="full">{{ data.MAVDESC }}</span>
+                </td>
+                <td>{{ data.MAVCATCODE }}</td>
+                <td>{{ data.MAVALCNCODE__MAVALCN }}</td>
+
+                <td>{{ data.MANTTLCOST }}</td>
+                <td>{{ data.MAVCRTRC }}</td>
+                <td>{{ data.MAVPRCHFROM }}</td>
+                <td>{{ data.MAVDEPTCODE_id__MAVDEPTNAME }}</td>
+
+                <td>
+                  <div class="button-container">
+                    <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#modal-id7"><i
+                        class="fa fa-file-pdf" aria-hidden="true"></i></button>
+                    <button class="btn btn-danger" onclick="deleteview1('{{data.ID}}')">
+                      <i class="fa fa-trash" aria-hidden="true" style="font-size: 18px;"></i></button>
+                    <button value="{{data.ID}}" class="btn btn-info" onclick="return funceditdraft(this.value)"><i
+                        class="fa fa-edit" aria-hidden="true"></i></button>
+
+                  </div>
+
+                </td>
+
+                <td>
+                  <div class="button-container" style="display: flex; justify-content: center;font-size: 20px;">
+                    <button type="button"
+                      class="hf-button btn btn-secondary {% if data.status_flag1 == 8 %}enabled-hf-button red-bg{% endif %}"
+                      data-hf-button="1" data-id="{{ data.ID }}" data-proposal-id="{{ data.ID }}" {% if
+                      data.status_flag1 !=8 %}disabled{% endif %}>
+                      HF
+                    </button>
+                    <button type="button"
+                      class="btn btn-primary status-button {% if data.status_flag1 == 7%}V{% elif data.status_flag1 == 5 %}U{% elif data.status_flag1 == 4 %}C{% elif data.status_flag1 == 2 %}A{% elif data.status_flag1 == 1 %}P{% elif data.status_flag1 == 3%}R{% elif data.status_flag1 == 6 %}SU{% endif %}">
+                      {% if data.status_flag1 == 7 %}
+                      V
+                      {% elif data.status_flag1 == 5 %}
+                      U
+                      {% elif data.status_flag1 == 4%}
+                      C
+                      {% elif data.status_flag1 == 2%}
+                      A
+                      {% elif data.status_flag1 == 6%}
+                      P
+                      {% elif data.status_flag1 == 3%}
+                      R
+                      {% elif data.status_flag1 == 8%}
+                      SU
+                      {% else %}
+                      D
+                      {% endif %}
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              {% endfor %}
+
+            </tbody>
+          </table>
+        </div>
+
+        <button type="button" class="btn btn-sm btn-success" id="submitButton"
+          style="margin-left:47%; padding:0.5%; width:5%" disabled
+          onclick="submitt_proposal2('{{data.ID}}')">Submit</button>
+
+        <!-- Modal -->
+        <div class="modal fade" id="modal-id7" role="dialog" tabindex="-1" aria-labelledby="ModalLabel"
+          aria-hidden="true" data-backdrop="false">
+          <div class="modal-dialog" role="document">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title" id="ModalLabel">Print Options</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                  <span aria-hidden="true">&times;</span>
+                </button>
+              </div>
+              <div class="modal-body">
+                <div class="mb-3">
+                  <label for="select-all-checkbox">
+                    <input class="" type="checkbox" name="select-all" id="select-all-checkbox" required>
+                    Select All
+                  </label>
+                </div>
+                <div class="row checkboxes-list">
+                  <div class="col-6">
+                    <input name="checkbox-input" id="checkbox" type="checkbox" value="/cpd" />
+                    <label for="checkbox" required>Created Proposal</label>
+                  </div>
+                  <div class="col-6">
+                    <input name="checkbox-input" id="checkboxu" type="checkbox" value="/RORR" required />
+                    <label for="checkboxu">Replacement</label>
+                  </div>
+                  <div class="col-6">
+                    <input name="checkbox-input" id="checkbox-id3" type="checkbox" value="/Quantitydetails" required />
+                    <label for="checkbox-id3">Proposal Justification</label>
+                  </div>
+                  <div class="col-6">
+                    <input name="checkbox-input" id="checkbox-id4" type="checkbox" value="/listofcp" required />
+                    <label for="checkbox-id4">Cost Details</label>
+                  </div>
+                  <div class="col-6">
+                    <input name="checkbox-input" id="checkbox-id5" type="checkbox" value="/Itemcostdetail" required />
+                    <label for="checkbox-id5">Quantity Details</label>
+                  </div>
+                  <div class="col-6">
+                    <input name="checkbox-input" id="checkbox-id4" type="checkbox" value="/proposaljustification"
+                      required />
+                    <label for="checkbox-id4">Vehicle Justification</label>
+                  </div>
+                </div>
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-primary" onclick="mergePages()">PDF Print</button>
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- End Modal -->
+      </div>
+
+      <!--Third tab Vetted-->
+      <div class="tab-pane fade" id="cost">
+        <div class="table-container" style="margin-left: 15%;margin-right:2%; height:80%">
+          <table class="table table-striped table-bordered table-hover table-data" id="myTable3">
+            <thead>
+              <tr>
+                <th>Select</th>
+                <th>Proposal No.</th>
+                <th>Dated</th>
+                <th>Railway</th>
+                <th>Description</th>
+                <th>Category</th>
+                <th>Allocation</th>
+
+                <th>Total Cost</th>
+                <th>Creator</th>
+                <th>Presently With</th>
+                <th>Department</th>
+                <th>Action</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for data in obj2%}
+              <tr>
+                <td><input type="checkbox" id="vetted" name="vetted" value="vetted"></td>
+                <td>{{ data.MAVPRSLNO }}</td>
+                <td>{{ data.MADVRSNDATETIME|date:"d/m/Y" }}</td>
+                <td>{{ data.MAVRLYCODE__MAV_shrtraildesc }}</td>
+                <!-- <td class="table-cell">{{ data.MAVDESC }}</td> -->
+                <td class="description">
+                  <span class="truncated">{{ data.MAVDESC }}</span>
+                  <span class="full">{{ data.MAVDESC }}</span>
+                </td>
+                <td>{{ data.MAVCATCODE }}</td>
+                <td>{{ data.MAVALCNCODE__MAVALCN }}</td>
+
+                <td>{{ data.MANTTLCOST }}</td>
+                <td>{{ data.MAVCRTRC }}</td>
+                <td>{{ data.MAVPRCHFROM }}</td>
+                <td>{{ data.MAVDEPTCODE_id__MAVDEPTNAME }}</td>
+
+                <td>
+                  <div class="button-container">
+                    <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#modal-id6"><i
+                        class="fa fa-file-pdf" aria-hidden="true"></i></button>
+                    <button class="btn btn-danger" onclick="deleteview1('{{data.ID}}')">
+                      <i class="fa fa-trash" aria-hidden="true" style="font-size: 18px;"></i></button>
+                  </div>
+                </td>
+                <td>
+                  <!-- <button type="button" class="btn btn-success" disabled>HF</button> -->
+                  <button type="button"
+                    class="btn btn-primary status-button {% if data.status_flag1 == 7%}V{% elif data.status_flag1 == 5 %}U{% elif data.status_flag1 == 4 %}C{% elif data.status_flag1 == 2 %}A{% elif data.status_flag1 == 1 %}P{% elif data.status_flag1 == 3%}R{% elif data.status_flag1 == 6 %}SU{% endif %}">
+                    {% if data.status_flag1 == 7 %}
+                    V
+                    {% elif data.status_flag1 == 5 %}
+                    U
+                    {% elif data.status_flag1 == 4%}
+                    C
+                    {% elif data.status_flag1 == 2%}
+                    A
+                    {% elif data.status_flag1 == 6%}
+                    P
+                    {% elif data.status_flag1 == 3%}
+                    R
+                    {% elif data.status_flag1 == 8%}
+                    SU
+                    {% else %}
+                    D
+                    {% endif %}
+                  </button>
+                </td>
+              </tr>
+              {% endfor %}
+
+            </tbody>
+          </table>
+        </div>
+        <!-- Modal -->
+        <div class="modal fade" id="modal-id6" role="dialog" tabindex="-1" aria-labelledby="ModalLabel"
+          aria-hidden="true" data-backdrop="false">
+          <div class="modal-dialog" role="document">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title" id="ModalLabel">Print Options</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                  <span aria-hidden="true">&times;</span>
+                </button>
+              </div>
+              <div class="modal-body">
+                <div class="mb-3">
+                  <label for="select-all-checkbox">
+                    <input class="" type="checkbox" name="select-all" id="select-all-checkbox" required>
+                    Select All
+                  </label>
+                </div>
+                <div class="row checkboxes-list">
+                  <div class="col-6">
+                    <input name="checkbox-input" id="checkbox" type="checkbox" value="/cpd" />
+                    <label for="checkbox" required>Created Proposal</label>
+                  </div>
+                  <div class="col-6">
+                    <input name="checkbox-input" id="checkboxu" type="checkbox" value="/RORR" required />
+                    <label for="checkboxu">Replacement</label>
+                  </div>
+                  <div class="col-6">
+                    <input name="checkbox-input" id="checkbox-id3" type="checkbox" value="/Quantitydetails" required />
+                    <label for="checkbox-id3">Proposal Justification</label>
+                  </div>
+                  <div class="col-6">
+                    <input name="checkbox-input" id="checkbox-id4" type="checkbox" value="/listofcp" required />
+                    <label for="checkbox-id4">Cost Details</label>
+                  </div>
+                  <div class="col-6">
+                    <input name="checkbox-input" id="checkbox-id5" type="checkbox" value="/Itemcostdetail" required />
+                    <label for="checkbox-id5">Quantity Details</label>
+                  </div>
+                  <div class="col-6">
+                    <input name="checkbox-input" id="checkbox-id4" type="checkbox" value="/proposaljustification"
+                      required />
+                    <label for="checkbox-id4">Vehicle Justification</label>
+                  </div>
+                </div>
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-primary" onclick="mergePages()">PDF Print</button>
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- End Modal -->
+      </div>
+
+      <!--Fourth tab Unvetted-->
+      <div class="tab-pane fade" id="repjust2">
+        <div class="table-container" style="margin-left: 15%;margin-right:2%; height:80%">
+          <table class="table table-striped table-bordered table-hover table-data" id="myTable4">
+            <thead>
+              <tr>
+                <th>Select</th>
+                <th>Proposal No.</th>
+                <th>Dated</th>
+                <th>Railway</th>
+                <th>Description</th>
+                <th>Category</th>
+                <th>Allocation</th>
+
+                <th>Total Cost</th>
+                <th>Creator</th>
+                <th>Presently With</th>
+                <th>Department</th>
+                <th>Action</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for data in obj3%}
+              <tr>
+                <td><input type="checkbox" id="unvetted" name="unvetted" value="unvetted"></td>
+                <td>{{ data.MAVPRSLNO }}</td>
+                <td>{{ data.MADVRSNDATETIME }}</td>
+                <td>{{ data.MAVRLYCODE__MAV_shrtraildesc }}</td>
+                <td class="description">
+                  <span class="truncated">{{ data.MAVDESC }}</span>
+                  <span class="full">{{ data.MAVDESC }}</span>
+                </td>
+                <td>{{ data.MAVCATCODE }}</td>
+                <td>{{ data.MAVALCNCODE__MAVALCN }}</td>
+
+                <td>{{ data.MANTTLCOST }}</td>
+                <td>{{ data.MAVCRTRC }}</td>
+                <td>{{ data.MAVPRCHFROM }}</td>
+                <td>{{ data.MAVDEPTCODE_id__MAVDEPTNAME }}</td>
+
+                <td>
+                  <div class="button-container">
+                    <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#modal-id5"><i
+                        class="fa fa-file-pdf" aria-hidden="true"></i></button>
+                    <button class="btn btn-danger" onclick="deleteview1('{{data.ID}}')">
+                      <i class="fa fa-trash" aria-hidden="true" style="font-size: 18px;"></i></button>
+                  </div>
+                </td>
+                <td>
+                  <!--- <button type="button" class="btn btn-success">HF</button>-->
+                  <button type="button"
+                    class="btn btn-primary status-button {% if data.status_flag1 == 7%}V{% elif data.status_flag1 == 5 %}U{% elif data.status_flag1 == 4 %}C{% elif data.status_flag1 == 2 %}A{% elif data.status_flag1 == 1 %}P{% elif data.status_flag1 == 3%}R{% elif data.status_flag1 == 6 %}SU{% endif %}">
+                    {% if data.status_flag1 == 7 %}
+                    V
+                    {% elif data.status_flag1 == 5 %}
+                    U
+                    {% elif data.status_flag1 == 4%}
+                    C
+                    {% elif data.status_flag1 == 2%}
+                    A
+                    {% elif data.status_flag1 == 6%}
+                    P
+                    {% elif data.status_flag1 == 3%}
+                    R
+                    {% elif data.status_flag1 == 8%}
+                    SU
+                    {% else %}
+                    D
+                    {% endif %}
+                  </button>
+                </td>
+
+              </tr>
+              {% endfor %}
+
+            </tbody>
+          </table>
+        </div>
+        <!-- Modal -->
+        <div class="modal fade" id="modal-id5" role="dialog" tabindex="-1" aria-labelledby="ModalLabel"
+          aria-hidden="true" data-backdrop="false">
+          <div class="modal-dialog" role="document">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title" id="ModalLabel">Print Options</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                  <span aria-hidden="true">&times;</span>
+                </button>
+              </div>
+              <div class="modal-body">
+                <div class="mb-3">
+                  <label for="select-all-checkbox">
+                    <input class="" type="checkbox" name="select-all" id="select-all-checkbox" required>
+                    Select All
+                  </label>
+                </div>
+                <div class="row checkboxes-list">
+                  <div class="col-6">
+                    <input name="checkbox-input" id="checkbox" type="checkbox" value="/cpd" />
+                    <label for="checkbox" required>Created Proposal</label>
+                  </div>
+                  <div class="col-6">
+                    <input name="checkbox-input" id="checkboxu" type="checkbox" value="/RORR" required />
+                    <label for="checkboxu">Replacement</label>
+                  </div>
+                  <div class="col-6">
+                    <input name="checkbox-input" id="checkbox-id3" type="checkbox" value="/Quantitydetails" required />
+                    <label for="checkbox-id3">Proposal Justification</label>
+                  </div>
+                  <div class="col-6">
+                    <input name="checkbox-input" id="checkbox-id4" type="checkbox" value="/listofcp" required />
+                    <label for="checkbox-id4">Cost Details</label>
+                  </div>
+                  <div class="col-6">
+                    <input name="checkbox-input" id="checkbox-id5" type="checkbox" value="/Itemcostdetail" required />
+                    <label for="checkbox-id5">Quantity Details</label>
+                  </div>
+                  <div class="col-6">
+                    <input name="checkbox-input" id="checkbox-id4" type="checkbox" value="/proposaljustification"
+                      required />
+                    <label for="checkbox-id4">Vehicle Justification</label>
+                  </div>
+                </div>
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-primary" onclick="mergePages()">PDF Print</button>
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- End Modal -->
+      </div>
+
+      <!--Fifth tab Returned-->
+      <div class="tab-pane fade" id="ror1">
+        <div class="table-container" style="margin-left: 15%;margin-right:2%; height:80%">
+          <table class="table table-striped table-bordered table-hover table-data" id="myTable5">
+            <thead>
+              <tr>
+                <th>Select</th>
+                <th>Proposal No.</th>
+                <th>Dated</th>
+                <th>Railway</th>
+                <th>Description</th>
+                <th>Category</th>
+                <th>Allocation</th>
+
+                <th>Total Cost</th>
+                <th>Creator</th>
+                <th>Presently With</th>
+                <th>Department</th>
+                <th>Action</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for data in obj4%}
+              <tr>
+                <td><input type="checkbox" id="returned" name="returned" value="returned"></td>
+                <td>{{ data.MAVPRSLNO }}</td>
+                <td>{{ data.MADVRSNDATETIME|date:"d/m/Y" }}</td>
+                <td>{{ data.MAVRLYCODE__MAV_shrtraildesc }}</td>
+                <!-- <td class="table-cell">{{ data.MAVDESC }}</td> -->
+                <td class="description">
+                  <span class="truncated">{{ data.MAVDESC }}</span>
+                  <span class="full">{{ data.MAVDESC }}</span>
+                </td>
+                <td>{{ data.MAVCATCODE }}</td>
+                <td>{{ data.MAVALCNCODE__MAVALCN }}</td>
+
+                <td>{{ data.MANTTLCOST }}</td>
+                <td>{{ data.MAVCRTRC }}</td>
+                <td>{{ data.MAVPRCHFROM }}</td>
+                <td>{{ data.MAVDEPTCODE_id__MAVDEPTNAME }}</td>
+
+                <td>
+                  <div class="button-container">
+                    <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#modal-id4"><i
+                        class="fa fa-file-pdf" aria-hidden="true"></i></button>
+                    <button class="btn btn-danger" onclick="deleteview1('{{data.ID}}')">
+                      <i class="fa fa-trash" aria-hidden="true" style="font-size: 18px;"></i></button>
+                  </div>
+                </td>
+                <td>
+                  <button type="button"
+                    class="btn btn-primary status-button {% if data.status_flag1 == 7%}V{% elif data.status_flag1 == 5 %}U{% elif data.status_flag1 == 4 %}C{% elif data.status_flag1 == 2 %}A{% elif data.status_flag1 == 1 %}P{% elif data.status_flag1 == 3%}R{% elif data.status_flag1 == 6 %}SU{% endif %}">
+                    {% if data.status_flag1 == 7 %}
+                    V
+                    {% elif data.status_flag1 == 5 %}
+                    U
+                    {% elif data.status_flag1 == 4%}
+                    C
+                    {% elif data.status_flag1 == 2%}
+                    A
+                    {% elif data.status_flag1 == 6%}
+                    P
+                    {% elif data.status_flag1 == 3%}
+                    R
+                    {% elif data.status_flag1 == 8%}
+                    SU
+                    {% else %}
+                    D
+                    {% endif %}
+                  </button>
+                </td>
+
+              </tr>
+              {% endfor %}
+
+            </tbody>
+          </table>
+        </div>
+        <!-- Modal -->
+        <div class="modal fade" id="modal-id4" role="dialog" tabindex="-1" aria-labelledby="ModalLabel"
+          aria-hidden="true" data-backdrop="false">
+          <div class="modal-dialog" role="document">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title" id="ModalLabel">Print Options</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                  <span aria-hidden="true">&times;</span>
+                </button>
+              </div>
+              <div class="modal-body">
+                <div class="mb-3">
+                  <label for="select-all-checkbox">
+                    <input class="" type="checkbox" name="select-all" id="select-all-checkbox" required>
+                    Select All
+                  </label>
+                </div>
+                <div class="row checkboxes-list">
+                  <div class="col-6">
+                    <input name="checkbox-input" id="checkbox" type="checkbox" value="/cpd" />
+                    <label for="checkbox" required>Created Proposal</label>
+                  </div>
+                  <div class="col-6">
+                    <input name="checkbox-input" id="checkboxu" type="checkbox" value="/RORR" required />
+                    <label for="checkboxu">Replacement</label>
+                  </div>
+                  <div class="col-6">
+                    <input name="checkbox-input" id="checkbox-id3" type="checkbox" value="/Quantitydetails" required />
+                    <label for="checkbox-id3">Proposal Justification</label>
+                  </div>
+                  <div class="col-6">
+                    <input name="checkbox-input" id="checkbox-id4" type="checkbox" value="/listofcp" required />
+                    <label for="checkbox-id4">Cost Details</label>
+                  </div>
+                  <div class="col-6">
+                    <input name="checkbox-input" id="checkbox-id5" type="checkbox" value="/Itemcostdetail" required />
+                    <label for="checkbox-id5">Quantity Details</label>
+                  </div>
+                  <div class="col-6">
+                    <input name="checkbox-input" id="checkbox-id4" type="checkbox" value="/proposaljustification"
+                      required />
+                    <label for="checkbox-id4">Vehicle Justification</label>
+                  </div>
+                </div>
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-primary" onclick="mergePages()">PDF Print</button>
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- End Modal -->
+      </div>
+
+      <!--Sixth tab Pending-->
+      <div class="tab-pane fade" id="ror2">
+        <div class="table-container" style="margin-left: 15%;margin-right:2%; height:80%">
+          <table class="table table-striped table-bordered table-hover table-data" id="myTable6">
+            <thead>
+              <tr>
+                <th>Select</th>
+                <th>Proposal No.</th>
+                <th>Dated</th>
+                <th>Railway</th>
+                <th>Description</th>
+                <th>Category</th>
+                <th>Allocation</th>
+
+                <th>Total Cost</th>
+                <th>Creator</th>
+                <th>Presently With</th>
+                <th>Department</th>
+                <th>Action</th>
+                <th>Status</th>
+                <th>Approve</th>
+                <th>Revert</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for data in obj5%}
+              <tr>
+                <td><input type="checkbox" id="pending" name="pending" value="pending"></td>
+                <td>{{ data.MAVPRSLNO }}</td>
+                <td>{{ data.MADVRSNDATETIME|date:"d/m/Y" }}</td>
+                <td>{{ data.MAVRLYCODE__MAV_shrtraildesc }}</td>
+                <!-- <td class="table-cell">{{ data.MAVDESC }}</td> -->
+                <td class="description1">
+                  <span class="truncated">{{ data.MAVDESC }}</span>
+                  <span class="full">{{ data.MAVDESC }}</span>
+                </td>
+                <td>{{ data.MAVCATCODE }}</td>
+                <td>{{ data.MAVALCNCODE__MAVALCN }}</td>
+
+                <td>{{ data.MANTTLCOST }}</td>
+                <td>{{ data.MAVCRTRC }}</td>
+                <td>{{ data.MAVPRCHFROM }}</td>
+                <td>{{ data.MAVDEPTCODE_id__MAVDEPTNAME }}</td>
+
+                <td>
+                  <div class="button-container">
+                    <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#modal-id3"><i
+                        class="fa fa-file-pdf" aria-hidden="true"></i></button>
+                    <button class="btn btn-danger" onclick="deleteview1('{{data.ID}}')">
+                      <i class="fa fa-trash" aria-hidden="true" style="font-size: 18px;"></i></button>
+                  </div>
+                </td>
+                <td>
+                  <button type="button"
+                    class="btn btn-primary status-button {% if data.status_flag1 == 7%}V{% elif data.status_flag1 == 5 %}U{% elif data.status_flag1 == 4 %}C{% elif data.status_flag1 == 2 %}A{% elif data.status_flag1 == 1 %}P{% elif data.status_flag1 == 3%}R{% elif data.status_flag1 == 6 %}SU{% endif %}">
+                    {% if data.status_flag1 == 7 %}
+                    V
+                    {% elif data.status_flag1 == 5 %}
+                    U
+                    {% elif data.status_flag1 == 4%}
+                    C
+                    {% elif data.status_flag1 == 2%}
+                    A
+                    {% elif data.status_flag1 == 6%}
+                    P
+                    {% elif data.status_flag1 == 3%}
+                    R
+                    {% elif data.status_flag1 == 8%}
+                    SU
+                    {% else %}
+                    D
+                    {% endif %}
+                  </button>
+                </td>
+
+                <td><button type="button" class="btn btn-info submitt-btn"
+                    onclick="submitt_proposal('{{data.ID}}')">Approve</button></td>
+                <!-- <td><i class="fas fa-check-circle text-success" style="cursor: pointer; margin-left:23px; margin-top:10px"></i></td> -->
+                <!-- <td><i class="fa fa-reply-all text-primar" style="cursor: pointer; margin-left:16px; font-size: 24px; margin-top:10px;" onclick="submit_proposal('{{data.ID}}')"></i></td> -->
+                <td><button type="button" class="btn btn-info submit-btn"
+                    onclick="submit_proposal3('{{data.ID}}')">Revert</button></td>
+              </tr>
+              {% endfor %}
+
+            </tbody>
+          </table>
+          <button type="button" class="btn btn-sm btn-primary"
+            style="margin-left:47%; padding:0.5%; width:5%">Submit</button>
+        </div>
+        <!-- Modal -->
+        <div class="modal fade" id="modal-id3" role="dialog" tabindex="-1" aria-labelledby="ModalLabel"
+          aria-hidden="true" data-backdrop="false">
+          <div class="modal-dialog" role="document">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title" id="ModalLabel">Print Options</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                  <span aria-hidden="true">&times;</span>
+                </button>
+              </div>
+              <div class="modal-body">
+                <div class="mb-3">
+                  <label for="select-all-checkbox">
+                    <input class="" type="checkbox" name="select-all" id="select-all-checkbox" required>
+                    Select All
+                  </label>
+                </div>
+                <div class="row checkboxes-list">
+                  <div class="col-6">
+                    <input name="checkbox-input" id="checkbox" type="checkbox" value="/cpd" />
+                    <label for="checkbox" required>Created Proposal</label>
+                  </div>
+                  <div class="col-6">
+                    <input name="checkbox-input" id="checkboxu" type="checkbox" value="/RORR" required />
+                    <label for="checkboxu">Replacement</label>
+                  </div>
+                  <div class="col-6">
+                    <input name="checkbox-input" id="checkbox-id3" type="checkbox" value="/Quantitydetails" required />
+                    <label for="checkbox-id3">Proposal Justification</label>
+                  </div>
+                  <div class="col-6">
+                    <input name="checkbox-input" id="checkbox-id4" type="checkbox" value="/listofcp" required />
+                    <label for="checkbox-id4">Cost Details</label>
+                  </div>
+                  <div class="col-6">
+                    <input name="checkbox-input" id="checkbox-id5" type="checkbox" value="/Itemcostdetail" required />
+                    <label for="checkbox-id5">Quantity Details</label>
+                  </div>
+                  <div class="col-6">
+                    <input name="checkbox-input" id="checkbox-id4" type="checkbox" value="/proposaljustification"
+                      required />
+                    <label for="checkbox-id4">Vehicle Justification</label>
+                  </div>
+                </div>
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-primary" onclick="mergePages()">PDF Print</button>
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- End Modal -->
+      </div>
+
+      <!--Sumitted(8th)-->
+      <div class="tab-pane fade" id="cost1">
+        <div class="table-container" style="margin-left: 15%;margin-right:2%; height:80%">
+
+          <table class="table table-striped table-bordered table-hover table-data" id="myTable7">
+            <thead>
+              <tr>
+                <th>Select</th>
+                <th>Proposal No.</th>
+                <th>Dated</th>
+                <th>Railway</th>
+                <th>Description</th>
+                <th>Category</th>
+                <th>Allocation</th>
+
+                <th>Total Cost</th>
+                <th>Creator</th>
+                <th>Presently With</th>
+                <th>Department</th>
+                <th>Action</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for data in obj7%}
+              <tr>
+                <td><input type="checkbox" id="submitted" name="submitted" value="submitted"></td>
+                <td>{{ data.MAVPRSLNO }}</td>
+                <td>{{ data.MADVRSNDATETIME|date:"d/m/Y" }}</td>
+                <td>{{ data.MAVRLYCODE__MAV_shrtraildesc }}</td>
+                <td class="description">
+                  <span class="truncated">{{ data.MAVDESC }}</span>
+                  <span class="full">{{ data.MAVDESC }}</span>
+                </td>
+                <td>{{ data.MAVCATCODE }}</td>
+                <td>{{ data.MAVALCNCODE__MAVALCN }}</td>
+
+                <td>{{ data.MANTTLCOST }}</td>
+                <td>{{ data.MAVCRTRC }}</td>
+                <td>{{ data.MAVPRCHFROM }}</td>
+                <td>{{ data.MAVDEPTCODE_id__MAVDEPTNAME }}</td>
+
+                <td>
+                  <div class="button-container">
+                    <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#modal-id2"><i
+                        class="fa fa-file-pdf" aria-hidden="true"></i></button>
+                    <button class="btn btn-danger" onclick="deleteview1('{{data.ID}}')">
+                      <i class="fa fa-trash" aria-hidden="true" style="font-size: 18px;"></i></button>
+                  </div>
+                </td>
+                <td>
+                  <button type="button"
+                    class="btn btn-primary status-button {% if data.status_flag1 == 7%}V{% elif data.status_flag1 == 5 %}U{% elif data.status_flag1 == 4 %}C{% elif data.status_flag1 == 2 %}A{% elif data.status_flag1 == 1 %}P{% elif data.status_flag1 == 3%}R{% elif data.status_flag1 == 6 %}SU{% endif %}">
+                    {% if data.status_flag1 == 7 %}
+                    V
+                    {% elif data.status_flag1 == 5 %}
+                    U
+                    {% elif data.status_flag1 == 4%}
+                    C
+                    {% elif data.status_flag1 == 2%}
+                    A
+                    {% elif data.status_flag1 == 6%}
+                    P
+                    {% elif data.status_flag1 == 3%}
+                    R
+                    {% elif data.status_flag1 == 8%}
+                    SU
+                    {% else %}
+                    D
+                    {% endif %}
+                  </button>
+                </td>
+              </tr>
+              {% endfor %}
+
+            </tbody>
+          </table>
+        </div>
+        <!-- Modal -->
+        <div class="modal fade" id="modal-id2" role="dialog" tabindex="-1" aria-labelledby="ModalLabel"
+          aria-hidden="true" data-backdrop="false">
+          <div class="modal-dialog" role="document">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title" id="ModalLabel">Print Options</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                  <span aria-hidden="true">&times;</span>
+                </button>
+              </div>
+              <div class="modal-body">
+                <div class="mb-3">
+                  <label for="select-all-checkbox">
+                    <input class="" type="checkbox" name="select-all" id="select-all-checkbox" required>
+                    Select All
+                  </label>
+                </div>
+                <div class="row checkboxes-list">
+                  <div class="col-6">
+                    <input name="checkbox-input" id="checkbox" type="checkbox" value="/cpd" checked />
+                    <label for="checkbox" required>Created Proposal</label>
+                  </div>
+                  <div class="col-6">
+                    <input name="checkbox-input" id="checkboxu" type="checkbox" value="/RORR" required />
+                    <label for="checkboxu">Replacement</label>
+                  </div>
+                  <div class="col-6">
+                    <input name="checkbox-input" id="checkbox-id3" type="checkbox" value="/Quantitydetails" required />
+                    <label for="checkbox-id3">Proposal Justification</label>
+                  </div>
+                  <div class="col-6">
+                    <input name="checkbox-input" id="checkbox-id4" type="checkbox" value="/listofcp" required />
+                    <label for="checkbox-id4">Cost Details</label>
+                  </div>
+                  <div class="col-6">
+                    <input name="checkbox-input" id="checkbox-id5" type="checkbox" value="/Itemcostdetail" required />
+                    <label for="checkbox-id5">Quantity Details</label>
+                  </div>
+                  <div class="col-6">
+                    <input name="checkbox-input" id="checkbox-id4" type="checkbox" value="/proposaljustification"
+                      required />
+                    <label for="checkbox-id4">Vehicle Justification</label>
+                  </div>
+                </div>
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-primary" onclick="mergePages()">PDF Print</button>
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- End Modal -->
+      </div>
+
+
+      <!--Seventh tab GM power-->
+      <div class="tab-pane fade" id="ror">
+        <div class="table-container" style="margin-left: 15%;margin-right:2%; height:80%">
+          <table class="table table-striped table-bordered table-hover table-data" id="myTable8">
+            <thead>
+              <tr>
+                <th>Select</th>
+                <th>Proposal No.</th>
+                <th>Dated</th>
+                <th>Railway</th>
+                <th>Description</th>
+                <th>Category</th>
+                <th>Allocation</th>
+
+                <th>Total Cost</th>
+                <th>Creator</th>
+                <th>Presently With</th>
+                <th>Department</th>
+                <th>Action</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for data in obj6%}
+              <tr>
+                <td><input type="checkbox" id="gm" name="gm" value="gm"></td>
+                <td>{{ data.MAVPRSLNO }}</td>
+                <td>{{ data.MADVRSNDATETIME|date:"d/m/Y" }}</td>
+                <td>{{ data.MAVRLYCODE__MAV_shrtraildesc }}</td>
+                <!-- <td class="table-cell">{{ data.MAVDESC }}</td> -->
+                <td class="description">
+                  <span class="truncated">{{ data.MAVDESC }}</span>
+                  <span class="full">{{ data.MAVDESC }}</span>
+                </td>
+                <td>{{ data.MAVCATCODE }}</td>
+                <td>{{ data.MAVALCNCODE__MAVALCN }}</td>
+
+                <td>{{ data.MANTTLCOST }}</td>
+                <td>{{ data.MAVCRTRC }}</td>
+                <td>{{ data.MAVPRCHFROM }}</td>
+                <td>{{ data.MAVDEPTCODE_id__MAVDEPTNAME }}</td>
+
+                <td>
+                  <div class="button-container">
+                    <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#modal-id1"><i
+                        class="fa fa-file-pdf" aria-hidden="true"></i></button>
+                    <button class="btn btn-danger" onclick="deleteview1('{{data.ID}}')">
+                      <i class="fa fa-trash" aria-hidden="true" style="font-size: 18px;"></i></button>
+                  </div>
+                </td>
+                <button type="button"
+                  class="btn btn-primary status-button {% if data.status_flag1 == 7%}V{% elif data.status_flag1 == 5 %}U{% elif data.status_flag1 == 4 %}C{% elif data.status_flag1 == 2 %}A{% elif data.status_flag1 == 1 %}P{% elif data.status_flag1 == 3%}R{% elif data.status_flag1 == 6 %}SU{% endif %}">
+                  {% if data.status_flag1 == 7 %}
+                  V
+                  {% elif data.status_flag1 == 5 %}
+                  U
+                  {% elif data.status_flag1 == 4%}
+                  C
+                  {% elif data.status_flag1 == 2%}
+                  A
+                  {% elif data.status_flag1 == 6%}
+                  P
+                  {% elif data.status_flag1 == 3%}
+                  R
+                  {% elif data.status_flag1 == 8%}
+                  SU
+                  {% else %}
+                  D
+                  {% endif %}
+                </button>
+                </td>
+              </tr>
+              {% endfor %}
+
+            </tbody>
+          </table>
+        </div>
+        <!-- Modal -->
+        <div class="modal fade" id="modal-id1" role="dialog" tabindex="-1" aria-labelledby="ModalLabel"
+          aria-hidden="true" data-backdrop="false">
+          <div class="modal-dialog" role="document">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title" id="ModalLabel">Print Options</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                  <span aria-hidden="true">&times;</span>
+                </button>
+              </div>
+              <div class="modal-body">
+                <div class="mb-3">
+                  <label for="select-all-checkbox">
+                    <input class="" type="checkbox" name="select-all" id="select-all-checkbox" required>
+                    Select All
+                  </label>
+                </div>
+                <div class="row checkboxes-list">
+                  <div class="col-6">
+                    <input name="checkbox-input" id="checkbox" type="checkbox" value="/cpd" />
+                    <label for="checkbox" required>Created Proposal</label>
+                  </div>
+                  <div class="col-6">
+                    <input name="checkbox-input" id="checkboxu" type="checkbox" value="/RORR" required />
+                    <label for="checkboxu">Replacement</label>
+                  </div>
+                  <div class="col-6">
+                    <input name="checkbox-input" id="checkbox-id3" type="checkbox" value="/Quantitydetails" required />
+                    <label for="checkbox-id3">Proposal Justification</label>
+                  </div>
+                  <div class="col-6">
+                    <input name="checkbox-input" id="checkbox-id4" type="checkbox" value="/listofcp" required />
+                    <label for="checkbox-id4">Cost Details</label>
+                  </div>
+                  <div class="col-6">
+                    <input name="checkbox-input" id="checkbox-id5" type="checkbox" value="/Itemcostdetail" required />
+                    <label for="checkbox-id5">Quantity Details</label>
+                  </div>
+                  <div class="col-6">
+                    <input name="checkbox-input" id="checkbox-id4" type="checkbox" value="/proposaljustification"
+                      required />
+                    <label for="checkbox-id4">Vehicle Justification</label>
+                  </div>
+                </div>
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-primary" onclick="mergePages()">PDF Print</button>
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- End Modal -->
+      </div>
+
+      <!--9th Approved-->
+      <div class="tab-pane fade" id="ror3">
+        <div class="table-container" style="margin-left: 15%;margin-right:2%; height:80%">
+          <table class="table table-striped table-bordered table-hover table-data" id="myTable9">
+            <thead>
+              <tr>
+                <th>Select</th>
+                <th>Proposal No.</th>
+                <th>Dated</th>
+                <th>Railway</th>
+                <th>Description</th>
+                <th>Category</th>
+                <th>Allocation</th>
+
+                <th>Total Cost</th>
+                <th>Creator</th>
+                <th>Presently With</th>
+                <th>Department</th>
+                <th>Action</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for data in obj8%}
+              <tr>
+                <td><input type="checkbox" id="vehicle3" name="vehicle1" value="Bike"></td>
+                <td>{{ data.MAVPRSLNO }}</td>
+                <td>{{ data.MADVRSNDATETIME|date:"d/m/Y" }}</td>
+                <td>{{ data.MAVRLYCODE__MAV_shrtraildesc }}</td>
+                <!-- <td class="table-cell">{{ data.MAVDESC }}</td> -->
+                <td class="description">
+                  <span class="truncated">{{ data.MAVDESC }}</span>
+                  <span class="full">{{ data.MAVDESC }}</span>
+                </td>
+                <td>{{ data.MAVCATCODE }}</td>
+                <td>{{ data.MAVALCNCODE__MAVALCN }}</td>
+
+                <td>{{ data.MANTTLCOST }}</td>
+                <td>{{ data.MAVCRTRC }}</td>
+                <td>{{ data.MAVPRCHFROM }}</td>
+                <td>{{ data.MAVDEPTCODE_id__MAVDEPTNAME }}</td>
+
+                <td>
+                  <div class="button-container">
+                    <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#modal-id0"><i
+                        class="fa fa-file-pdf" aria-hidden="true"></i></button>
+                    <button class="btn btn-danger" onclick="deleteview1('{{data.ID}}')">
+                      <i class="fa fa-trash" aria-hidden="true" style="font-size: 18px;"></i></button>
+                  </div>
+                </td>
+                <td>
+                  <!-- <button type="button" class="btn btn-success" disabled>HF</button> -->
+                  <button type="button"
+                    class="btn btn-primary status-button {% if data.status_flag1 == 7%}V{% elif data.status_flag1 == 5 %}U{% elif data.status_flag1 == 4 %}C{% elif data.status_flag1 == 2 %}A{% elif data.status_flag1 == 1 %}P{% elif data.status_flag1 == 3%}R{% elif data.status_flag1 == 6 %}SU{% endif %}">
+                    {% if data.status_flag1 == 7 %}
+                    V
+                    {% elif data.status_flag1 == 5 %}
+                    U
+                    {% elif data.status_flag1 == 4%}
+                    C
+                    {% elif data.status_flag1 == 2%}
+                    A
+                    {% elif data.status_flag1 == 6%}
+                    P
+                    {% elif data.status_flag1 == 3%}
+                    R
+                    {% elif data.status_flag1 == 8%}
+                    SU
+                    {% else %}
+                    D
+                    {% endif %}
+                  </button>
+                </td>
+              </tr>
+              {% endfor %}
+
+            </tbody>
+          </table>
+        </div>
+        <!-- Modal -->
+        <div class="modal fade" id="modal-id0" role="dialog" tabindex="-1" aria-labelledby="ModalLabel"
+          aria-hidden="true" data-backdrop="false">
+          <div class="modal-dialog" role="document">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title" id="ModalLabel">Print Options</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                  <span aria-hidden="true">&times;</span>
+                </button>
+              </div>
+              <div class="modal-body">
+                <div class="mb-3">
+                  <label for="select-all-checkbox">
+                    <input class="" type="checkbox" name="select-all" id="select-all-checkbox" required>
+                    Select All
+                  </label>
+                </div>
+                <div class="row checkboxes-list">
+                  <div class="col-6">
+                    <input name="checkbox-input" id="checkbox" type="checkbox" value="/cpd" />
+                    <label for="checkbox" required>Created Proposal</label>
+                  </div>
+                  <div class="col-6">
+                    <input name="checkbox-input" id="checkboxu" type="checkbox" value="/RORR" required />
+                    <label for="checkboxu">Replacement</label>
+                  </div>
+                  <div class="col-6">
+                    <input name="checkbox-input" id="checkbox-id3" type="checkbox" value="/Quantitydetails" required />
+                    <label for="checkbox-id3">Proposal Justification</label>
+                  </div>
+                  <div class="col-6">
+                    <input name="checkbox-input" id="checkbox-id4" type="checkbox" value="/listofcp" required />
+                    <label for="checkbox-id4">Cost Details</label>
+                  </div>
+                  <div class="col-6">
+                    <input name="checkbox-input" id="checkbox-id5" type="checkbox" value="/Itemcostdetail" required />
+                    <label for="checkbox-id5">Quantity Details</label>
+                  </div>
+                  <div class="col-6">
+                    <input name="checkbox-input" id="checkbox-id4" type="checkbox" value="/proposaljustification"
+                      required />
+                    <label for="checkbox-id4">Vehicle Justification</label>
+                  </div>
+                </div>
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-primary" onclick="mergePages()">PDF Print</button>
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- End Modal -->
+      </div>
+
+      <!--10th Rejected-->
+      <div class="tab-pane fade" id="ror4">
+        <div class="table-container" style="margin-left: 15%;margin-right:2%; height:80%">
+          <table class="table table-striped table-bordered table-hover table-data" id="myTable10">
+            <thead>
+              <tr>
+                <th>Select</th>
+                <th>Proposal No.</th>
+                <th>Dated</th>
+                <th>Railway</th>
+                <th>Description</th>
+                <th>Category</th>
+                <th>Allocation</th>
+
+                <th>Total Cost</th>
+                <th>Creator</th>
+                <th>Presently With</th>
+                <th>Department</th>
+                <th>Action</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for data in obj9%}
+              <tr>
+                <td><input type="checkbox" id="vehicle3" name="vehicle1" value="Bike"></td>
+                <td>{{ data.MAVPRSLNO }}</td>
+                <td>{{ data.MADVRSNDATETIME|date:"d/m/Y" }}</td>
+                <td>{{ data.MAVRLYCODE__MAV_shrtraildesc }}</td>
+                <!-- <td class="table-cell">{{ data.MAVDESC }}</td> -->
+                <td class="description">
+                  <span class="truncated">{{ data.MAVDESC }}</span>
+                  <span class="full">{{ data.MAVDESC }}</span>
+                </td>
+                <td>{{ data.MAVCATCODE }}</td>
+                <td>{{ data.MAVALCNCODE__MAVALCN }}</td>
+
+                <td>{{ data.MANTTLCOST }}</td>
+                <td>{{ data.MAVCRTRC }}</td>
+                <td>{{ data.MAVPRCHFROM }}</td>
+                <td>{{ data.MAVDEPTCODE_id__MAVDEPTNAME }}</td>
+
+                <td>
+                  <div class="button-container">
+                    <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#modal-id"><i
+                        class="fa fa-file-pdf" aria-hidden="true"></i></button>
+                    <button class="btn btn-danger" onclick="deleteview1('{{data.ID}}')">
+                      <i class="fa fa-trash" aria-hidden="true" style="font-size: 18px;"></i></button>
+                  </div>
+                </td>
+                <td>
+                  <!-- <button type="button" class="btn btn-success" disabled>HF</button> -->
+                  <button type="button"
+                    class="btn btn-primary status-button {% if data.status_flag1 == 7%}V{% elif data.status_flag1 == 5 %}U{% elif data.status_flag1 == 4 %}C{% elif data.status_flag1 == 2 %}A{% elif data.status_flag1 == 1 %}P{% elif data.status_flag1 == 3%}R{% elif data.status_flag1 == 6 %}SU{% endif %}">
+                    {% if data.status_flag1 == 7 %}
+                    V
+                    {% elif data.status_flag1 == 5 %}
+                    U
+                    {% elif data.status_flag1 == 4%}
+                    C
+                    {% elif data.status_flag1 == 2%}
+                    A
+                    {% elif data.status_flag1 == 6%}
+                    P
+                    {% elif data.status_flag1 == 3%}
+                    R
+                    {% elif data.status_flag1 == 8%}
+                    SU
+                    {% else %}
+                    D
+                    {% endif %}
+                  </button>
+                </td>
+              </tr>
+              {% endfor %}
+
+            </tbody>
+          </table>
+        </div>
+        <!-- Modal -->
+        <div class="modal fade" id="modal-id" role="dialog" tabindex="-1" aria-labelledby="ModalLabel"
+          aria-hidden="true" data-backdrop="false">
+          <div class="modal-dialog" role="document">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title" id="ModalLabel">Print Options</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                  <span aria-hidden="true">&times;</span>
+                </button>
+              </div>
+              <div class="modal-body">
+                <div class="mb-3">
+                  <label for="select-all-checkbox">
+                    <input class="" type="checkbox" name="select-all" id="select-all-checkbox" required>
+                    Select All
+                  </label>
+                </div>
+                <div class="row checkboxes-list">
+                  <div class="col-6">
+                    <input name="checkbox-input" id="checkbox" type="checkbox" value="/cpd" />
+                    <label for="checkbox" required>Created Proposal</label>
+                  </div>
+                  <div class="col-6">
+                    <input name="checkbox-input" id="checkboxu" type="checkbox" value="/RORR" required />
+                    <label for="checkboxu">Replacement</label>
+                  </div>
+                  <div class="col-6">
+                    <input name="checkbox-input" id="checkbox-id3" type="checkbox" value="/Quantitydetails" required />
+                    <label for="checkbox-id3">Proposal Justification</label>
+                  </div>
+                  <div class="col-6">
+                    <input name="checkbox-input" id="checkbox-id4" type="checkbox" value="/listofcp" required />
+                    <label for="checkbox-id4">Cost Details</label>
+                  </div>
+                  <div class="col-6">
+                    <input name="checkbox-input" id="checkbox-id5" type="checkbox" value="/Itemcostdetail" required />
+                    <label for="checkbox-id5">Quantity Details</label>
+                  </div>
+                  <div class="col-6">
+                    <input name="checkbox-input" id="checkbox-id4" type="checkbox" value="/proposaljustification"
+                      required />
+                    <label for="checkbox-id4">Vehicle Justification</label>
+                  </div>
+                </div>
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-primary" onclick="mergePages()">PDF Print</button>
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- End Modal -->
+      </div>
+
+    </div>
+  </section>
+</body>
+
+<script>
+  function updateSubmitButtonState() {
+    // Get all checkboxes
+    const checkboxes = document.querySelectorAll('.table-data tbody input[type="checkbox"]');
+
+    // Get the submit button
+    const submitButton = document.getElementById('submitButton');
+
+    // Get the selected value from the forwardedDropdown
+    const selectedForwarded = $("#forwardedDropdown").val();
+
+    // Check if at least one checkbox is checked and a value is selected in the forwardedDropdown
+    let isAnyCheckboxChecked = false;
+    for (const checkbox of checkboxes) {
+      if (checkbox.checked) {
+        isAnyCheckboxChecked = true;
+        break; // No need to check further, we found a checked checkbox
+      }
+    }
+
+    // Enable or disable the submit button based on the checkbox and dropdown states
+    submitButton.disabled = !isAnyCheckboxChecked || selectedForwarded === "";
+  }
+
+  $(document).ready(function () {
+    // Initially, disable the submit button
+    updateSubmitButtonState();
+
+    $("#forwardedDropdown").change(function () {
+      // Call the function to update the submit button state
+      updateSubmitButtonState();
+    });
+
+    // Bind event handlers to execute the functions when the checkboxes are clicked
+    $(".table-data tbody input[type='checkbox']").change(function () {
+      // Call the function to update the submit button state
+      updateSubmitButtonState();
+    });
+
+  });
+
+</script>
+
+<!--rb-->
+<script>
+  $(document).ready(function () {
+    $("#forwardedDropdown").on("change", function () {
+      var selectedValue = $(this).val();
+      if (selectedValue === "Railway Board") {
+        $("#userDropdownContainer").show();
+        // No need to call fetchUserNames() as we already have the user names in the 'users' variable
+      } else {
+        $("#userDropdownContainer").hide();
+        $("#hqfSelect").empty(); // Clear the options in the second dropdown if any.
+      }
+    });
+  });
+</script>
+
+<!--cme-->
+<script>
+  $(document).ready(function () {
+    $("#forwardedDropdown").on("change", function () {
+      var selectedValue = $(this).val();
+      if (selectedValue === "CME Planning") {
+        $("#cmeDropdownContainer").show();
+        // No need to call fetchUserNames() as we already have the user names in the 'users' variable
+      } else {
+        $("#cmeDropdownContainer").hide();
+        //$("#cmeSelect").empty(); // Clear the options in the second dropdown if any.
+      }
+    });
+  });
+</script>
+
+
+
+
+
+<script>
+  function submit_proposal3(IDS) {
+    $.ajax({
+      url: "{% url 'submit_proposal3' %}",
+      dataType: 'JSON',
+      method: "GET",
+      data: { 'IDS': IDS },
+      success: function (response) {
+        console.log(response);
+        //$("#year").val(response.obj[0][3])
+        window.location.reload()
+
+      }
+    });
+
+
+  }
+</script>
+
+<script>
+  function submitt_proposal(IDS) {
+    $.ajax({
+      url: "{% url 'submitt_proposal' %}",
+      dataType: 'JSON',
+      method: "GET",
+      data: { 'IDS': IDS },
+      success: function (response) {
+        console.log(response);
+        window.location.reload()
+        //$("#year").val(response.obj[0][3])
+
+      }
+    });
+
+
+  }
+</script>
+
+<script>
+  function submitt_proposal2(IDS) {
+    const checkboxes = document.querySelectorAll('.table-data tbody input[type="checkbox"]:checked');
+    if (checkboxes.length === 0) {
+      return; // No checkboxes are selected, do nothing
+    }
+
+    // Collect the selected proposal IDs in an array
+    const selectedProposalIds = Array.from(checkboxes).map((checkbox) => checkbox.value);
+
+    $.ajax({
+      url: "{% url 'submitt_proposal2' %}",
+      dataType: 'JSON',
+      method: "GET",
+      data: {
+        ids: selectedProposalIds.join(','),
+        csrfmiddlewaretoken: '{% csrf_token %}',
+      },
+      success: function (response) {
+        console.log(response);
+        window.location.reload()
+
+
+      },
+      error: function (xhr, textStatus, errorThrown) {
+        console.error(xhr.responseText);
+      }
+
+    });
+  }
+</script>
+
+
+
+<script>
+  // Function to get the current financial year
+  function getCurrentFinancialYear() {
+    const today = new Date();
+    const currentYear = today.getFullYear();
+    const fiscalYearStartMonth = 4; // Assuming the financial year starts in April (change this if needed)
+    return today.getMonth() >= fiscalYearStartMonth ? currentYear : currentYear - 1;
+  }
+
+  // Function to generate the year options and populate the dropdown
+  function generateYearOptions() {
+    const dropdown = document.getElementById('yearSelect');
+    const currentYear = getCurrentFinancialYear();
+
+    // Add the years in decreasing order
+    for (let year = currentYear; year >= 2011; year--) {
+      const option = document.createElement('option');
+      option.value = year;
+      option.textContent = year;
+      dropdown.appendChild(option);
+    }
+  }
+
+  // Call the function to generate the year options
+  generateYearOptions();
+</script>
+
+<script>
+  // Get the modal
+  var modall = document.getElementById("ModalM");
+
+  // Get the button that opens the modal
+  var btn = document.getElementById("myBtn1");
+
+  // Get the <span> element that closes the modal
+  var span = document.getElementsByClassName("close")[0];
+
+  // When the user clicks the button, open the modal 
+  btn.onclick = function () {
+    modall.style.display = "block";
+  }
+
+  // When the user clicks on <span> (x), close the modal
+  span.onclick = function () {
+    modall.style.display = "none";
+  }
+
+  // When the user clicks anywhere outside of the modal, close it
+  window.onclick = function (event) {
+    if (event.target == modall) {
+      modall.style.display = "none";
+    }
+  }
+</script>
+
+<script>
+  function saveData(button) {
+    var row = button.parentNode;
+    var serialNumberInput = row.querySelector('.serialNumber');
+    var remarksInput = row.querySelector('.remarks');
+    var addedonInput = row.querySelector('.addedon');
+
+    var serialNumber = serialNumberInput.value;
+    var remarks = remarksInput.value;
+
+    var tableBody = document.querySelector('#ttable tbody');
+    var newRow = document.createElement('tr');
+    var serialNumberCell = document.createElement('td');
+    var remarksCell = document.createElement('td');
+    var addedonCell = document.createElement('td');
+    var addedonCell = document.createElement('td');
+    var statusCell = document.createElement('td');
+
+
+    serialNumberCell.textContent = serialNumber;
+    remarksCell.textContent = remarks;
+    addedonCell.textContent = addedon;
+    statusCell.textContent = status;
+
+
+    newRow.appendChild(serialNumberCell);
+    newRow.appendChild(remarksCell);
+    newRow.appendChild(addedonCell);
+    newRow.appendChild(statusCell);
+    tableBody.appendChild(newRow);
+
+    // Clear the input values after saving
+    serialNumberInput.value = '';
+    remarksInput.value = '';
+    addedonInput.value = '';
+    statusInput.value = '';
+  }
+
+</script>
+
+<script>
+  function addRow() {
+    var table = document.getElementById("tablee");
+    var newRow = table.insertRow();
+
+    var serialNumberCell = newRow.insertCell();
+    var remarksCell = newRow.insertCell();
+    var addedonCell = newRow.insertCell();
+
+    serialNumberCell.innerHTML = "3";
+    addedonCell.innerHTML = "29-05-2023";
+
+    var remarksInput = document.createElement("input");
+    remarksInput.type = "text";
+    remarksInput.placeholder = "Add Remarks on Vett Return";
+    remarksCell.appendChild(remarksInput);
+  }
+</script>
+
+<script>
+  // Get the modal
+  var modal = document.getElementById("myModall");
+
+  // Get the button that opens the modal
+  var btn = document.getElementById("myBtnn");
+
+  // Get the <span> element that closes the modal
+  var span = document.getElementsByClassName("closee")[0];
+
+  // When the user clicks the button, open the modal 
+  btn.onclick = function () {
+    modal.style.display = "block";
+  }
+
+  // When the user clicks on <span> (x), close the modal
+  span.onclick = function () {
+    modal.style.display = "none";
+  }
+
+  // When the user clicks anywhere outside of the modal, close it
+  window.onclick = function (event) {
+    if (event.target == modal) {
+      modal.style.display = "none";
+    }
+  }
+</script>
+
+<script>
+  var serialNumber = 1;
+
+  function addTextboxToTable() {
+    // Create a new textbox element
+    var textbox = document.createElement("input");
+    textbox.type = "text";
+    textbox.placeholder = "Reply";
+
+    // Create a new table cell for the serial number
+    var serialCell = document.createElement("td");
+    serialCell.textContent = serialNumber++;
+
+    // Create a new table cell for the textbox
+    var textboxCell = document.createElement("td");
+    textboxCell.appendChild(textbox);
+
+    // Create a new table cell for the delete button
+    var deleteCell = document.createElement("td");
+    var deleteButton = document.createElement("button");
+    deleteButton.textContent = "Delete";
+    deleteButton.onclick = function () {
+      var row = this.parentNode.parentNode;
+      var table = row.parentNode;
+      var textboxCell = row.getElementsByTagName("td")[1];
+      var textbox = textboxCell.getElementsByTagName("input")[0];
+      textbox.remove();
+      table.removeChild(row);
+      rearrangeSerialNumbers(table);
+    };
+    deleteCell.appendChild(deleteButton);
+
+    // Create a new table cell for the save button
+    var saveCell = document.createElement("td");
+    var saveButton = document.createElement("button");
+    saveButton.textContent = "Save as Draft";
+    saveButton.onclick = function () {
+      var row = this.parentNode.parentNode;
+      var textboxCell = row.getElementsByTagName("td")[1];
+      var textbox = textboxCell.getElementsByTagName("input")[0];
+      var reply = textbox.value;
+      // You can add your custom code here to save the reply as a draft
+      console.log("Saved as draft:", reply);
+    };
+    saveCell.appendChild(saveButton);
+
+    // Create a new table row and append the cells
+    var row = document.createElement("tr");
+    row.appendChild(serialCell);
+    row.appendChild(textboxCell);
+    row.appendChild(deleteCell);
+    row.appendChild(saveCell);
+
+    // Find the table and append the new row
+    var table = document.getElementById("myTable");
+    table.appendChild(row);
+  }
+
+  function rearrangeSerialNumbers(table) {
+    var rows = table.getElementsByTagName("tr");
+    for (var i = 1; i < rows.length; i++) {
+      var serialCell = rows[i].getElementsByTagName("td")[0];
+      serialCell.textContent = i;
+    }
+    serialNumber = rows.length;
+  }
+</script>
+<script>
+  // $(document).ready(function () {
+  //   // When clicking on select all then select all checkboxes
+  //   $("#select-all-checkbox").click(function () {
+  //     $('input[name="checkbox-input"]').prop("checked", $(this).prop("checked"));
+  //   });
+
+  //   $('input[name="checkbox-input"]').click(function () {
+  //     // If not all checkboxes are selected then uncheck select all
+  //     if (!$(this).prop("checked")) {
+  //       $("#select-all-checkbox").prop("checked", false);
+  //     }
+  //     // If all checkboxes are selected then check select all
+  //     if (
+  //       $('input[name="checkbox-input"]:checked').length ==
+  //       $('input[name="checkbox-input"]').length
+  //     ) {
+  //       $("#select-all-checkbox").prop("checked", true);
+  //     }
+  //   });
+
+  // When click save the modal
+  // let CheckBoxListStorage;
+  // selectedCheckBoxes = () => {
+  //   let selectedCheckBoxesList = [];
+  //   $('input[name="checkbox-input"]:checked').each(function () {
+  //     selectedCheckBoxesList.push($(this).attr("id"));
+  //   });
+  //   // console.log(selectedCheckBoxesList);
+  //   CheckBoxListStorage = selectedCheckBoxesList;
+  // };
+
+  // When close the modal save the old state of checkboxes when close the modal
+  //   $("#modal-id").on("hidden.bs.modal", function () {
+  //     $('input[name="checkbox-input"]').prop("checked", false);
+  //     for (let item = 0; item < CheckBoxListStorage.length; item++) {
+  //       $(
+  //         'input[name="checkbox-input"][id="' + CheckBoxListStorage[item] + '"]'
+  //       ).prop("checked", true);
+  //     }
+  //     if (
+  //       $('input[name="checkbox-input"]:checked').length !=
+  //       $('input[name="checkbox-input"]').length
+  //     ) {
+  //       $("#select-all-checkbox").prop("checked", false);
+  //     } else {
+  //       $("#select-all-checkbox").prop("checked", true);
+  //     }
+  //   });
+  // });
+</script>
+
+<script>
+  // $(document).ready(function () {
+  //   // When clicking on select all then select all checkboxes
+  //   $("#select-all-checkbox").click(function () {
+  //     $('input[name="checkbox-input"]').prop("checked", $(this).prop("checked"));
+  //   });
+
+  //   $('input[name="checkbox-input"]').click(function () {
+  //     // If not all checkboxes are selected then uncheck select all
+  //     if (!$(this).prop("checked")) {
+  //       $("#select-all-checkbox").prop("checked", false);
+  //     }
+  //     // If all checkboxes are selected then check select all
+  //     if (
+  //       $('input[name="checkbox-input"]:checked').length ==
+  //       $('input[name="checkbox-input"]').length
+  //     ) {
+  //       $("#select-all-checkbox").prop("checked", true);
+  //     }
+  //   });
+
+  //   // When click save the modal
+  //   let CheckBoxListStorage;
+  //   selectedCheckBoxes = () => {
+  //     let selectedCheckBoxesList = [];
+  //     $('input[name="checkbox-input"]:checked').each(function () {
+  //       selectedCheckBoxesList.push($(this).attr("id"));
+  //     });
+  //     // console.log(selectedCheckBoxesList);
+  //     CheckBoxListStorage = selectedCheckBoxesList;
+  //   };
+
+  //   // When close the modal save the old state of checkboxes when close the modal
+  //   $("#modal-id").on("hidden.bs.modal", function () {
+  //     $('input[name="checkbox-input"]').prop("checked", false);
+  //     for (let item = 0; item < CheckBoxListStorage.length; item++) {
+  //       $(
+  //         'input[name="checkbox-input"][id="' + CheckBoxListStorage[item] + '"]'
+  //       ).prop("checked", true);
+  //     }
+  //     if (
+  //       $('input[name="checkbox-input"]:checked').length !=
+  //       $('input[name="checkbox-input"]').length
+  //     ) {
+  //       $("#select-all-checkbox").prop("checked", false);
+  //     } else {
+  //       $("#select-all-checkbox").prop("checked", true);
+  //     }
+  //   });
+  // });
+
+  function deleteview1(ID) {
+    alert(ID)
+    $.ajax({
+      url: "{% url 'deleteview1' %}",
+      dataType: 'JSON',
+      method: "GET",
+      data: { 'ID': ID },
+      success: function (response) {
+        alert(response.success)
+        console.log(response.data)
+        alert("done")
+        window.location.reload()
+      }
+    })
+  }
+
+  function deleteview3(ID) {
+    alert(ID)
+    $.ajax({
+      url: "{% url 'deleteview3' %}",
+      dataType: 'JSON',
+      method: "GET",
+      data: { 'ID': ID },
+      success: function (response) {
+        alert(response.success)
+        console.log(response.data)
+        alert("done")
+        window.location.reload()
+      }
+    })
+  }
+
+
+
+</script>
+<script>
+  function mergePages() {
+    var pagesToMerge = document.querySelectorAll('input[type="checkbox"]:checked');
+    console.log("pagesToMerge", pagesToMerge)
+    console.log("pagesToMerge.length", pagesToMerge.length)
+
+    var mergedHTML = '';
+    for (var i = 0; i < pagesToMerge.length; i++) {
+      var pageURL = pagesToMerge[i].value;
+      var xhr = new XMLHttpRequest();
+      xhr.open('GET', pageURL, false);
+      xhr.send();
+      if (xhr.status === 200) {
+        mergedHTML += xhr.responseText;
+      }
+    }
+    var mergedWindow = window.open();
+    mergedWindow.document.write(mergedHTML);
+    mergedWindow.document.close();
+  }
+  function funceditdraft(id) {
+    var val = "editcall"
+    window.open("{% url 'proposal' %}" + "?submit=" + val + "&id=" + id, "_self")
+
+  }
+  function funceditproposal(id) {
+    alert("OK" + id)
+    var val = "editprop"
+    window.open("{% url 'proposal' %}" + "?submit=" + val + "&id=" + id, "_self")
+
+  }
+
+</script>
+<script>
+  $(document).ready(function () {
+    $('#myTable').DataTable({
+      paging: true, // Enable pagination
+      pageLength: 10, // Number of rows per page
+    });
+  });
+
+
+  $(document).ready(function () {
+    $('#myTable1').DataTable({
+      paging: true, // Enable pagination
+      pageLength: 10, // Number of rows per page
+    });
+  });
+
+  $(document).ready(function () {
+    $('#myTable2').DataTable({
+      paging: true, // Enable pagination
+      pageLength: 10, // Number of rows per page
+    });
+  });
+
+  $(document).ready(function () {
+    $('#myTable3').DataTable({
+      paging: true, // Enable pagination
+      pageLength: 10, // Number of rows per page
+    });
+  });
+
+  $(document).ready(function () {
+    $('#myTable4').DataTable({
+      paging: true, // Enable pagination
+      pageLength: 10, // Number of rows per page
+    });
+  });
+
+  $(document).ready(function () {
+    $('#myTable5').DataTable({
+      paging: true, // Enable pagination
+      pageLength: 10, // Number of rows per page
+    });
+  });
+
+
+  $(document).ready(function () {
+    $('#myTable6').DataTable({
+      paging: true, // Enable pagination
+      pageLength: 10, // Number of rows per page
+    });
+  });
+
+  $(document).ready(function () {
+    $('#myTable7').DataTable({
+      paging: true, // Enable pagination
+      pageLength: 10, // Number of rows per page
+    });
+  });
+
+  $(document).ready(function () {
+    $('#myTable8').DataTable({
+      paging: true, // Enable pagination
+      pageLength: 10, // Number of rows per page
+    });
+  });
+
+  $(document).ready(function () {
+    $('#myTable9').DataTable({
+      paging: true, // Enable pagination
+      pageLength: 10, // Number of rows per page
+    });
+  });
+
+  $(document).ready(function () {
+    $('#myTable10').DataTable({
+      paging: true, // Enable pagination
+      pageLength: 10, // Number of rows per page
+    });
+  });
+
+  var CheckBoxListStorage = {}; // Use an object to store checkbox states for each modal
+
+  function handleCheckboxChange(modalId) {
+    var checkboxInputs = $(modalId + ' input[name="checkbox-input"]');
+    var selectAllCheckbox = $(modalId + ' input[name="select-all"]');
+
+    checkboxInputs.each(function () {
+      var checkbox = $(this);
+      var checkboxId = checkbox.attr("id");
+
+      if (checkbox.prop("checked")) {
+        CheckBoxListStorage[modalId][checkboxId] = true;
+      } else {
+        CheckBoxListStorage[modalId][checkboxId] = false;
+      }
+    });
+
+    var allCheckboxesSelected = Object.values(CheckBoxListStorage[modalId]).every(function (value) {
+      return value === true;
+    });
+
+    selectAllCheckbox.prop("checked", allCheckboxesSelected);
+  }
+
+  // When any modal is opened, initialize its checkbox storage and deselect all checkboxes
+  $(".modal").on("shown.bs.modal", function () {
+    var modalId = '#' + $(this).attr('id');
+    CheckBoxListStorage[modalId] = {};
+
+    $(modalId + ' input[name="checkbox-input"]').prop("checked", false);
+    $(modalId + ' input[name="select-all"]').prop("checked", false); // Uncheck the "Select All" checkbox
+  });
+
+  // Handle checkbox change event for any modal
+  $('input[name="checkbox-input"]').on("change", function () {
+    var modalId = '#' + $(this).closest('.modal').attr('id');
+    handleCheckboxChange(modalId);
+  });
+
+  // Handle "Select All" checkbox click event for any modal
+  $('input[name="select-all"]').on("change", function () {
+    var modalId = '#' + $(this).closest('.modal').attr('id');
+    var checkboxesInModal = $(modalId + ' input[name="checkbox-input"]');
+
+    checkboxesInModal.prop("checked", $(this).prop("checked"));
+    handleCheckboxChange(modalId);
+  });
+</script>
+
+
+
+{% endblock content %}

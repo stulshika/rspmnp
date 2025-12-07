@@ -1,0 +1,383 @@
+
+
+{% extends 'base1_msg.html' %} {% block content %}
+{% load static %}
+<head>
+    <!-- <link rel="stylesheet" type="text/css" href="{% static 'css/showdivs.css' %}"> -->
+    
+<link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.10/css/select2.min.css" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.10/js/select2.min.js"></script>
+</head>
+<style>
+     html,
+    body {
+      overflow-x: clip !important;
+      position: relative;
+    }
+    .select2-selection__rendered {
+      line-height: 31px !important;
+    }
+
+    .select2-container .select2-selection--single {
+      height: 35px !important;
+
+    }
+
+    .select2-selection__arrow {
+      height: 34px !important;
+
+    }
+th{
+  color:white;
+
+}
+#division_table td {
+  border-bottom: 1px solid #ddd;
+}
+.highlight {
+  background-color: #0033cc;
+  color: #ffffff;
+}
+.center-cols {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.container1{
+    margin-right:4%;
+  }
+ h2{
+    margin-top:8%;
+ }
+ .home-section {
+position: relative;
+height: 100vh;
+left: 250px;
+top: 48px;
+width: calc(100% - 260px);
+transition: all 0.5s ease;
+}
+.home-section .home-content .bx-menu,
+.home-section .home-content .text {
+color: #11101d;
+font-size: 35px;
+}
+
+.home-section .home-content .bx-menu {
+margin: 0 0%;
+cursor: pointer;
+}
+
+.home-section .home-content .text {
+font-size: 26px;
+font-weight: 600;
+}
+
+.form-row-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center; /* Align items vertically in the center */
+        margin-top: 1em;
+    }
+
+    /* Style for the button container */
+    .button-container {
+        display: flex;
+        align-items: center;
+        /* margin-left: auto; */ /* Remove this to keep buttons in the same row */
+        margin-top: 1em;
+    }
+    .custom-button {
+        width: 50%;
+        height: 40px;
+        /* padding: 5px; Optional padding for better visual appearance */
+    }
+    
+    .custom-icon {
+        font-size: 20px;
+    }
+</style>
+<style>
+    h3.report_heading {
+     position: relative;
+     padding-bottom: 10px;
+     font-weight: 600;
+     color: #262626 !important;
+     text-transform: uppercase;
+     font-size: 18px;
+     /* margin-left: 2rem; */
+     text-align: center;
+   }
+
+   .report_heading::after {
+     position: absolute;
+     content: "";
+     background: #C20E39;
+     height: 3px;
+     width: 64px;
+     left: 0;
+     right: 0;
+     bottom: 0;
+     margin: 0 auto;
+   }
+ </style>
+<body>
+    <br><br>
+    <div class="container1">
+    <h3 class="report_heading">Location Master</h3>
+    <div class="form-group pl-3">
+        <div class="inpt-container p-2">
+          <div class="row justify-content-center">
+
+
+            <div class="form-row-container">
+                <div class="input-container">
+                    <label for="divisionname" >Railway Type</label>
+                    <select id="divisionname" class="custom-select" name='divisionname' style="margin-bottom: 30px;">
+                        <option selected disabled hidden value="">All</option>
+                        {% for i in divname %}
+                        <option value="{{i}}">{{i}}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <span>&nbsp;&nbsp;</span> <!-- Use &nbsp; for space -->
+                <span>&nbsp;&nbsp;</span> 
+                <div class="input-container">
+                    <label for="railway">Location</label>
+                    <select id="railway" class="custom-select" name='railway' style="margin-bottom: 30px;">
+                        <option selected disabled hidden value="">All</option>
+                        {% for r in railways %}
+                            <option value="{{r}}">{{r}}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+           
+            <span>&nbsp;&nbsp;</span> 
+            <span>&nbsp;&nbsp;</span> 
+                <div class="button-container">
+                    <button type="button" style="width: 100px; height: 40px;" onclick="searchData()" id="search"
+                            class="btn btn-sm btn-success btn-group">Search</button>
+                    <button type="button" style="width: 100px; height: 40px;" onclick="resetData()" id="submit"
+                            class="btn btn-sm btn-warning btn-group">Reset</button>
+                            <button type="button" class="btn btn-success btn-sm custom-button" id="addnew" name="addnew"
+                            data-toggle="modal" data-target="#createdivisionModal">
+                        <i class="fa fa-plus custom-icon" style="margin-right: 5px;"></i> Add
+                    </button>
+                </div>
+            </div>
+        </div>
+            
+                <div>
+            </div>
+          </div>
+        </div>
+        <center>
+     <div style="width: 90%;">
+    <table id="division_table"  class="table" class="alert alert-primary">
+        <thead class="alert alert-primary">
+            <tr class="heads" style="background-color: #0033cc;">
+                <th scope="col">Slno.</th> 
+                <th scope="col">Railway Type</th>
+                <th scope="col">Location</th>
+                <th scope="col">Location Head</th>
+                <th scope="col">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for data in obj1 %}
+                <tr style="border:1px solid;">
+
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ data.MAV_railtype }}</td>
+                    <td>{{ data.MAV_railcode.location_code }}</td>
+                    <td>{{ data.MAC_user_id.MAV_userdesig }}</td>
+                    <td> <input {% if data.MAC_flag != True %} disabled {% endif %} type="button" name="action_1"
+                        id="Disable@{{data.MAV_dvsncode}}" style="background-color: #C20E39;" class="btn btn-danger btn-sm float-center" value="Disable"
+                        onclick="details_desig(this.id)">
+                      <input {% if data.MAC_flag == True %} disabled {% endif %} type="button" name="action_1"
+                        id="Enable@{{data.MAV_dvsncode}}" class="btn btn-success btn-sm float-center" value="Enable"
+                        onclick="details_desig(this.id)"></td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    </div>
+</center>
+    <div class="modal fade" id="createdivisionModal"  aria-labelledby="createuserModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+              
+                <h5 class="modal-title" id="exampleModalLabel">Add New Location</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form name="myForm" id="myform" method="post"  >
+                {% csrf_token %}
+               
+                <div class="modal-body">
+                    <div class="row mt-2 mb-5">
+                        <div class="col-sm-12">
+                            <label>Railway Location</label><span style="color:red;font-weight:bold">*</span><br>
+                            <select id="pre_place"  style="width: 100%;" required>
+                                <option selected disabled hidden value="">Select Railway Location</option>
+                            {% for i in all_railway %}
+                            <option value="{{i.rly_unit_code}}">{{i.location_code}}/
+                                {{i.location_description}}/ {{i.location_type}}</option>
+                            {% endfor %}
+                        </select>
+                        </div>
+                       
+                        
+                      </div>
+                    </div>
+                    
+                    <div class="modal-footer">
+                        <button type="reset" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-primary" data-dismiss="modal" onclick="savedatas();">Save </button>
+                    </div>  
+             </form>
+        </div>
+    </div>
+    </div>
+
+   
+
+
+
+    <script>
+        $('#divisionname').select2(); 
+        $('#railway').select2();
+        $('#pre_place').select2();
+
+
+    function details_desig(el) {
+    var _id = el;
+    data = { '_id': _id, 'op': "details_desig" }
+    $.ajax({
+      type: 'GET',
+      dataType: 'json',
+      url: '{% url "showdivhq" %}',
+      data: data,
+      success: function (response) {
+        alert(response);
+        $('#mainloader').hide();
+        $('#initialloader').show();
+        window.location.reload();
+      },
+      error: function(err)
+      {
+        alert('Some error exists');
+      }
+    })
+  }
+  
+
+
+function checkifexist1(){
+           
+           divisioncode = document.getElementById("divisioncode").value;
+           alert(userid);
+           $.ajax({
+             type : 'GET',
+             url : "{% url 'checkifexist1' %}",
+             dataType : 'json',
+             data : {"divisioncode":divisioncode,
+            },
+          
+       success : function(response){
+             if(response.length==0){
+               alert("This userid is already registered")
+               $("$MAV_dvsncode").val(globaldivisioncode)
+             }
+             alert('data');
+            }
+           })
+         };
+
+
+
+
+    $(document).ready(function() {
+        $('#division_table').DataTable();
+    });
+
+    function searchByDivisionName(value) {
+        var divisionName = value.trim().toUpperCase();
+        var table = $('#division_table').DataTable();
+        table.column(3).search(divisionName).draw();
+    }
+
+    function searchByRailway(value) {
+        var railway = value.trim().toUpperCase();
+        var table = $('#division_table').DataTable();
+        table.column(4).search(railway).draw();
+    }
+
+    function searchData() {
+        var div_id = $('#divisionname').val()
+        var rly_id = $('#railway').val()
+        
+        var table = $('#division_table').DataTable();
+        if( rly_id == null && div_id == null)
+        {
+            alert('Select atleast one to search');
+            return false;
+        }
+        else if( rly_id != null && div_id == null)
+        {
+            table.column(2).search(rly_id).draw();
+            return false;
+        }
+        else if( rly_id == null && div_id != null)
+        {
+            table.column(1).search(div_id).draw();
+            return false;
+        }
+        else{
+            table.column(1).search(div_id);
+            table.column(2).search(rly_id).draw();
+            return false;
+        }
+        
+    }
+
+    function resetData() {
+        $('#divisionname').val('').trigger('change');
+        $('#railway').val('').trigger('change');
+        var table = $('#division_table').DataTable();
+        table.search('').columns().search('').draw();
+
+    }
+
+
+    function savedatas() {
+            var formData = {
+                'rlycode' : $("#pre_place").val(),
+                'csrfmiddlewaretoken': '{{ csrf_token }}'
+            
+            };
+        
+            $.ajax({
+                type: 'POST',
+                url: "{% url 'showdivhq' %}",
+                data: formData,
+                dataType: 'json',
+                // csrfmiddlewaretoken:$('input[name=csrfmiddlewaretoken]').val(),
+                success: function(response) {
+                    alert(response);
+                    window.location.href = window.location.href;
+            
+                }
+            });
+        }
+
+
+</script>
+
+   
+</body>
+{% endblock content%}

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Redirecting...</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f9f9f9;
+            color: #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .message {
+            text-align: center;
+        }
+
+        .spinner {
+            margin-top: 20px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #3498db;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+    <script>
+        window.onload = function() {
+            
+            const token = '{{ token | safe }}'
+            if (token) {
+                const redirectUrl = `https://system1.example.com/sso-login?token=${token}`;
+                console.log(redirectUrl)
+                //window.location.href = redirectUrl;
+                
+            } else {
+                document.querySelector('.message').innerText = "Missing token. Cannot redirect.";
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="message">
+        <h2>Please wait...</h2>
+        <div class="spinner"></div>
+    </div>
+</body>
+</html>

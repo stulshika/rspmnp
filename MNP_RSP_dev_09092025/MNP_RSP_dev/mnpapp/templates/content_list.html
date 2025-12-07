@@ -1,0 +1,298 @@
+{% extends 'base1.html' %} {% block content %} {% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Content Viewer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f2f4f8;
+            margin: 0;
+            padding-left: 7%;
+            padding-top: 5%;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        h2 {
+            color: #333;
+            margin-bottom: 25px;
+        }
+
+        .add-button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 12px 24px;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .add-button:hover {
+            background-color: #45a049;
+        }
+
+        .content-table {
+            width: 100%;
+            margin-top: 25px;
+            border-collapse: collapse;
+        }
+
+        .content-table th {
+            background-color: #f9fafc;
+            padding: 15px;
+            text-align: left;
+            font-weight: bold;
+            color: #444;
+        }
+
+        .content-table td {
+            padding: 15px;
+            vertical-align: top;
+        }
+
+        .details-cell {
+            width: 60%;
+        }
+
+        .media-card {
+            background-color: #f7f9fc;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.05);
+        }
+
+        .media-card object,
+        .media-card video {
+            width: 100%;
+            max-height: 300px;
+            border-radius: 8px;
+        }
+
+        .media-actions {
+            margin-top: 10px;
+        }
+
+        .media-actions a {
+            margin-right: 10px;
+            color: #007BFF;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .media-actions a:hover {
+            text-decoration: underline;
+        }
+
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0; top: 0;
+            width: 100%; height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.4);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 10px;
+            width: 40%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal h3 {
+            margin-top: 0;
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #555;
+        }
+
+        input[type="text"],
+        select,
+        input[type="file"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus,
+        select:focus,
+        input[type="file"]:focus {
+            outline: none;
+            border-color: #4CAF50;
+        }
+
+        .submit-btn {
+            background-color: #007BFF;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            background-color: #0056b3;
+        }
+
+        .close {
+            float: right;
+            font-size: 22px;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .close:hover {
+            color: #333;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .modal-content {
+                width: 90%;
+            }
+
+            .details-cell {
+                width: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>📁 Content Viewer</h2>
+    <button {%if show == '0' %} hidden {%endif%} class="add-button" onclick="openModal()">+ Add Content</button>
+
+    <table class="content-table">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Date</th>
+                <th>Type</th>
+                <th class="details-cell">Details</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for content in contents %}
+            <tr>
+                <td>{{ content.title }}</td>
+                <td>{{ content.created_at|date:"Y-m-d H:i" }}</td>
+                <td>{{ content.content_type|title }}</td>
+                <td class="details-cell">
+                    <div class="media-card">
+                        {% if content.content_type == "pdf" %}
+                            <object data="{{ content.file.url }}" type="application/pdf" width="100%" height="300">
+                                <p>Your browser does not support PDFs. 
+                                    <a href="{{ content.file.url }}">Download PDF</a>.</p>
+                            </object>
+                        {% elif content.content_type == "video" %}
+                            <video controls>
+                                <source src="{{ content.file.url }}" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        {% endif %}
+                        <div class="media-actions">
+                            <a href="{{ content.file.url }}" target="_blank"><i class="fas fa-external-link-alt"></i> View Full</a>
+                            <a href="{{ content.file.url }}" download><i class="fas fa-download"></i> Download</a>
+                        </div>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<!-- Modal -->
+<div id="myModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <h3>➕ Add New Content</h3>
+        <form id="contentForm" method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="title">Title</label>
+                <input type="text" name="title" maxlength="100" required>
+            </div>
+            <div class="form-group">
+                <label for="content_type">Type</label>
+                <select name="content_type" id="typeSelect" required onchange="updateFileAccept()">
+                    <option value="">-- Select Type --</option>
+                    <option value="pdf">PDF</option>
+                    <option value="video">Video</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="file">Upload File</label>
+                <input type="file" name="file" id="fileInput" required>
+            </div>
+            <button type="submit" class="submit-btn">Upload</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    function openModal() {
+        document.getElementById("myModal").style.display = "block";
+    }
+
+    function closeModal() {
+        document.getElementById("myModal").style.display = "none";
+    }
+
+    function updateFileAccept() {
+        const type = document.getElementById('typeSelect').value;
+        const fileInput = document.getElementById('fileInput');
+        if (type === 'pdf') {
+            fileInput.accept = "application/pdf";
+        } else if (type === 'video') {
+            fileInput.accept = "video/*";
+        } else {
+            fileInput.accept = "";
+        }
+    }
+
+    // Close modal when clicking outside
+    window.onclick = function(event) {
+        const modal = document.getElementById("myModal");
+        if (event.target === modal) {
+            closeModal();
+        }
+    }
+</script>
+
+</body>
+</html>
+
+{% endblock content %}

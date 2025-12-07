@@ -1,0 +1,131 @@
+{% extends 'base1.html' %}
+{% block content %}
+{% load static %}
+
+
+
+<style>
+    h3.report_heading {
+     position: relative;
+     padding-bottom: 10px;
+     font-weight: 600;
+     color: #262626 !important;
+     text-transform: uppercase;
+     font-size: 18px;
+     /* margin-left: 2rem; */
+     text-align: center;
+   }
+
+   .report_heading::after {
+     position: absolute;
+     content: "";
+     background: #C20E39;
+     height: 3px;
+     width: 64px;
+     left: 0;
+     right: 0;
+     bottom: 0;
+     margin: 0 auto;
+   }
+   div.dataTables_wrapper {
+width:100% !important;
+}
+ </style>
+<body>
+    <br>
+    <br>
+    <br>
+    <center>
+        <h3 class="report_heading">Workflow Type</h3>
+    </center>
+
+    <br>
+    <div class="container" id="container1">
+        {% if messages %}
+        {% for message in messages %}
+        {% if message.tags == 'success' %}
+        <div class="alert alert-success">
+            <strong>Success </strong>{{ message }}
+        </div>
+        {% elif message.tags == 'error' %}
+        <div class="alert alert-danger">
+            <strong>Error </strong>{{ message }}
+        </div>
+        {% elif message.tags == 'info' %}
+        <div class="alert alert-info">
+            <strong>Info </strong>{{ message }}
+        </div>
+        {% else %}
+
+        {% endif %}
+
+
+        {% endfor %}
+        {% endif %}
+    </div>
+
+    <form method="POST">
+        {% csrf_token %}
+        <div class="container">
+            <input type="hidden"  name="type_id" value=""  id="type_id">
+
+            <div class="row">
+                <div class="col-6 ">
+                    <label for="type_name" class="lbl-caption">Workflow Type Name</label><span style="color:red;font-weight:bold;">*</span>
+                    <input type="text" placeholder="Enter Workflow Type Name"  class="form-control" maxlength="15" required name="type_name" autocomplete="off" id="type_name">
+                </div>
+                <div class="col-6">
+                    <label for="type_desc" class="lbl-caption">Workflow Type Description</label><span style="color:red;font-weight:bold;">*</span>
+                    <textarea maxlength="100" placeholder="Enter Workflow Type Description" class="form-control" rows="1" cols="50" required name="type_desc" autocomplete="off" id="type_desc"></textarea>
+
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12" style="text-align: center;">
+                    <input type="submit" name="submit" value="Create/Update" class="btn btn-success">
+                    <input type="button" style="margin-top: 10px;" onclick="window.location.href = /create_workflow_type/"  name="submit" value="Reset" class="btn btn-secondary">
+                </div>
+            </div>
+
+            <div class="row mt-5">
+                <table class="table table-striped table-bordered table-sm" style="width :100%;" id="main-table">
+                    
+                    <thead style="background-color: #0066cc;white-space: nowrap;font-size: 1rem; color:white;text-align: center;">
+                      <tr>
+                        <th>S.No.</th>
+                        <th>Workflow Type Name</th>
+                        <th>Workflow Type Description</th>
+                        <th>Action</th>
+                      </tr>
+                    </thead> 
+                    <tbody>
+                        {% for i in status %}
+                        <tr>
+                            <td>{{i.type_id}}</td>
+                            <td>{{i.type_name}}</td>
+                            <td>{{i.type_desc}}</td>
+                            <td style="text-align: center;">
+                                <input type="button" type_name="{{i.type_name}}" type_desc="{{i.type_desc}}" onclick="fun_edit(this)" id='{{i.type_id}}' value="Edit" class="btn btn-warning">
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                    </table>
+            </div>
+           
+        </div>
+    </form>
+   <script>
+    $('#main-table').DataTable();
+    function fun_edit(th)
+    {
+        let type_id = th.id;
+        document.getElementById('type_id').value = type_id;
+        document.getElementById('type_name').value = document.getElementById(type_id).getAttribute('type_name')
+        document.getElementById('type_desc').value = document.getElementById(type_id).getAttribute('type_name')
+
+    }
+   </script>
+</body>
+
+{% endblock %}

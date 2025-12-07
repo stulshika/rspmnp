@@ -1,0 +1,122 @@
+1) /list_of_proposal/ & /list_of_rsp_proposal/:
+* search bar should not scroll with the table.
+* comparison button-not getting printed, only pop-up shown.
+* generate pdf button-when clicked error comes.
+* deselect all button should be there.
+* initiate button should be provided below not corresponding to each record.
+* there should be filter according to railway wise, department wise, unit wise, division wise, proposal type, allocation. 
+* filter option should be provided in all columns.
+* add columns of division/railway unit.
+* search filter should be provided below column.
+* when status button clicked it should show which unit has created, datw when created, sanctioned etc.
+* instead of 'created' column there should be 'created by' column which shows 'railway unit + designator'.
+* 'filter' dropdown should filter according to financial year and should be dynamic i.e. should show only those years in dropdown for which there is data.
+*  'vetting' and 'unvetting' should be shown according to level wise (zonal level, division level, HQ level etc).
+sanctioned-> 
+*table-Initiate Procurement-after submitting modal should get closed or reset.
+
+
+
+2) /proposal/:
+* Justification(navbar)- reset feature only working on 'Add Justification'.
+* Preview?(not showing entered data).
+* after final submit, the form should get reset, old entries are still remaining there.
+* ROR-Rate of Return not getting reset.
+* Select option (radio) in table purpose?
+* when 'regular' is selected, next financial year should automatically be selected and when 'out of turn' is selected current financial year should get selected automatically.
+* should add a radio button field to select the umbrella work/sanctioned type.
+* 'add justification'- should provided in word format.
+* 'save' and 'save and exit' button should be provided.
+* Cof/Comp: if we fill all the three fields and search on the basis of one then it should clear other fields or highlight the current selected field.
+* Cof/Comp: purpose of search option in 'select' column of the table?
+* Justification: whole table not visible.
+* Replacement: date validation is not applied in year of purchase.
+* IREPS M/C search: purpose of search option in 'select' column of the table?
+
+
+
+4) /create_workflow_status/
+* when clicked on 'edit' button corresponding to any entry then it should scroll back to top of the form. Similarly after editing when 'create/update' button is clicked ,it should scroll down to the record which has been updated.
+* When clicked on 'edit' button, the value which is in 'status name' is shown in both 'status name' & 'status description' text fields (the value which is stored in 'status description' field is not shown in the corresponding text field).
+* how to delete a record?
+
+
+
+5) /rspproposal/
+* after clicking 'save proposal' error coming.
+* search- specify on what basis we are searching. 
+* some part of the table(below) is not visible.
+* delete button of table not working.
+* when edit button clicked, same s.no. is shown in pop up.
+* when clicked on preview button, clicked on attachments-'view', error is shown.
+
+
+
+6) /workflow application/
+* excel button not working.
+* revise button when clicked shows error.
+* When clicked 'revised' show error.
+* 'Approved' & 'sanction'- when 'file movement' icon is clicked-password isn't visible even after clicking eye button, captcha isn't visible, modal is transparent from few places.
+
+
+
+7) /create_level_work_assigned/
+* how to delete an entry?
+* when 'edit' button is clicked corresponding to any entry, it should scroll to top of the form.
+
+
+
+8) /create_user_work_assigned/
+* when 'edit' button is clicked corresponding to any entry, it should scroll to top of the form.
+
+
+9) /submit_department/
+* purpose of search option in 'update' column?
+* reset function only working on Department Name. 
+* error is coming after data is entered.
+
+
+10) /railwayMaster/
+* in search option for s.no, validation for numeric input should be there.
+
+
+11) /designation_request/
+* no value in dropdown Railway/ Division.
+* similar designation field disabled.
+* can add filter options in forwarded, pending, action taken and all designation table.
+
+12) /showdivhq/
+* form not opening.
+
+13) /postmaster/
+* can add the filter options.
+
+14) /createuser/
+* can add the filter options in the table.
+* some dropdowns have no values.
+
+
+
+All: This tab consolidates and displays entries from all other categories, providing an overview of every item regardless of its status.
+
+Draft: Entries, which are made by us, that are still in progress and have not been finalized fall into this category. These items are typically in an editable state, allowing for further modifications before submission or completion. 
+
+Completed: This category contains entries, which are made by us, that have been fully processed or finished. No further action is required, and the items are considered complete.
+
+Vetted: Entries in this category have been reviewed and approved by the necessary authorities or stakeholders. They have passed the vetting process and are considered reliable or acceptable.
+An entry can either be vetted or unvetted, not both.
+
+Unvetted: This category includes entries that have not yet undergone the vetting process or have been flagged for requiring further review. These items might need additional scrutiny before they can be approved.
+Any entry can either be vetted or unvetted, not both.
+
+Rejected: Entries that have been reviewed but did not meet the required standards or criteria fall into this category. These items have been declined or disapproved.
+Any entry can either be rejected or sanctioned, not both.
+
+Submitted: Entries that have been officially submitted for review or processing are placed in this category. These items are awaiting further action or feedback from the reviewing parties.
+
+GM Power: This category includes entries that are under the jurisdiction or authority of the General Manager. These items may require specific attention or approval from this role.
+
+Sanctioned: Entries that have been formally approved or authorized, often following a specific process, are categorized here. These items have received the necessary sanctions to proceed.
+Any entry can either be rejected or sanctioned, not both.
+
+

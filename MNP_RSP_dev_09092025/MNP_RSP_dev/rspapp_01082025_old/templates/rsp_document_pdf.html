@@ -1,0 +1,254 @@
+<html>
+
+<head>
+    <style>
+        table {
+            border-collapse: collapse;
+            /* Collapses borders to remove spacing */
+            width: 100%;
+            /* Optional: Adjust table width */
+        }
+
+        th,
+        td {
+            border: 1px solid grey;
+            /* Optional: Add borders for visibility */
+            padding: 2px;
+            /* Removes padding inside cells */
+            margin: 0;
+            /* Removes margin if any (not commonly needed) */
+            text-align: center;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            letter-spacing: 0.03em;
+        }
+
+        h4 {
+            letter-spacing: 0.05em;
+        }
+
+        .tbl-background {
+            background-color: #bfd1d7;
+        }
+    </style>
+</head>
+
+<body>
+    
+    <div align="center">
+        <h4 style="margin-top: 20px; color: rgb(29, 29, 126);text-align: left;">RSP Type</h4>
+        <table id="main" style="width: 100%;border: 1px solid black;">
+            <tbody>
+                <tr class="tbl-background">
+                    <th>Financial Year</th>
+                    <th>Replacement/Addition</th>
+                    <th>Rolling Stock Type</th>
+                    <th>Allocation</th>
+                </tr>
+                <tr>
+                    {% for i in workflow %}
+                    <td>{{i.finyr}}</td>
+                    <td>
+                        {% if i.requirement == 'R' %}
+                        Replacement
+                        {% else %}
+                        Addition
+                        {% endif %}
+                    </td>
+                    <td>{{i.rstype}}</td>
+                    <td>{{i.allocation}}</td>
+                    {% endfor %}
+                </tr>
+
+                <tr class="tbl-background">
+                    <th>Department</th>
+                    <th>Division</th>
+                    <th colspan="2">Railway</th>
+                </tr>
+                <tr>
+                    {% for i in workflow %}
+                    <td>{{i.department.MAVDEPTNAME}}</td>
+                    <td>{{division}}</td>
+                    <td colspan="2">{{railway}}</td>
+                    {% endfor %}
+                </tr>
+            </tbody>
+
+        </table>
+
+        <h4 style="margin-top: 20px; color: rgb(29, 29, 126);text-align: left;">Item Details</h4>
+        <table id="item" style="width: 100%;border: 1px solid black;">
+            <tbody>
+                <tr class="tbl-background">
+                    <th>Category</th>
+                    <th style="width: 40%;">Item Description</th>
+                    <th>Item Quantity</th>
+                    <th>Item Unit</th>
+                </tr>
+                <tr>
+                    {% for i in workflow %}
+                    <td>{{i.category}}</td>
+                    <td>{{i.itemdesc}}</td>
+                    <td>{{i.itemqty}}</td>
+                    <td>{{i.itemunit}}</td>
+                    {% endfor %}
+                </tr>
+                <tr class="tbl-background">
+                    <th>Location</th>
+                    <th colspan="2">Outstanding Balance of Division against Sanctions as on Date</th>
+                    <th>Consignee</th>
+                </tr>
+                <tr>
+                    {% for i in workflow %}
+                    <td>{{i.location}}</td>
+                    <td colspan="2">{{i.outstandingbalance}}</td>
+                    <td >{{i.consignee}}</td>
+                    {% endfor %}
+                </tr>
+            </tbody>
+
+        </table>
+
+        <h4 style="margin-top: 20px; color: rgb(29, 29, 126);text-align: left;">Cost Details</h4>
+        <table id="cost" style="width: 100%;border: 1px solid black;">
+            <tbody>
+                <tr class="tbl-background">
+                    <th>Basic Cost / Unit (in Rupees)</th>
+                    <th>GST / Unit (in %)</th>
+                    <th>D&G Charges / Unit (in %)</th>
+                    <th>Miscellaneous Charges / Unit (in Rupees)</th>
+                </tr>
+                <tr>
+                    {% for i in workflow %}
+                    <td>{{i.basiccost}}</td>
+                    <td>{{i.gst}}</td>
+                    <td>{{i.dandgcharges}}</td>
+                    <td>{{i.misccharges}}</td>
+                    {% endfor %}
+                </tr>
+                <tr class="tbl-background">
+                    <th>Total Cost / Unit (in Rupees)</th>
+                    <th >Total Cost (in Rupees)</th>
+                    <th colspan="2">Outlay proposed for the proposed Financial Year (in Rupees)</th>
+                </tr>
+                <tr>
+                    {% for i in workflow %}
+                    <td>{{i.costperunit}}</td>
+                    <td>{{i.totalcost}}</td>
+                    <td colspan="2" >{{i.outlay}}</td>
+                    {% endfor %}
+                </tr>
+            </tbody>
+
+        </table>
+
+            {% if len_vetted_details > 0 %}
+        <h4 style="margin-top: 20px; color: rgb(29, 29, 126);text-align: left;">Vetting Details</h4>
+<table id="cost1" style="width: 100%;border: 1px solid black;text-align: left;padding-left: 10px;" repeat="1">
+            <thead>
+                <tr class="tbl-background">
+                    <th>Vetted By</th>
+                    <th>Vetted On</th>
+                    <th>Vetted Quantity</th>
+                    <th>Vetted Cost</th>
+                    <th>Remarks</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in vetted_details %}
+                <tr>
+                    <td>{{i.vetted_by}}</td>
+                    <td >{{i.vetted_on | date:'d-m-Y H:i:s'}}</td>
+                    <td>{{i.vetted_qty | default:'-'}}</td>
+                    <td>{{i.vetted_cost | default:'-'}}</td>
+                    <td>{{i.remarks|safe}}</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+
+
+        </table>
+        {% endif %}
+
+        <h4 style="margin-top: 20px; color: rgb(29, 29, 126);text-align: left;">Justification</h4>
+        {{just|safe}}
+        <h4 style="margin-top: 20px; color: rgb(29, 29, 126);text-align: left;">remarks</h4>
+        {{remarks|safe}}
+
+        {% if workflow.0.requirement == 'A' %}
+        <h4 style="margin-top: 10px; color: rgb(29, 29, 126);text-align: left;">Rate of Return (ROR)% :- {{workflow.0.ror}}</h4>
+
+        <h4 style="margin-top: 20px; color: rgb(29, 29, 126);text-align: left;">Rate of Return remarks</h4>
+        {{rorrem|safe}}        
+        {% endif %}
+        <h4 style="margin-top: 10px; color: rgb(29, 29, 126);text-align: left;">Uploaded Documents</h4>
+        <table id="doc" style="width: 100%;border: 1px solid black;" repeat="1">
+            <thead>
+                <tr class="tbl-background">
+                    <th>Sl. No.</th>
+                    <th>Attachement Title</th>
+                    <th>Attachement Number</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in uploaded_file %}
+                <tr>
+                    <td>{{forloop.counter}}</td>
+                    <td>{{i.title}}</td>
+                    <td>Attachement-{{forloop.counter}}</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+
+
+        </table>
+
+
+        
+        {% if workflow_len > 0 %}
+            <h4 style="margin-top: 20px; color: rgb(29, 29, 126);text-align: left;">Workflow Details</h4>
+            {% for i in workflow_data %}
+            <table id="doc" style="width: 100%;">
+                <thead >
+                            <tr class="tbl-background">   
+                                <th style="width: 5%;">Slno.</th>
+                                <th style="width: 10%;">Refrence No.</th>
+                                <th style="width: 10%;">Date and Time</th>
+                                <th style="width: 20%;">By Officer</th>
+                                <th style="width: 20%;">To Officer</th>
+                                <th style="width: 15%;">Status</th>
+                                <th style="width: 15%;">Attachement No.</th>
+                            </tr> 
+                </thead>
+                <tbody >
+                                <tr> 
+                                    <td >{{forloop.counter}}</td>
+                                    <td >{{i.trans_id}}</td>
+                                    <td >{{i.date | date:'d-m-Y H:i:s'}}</td>
+                                    <td >{{i.by_user_id__MAV_userdesig}}</td>
+                                    <td >{{i.to_user_id__MAV_userdesig}}</td>
+                                    <td >{{i.status_id__status_name|safe}}{{i.ref_no}}</td>
+                                    <td >{{i.attachement}}</td>                              
+                                </tr>
+                </tbody>
+            </table>
+            <div>
+            {% if i.remarks != '' %}
+            <h4 style="text-align: left;font-weight: bold;color: rgb(160, 55, 55);text-decoration: underline;">Remarks/Comment Given:-</h4>
+            {{i.remarks|safe}}
+            <hr >
+            {% endif %}
+            </div>
+            <br><br>
+            {% endfor %}
+        {% endif %}
+    </div>
+
+
+</body>
+
+</html>

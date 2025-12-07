@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.7.2/font/bootstrap-icons.css">
+
+    <style>
+        html,
+        body {
+            overflow-x: hidden;
+        }
+
+        .topnav {
+            overflow: hidden;
+            background-color: #ffffff;
+        }
+
+        .topnav input[type=text] {
+            border: 1px solid #090909;
+        }
+
+        .search {
+            text-align: right;
+        }
+
+        .table-data {
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.2);
+            transition: 0.3s;
+        }
+
+        .table-data th {
+            background: #b32400;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .table-data td {
+            color: #000;
+            font-weight: 500;
+        }
+
+        .data-parent {
+            padding: 1rem;
+        }
+
+        .rly-head {
+            font-weight: 700;
+            font-size: 1.6rem;
+            color: #4d4d4d;
+            text-transform: uppercase;
+        }
+
+        .rprt-head {
+            font-weight: 600;
+            font-size: 1.4rem;
+            color: #000;
+        }
+
+        .left-align {
+            text-align: left;
+        }
+    </style>
+</head>
+
+<body style="background: linear-gradient(-135deg, #ffffff, #fbfbfb);">
+    <!-- <nav class="navbar navbar-expand-sm bg-primary navbar-primary">
+      <a class="navbar-brand" href="#" style="color:#fff;">Indian Railway Machine And Plant Portal</a>
+      <ul class="navbar-nav">
+          <li class="nav-item active">
+              <a class="nav-link" href="#">Active</a>
+          </li>
+      </ul>
+  </nav> -->
+    <div class="container-fluid data-parent">
+        <center>
+            <h5 class="rly-head">Southern Railway</h5>
+            <h5 class="rprt-head">Machinery & Plant Program: 2023 - 2024</h5>
+        </center>
+        <hr />
+
+        <div style="text-align: left;">
+            <input value="Print" class="btn btn-warning" type="button" onclick="handlePrint()" />
+        </div>
+
+        <div class="current-date">
+            <span id="currentDay"></span>, <span id="currentDate"></span>
+        </div>
+
+
+        <table class="table table-striped table-bordered table-hover table-data" id="table1">
+            <thead>
+                <tr>
+                    <th rowspan="2">Proposal No.</th>
+                    <th rowspan="2">Category</th>
+                    <th colspan="4">Particulars of Existing M/C</th>
+                    <th colspan="4">Particulars of Proposed M/C</th>
+                    <th rowspan="2">Difference in Cost</th>
+                    <th rowspan="2">Division Finance</th>
+                    <th rowspan="2">HeadQuater Finance</th>
+                    <th rowspan="2">RB. Finance</th>
+                </tr>
+                <tr>
+                    <th>Plant No.</th>
+                    <th>Description</th>
+                    <th>Age(yrs)</th>
+                    <th>Cost</th>
+                    <th>Description</th>
+                    <th>Qty</th>
+                    <th>Allocation</th>
+                    <th>Cost</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for data in obj10 %}
+                <tr>
+                    <!-- <td><input type="checkbox" id="vehicle1" name="vehicle1" value="Bike"></td> -->
+                    <td>{{ data.MAVPRSLNO}}</td>
+                    <td>{{ data.MAV_ITEMNAME }}</td>
+                    <td>{{ data.MAVITEMCODE }}</td>
+                    <td>{{ data.MAVDESC }}</td>
+                    <td>{{ data.MAIEXPLIFE }}</td>
+                    <td>{{ data.MAICOST }}</td>
+                    <td>{{ data.MAVHIDESC }}</td>
+                    <td>{{ data.MANQTY }}</td>
+                    <td>{{ data.MAVALCNCODE__MAVALCN }}</td>
+                    <td>{{ data.MANCOST }}</td>
+
+                    <!-- <td>1</td>
+                    <td>DRF</td>
+                    <td>56844</td> -->
+                    <td></td>
+                    <td>-----------------</td>
+                    <td>-----------------</td>
+                    <td></td>
+
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="14">No data available</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <!-- <tbody>
+        <tr>
+        <td>1149</td>
+        <td>ABML</td>
+        <td colspan="3">More than one Item</td>
+        <td colspan="1">123</td>
+        <td>Automatic Beam</td>
+        <td>1</td>
+        <td>DRF</td>
+        <td>56844</td>
+        <td>56721</td>
+        <td>N</td>
+        <td>-----------</td>
+        <td>-----------</td>
+    </tr> -->
+
+
+    <!-- <div class="table-responsive col-md-12">
+        <table class="table table-striped table-bordered table-hover table-data" id="table2">
+            <thead>
+                <tr>
+                    <h6>2. Rate Of Return</h6>
+                </tr>
+                <tr>
+                    <th>Proposal No.</th>
+                    <th>Version No.</th>
+                    <th>ROR Percentage</th>
+                    <th>ROR Calculation</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for data in obj11 %}
+                <tr>
+                    <td>{{ data.MAVPRSLNO }}</td>
+                    <td>{{ data.MANVRSNNO }}</td>
+                    <td>{{ data.MARRORPER }}</td>
+                    <td>114259</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4">No data available</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div> -->
+
+    <div class="table-responsive col-md-12">
+        <table class="table table-striped table-bordered table-hover table-data" id="table3">
+            <thead>
+                <tr>
+                    <h6>2.A-Justification of Proposal</h6>
+                </tr>
+                <tr>
+                    <th>Description</th>
+                    <th>Specification</th>
+                    <th>Justification</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for data in obj11 %}
+                <tr>
+                    <td>{{ data.MAVDESC }}</td>
+                    <td>{{ data.MAVPRCHFROM }}</td>
+                    <td>
+                        {{ data.MATJSFN }}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+
+    <div class="table-responsive col-md-12">
+        <table class="table table-striped table-bordered table-hover table-data" id="table4">
+            <thead>
+                <tr>
+                    <h6>2.A-Justification of Proposal</h6>
+                </tr>
+                <tr>
+                    <th>No. of shifts machines working regularly</th>
+                    <th>Jobs loaded on load centre</th>
+                    <th>Workload in hours</th>
+                    <th>Total number of similar machines in load center</th>
+                    <th>Capacity Shortfall</th>
+                    <th>Frequency of Breakdown</th>
+                    <th>Percentage/hours of Breakdown</th>
+                    <th>Accuracy requirement of Jobs</th>
+                    <th>Actual capability of old machines</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for data in obj12 %}
+                <tr>
+                    <td>{{ data.MANSIFTNO }}</td>
+                    <td>{{ data.MAVJOBLOAD }}</td>
+                    <td>{{ data.MAVWORKLOAD }}</td>
+                    <td>{{ data.MAVTOTLSMLRMACN }}</td>
+                    <td>{{ data.MAVCAPSHRTFALL }}</td>
+                    <td>{{ data.MAVBREKDWNFRQN }}</td>
+                    <td>{{ data.MAVBREKDWNVLUE }}</td>
+                    <td>{{ data.MAVACCRRQRM }}</td>
+                    <td>{{ data.MAACTLCAPB }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</body>
+
+<script>
+    // Get the current date
+    var currentDate = new Date();
+
+    // Get the day of the week (0-6)
+    var dayOfWeek = currentDate.getDay();
+
+    // Define an array of days of the week
+    var daysOfWeek = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+    // Format the date and day as desired
+    var formattedDate = currentDate.toLocaleDateString(); // Example: 7/14/2023
+    var formattedDay = daysOfWeek[dayOfWeek]; // Example: Friday
+
+    // Update the relevant elements in the HTML with the formatted date and day
+    document.getElementById("currentDate").textContent = formattedDate;
+    document.getElementById("currentDay").textContent = formattedDay;
+</script>
+</div>
+
+<script type="text/javascript">
+    const handlePrint = () => {
+        var actContents = document.body.innerHTML;
+        document.body.innerHTML = actContents;
+        window.print();
+    }
+</script>
+
+
+</html>

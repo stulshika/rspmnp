@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block header %}
+
+<head>
+
+</head>
+
+
+
+{% endblock header %}
+{% block content %}
+    
+<section class="home-section">
+    <center>        
+        <h3 class="rprt-head">List of Pink Book Items</h3>
+        <br>
+
+    </center>
+
+    <script src="app.js"></script>
+
+    <p><b>&nbsp;&nbsp;&nbsp;&nbsp; Do you want to add any pink book item already sanctioned but not figuring in the list for pink book?  YES  <a href="/pinkbookitem">Click</a></b></p>
+
+    <div class="table-responsive col-md-12">
+        <table class="table table-striped table-bordered table-hover table-data" id="table3">
+            <tr>
+            <th>Railway</th>
+            <th>Pink Book No.</th>
+            <th>Description</th>
+            <th>Year</th>
+            <th>Allocation</th>
+            <th>Lastest Ant Cost</th>
+            <th>Actual Expenditure till 31/03/2024</th>
+            <th>Outlay expected to end 2023-24</th>
+            <th>Outlay proposed to end 2023-24</th>
+            <th>Balance of Completed Work</th>
+        </tr>
+
+            <tbody>
+                <tr>
+                  <td>Integral Coach Factory</td>
+                  <td>18</td>
+                  <td>CNC Vertical Turning Lathe</td>
+                  <td>2019</td>
+                  <td>RRSK</td>
+                  <td>128256</td>
+                  <td>5551</td>
+                  <td>122578</td>
+                  <td>1</td>
+                  <td>-5345</td>
+                </tr>
+                <tr>
+                    <td>Integral Coach Factory</td>
+                    <td>14</td>
+                    <td>Vertical Turning Lathe</td>
+                    <td>2018</td>
+                    <td>RRSK</td>
+                    <td>127556</td>
+                    <td>55891</td>
+                    <td>132578</td>
+                    <td>1</td>
+                    <td>53450</td>
+                  </tr>
+                  <tr>
+                    <td>Integral Coach Factory</td>
+                    <td>20</td>
+                    <td>Turning Lathe</td>
+                    <td>2018</td>
+                    <td>CAF</td>
+                    <td>127556</td>
+                    <td>5589</td>
+                    <td>1378</td>
+                    <td>1</td>
+                    <td>450</td>
+                  </tr>
+                  <tr>
+                    <td>Integral Coach Factory</td>
+                    <td>90</td>
+                    <td>Vertical Lathe</td>
+                    <td>2018</td>
+                    <td>RRSK</td>
+                    <td>127556</td>
+                    <td>55891</td>
+                    <td>132578</td>
+                    <td>1</td>
+                    <td>53450</td>
+                  </tr>
+        </table>
+        </div>
+
+
+</section>
+
+{% endblock content %}

@@ -1,0 +1,2188 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>BLW</title>
+    <!-- <script src="https://code.jquery.com/jquery-3.4.1.min.js" integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo=" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@2.8.0/dist/Chart.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js" integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo=" crossorigin="anonymous"></script>
+     -->
+    <!-- <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+    <link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+     -->
+    <!-- <script src="https://code.jquery.com/jquery-1.12.4.js"></script>
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script> -->
+    
+    <script src="/static/js/jquery-3.4.1.min.js" ></script>
+    <script src="/static/js/popper.min.js" ></script>
+    <script src="/static/js/Chart.min.js"></script>
+    <script src="/static/js/jquery-3.3.1.slim.min.js" ></script>
+    <script src="/static/js/bootstrap.min.js" ></script>
+    
+    <script src="/static/js/jquery-ui.js"></script>
+    <script src="/static/js/jquery-1.12.4.js"></script>
+    
+
+    <!-- <script src="/static/js/jquery.dataTables.min.js"></script> -->
+    <!-- <script src="/static/js/dataTables.bootstrap4.min.js"></script> -->
+        <!-- <script src="/static/js/jquery.min2.js"></script> -->
+
+    <script src="/static/js/select2.min.js"></script>
+    <link rel="stylesheet" type="text/css" href="/static/css/select2.min.css"  />
+    <script src="/static/js/moment.min.js"></script>
+
+    <script src="/static/js/jquery-3.3.1.js"></script>
+    <script src="/static/js/sweetalert.min.js"></script>
+    <script src="/static/js/jquery.min.js"></script>
+    <script src="/static/js/bootstrap.min1.js"></script>
+    <script src="/static/js/jquery.min1.js"></script>
+    <script src="/static/js/jquery-ui.min.js"></script>
+    <script src="/static/js/jspdf.min.js"></script>
+
+    <script src="/static/DataTables/datatables.min.js"></script>
+    <script src="/static/js/dataTables.bootstrap4.min.js"></script>
+    <link rel="stylesheet" type="text/css" href="/static/DataTables/datatables.min.css"  />
+
+
+    <link rel="stylesheet" type="text/css" href="/static/css/bootstrap.min.css"  />
+    <link rel="stylesheet" type="text/css" href="/static/css/jquery-ui.css"  />
+    
+    <script src="/static/js/jquery.timepicker.min.js"></script>
+    <link rel="stylesheet" type="text/css" href="/static/css/jquery.timepicker.min.css"  />
+    
+</head>
+<style>
+    @import url('https://fonts.googleapis.com/css?family=Quicksand&display=swap');
+    body {
+        font-family: 'Quicksand', sans-serif;
+        height: 100%;
+        margin: 0;
+    }
+    
+    html {
+        height: 100%;
+        margin: 0;
+    }
+    
+    .page-content {
+        min-height: 100%;
+        margin-bottom: -40px;
+    }
+    
+    .page-content::after {
+        content: "";
+        display: block;
+    }
+    
+    footer,
+    .page-content::after {
+        height: 40px;
+        position:relative;
+        clear:both;
+    }
+</style>
+
+<body>
+    <div class="page-content">
+        
+
+<link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css" integrity="sha384-AYmEC3Yw5cVb3ZcuHtOA93w35dYTsvhLPVnYs9eStHfGJvOvKxVfELGroGkvsg+p" crossorigin="anonymous"/>
+
+<style>
+
+.navbar{
+    width: 100%;
+}
+    .submenu-scroll{
+        max-height: 300px;
+        overflow-y: auto;
+    }
+    .navbar-nav li:hover > ul.dropdown-menu {
+        display: block;
+    }
+    .dropdown-submenu {
+        position:relative;
+    }
+    
+    /* rotate caret on hover */
+    .dropdown-menu > li > a:hover:after {
+        text-decoration: underline;
+        transform: rotate(-90deg);
+    } 
+    .dropdown-submenu>.dropdown-menu {
+        top: 0;
+        left: 100%;
+        margin-top: -6px;
+        margin-left: -1px;
+        -webkit-border-radius: 0 6px 6px 6px;
+        -moz-border-radius: 0 6px 6px;
+        border-radius: 0 6px 6px 6px;
+    }
+    .left {
+        top: 0;
+        left: -100%;
+        margin-top: -6px;
+        margin-left: -1px;
+        -webkit-border-radius: 0 6px 6px 6px;
+        -moz-border-radius: 0 6px 6px;
+        border-radius: 0 6px 6px 6px;
+    }
+    
+    .dropdown-submenu:hover>.dropdown-menu {
+        display: block;
+    }
+    
+    .dropdown-submenu>a:after {
+        display: flex;
+        content: " ";
+        float: right;
+        width: 0;
+        height: 0;
+        border-color: transparent;
+        border-style: solid;
+        border-width: 5px 0 5px 5px;
+        border-left-color: #ccc;
+       
+        margin-right: -10px;
+    }
+    
+    .dropdown-submenu:hover>a:after {
+        border-left-color: #fff;
+    }
+    
+    .dropdown-submenu.pull-left {
+        float: none;
+    }
+    
+    .dropdown-submenu.pull-left>.dropdown-menu {
+        left: -100%;
+        margin-left: 10px;
+        -webkit-border-radius: 6px 0 6px 6px;
+        -moz-border-radius: 6px 0 6px 6px;
+        border-radius: 6px 0 6px 6px;
+    }
+
+    li:hover > ul {
+        display:block;
+    }
+     .mainme {
+        font-size:16px;
+        color:#ffffff;
+    }
+    .mainme:hover {
+        font-size:16px;
+        color:#ffffff;
+    }
+
+    .home_btn{
+      
+        padding-bottom: 0px;
+        border-bottom-width: 0px;
+        border-top-width: 0px;
+        border-left-width: 0px;
+        padding-top: 0px;
+        padding-left: 0px;
+        padding-right: 0px;
+        border-right-width: 0px;
+        background-color: #ffffff;
+        color: #343a40;
+        border-color : #ffffff;
+}
+
+  
+    .home_btn:hover {
+        background-color: #3bf016;
+        color: #343a40;
+        border-color : #ffffff;
+}
+.page-heading
+{
+font-weight:600;
+color:#000;
+font-size:1.2rem;
+padding-top: 5px;
+}
+
+    </style>
+<div class="page-header" style="background:#fff;">
+    
+
+    <div class='row'>    
+    <div class='col-md-8'><h3 class="page-heading">Banaras Locomotive Works, Varanasi</h3></div>
+
+    
+ <div class='col-md-2'>
+        <h6 class="head-user" style="text-align: right;padding-top: 5px;"><strong>Hello PRASHANT DUBEY</strong></h6>
+    </div>
+    
+
+    <div class='col-md-2' style="text-align: right;padding-top: 5px;">
+        
+        <a href="/home"  class="btn btn-light home_btn" style="color: #000;"><i class='fas fa-home' ></i></a>&nbsp;&nbsp;&nbsp;
+        
+        <button type="button" title="Link your HRMS ID" class="btn btn-light home_btn" id="home_btnhr"><i class="fa fa-user-plus" ></i></button>
+        
+        &nbsp;&nbsp;&nbsp;
+        <a href="/feedback_report/"  class="btn btn-light home_btn" style="color: #000;"><i class='far fa-comment-dots' ></i></a>
+        &nbsp;&nbsp;&nbsp;
+        <a  onclick='foo()'  class="btn btn-light home_btn" style="color: #000;" ><i class='fas fa-power-off' ></i></a>
+        &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+    </div>
+
+   
+
+    </div>
+
+    
+    
+    </div> 
+
+<nav class="navbar navbar-expand-md navbar-dark bg-dark sticky-top" id="main-nav" style="padding-top: 0px;padding-bottom: 0px;">
+    
+    <button class="navbar-toggler" data-toggle="collapse" data-target="#collapse_target">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="collapse_target"> 
+        
+        <ul class='navbar nav' style='padding-top: 2px !important;padding-bottom: 2px !important;'><li class='navbar-item dropdown'> <a class='navbar-link dropdown-toggle mainme' data-toggle='dropdown' data-target='dropdown_target'  href=#>Account</a><ul class='dropdown-menu' aria-labelledby='dropdown_target'><li class='dropdown-submenu'><a class='dropdown-item'  href=/change_password/>Reset Password</a></li></ul></li><li class='navbar-item dropdown'> <a class='navbar-link dropdown-toggle mainme' data-toggle='dropdown' data-target='dropdown_target'  href=#>Design</a><ul class='dropdown-menu' aria-labelledby='dropdown_target'><li class='dropdown-submenu'><a class='dropdown-item'  href=/cnote/>Change Notice</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/createCpm/>Create CPM</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/cstrmc/>CSTRMC</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/EpCpm/>EPCPM</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/explosion/>Explosion</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/implosion/>Implosion</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/logcnOp/>Logging of Change Notice For Operation</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/m13dateshopwise/>M13 Date/Shop Wise</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/materialdrawl/>Material Drawl</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/new_cpart/>New Cpart</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/new_cstr/>New Cstr</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/nftview/>Process Sheet - M1</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/qpplinking/>QPP Unlinked Part</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/rmqry/>RM Query</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/sentqpp/>Sent QPP</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/qtysum/>Summarised Qty of Parts</a></li></ul></li><li class='navbar-item dropdown'> <a class='navbar-link dropdown-toggle mainme' data-toggle='dropdown' data-target='dropdown_target'  href=#>Manpower</a><ul class='dropdown-menu' aria-labelledby='dropdown_target'><li class='dropdown-submenu'><a class='dropdown-item'  href=#>leave Module</a><ul class='dropdown-menu' aria-labelledby='dropdown_target'><li class='dropdown-submenu'><a class='dropdown-item'  href=/appforleave/>Application leave</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/cancellationforleave/>Cancellation for leave</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/cancellationofsanctionleave/>Cancellation for Sanction leave</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/leavesanction/>Sanction leave</a></li></ul></li></ul></li><li class='navbar-item dropdown'> <a class='navbar-link dropdown-toggle mainme' data-toggle='dropdown' data-target='dropdown_target'  href=#>PCO</a><ul class='dropdown-menu' aria-labelledby='dropdown_target'><li class='dropdown-submenu'><a class='dropdown-item'  href=/productionplan/>Annual Production</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/aprodplan2/>Annual Pro. Except Loco</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/batch/batchreleasetoclose/>Batch Close to Release</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/batch_new/>Batch New</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/batchorderupd/>Batch Order Updation</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/batchrelease/>Batch Release</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/addAddtionview/>Batch Release/Close</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/CardGeneration/>Card Generation</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/CardGenerationreport/>Card Gen. Report</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=#>Costing</a><ul class='dropdown-menu' aria-labelledby='dropdown_target'><li class='dropdown-submenu'><a class='dropdown-item'  href=/mktgcosting>Marketing Pricing</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/mitemcosting/>M-Items Costing</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/effrates/>Rates Entry Form</a></li></ul></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/edpPpncDemand/>Deman By PCO</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/demandRegistrationview/>Demand Registration</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/dpoinput/>DPO Input</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/dporeport/>DPO Report</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/excel_generation/>Excel Generation</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/jpo123/>JPO</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=#>M Card</a><ul class='dropdown-menu' aria-labelledby='dropdown_target'><li class='dropdown-submenu'><a class='dropdown-item'  href=/hwm14home>M14HW Card</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/m2hwview/>M2HW</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/m4hwview/>M4HW</a></li></ul></li><li class='dropdown-submenu'><a class='dropdown-item'  href=#>PCO</a><ul class='dropdown-menu' aria-labelledby='dropdown_target'><li class='dropdown-submenu'><a class='dropdown-item'  href=/m3c_card/>M3C</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/mcfnw/>MCF- 51</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/nrc_m_n_p_order/>Nrc Order Place</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/warranty11/>QC-131</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/repair_indent/>Repair Indent</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/revised_cost_index/>Revised Cost</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/frs09index/>Shedwise Distribution of RSP items</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/pcouploadview/>Upload RSP Req.</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/stockimmsview/>View Material Availability</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/workordercopy/>Work Order Copy</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/pcoviewfun/>Work order for Warranty Work</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/zonal_demand/>Zonal Railway Demand Proposal</a></li></ul></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/prodqry/>Production Query</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=#>Update DPO Input</a><ul class='dropdown-menu' aria-labelledby='dropdown_target'><li class='dropdown-submenu'><a class='dropdown-item'  href=/Annexuredpoinput/>Annexure DPO Input</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/Balancingdpoinput/>Balancing DPO Input</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/Sparerspdpoinput/>Capital  spare in rly</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/RepairAssistZonR/>Repairing assistance to zonal rly</a></li></ul></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/update_dpo_input/>Update DPO Input</a></li></ul></li><li class='navbar-item dropdown'> <a class='navbar-link dropdown-toggle mainme' data-toggle='dropdown' data-target='dropdown_target'  href=#>Process Planning</a><ul class='dropdown-menu' aria-labelledby='dropdown_target'><li class='dropdown-submenu'><a class='dropdown-item'  href=/alt_m1view/>Alternate m1 process sheet</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/altprocess/>Alternate Process</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/CardGeneration/>Card Generation</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/cnoteinfo/>Change Notice Design</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/cnotepro/>Change Notice Process Planning</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/cstrmc/>Change Notice Registration</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/cstr_pp/>Change Structure View</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/workflow_create/>Create Workflow</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/demand_raise/>Demand Raise for purchase Failure</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/cnote/>EDP Reg. No Allotment/ Change Notice</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/EpCpm/>EPCPM</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/explosion/>Explosion </a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/Tools/>FTLG</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/implosion/>Implosion</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/dpsview/>Master Process Sheet(M1)</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/oprnview/>OPRN Modification</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/partmaster/>Part Master</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/prview/>process change request sheet</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/nftview/>Process Sheet(NFT)</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/pp_1/>Shop Allotment</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/paint/>TYO</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/frs_8/>view jigs&fixtures drawing</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/frs_38/>view processes</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/workflow_applications/>Workflow Applications</a></li></ul></li><li class='navbar-item dropdown'> <a class='navbar-link dropdown-toggle mainme' data-toggle='dropdown' data-target='dropdown_target'  href=#>RF</a><ul class='dropdown-menu' aria-labelledby='dropdown_target'><li class='dropdown-submenu'><a class='dropdown-item'  href=/ratefixer/>detailed time study sheet</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/ratefixertyo/>detailed time study sheet for Tyo</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=#>HWM Cards</a><ul class='dropdown-menu' aria-labelledby='dropdown_target'><li class='dropdown-submenu'><a class='dropdown-item'  href=/tyohome>HWM5 </a></li></ul></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/rfaccess/>Machine status & Details</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/masterrf/>Master RF form</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=#>M Cards</a><ul class='dropdown-menu' aria-labelledby='dropdown_target'><li class='dropdown-submenu'><a class='dropdown-item'  href=/m1view/>M1</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/m11view/>M11</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/m12view/>M12</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/m4view/>M4</a></li></ul></li><li class='dropdown-submenu'><a class='dropdown-item'  href=#>MG Cards</a><ul class='dropdown-menu' aria-labelledby='dropdown_target'><li class='dropdown-submenu'><a class='dropdown-item'  href=/mg15view/>MG-15</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/mg21views/>MG-21</a></li></ul></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/nomination/>Nomination of Shop Staff Form</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/prview/>Process Change Request Sheet</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/prsview/>Process Change Request Sheets</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=#>Production targets</a><ul class='dropdown-menu' aria-labelledby='dropdown_target'><li class='dropdown-submenu'><a class='dropdown-item'  href=/monthTargetProd/>Annual /Monthly</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/dailyProd/>Daily Targets</a></li></ul></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/proforma/>Proforma A request</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/quarter_secretary>quarter_secretary</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/quarter_SPO/>quarter_SPO</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/rfbatch/>Ratefixer Batch and Duration</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/Rfdelay/>ratefixer delay form</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/rfincentive/>ratefixer incentive</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/timestudyview/>Time Study Sheet</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/paint/>TYO Card</a></li></ul></li><li class='navbar-item dropdown'> <a class='navbar-link dropdown-toggle mainme' data-toggle='dropdown' data-target='dropdown_target'  href=#>Workflow</a><ul class='dropdown-menu' aria-labelledby='dropdown_target'><li class='dropdown-submenu'><a class='dropdown-item'  href=/workflow/workflow_shopwiseactivity/>Activity Creation</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/add_requestby/>Add Request Type</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/m13/m13_cancellation/>M13 Cancellation</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/m13/m13_cancellation_report/>M13 Cancellation Report</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/workflow/m13_workflowmgmt/>M13 Workflow Mgmt</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/pco_requestby/>Request/Reply Form</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/workflow_applications/>Workflow Application</a></li><li class='dropdown-submenu'><a class='dropdown-item'  href=/workflow_create/>Workflow Create</a></li></ul></li><li><a class='btn  btn-dark ' style='color:#fff'></a></li><li><a class='btn  btn-dark ' style='color:#fff'></a></li> 
+         
+
+        
+</div>
+
+<input type="text" name="hrmsId" id="hrmsId" value="0"  hidden >
+
+<form method="post" action="https://sso.indianrailways.gov.in/sso/home/userLogin.do">
+         
+      <input type="text" name="encData" id="encData"  hidden>
+      <input type="text" name="activity" id="activity" value="REDIRECT" hidden >
+      <input type="submit" id="gobacksso" hidden>
+    </form>
+
+</nav>
+
+
+<script>
+
+$('#home_btn').click(function(){
+    window.location.href = "/las_inspection/";
+});
+
+$('#home_btn1').click(function(){
+    window.location.href = "/las_inspector_nomination/";
+});
+
+$('#home_btn2').click(function(){
+    window.location.href = "/las_fitment/";
+});
+
+$('#home_btn3').click(function(){
+    window.location.href = "/las_fitment_nomination/";
+});
+
+$('#home_btn4').click(function(){
+    window.location.href = "/tmsFitment_dashboard/";
+});
+
+$('#home_btn5').click(function(){
+    window.location.href = "/tmsInspection_dashboard/";
+});
+
+$('#home_btn6').click(function(){
+    window.location.href = "/tas_inspection/";
+});
+
+$('#home_btn7').click(function(){
+    window.location.href = "/tas_fitment/";
+});
+$('#home_btn8').click(function(){
+    alert('hhh')
+    window.location.href = "/quarterdash/";
+});
+$('#home_btnhr').click(function(){
+    window.open("/hrmsmapping/");
+
+});
+
+$('#back_btnhr').click(function(){
+    funcsso();
+
+});
+
+function funcsso()
+  {
+    var hrmsid=$('#hrmsId').val()
+    var op="getbacktoken"
+    $.ajax({
+      url: '/blwhrmslogin/',
+      method: 'POST',
+      type: 'json',
+      data: {hrmsid,op},
+      success: function(response){ 
+        // alert(response.encData+'---------'+response.ssouid)
+        $('#encData').val(response.encData)
+        
+        $('#gobacksso').click();
+         
+        }
+      })  
+  }
+
+</script>
+   
+        
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<script src="//ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+<link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+<script src="https://code.jquery.com/jquery-1.12.4.js"></script>
+<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.3.5/jspdf.min.js"></script> 
+ 
+
+<style>
+    /*the container must be positioned relative:*/
+    .autocomplete {
+      position: relative;
+      display: inline-block;
+    }
+  
+    
+    .autocomplete-items {
+      position: absolute;
+      border: 1px solid #d4d4d4;
+      border-bottom: none;
+      border-top: none;
+      z-index: 99;
+      /*position the autocomplete items to be the same width as the container:*/
+      top: 100%;
+      left: 0;
+      right: 0;
+      max-height: 400px;
+      overflow-y: scroll; 
+      overflow-x: hidden;
+    }
+    
+    .autocomplete-items div {
+      padding: 10px;
+      cursor: pointer;
+      background-color: #fff; 
+      border-bottom: 1px solid #d4d4d4; 
+    }
+    
+    /*when hovering an item:*/
+    .autocomplete-items div:hover {
+      background-color: #e9e9e9; 
+    }
+    
+    /*when navigating through the items using the arrow keys:*/
+    .autocomplete-active {
+      background-color: DodgerBlue !important; 
+      color: #ffffff; 
+    }
+    .box{
+        color: #;
+        padding: 20px;
+        display: none;
+        margin-top: 20px;
+    }
+    .1{ background: #; }
+    .2{ background: #; }
+    .3{ background: #; } 
+    select {
+        width: 100%;
+        padding: 12px 20px;
+        margin: 8px 0;
+        display: block;
+        border: 0.5px solid #ccc;
+        border-radius: 4px;
+        box-sizing: border-box;
+    }
+    
+</style>
+<div class="row" >
+  <div class="col-md-7"></div>
+      <div class="col-md-5" ><br>
+      <Center>
+      <a href='/home' class='btn btn-primary' >Home</a>
+      </Center>
+    </div>
+  </div>
+<form action="/addAddtionview/" target="='-blank" method="POST"> <input type='hidden' name='csrfmiddlewaretoken' value='fqXz4Q6Y2lm3r8cG3mIeGo9YTuw7IU6kEXoO0MwOJO5h4DuljaR3tGY3XpRw4OgI' />
+    <div  id="frontdiv">
+        <br>
+        <table style="width: 100% ; text-align: center;" >
+            <tr>
+                <td style="text-align: center;">
+                   <h3> <b>RELEASE/CLOSURE OF BATCHES</b></h>
+                </td>
+            </tr>
+            <!-- <tr>
+                <td >
+                    <Label ID="Label1"  Font-Bold="true"><b>(SHOP MANUFACTURED ITEMS)</b></Label>
+                </td>
+            </tr> -->
+        </table>
+        </br>
+        </br>
+        <table width="100%">
+        <tr>
+        <div class="container">
+        <div class="form-row">            
+				<div class="form-group col-md-3">
+                <label for="batchno"><b>BATCH TYPE</b></label>
+                <div class="autocomplete" style="width:220px;">
+                   <input  id="txtB_Type" name="txtB_Type" MaxLength="1" placeholder="Batch Type 'Z' for Non Loco Work or Leave Blank" onclick="v_B_Type();" autocomplete="off" Width="30px" onkeyup="TextUpper1(this.value,'txtB_Type') ;"/>
+                </div></div>
+				
+				<div class="form-group col-md-3">
+                <label for="batchno"><b>BATCH NO.</b></label>
+                <div class="autocomplete" style="width:220px;">
+				<input id="txtBO_No" name="txtBO_No" MaxLength="8" autocomplete="off"  onblur="editModal(this.id)" onkeypress="return isNumberKey(event);"/>
+                </div></div>
+				
+				<div class="form-group col-md-3">
+                <label for="batchno"><b>EPC</b></label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                <div class="autocomplete" style="width:220px;">
+				<input id="txtEp_Type" name="txtEp_Type" MaxLength="2"  onclick="v_epc(); " autocomplete="off" onkeyup=" getepc();"/>
+				</div></div>
+				
+				<div class="form-group col-md-3">
+                <label for="batchno"><b>EPC DESC.</b></label>
+                <div class="autocomplete" style="width:220px;">
+				<input id="txtEp_Desc" name="txtEp_Desc"  CssClass="ctrlCommon" readonly>
+				</div></div>
+		</div>
+		
+		<div class="form-row">            
+				<div class="form-group col-md-3">
+                <label for="batchno"><b>BRN NO.</b></label>
+                <div class="autocomplete" style="width:220px;">
+                  <input id="txtBrn_No" name="txtBrn_No"   MaxLength="5" onblur="checkbrn_no(this.id); brn_nodigit(this.id);" onkeypress="return isNumberKey(event);"/>
+				  </div></div>
+				
+				<div class="form-group col-md-3">
+                <label for="batchno"><b>EXPL DT.</b></label>
+                <div class="autocomplete" style="width:220px;">
+				<input id="txtB_Expl_Dt" name="txtB_Expl_Dt"  MaxLength="10" Width="70px" autocomplete="off"/>
+				</div></div>
+				
+				<div class="form-group col-md-3">
+                <label for="batchno"><b>ORD QTY</b></label>
+                <div class="autocomplete" style="width:220px;">
+				<input id="txtBatch_Qty" name="txtBatch_Qty" MaxLength="5" onclick="txtBatch_Qty_TextChanged()" onkeypress="return isNumberKey(event)" autocomplete="off"8/>
+               </div></div>
+				
+				<div class="form-group col-md-3">
+                <label for="batchno"><b>STATUS</b></label>
+                <div class="autocomplete" style="width:220px;">
+				<input id="txtStatus" name="txtStatus"  MaxLength="1" autocomplete="off"/>
+				</div></div>
+		</div>
+		
+		<div class="form-row">            
+				<div class="form-group col-md-3">
+                <label for="batchno"><b>LOCO FROM</b></label>
+                <div class="autocomplete" style="width:220px;">
+                  <input id="txtLoco_Fr" name="txtLoco_Fr"  MaxLength="4" autocomplete="off"/>
+                </div></div>
+				
+				<div class="form-group col-md-3">
+                <label for="batchno"><b>LOCO TO</b></label>
+                <div class="autocomplete" style="width:220px;">
+				<input id="txtLoco_To" name="txtLoco_To"  MaxLength="4" autocomplete="off"/>
+				</div></div>
+				
+				<div class="form-group col-md-3">
+                <label for="batchno"><b>ASSLY NO.</b></label>
+                <div class="autocomplete" style="width:220px;">
+				 <input id="txtPart_No" name="txtPart_No" MaxLength="8" placeholder="Part No" onclick="v_part();" onkeyup="getAsslyNo(this.id); autocomplete="off"/>
+                    </div></div>
+				
+				<div class="form-group col-md-3">
+                <label for="batchno"><b>ASSLY DESC</b></label>
+                <div class="autocomplete" style="width:220px;">
+				<input id="txtDesc"  name="txtDesc"   Enabled="false" MaxLength="30" autocomplete="off"/>
+				</div></div>
+		</div>
+		
+		
+		<div class="form-row">            
+				<div class="form-group col-md-3">
+                <label for="batchno"><b>STORES CERT. NO.</b></label>
+                <div class="autocomplete" style="width:220px;">
+                  <input id="txtSCNNO" name="txtSCNNO" onkeypress="return isNumberKey(event)" autocomplete="off"/>
+                </div></div>
+				
+				<div class="form-group col-md-3">
+                <label for="batchno"><b>REL DT. - 1</b></label>
+                <div class="autocomplete" style="width:220px;">
+				 <input id="txtRel_Date" name="txtRel_Date"  MaxLength="10" placeholder="Release Dt. for all batches"  onclick="v_reldt()" autocomplete="off"/>
+               </div></div>
+				
+				<div class="form-group col-md-3">
+                <label for="batchno"><b>REL DT. - 2</b></label>
+                <div class="autocomplete" style="width:220px;">
+				  <input id="txtRel_Dt_Bc" name="txtRel_Dt_Bc" MaxLength="10" placeholder="Release Dt. for Eng Prog B/C"  onclick="v_reldtbc();" autocomplete="off"/>
+                  </div></div>
+				
+				<div class="form-group col-md-3">
+                <label for="batchno"><b>SO NO.</b></label>
+                <div class="autocomplete" style="width:220px;">
+				<input id="txtSo_No" name="txtSo_No" MaxLength="8" placeholder="Schedule Order No" autocomplete="off"/>
+               </div></div>
+		</div>
+		
+		
+	
+		
+		<div class="form-row">            
+				<div class="form-group col-md-3">
+                <label for="batchno"><b>CLOSE DT. - 1</b></label>
+                <div class="autocomplete" style="width:220px;">
+                 <input id="txtClos_Dt_B" name="txtClos_Dt_B"  MaxLength="10" placeholder="Close Dt. for Eng Prog B"  onclick="txtClos_Dt_B_TextChanged()" autocomplete="off"/>
+                </div></div>
+				
+				<div class="form-group col-md-3">
+                <label for="batchno"><b>CLOSE DT. - 2</b></label>
+                <div class="autocomplete" style="width:220px;">
+				 <input id="txtClos_Dt_C" name="txtClos_Dt_C" 
+                        MaxLength="10" placeholder="Close Dt. for Eng Prog C"  onclick="txtClos_Dt_C_TextChanged()" autocomplete="off"/>
+                </div></div>
+				
+				<div class="form-group col-md-3">
+                <label for="batchno"><b>CLOSE DT. - 3</b></label>
+                <div class="autocomplete" style="width:220px;">
+				  <input id="txtB_Close_dt" name="txtB_Close_dt" MaxLength="10" placeholder="Batches other than Eng"  onclick="txtB_Close_dt_TextChanged()" autocomplete="off"/>
+                </div></div>
+				
+				<div class="form-group col-md-3">
+                <label for="batchno"><b>BAL QTY.</b></label>
+                <div class="autocomplete" style="width:220px;">
+				 <input id="txtBal_Qty" name="txtBal_Qty" MaxLength="6" onkeypress="return isNumberKey(event)" placeholder="Balance Qty. if available" autocomplete="off" onclick="txtBal_Qty_TextChanged()"/>
+                </div></div>
+		</div>
+		
+		
+		
+		<div class="form-row">            
+				<div class="form-group col-md-3">
+                <label for="batchno"><b>PROGRESS</b></label>
+                <div class="autocomplete" style="width:220px;">
+                 <input id="txtProgress" name="txtProgress" MaxLength="1" placeholder="Progress" onchange="txtProgress_TextChanged()" onkeyup="TextUpper11(this.value,'txtProgress') ;" autocomplete="off"/>
+               </div></div>
+               <div class="form-group col-md-3">
+                <label for="batchno"><b>DEPARTMENT</b></label>
+                <div class="autocomplete" style="width:220px;">
+                 <input id="txtDep" name="txtDep" MaxLength="1" placeholder="Department"  onkeyup="TextUpper(this.value,'txtDep') ;" autocomplete="off"/>
+               </div></div>
+				
+				<div class="form-group col-md-3">
+                <label for="batchno"><b>REMARKS</b></label>
+                <div class="autocomplete" style="width:220px;">
+				 <input id="txtRemark"  name="txtRemark"    MaxLength="20" placeholder="Remarks, if any"  autocomplete="off"/>
+                  </div></div>
+				
+				
+		</div>
+		
+	</div>
+		
+		
+			</tr>
+                <tr>
+                <table  align="center"  class="table table-striped" style="width:60%; text-align: center;" >
+                <tbody id="inouttab"> 
+                
+            </tbody>
+        </table>
+        </tr>
+
+
+
+
+            <tr>
+                <td colspan="6">
+                    <center>
+                        <input type="button" id="btnSavUpdSt"  value="Save" OnClick="submitform();" style="display: none;" />
+                        <input type="button" id="btnUpdSt"   class="btn btn-success"   value="UPDATE" OnClick="updateform();"/>
+                        <input type="button" id="btnReport"  class="btn btn-success"  value="REPORT" OnClick="report();" />
+                        <input type="reset" id="btnClear" class="btn btn-success"   value="CLEAR" OnClick="btnClear_Click" />
+
+                        <input type="button" id="detailspdfreport" class="btn btn-success"   value="Pdf Reprt" OnClick="funPdfReport()" />
+
+                        <input type="button" id="detailsexcelreport" class="btn btn-success"   value="Excel Report" OnClick="funExcelReport()" />
+                            <input type="text" id="lblmDivsn"  Text="Label"  hidden/> 
+                    </center>
+                </td>
+            </tr>
+        </table>
+        <br><br>
+        <table id="fronttab"  align="center"  class="table table-striped" style="width:60%; text-align: center; display: none;">
+        <thead class="thead-dark"> 
+        <tr>
+            <th>S.NO </th>
+            <th>WO NO</th>
+            <th>EPC</th>
+            <th>Status</th> 
+            <th>Expl Date</th>
+            <th style="width: 13%;">Release <br>Date-1 </th>
+            <th style="width: 13%;">Release <br>Date-2 </th>  
+            <th style="width: 13%;">Close <br>Date-1</th>
+            <th style="width: 13%;">Close <br>Date-2</th>
+            <th style="width: 13%;">Close <br>Date-3</th>
+            <th>Loco From</th>
+            <th>Loco To</th> 
+            <th>BRN No</th>    
+            
+        </tr>
+        </thead>
+        <tbody id="inouttab1"> 
+    </tbody>
+    </table> 
+
+    
+                
+    </div>
+<br> 
+  
+<br>
+<div id="reportid">
+<div id="divId" style="display:none;">
+	<br>
+        <table style="width: 100% ; text-align: center;" >
+            <tr>
+                <td style="text-align: center;">
+                    <b>BATCH ADDITION (NON-PROD.) AND STATUS UPDATION</b>
+                </td>
+            </tr>
+            <tr>
+                <td >
+                    <Label ID="Label1"  Font-Bold="true"><b>(SHOP MANUFACTURED ITEMS)</b></Label>
+                </td>
+            </tr>
+        </table>
+		<br>
+	<table style="width: 100%">
+		<tr>
+			<td style="width: 31%">
+				&nbsp;
+			</td>
+			<td colspan="2"  style="width: 38%">
+				<label><input type="radio" name="colorRadio" value="1"> 1. Statement of Running Work Orders</label><br>
+				<label><input type="radio" name="colorRadio" value="2">2. Batches Released/Closed during Period</label><br>
+				<label><input type="radio" name="colorRadio" value="3"> 3. Numerical-Cum-Financial Tally Sheet</label>
+					
+			</td>
+			<td style="width: 31%">
+				&nbsp;
+			</td>
+		</tr>
+		<tr>
+			<td colspan="4">
+			<br>
+				<center>
+					<input type="button"  class="btn btn-primary" id="btnBackView1"  value="Back" onclick="back();" />
+				</center>
+			</td>
+		</tr>
+	</table>
+    </div>
+	
+	
+    <div class="1 box"  align="center">
+	<br>
+        <table style="width: 50% ; text-align: center;">
+            <tr>
+                <td style="text-align: center;">
+                    <b>BATCH ADDITION (NON-PROD.) AND STATUS UPDATION</b>
+                </td>
+            </tr>
+            <tr>
+                <td >
+                    <Label ID="Label1"  Font-Bold="true"><b>(SHOP MANUFACTURED ITEMS)</b></Label>
+                </td>
+            </tr>
+			</table>
+			<br>
+			<table style="width: 40% ; text-align: center;">
+		<tr>
+			<td style="text-align: center; padding-right: 25%;" colspan="4">
+				Statement of Running Work Orders
+			</td>
+        </tr>
+        <tr>
+			<td colspan="4">
+                &nbsp;
+                
+			</td>
+        </tr>
+		<tr>
+            <td style="text-align: center; padding-left: 20%;">
+				Division:
+			</td>
+			<td>
+				<input type="text" id="txtDiv3" name="txtDiv3"  onclick="txtDiv_TextChanged();" MaxLength="1" size="10%" onkeyup="TextUpper(this.value,'txtDiv3') ;"/>
+
+                 
+            </td>
+            <td style="text-align: center; padding-right: 17%;">
+				(Enter E/S/V/T)
+			</td>
+		</tr>
+		<tr>
+			<td colspan="4">
+                &nbsp;
+                
+			</td>
+        </tr>
+        
+		<tr>
+			<td  colspan="4">
+				<center>
+					<input type="button" id="btnView3" class="btn btn-primary"  value="View" onclick="repRWOReport();"/>
+                    <input type="reset" id="btnClear3" class="btn btn-primary"  value="Clear" OnClick="btnClr_Click" />
+                    <input type="submit" value="PrintPDF" class="btn btn-success"  name="PrintPDF" id="printPDF" style="height:35px; width:100px; padding-top: 05px;"/>
+                    <input type="submit" value="PrintExcel" class="btn btn-success"  name="PrintPDF" id="PrintExcel" style="height:35px; width:100px; padding-top: 05px;"/>
+				
+                </center>
+			</td>
+		</tr>
+	</table>
+	
+	</div>
+
+	
+	
+	
+	
+    <div class="2 box" align="center">
+	<br>
+        <table style="width: 40% ; text-align: center;">
+            <tr>
+                <td style="text-align: center; ">
+                    <b>BATCH ADDITION (NON-PROD.) AND STATUS UPDATION</b>
+                </td>
+            </tr>
+            <tr>
+                <td >
+                    <Label ID="Label1"  Font-Bold="true"><b>(SHOP MANUFACTURED ITEMS)</b></Label>
+                </td>
+            </tr>
+			</table>
+			<br>
+		<table style="width: 40%; text-align: center; " > 
+		<tr>
+			<td  style="width: 50%; padding-right: 20%;" colspan="4">
+				Batches Released/Closed during Period
+			</td>
+        </tr>
+        <tr>
+			<td colspan="4">
+                &nbsp;
+                
+			</td>
+        </tr>
+        <tr>
+            <td style="text-align: center; padding-left: 12%;">
+				Division:
+			</td>
+			<td>
+				<input type="text" id="txtDiv4"  name="txtDiv4"  onclick="txtDiv_TextChanged();" MaxLength="1" size="10%" onkeyup="TextUpper(this.value,'txtDiv4') ;"/>
+				
+            </td>
+            <td style="text-align: center; padding-right: 25%;" colspan="2">
+				(Enter E/S/V/T)
+			</td>
+        </tr>
+        <tr>
+			<td colspan="4">
+                &nbsp;
+                
+			</td>
+        </tr>
+		<tr>
+            <td style="width: 25%; padding-left: 05%;">
+				Date From: 
+			</td>
+			<td style="width: 25%;">
+				 <input type="text" name="txtDt41" id="txtDt41"  Width="70px" autocomplete="off"/>
+            </td>
+            <td style="width: 25%; padding-left: 05%;">
+				Date To:
+			</td>
+			<td style="width: 25%;">
+				<input type="text" id="txtDt42" name="txtDt42"  Width="70px" onchange="myfunDateAdd();" MaxLength="10" autocomplete="off"/>
+			</td>
+        </tr>
+        <tr>
+			<td colspan="4">
+                &nbsp;
+                
+			</td>
+        </tr>
+		<tr>
+			<td colspan="4">
+				<center>
+					<input type="button"  id="btnView4"  value="View" OnClick="BatchReleaseReport();" />
+                    <input type="reset" id="btnClear4"  value="Clear" OnClick="btnClr_Click" />
+                    <input type="submit" value="Print" name="Print" id="printPDF" style="height:35px; width:100px; padding-top: 05px;"/>
+				</center>
+			</td>
+		</tr>
+	</table>
+	</div>
+	
+	
+	
+    <div class="3 box" align="center"><br>
+        <table style="width: 40% ; text-align: center;">
+            <tr>
+                <td style="text-align: center;">
+                    <b>BATCH ADDITION (NON-PROD.) AND STATUS UPDATION</b>
+                </td>
+            </tr>
+            <tr>
+                <td >
+                    <Label ID="Label1"  Font-Bold="true"><b>(SHOP MANUFACTURED ITEMS)</b></Label>
+                </td>
+            </tr>
+			</table>
+			<br>
+			<table style="width: 40% ; text-align: center;">
+		<tr>
+	
+			<td style="text-align: center; padding-right: 20%;" colspan="4">
+				Numerical-Cum-Financial Tally Sheet
+			</td>
+        </tr>
+        <tr>
+			<td colspan="4">
+                &nbsp;
+                
+			</td>
+        </tr>
+		<tr>
+            <td style="text-align: center; padding-left: 20%;">
+				Division:
+			</td>
+			<td>
+				<input type="text" id="txtDiv5" name="txtDiv5" onclick="txtDiv_TextChanged();" MaxLength="1" size="10%" onkeyup="TextUpper(this.value,'txtDiv5') ;"/>
+				
+            </td>
+            <td style="text-align: center; padding-right: 15%;">
+				(Enter E/S/V/T)
+			</td>
+        </tr>
+        <tr>
+			<td colspan="4">
+                &nbsp;
+                
+			</td>
+        </tr>
+		<tr>
+			<td class="td_cntrl" colspan="4">
+				<center>
+					<input type="button" id="btnView5"  value="View" onclick="BatchAddTallyReport();" />
+                    <input type="reset" id="btnClear5"  value="Clear" OnClick="btnClr_Click" />
+                    <input type="submit" value="PDF" name="PDF" id="PDF" style="height:35px; width:75px; padding-top: 05px;"/>
+				</center>
+			</td>
+		</tr>
+    </table></div>
+
+    <div id='div1' align="center" style="display: none;">
+    <table   class="table table-striped" style="width:60%; text-align: center; ">
+        <thead class="thead-dark"> 
+        <tr>
+        <th>S.NO </th>
+        <th>TYPE OF LOCO</th>
+        <th>WO NO</th>
+        <th>LOCO COVERAGE</th>
+        <th>DATE OF ISSUE</th> 
+        <th>PROD. DOC.<br> (B+C)</th>
+        <th>COMPLETION<br>FROM  PROG-B</th>
+        <th>COMPLETION<br> FROM  PROG-C</th>
+        <th>BRN-NO</th>
+        <th>REMARK</th>
+        </tr>
+      </thead>
+      <tbody id="inouttab2"> 
+    </tbody>
+    </table> 
+</div>
+
+
+<div id='div2' align="center" style="display: none;">
+<table   class="table table-striped" style="width:60%; text-align: center; ">
+    <thead class="thead-dark"> 
+    <tr>
+    <th>S.NO </th>
+    <th>TYPE OF LOCO</th>
+    <th>WO NO</th>
+    <th>LOCO COVERAGE</th>
+    <th>RELEASE DATE</th> 
+    <th>CLOSED DATE</th>
+    <th>BRN-NO</th>
+    <th>REMARK</th>
+    </tr>
+  </thead>
+  <tbody id="inouttab3"> 
+</tbody>
+</table>
+</div>
+
+<div id='div3' align="center" style="display: none;">
+<table   class="table table-striped" style="width:60%; text-align: center;">
+    <thead class="thead-dark"> 
+    <tr>
+    <th>S.NO. </th>
+    <th>NAME OF STORE</th>
+    <th>PART NO.</th>
+    <th>QTY. DRAWN FROM STORE</th>
+    <th>PER LOCO QTY.</th> 
+    
+    </tr>
+  </thead>
+  <tbody id="inouttab4"> 
+</tbody>
+</table> 
+</div>
+</div>
+</form>
+</body>
+</html>
+
+<script type="text/javaScript">
+
+$('#txtRel_Date').datepicker({dateFormat:'dd-mm-yy',minDate: -45, maxDate: 0});
+$('#txtRel_Dt_Bc').datepicker({dateFormat:'dd-mm-yy',minDate: -45, maxDate: 0});
+$('#txtB_Close_dt').datepicker({dateFormat:'dd-mm-yy',minDate: -45, maxDate: 0});
+$('#txtClos_Dt_B').datepicker({dateFormat:'dd-mm-yy',minDate: -45, maxDate: 0});
+$('#txtClos_Dt_C').datepicker({dateFormat:'dd-mm-yy',minDate: -45, maxDate: 0});
+$('#txtB_Expl_Dt').datepicker({dateFormat:'dd-mm-yy',minDate: -45, maxDate: 0});
+
+$('#txtDt41').datepicker({dateFormat:'dd-mm-yy'});
+$('#txtDt42').datepicker({dateFormat:'dd-mm-yy'});
+
+function myfunDateAdd()
+    {
+    var t2=document.getElementById("txtDt41").value;
+    var t3=document.getElementById("txtDt42").value;
+            if ( t3 < t2) 
+            {
+                alert("To date should be greater to from date");
+                document.getElementById("txtDt42").value="";
+                return false;
+            }
+
+    
+    }
+
+
+function brn_nodigit(th){  
+    var p=5;
+    var value = document.getElementById(th).value;
+    if(value.length!=p){
+            alert("Brn No must be 5 digit.");
+            document.getElementById("txtBrn_No").value='';
+            return false;
+            }
+        
+}
+
+
+
+
+function convertDate(dateString){
+    
+    if(dateString!=null){
+        var p = dateString.split(/\D/g);
+        return [p[2],p[1],p[0] ].join("-");
+    }
+    return '';
+}
+var countries1=[''];
+
+$(document).ready(function(){
+$('#txtBO_No').focus();
+    var data = {};
+                      $.ajax({
+                        type : 'GET',
+                        url : "/ajax/batchaddition_BatchNo/",
+                        dataType : 'json',
+                        data : data,
+                        success : function(response){
+                          // if(countries1.length==0){
+                            for(i=0;i<response.length;i++)
+                           {
+                             countries1.push((response[i].bo_no).toString());
+                            }
+                         // }
+
+                           }
+                     })
+    $('input[type="radio"]').click(function(){
+        var inputValue = $(this).attr("value");
+        var targetBox = $("." + inputValue);
+        $(".box").not(targetBox).hide();
+        $(targetBox).show();
+    });
+});
+
+
+function checkbrn_no(th)
+  {
+        var id = th;
+        var id = document.getElementById(id).value;
+        var data = {id};
+          $.ajax({
+            type : 'GET',
+            url : "/ajax/batchAddBrn_no/", 
+            dataType : 'json',
+            data : data,
+            success : function(response){  
+            if(response.data.obj1.length>0){
+    
+                alert("Brn no already exists database Try again ?");
+                $("#btnSavUpdSt").hide();
+                $("#btnUpdSt").show();
+                    }
+                else
+                    {
+                    $("#btnSavUpdSt").show();
+                    $("#btnUpdSt").hide();
+                    }
+         }     
+      });
+
+  }
+
+
+function BatchAddTallyReport(){ 
+    var id=document.getElementById("txtDiv5").value;
+    $('#div1').css("display", "none");
+    $('#div3').css("display", "block");
+    $('#div2').css("display", "none");
+    if(id=='')
+{
+    alert('Enter Division!!!');
+
+    document.getElementById("txtDiv3").focus();
+}
+else
+{
+    var data = {id};
+      $.ajax({
+          type : 'GET',
+          url : "/ajax/BatchTallyReport/",
+          dataType : 'json',
+          data : data,
+          success : function(response){
+            console.log(response);
+          var html="";
+          var sno=1;
+          
+          for (var i = 0; i < response.length; i++) {                                                                                                        
+            html=html+" <tr>  <td>"+response[i].SL_NO+" </td> <td>"+response[i].DESCR+"  </td>  <td>"+response[i].PART_NO+"  </td>  <td>"+response[i].qty+" </td> <td> "+response[i].tot+" </td></tr>";
+              }
+            
+                $("#inouttab4").html(html)
+                  html="";         
+        },
+        error: function() {
+            alert("Some Error Occured!!!");
+            
+        },
+        
+        });
+}
+}
+
+function BatchReleaseReport(){ 
+    var id=document.getElementById("txtDiv4").value;
+    var txtDt41=document.getElementById("txtDt41").value;
+    var txtDt42=document.getElementById("txtDt42").value;
+    $('#div1').css("display", "none");
+    $('#div3').css("display", "none");
+    $('#div2').css("display", "block");
+    if(id=='')
+    {
+        alert('Enter Division!!!');
+        document.getElementById("txtDiv4").focus();
+    }
+    else  if(txtDt41=='')
+     {
+        alert('Select From Date!!!');
+        document.getElementById("txtDt41").focus();
+    }
+    else  if(txtDt42=='')
+     {
+        alert('Select To Date!!!');
+        document.getElementById("txtDt42").focus();
+    }
+    else
+    {
+    var data = {id,txtDt41,txtDt42};
+      $.ajax({
+          type : 'GET',
+          url : "/ajax/BatchRelReport/",
+          dataType : 'json',
+          data : data,
+          success : function(response){
+            console.log(response);
+          var html="";
+          var sno=1;
+          
+          for (var i = 0; i < response.length; i++) {                                                                                                          
+            html=html+" <tr> <td> "+sno+++"</td> <td>"+response[i].ALPHA_1+" </td> <td>"+response[i].BO_NO+"  </td>  <td>"+response[i].LOCO_FR+'-'+response[i].LOCO_TO+" </td>  <td> "+convertDate(response[i].REL_DATE)+" </td> <td> "+convertDate(response[i].B_CLOSE_DT)+" </td> <td> "+response[i].BRN_NO+" </td> <td> "+response[i].REMARK+" </td></tr>";
+          
+              }
+            
+                $("#inouttab3").html(html)
+                  html="";         
+        },
+        error: function() {
+            alert("Some Error Occured!!!");
+            
+        },
+        
+        });
+}
+}
+
+function repRWOReport(){ 
+    var id=document.getElementById("txtDiv3").value;
+    $('#div2').css("display", "none");
+    $('#div3').css("display", "none");
+    $('#div1').css("display", "block");
+if(id=='')
+{
+    alert('Enter Division!!!');
+
+    document.getElementById("txtDiv3").focus();
+}
+else
+{
+    var data = {id};
+      $.ajax({
+          type : 'GET',
+          url : "/ajax/repRWOReport/",
+          dataType : 'json',
+          data : data,
+          success : function(response){
+            console.log(response);
+          var html="";
+          var sno=1;
+          
+          for (var i = 0; i < response.length; i++) {                                                                                                          
+            html=html+" <tr> <td> "+sno+++"</td> <td>"+response[i].ALPHA_1+" </td> <td>"+response[i].BO_NO+"  </td>  <td>"+response[i].LOCO_FR+'-'+response[i].LOCO_TO+" </td>  <td> "+convertDate(response[i].REL_DATE)+" </td> <td> "+convertDate(response[i].REL_DT_BC)+" </td> <td> "+convertDate(response[i].CLOS_DT_B)+" </td> <td> "+convertDate(response[i].CLOS_DT_C)+" </td> <td> "+response[i].BRN_NO+" </td> <td> "+response[i].REMARK+" </td></tr>";
+          
+              }
+            
+                $("#inouttab2").html(html)
+                  html="";  
+
+                    
+        },
+        error: function() {
+            alert("Some Error Occured!!!");
+            
+        },
+        
+        });
+}}
+
+
+function txtDiv_TextChanged()
+    {
+        var txtDiv3 =document.getElementById("txtDiv3").value;
+        var txtDiv4 =document.getElementById("txtDiv4").value;
+        var txtDiv5 =document.getElementById("txtDiv5").value;
+
+        var txtDt41 =document.getElementById("txtDt41").value;
+        var txtDt42 =document.getElementById("txtDt42").value;
+     }
+
+function report()
+{
+$('#divId').css("display", "block");
+$('#frontdiv').css("display", "none");
+}
+
+function back()
+{
+$('#reportid').css("display", "none");
+$('#frontdiv').css("display", "block");
+}
+
+function isNumberKey(evt) {
+
+var charCode = (evt.which) ? evt.which : evt.keyCode;
+if (charCode > 31 && (charCode < 48 || charCode > 57)) return false;
+return true; 
+
+}
+function TextUpper1(dd, fieldId)
+	   {
+	      document.getElementById(fieldId).value=dd.toUpperCase(); 
+          if(dd.toUpperCase()=='Z' )
+          {
+
+          }
+          else
+          {
+              alert('Only Z is allowed!!!');
+              document.getElementById(fieldId).value='';
+              document.getElementById(fieldId).focus();
+
+          }
+	   }
+
+       function TextUpper11(dd, fieldId)
+	   {
+	      document.getElementById(fieldId).value=dd.toUpperCase(); 
+        //   if(dd.toUpperCase()=='V' ||dd.toUpperCase()=='E' ||dd.toUpperCase()=='T' ||dd.toUpperCase()=='S' )
+        //   {
+
+        //   }
+        //   else
+        //   {
+        //       alert('Only E/V/T/S is allowed!!!');
+        //       document.getElementById(fieldId).value='';
+        //       document.getElementById(fieldId).focus();
+
+        //   }
+	   }
+function TextUpper(dd, fieldId)
+	   {
+	      document.getElementById(fieldId).value=dd.toUpperCase(); 
+          if(dd.toUpperCase()=='V' ||dd.toUpperCase()=='E' ||dd.toUpperCase()=='T' ||dd.toUpperCase()=='S' )
+          {
+
+          }
+          else
+          {
+              alert('Only E/V/T/S is allowed!!!');
+              document.getElementById(fieldId).value='';
+              document.getElementById(fieldId).focus();
+
+          }
+	   }
+
+       
+function txtBatch_Qty_TextChanged()
+    {
+        var txtB_Type =document.getElementById("txtB_Type").value;
+        var txtBatch_Qty =document.getElementById("txtBatch_Qty").value;
+        var txtB_Expl_Dt =document.getElementById("txtB_Expl_Dt").value;
+        if (txtB_Type == "Z") 
+        {
+            if (txtBatch_Qty == "")
+            {
+                alert("Qty empty not allowed for non Production W/O");
+                document.getElementById("txtBatch_Qty").focus();
+            }
+            
+        }
+        document.getElementById("txtB_Expl_Dt").focus();
+        
+    }
+
+function txtProgress_TextChanged()
+    {
+        var txtProgress =document.getElementById("txtProgress").value;
+        var txtRemark =document.getElementById("txtRemark").value;
+        var arr=["", "B", "C", "L", "T"]
+        var n = arr.includes(txtProgress);
+        if (n==false)
+        {
+            alert("Enter B/C/T/L or empty.");
+            document.getElementById("txtProgress").value='';
+            document.getElementById("txtProgress").focus();
+        }
+        else
+            document.getElementById("txtRemark").focus();
+    }
+
+function txtBal_Qty_TextChanged()
+    {
+        var txtB_Type =document.getElementById("txtB_Type").value;
+        var txtBal_Qty =document.getElementById("txtBal_Qty").value;
+        var txtBatch_Qty =document.getElementById("txtBatch_Qty").value;
+        if (txtBal_Qty != "" && txtBatch_Qty != "")
+        {
+            if (txtB_Type == "" && txtBal_Qty != "" && ToDouble(txtBal_Qty) > ToDouble(txtBatch_Qty))
+            {
+                alert("Worng Bal Qty.");
+                document.getElementById("txtBal_Qty").focus();
+                return false;
+            }
+        }
+        return true;
+    }
+
+function txtB_Close_dt_TextChanged()
+    {
+        var txtB_Type =document.getElementById("txtB_Type").value;
+        var txtB_Close_dt =document.getElementById("txtB_Close_dt").value;
+        var txtB_Expl_Dt =document.getElementById("txtB_Expl_Dt").value;
+        var lblmDivsn =document.getElementById("lblmDivsn").value;
+        var txtClos_Dt_B =document.getElementById("txtClos_Dt_B").value;
+        var txtClos_Dt_C =document.getElementById("txtClos_Dt_C").value;
+
+        if (txtB_Type == "" && txtB_Close_dt !="" && txtB_Expl_Dt =="")
+        {
+            alert("Batch not exploded hence cannot be Released.");
+        }
+
+        if (txtB_Type == "" && txtB_Close_dt  != "" && txtB_Expl_Dt != "" &&  Max_Date(txtB_Close_dt, txtB_Expl_Dt) == txtB_Expl_Dt)  
+        {
+            alert("Wrong Dates!! Please check.");
+            document.getElementById("txtB_Close_dt").focus();
+            return false;
+        }
+
+        if (txtB_Close_dt != "" && txtRel_Date == "")
+        {
+            alert("Enter Batch Release Date");
+            document.getElementById("txtRel_Date").focus();
+            return false;
+        }
+
+        if (txtB_Close_dt != "" && txtRel_Date != "")
+        {
+            if (Max_Date(txtB_Close_dt, txtRel_Date) == txtRel_Date)
+            {
+                alert("Wrong Dates!! Please check.");
+                document.getElementById("txtRel_Date").focus();
+                return false;
+            }
+            if (txtB_Type != "Z" && txtB_Expl_Dt !="" &&  Max_Date(txtB_Expl_Dt, txtRel_Date) == txtB_Expl_Dt)      
+            {
+                alert("Wrong Dates!! Please check.");
+                return false;
+            }
+        }
+
+        if ((lblmDivsn == "E") && (txtClos_Dt_B == "" || txtClos_Dt_C == ""))
+        {
+            alert("Batch cannot be closed till it is OPEN in Prog_Eng_B or Prog_Eng_C");
+            return false;
+        }
+        return true;
+    }
+
+
+function  txtClos_Dt_C_TextChanged()
+    {
+        var txtClos_Dt_C =document.getElementById("txtClos_Dt_C").value;
+        var lblmDivsn =document.getElementById("lblmDivsn").value;
+
+        if (lblmDivsn != "E" && txtClos_Dt_C != "")
+        {
+            alert("Enter Close Dt 2 in case of Engine.");
+            document.getElementById("txtClos_Dt_C").focus();
+            return false;
+        }
+        return true;
+    }
+
+function txtClos_Dt_B_TextChanged()											
+    {
+        var txtClos_Dt_B =document.getElementById("txtClos_Dt_B").value;
+        var lblmDivsn =document.getElementById("lblmDivsn").value;
+
+        if (txtClos_Dt_B != "" && lblmDivsn != "E")
+        {
+            alert("Enter Close Dt 1 in case of Engine.");
+            document.getElementById("txtClos_Dt_B").focus();
+            return false;
+        }
+        return true;
+    }
+
+
+
+function v_reldtbc()
+{
+    var txtRel_Dt_Bc =document.getElementById("txtRel_Dt_Bc").value;
+    var txtB_Expl_Dt =document.getElementById("txtB_Expl_Dt").value;
+    var txtClos_Dt_B =document.getElementById("txtClos_Dt_B").value;
+    var lblmDivsn =document.getElementById("lblmDivsn").value;
+    var txtClos_Dt_C =document.getElementById("txtClos_Dt_C").value;
+    if (txtRel_Dt_Bc != "")
+        {
+            if (txtB_Expl_Dt == "")
+            {
+                alert("Batch not exploded hence cannot be Released.");
+                document.getElementById("txtRel_Dt_Bc").focus();
+                return false;
+            }
+            else
+            {
+                if (Max_Date(txtRel_Dt_Bc, txtB_Expl_Dt) == txtB_Expl_Dt)
+                {
+                    alert("Wrong Dates !! Please Check.");
+                    document.getElementById("txtRel_Dt_Bc").focus();
+                    return false;
+                }
+            }
+        }
+
+        if (txtClos_Dt_B != "" && lblmDivsn != "E")
+        {
+            alert("Enter Close Dt 1 in case of Engine.");
+            document.getElementById("txtRel_Dt_Bc").focus();
+            return false;
+        }
+
+        if (lblmDivsn != "E" && txtRel_Dt_Bc != "")
+        {
+            alert("Enter Release Dt 2 in case of Engine.");
+            document.getElementById("txtRel_Dt_Bc").value="";
+            document.getElementById("txtRel_Dt_Bc").focus();
+            return false;
+        }
+
+        if (lblmDivsn != "E" && txtClos_Dt_C != "") 
+        {
+            alert( "Enter Close Dt 2 in case of Engine.");
+            document.getElementById("txtClos_Dt_C").value="";
+            document.getElementById("txtRel_Dt_Bc").focus();
+            return false;
+        }
+        return true;
+    }
+
+
+function v_reldt()
+{
+
+    var txtRel_Date =document.getElementById("txtRel_Date").value;
+    var txtB_Expl_Dt =document.getElementById("txtB_Expl_Dt").value;
+    var txtEp_Type =document.getElementById("txtEp_Type").value;
+
+    if ((txtRel_Date != "") && (txtB_Expl_Dt == "") && (txtEp_Type, "D", "Y"))
+        {
+            alert("Enter Batch Explosion Date.");
+            document.getElementById("txtRel_Date").focus();
+            return false;
+        }
+        else if ((txtRel_Date != "") && (txtB_Expl_Dt != "") && Max_Date(txtRel_Date, txtB_Expl_Dt) == txtB_Expl_Dt)
+        {
+            alert("Wrong Dates!! Please Check");
+            document.getElementById("txtRel_Date").focus();
+            return false;
+        }
+        return true;
+
+}
+
+
+
+function updateform(){ 
+    
+var lblmDivsn = $("#lblmDivsn").val();
+var mSeq = $("#mSeq").val();
+if(mSeq=="")
+{
+    mSeq=0;
+}
+var mUot_wk_f = $("#mUot_wk_f").val();
+if(mUot_wk_f=="")
+{
+    mUot_wk_f=0;
+}
+var txtB_Type = $("#txtB_Type").val();
+var txtBO_No = $("#txtBO_No").val();
+var txtEp_Type = $("#txtEp_Type").val();
+var txtEp_Desc = $("#txtEp_Desc").val();
+var txtBrn_No = $("#txtBrn_No").val();
+if(txtBrn_No=="")
+{
+    txtBrn_No=0;
+}
+var txtB_Expl_Dt = $("#txtB_Expl_Dt").val();
+var txtBatch_Qty = $("#txtBatch_Qty").val();
+if(txtBatch_Qty=="")
+{
+    txtBatch_Qty=0;
+}
+var txtStatus = $("#txtStatus").val();
+var txtLoco_Fr = $("#txtLoco_Fr").val();
+var txtLoco_To = $("#txtLoco_To").val();
+var txtPart_No = $("#txtPart_No").val();
+var txtDesc = $("#txtDesc").val();
+var txtSCNNO = $("#txtSCNNO").val();
+if(txtSCNNO=="")
+{
+    txtSCNNO=0;
+}
+var txtRel_Date = $("#txtRel_Date").val();
+var txtRel_Dt_Bc = $("#txtRel_Dt_Bc").val();
+var txtClos_Dt_B = $("#txtClos_Dt_B").val();
+var txtClos_Dt_C = $("#txtClos_Dt_C").val();
+var txtB_Close_dt = $("#txtB_Close_dt").val();
+var txtSo_No = $("#txtSo_No").val();
+var txtBal_Qty = $("#txtBal_Qty").val();
+var txtDep = $("#txtDep").val();
+if(txtBal_Qty=="")
+{
+    txtBal_Qty=0;
+}
+var txtProgress = $("#txtProgress").val();
+var txtRemark = $("#txtRemark").val();
+    
+
+    $('#fronttab').css("display", "block");
+    var data = {txtDep,txtB_Type,txtBO_No,txtEp_Type,txtEp_Desc,txtBrn_No,txtB_Expl_Dt,txtBatch_Qty,txtStatus,txtLoco_Fr,txtLoco_To,txtPart_No,txtDesc,txtSCNNO,txtRel_Date,txtRel_Dt_Bc,txtClos_Dt_B,txtClos_Dt_C,txtB_Close_dt,txtSo_No,txtBal_Qty,txtProgress,txtRemark,lblmDivsn,mSeq,mUot_wk_f};
+    $.ajax({
+          type : 'GET',
+          url : "/ajax/batchAddupdatedata/",
+          dataType : 'json',
+          data : data,
+          success : function(response){
+            console.log(response);
+            alert("successfully changed the record");
+            var html="";
+          var sno=1;
+          
+          for (var i = 0; i < response.data.obj1.length; i++) { 
+            $("#txtStatus").val(response.data.obj1[i].status);                  
+            html=html+" <tr> <td> "+sno+++"</td> <td>"+response.data.obj1[i].bo_no+" </td>  <td>"+response.data.obj1[i].ep_type+" </td> <td>"+response.data.obj1[i].status+" </td>  <td> "+convertDate(response.data.obj1[i].b_expl_dt)+" </td> <td> "+convertDate(response.data.obj1[i].rel_date)+" </td><td> "+convertDate(response.data.obj1[i].rel_dt_bc)+" </td><td> "+convertDate(response.data.obj1[i].clos_dt_b)+" </td><td> "+convertDate(response.data.obj1[i].clos_dt_c)+" </td><td> "+convertDate(response.data.obj1[i].b_close_dt)+" </td><td> "+response.data.obj1[i].loco_fr+" </td> <td> "+response.data.obj1[i].loco_to+" </td> <td> "+response.data.obj1[i].brn_no+" </td>  </tr>";
+          
+              }
+            
+                $("#inouttab1").html(html)
+               
+                  html="";  
+        },
+        error: function() {
+            alert("Some Error Occured!!!");
+            
+        },
+        
+        });
+}
+
+
+function submitform()
+  {
+var vi=btnSavUpdSt_Click();
+if(vi){
+var lblmDivsn = $("#lblmDivsn").val();
+var mSeq = $("#mSeq").val();
+if(mSeq=="")
+{
+    mSeq=0;
+}
+var mUot_wk_f = $("#mUot_wk_f").val();
+if(mUot_wk_f=="")
+{
+    mUot_wk_f=0;
+}
+var txtB_Type = $("#txtB_Type").val();
+var txtBO_No = $("#txtBO_No").val();
+var txtEp_Type = $("#txtEp_Type").val();
+var txtEp_Desc = $("#txtEp_Desc").val();
+var txtBrn_No = $("#txtBrn_No").val();
+if(txtBrn_No=="")
+{
+    txtBrn_No=0;
+}
+var txtB_Expl_Dt = $("#txtB_Expl_Dt").val();
+var txtBatch_Qty = $("#txtBatch_Qty").val();
+if(txtBatch_Qty=="")
+{
+    txtBatch_Qty=0;
+}
+var txtStatus = $("#txtStatus").val();
+var txtLoco_Fr = $("#txtLoco_Fr").val();
+var txtLoco_To = $("#txtLoco_To").val();
+var txtPart_No = $("#txtPart_No").val();
+var txtDesc = $("#txtDesc").val();
+var txtSCNNO = $("#txtSCNNO").val();
+if(txtSCNNO=="")
+{
+    txtSCNNO=0;
+}
+var txtRel_Date = $("#txtRel_Date").val();
+var txtRel_Dt_Bc = $("#txtRel_Dt_Bc").val();
+var txtClos_Dt_B = $("#txtClos_Dt_B").val();
+var txtClos_Dt_C = $("#txtClos_Dt_C").val();
+var txtB_Close_dt = $("#txtB_Close_dt").val();
+var txtSo_No = $("#txtSo_No").val();
+var txtBal_Qty = $("#txtBal_Qty").val();
+if(txtBal_Qty=="")
+{
+    txtBal_Qty=0;
+}
+var txtProgress = $("#txtProgress").val();
+var txtRemark = $("#txtRemark").val();
+    
+
+    $('#fronttab').css("display", "block");
+    var data = {txtB_Type,txtBO_No,txtEp_Type,txtEp_Desc,txtBrn_No,txtB_Expl_Dt,txtBatch_Qty,txtStatus,txtLoco_Fr,txtLoco_To,txtPart_No,txtDesc,txtSCNNO,txtRel_Date,txtRel_Dt_Bc,txtClos_Dt_B,txtClos_Dt_C,txtB_Close_dt,txtSo_No,txtBal_Qty,txtProgress,txtRemark,lblmDivsn,mSeq,mUot_wk_f};
+    $.ajax({
+        type : 'GET',
+        url : "/ajax/batchAdditionsave/",
+        dataType : 'json',
+        data : data,
+        success : function(response){  
+          console.log(response);                             
+          alert("successfully save the record");
+            var html="";
+          var sno=1;
+          for (var i = 0; i < response.data.obj1.length; i++) {                          
+            html=html+" <tr> <td> "+sno+++"</td> <td>"+response.data.obj1[i].bo_no+" </td>  <td>"+response.data.obj1[i].ep_type+" </td> <td>"+response.data.obj1[i].status+" </td>  <td> "+convertDate(response.data.obj1[i].b_expl_dt)+" </td> <td> "+convertDate(response.data.obj1[i].rel_date)+" </td><td> "+convertDate(response.data.obj1[i].rel_dt_bc)+" </td><td> "+convertDate(response.data.obj1[i].clos_dt_b)+" </td><td> "+convertDate(response.data.obj1[i].clos_dt_c)+" </td><td> "+convertDate(response.data.obj1[i].b_close_dt)+" </td><td> "+response.data.obj1[i].loco_fr+" </td> <td> "+response.data.obj1[i].loco_to+" </td>  <td> "+response.data.obj1[i].brn_no+" </td>  </tr>";
+          
+              }
+            
+                $("#inouttab1").html(html)
+                $("#btnSavUpdSt").hide();
+                $("#btnUpdSt").show();
+                  html="";  
+
+        },
+        error: function() {
+            alert("Some Error Occured!!!");
+            
+        },
+        
+        });
+        } 
+    }
+
+function v_part(){
+    var txtStatus=document.getElementById("txtStatus").value;
+    var txtRel_Date=document.getElementById("txtRel_Date").value;
+    var txtRel_Dt_Bc=document.getElementById("txtRel_Dt_Bc").value;
+    if (txtStatus  == "E" && txtRel_Date =="")
+        document.getElementById("txtRel_Date").focus();
+    else if (txtStatus == "E" && txtRel_Dt_Bc == "")
+        document.getElementById("txtRel_Dt_Bc").focus();
+    else if (txtStatus == "R" && lblmDivsn =="V")   
+        document.getElementById("txtB_Close_dt").focus();
+    else if (txtStatus == "R" && lblmDivsn, "E","S" && txtClos_Dt_B.Enabled) 
+        document.getElementById("txtClos_Dt_B").focus();
+    else if (txtStatus == "R" && lblmDivsn, "E", "S" && txtClos_Dt_C.Enabled) 
+        document.getElementById("txtClos_Dt_C").focus();
+
+}
+
+function v_B_Type(){
+        var txtEp_Type=document.getElementById("txtB_Type").value;
+        if (txtEp_Type =="")
+        {
+
+            alert("Enter Z for Non Production W/O or Leave Blank");
+            document.getElementById("txtB_Type").value="";
+            document.getElementById("txtB_Type").focus();
+            return false;
+        }
+        if (txtB_Type == "Z")
+            {
+            alert("Enter Z for Nonff Production W/O or Leave Blank");
+            document.getElementById("txtB_Type").value="";
+            document.getElementById("txtB_Type").focus();
+            return false;
+            }
+
+    return true;
+    }
+
+
+    function v_epc(){
+        var txtEp_Type=document.getElementById("txtEp_Type").value;
+        var txtB_Type=document.getElementById("txtB_Type").value;
+        if (txtEp_Type == "" && txtB_Type != "Z")
+        {
+            alert("Enter EPC! Empty EPC not allowed for Production W/O");
+            document.getElementById("txtEp_Type").value="";
+            document.getElementById("txtEp_Type").focus();
+            return false;
+        }
+           return true;
+    }
+
+
+
+function getBatchno(id)
+{ 
+var BO_No=document.getElementById("txtBO_No").value;
+$("#inouttab").empty()
+var data = {id,BO_No};
+$.ajax({
+type : 'GET',
+url : "/ajax/getBatchAdditionno/",
+dataType : 'json',
+data : data,
+success : function(response){
+console.log(response);
+var html="";
+$("#txtBrn_No").val(response.data.obj1[0].brn_no);
+$("#txtDesc").val(response.data.wo_no[0].des);
+$("#txtBO_No").val(response.data.obj1[0].bo_no);
+$("#txtPart_No").val(response.data.obj1[0].part_no);
+$("#txtEp_Type").val(response.data.obj1[0].ep_type);
+$("#txtEp_Desc").val(response.data.epc[0].alpha_1);
+$("#txtDep").val(response.data.obj1[0].div);
+
+$("#txtStatus").val(response.data.obj1[0].status);
+if($("#txtStatus").val()=="C"){
+document.getElementById("txtStatus").Enabled = false;
+document.getElementById("btnUpdSt").Enabled = false;  
+}else{
+document.getElementById("txtStatus").Enabled = true; 
+document.getElementById("btnUpdSt").Enabled = true;
+}
+
+$("#txtB_Expl_Dt").val(convertDate(response.data.obj1[0].b_expl_dt));
+$("#txtLoco_Fr").val(response.data.obj1[0].loco_fr);
+$("#txtLoco_To").val(response.data.obj1[0].loco_to);
+
+$("#mUot_wk_f").val(response.data.obj1[0].uot_wk_f);
+$("#lblmDivsn").val(response.data.obj1[0].div);
+$("#mSeq").val(response.data.obj1[0].seq);
+$("#txtB_Type").val(response.data.obj1[0].batch_type);
+
+
+$("#txtRel_Date").val(convertDate(response.data.obj1[0].rel_date));
+if($("#txtRel_Date").val()==""){
+document.getElementById("txtRel_Date").readOnly = false;  
+}else{
+document.getElementById("txtRel_Date").readOnly = true; 
+}
+
+$("#txtB_Close_dt").val(convertDate(response.data.obj1[0].b_close_dt));
+if($("#txtB_Close_dt").val()==""){
+document.getElementById("txtB_Close_dt").readOnly = false;  
+}else{
+document.getElementById("txtB_Close_dt").readOnly = true; 
+}
+$("#txtRel_Dt_Bc").val(convertDate(response.data.obj1[0].rel_dt_bc));
+if($("#txtRel_Dt_Bc").val()==""){
+document.getElementById("txtRel_Dt_Bc").readOnly = false;  
+}else{
+document.getElementById("txtRel_Dt_Bc").readOnly = true; 
+}
+
+$("#txtClos_Dt_B").val(convertDate(response.data.obj1[0].clos_dt_b));
+if($("#txtClos_Dt_B").val()==""){
+document.getElementById("txtClos_Dt_B").readOnly = false;  
+}else{
+document.getElementById("txtClos_Dt_B").readOnly = true; 
+}
+
+$("#txtClos_Dt_C").val(convertDate(response.data.obj1[0].clos_dt_c));
+if($("#txtClos_Dt_C").val()==""){
+document.getElementById("txtClos_Dt_C").readOnly = false;  
+}else{
+document.getElementById("txtClos_Dt_C").readOnly = true; 
+}
+
+$("#txtSo_No").val(response.data.obj1[0].so_no);
+$("#txtBatch_Qty").val(response.data.obj1[0].batch_qty);
+$("#txtBal_Qty").val(response.data.obj1[0].bal_qty);
+$("#txtProgress").val(response.data.obj1[0].progress);
+$("#txtRemark").val(response.data.obj1[0].remark);
+$("#txtSCNNO").val(response.data.obj1[0].scno);
+html=""; 
+    }               
+     })
+}
+
+function getepc(){ 
+var id=document.getElementById("txtEp_Type").value;
+if(id!='')
+{
+$("#inouttab").empty()
+var data = {id};
+$.ajax({
+type : 'GET',
+url : "/ajax/getepc/",
+dataType : 'json',
+data : data,
+success : function(response){
+console.log(response);
+var html="";
+$("#txtEp_Desc").val(response.data.obj1[0].alpha_1);
+html=""; 
+    }               
+     })
+    }
+}
+
+
+function getAsslyNo(id){ 
+    var id=document.getElementById(id).value;
+    var ec=document.getElementById("txtBrn_No").value;
+    var data = {id,ec};
+    $.ajax({
+    type : 'GET',
+    url : "/ajax/getAsslyNo/",
+    dataType : 'json',
+    data : data,
+    success : function(response){
+    console.log(response);
+    var html="";
+    $("#txtDesc").val(response.data.obj1[0].des);
+    html=""; 
+        }               
+        })
+
+}
+
+$('#detailspdfreport').hide();
+$('#detailsexcelreport').hide();
+function editModal(id){ 
+    var id=document.getElementById(id).value;
+    if(id.length=8){
+ var data = {id};
+      $.ajax({
+          type : 'GET',
+          url : "/ajax/addBatchwono/",
+          dataType : 'json',
+          data : data,
+          success : function(response){
+            console.log(response);
+          var html="";
+          var sno=1;
+          for (var i = 0; i < response.data.obj1.length; i++) {                          
+            html=html+" <tr> <td> "+sno+++"</td> <td>"+response.data.obj1[i].bo_no+" </td>  <td>"+response.data.obj1[i].ep_type+" </td> <td>"+response.data.obj1[i].status+" </td>  <td> "+convertDate(response.data.obj1[i].b_expl_dt)+" </td> <td> "+response.data.obj1[i].loco_fr+" </td> <td> "+response.data.obj1[i].loco_to+" </td>  <td><a href='#' onclick=getBatchno('"+response.data.obj1[i].brn_no+"')>"+response.data.obj1[i].brn_no+"</a></td> </tr>";
+          
+              }
+            
+                $("#inouttab").html(html)
+                  html="";  
+                  $('#detailspdfreport').show();
+                  $('#detailsexcelreport').show();
+
+
+                    
+        },
+        error: function() {
+            alert("Some Error Occured!!!");
+            
+        },
+        
+        });
+    }
+}
+
+function btnSavUpdSt_Click()
+    {
+            var txtBO_No =document.getElementById("txtBO_No").value;
+            var txtBrn_No =document.getElementById("txtBrn_No").value;
+            var txtB_Type =document.getElementById("txtB_Type").value;
+            var txtEp_Type =document.getElementById("txtEp_Type").value;
+            var txtB_Expl_Dt =document.getElementById("txtB_Expl_Dt").value;
+            var txtClos_Dt_B =document.getElementById("txtClos_Dt_B").value;
+            var txtClos_Dt_C =document.getElementById("txtClos_Dt_C").value;
+            var txtB_Close_dt =document.getElementById("txtB_Close_dt").value;
+            var lblmDivsn =document.getElementById("lblmDivsn").value;
+            var txtRel_Date =document.getElementById("txtRel_Date").value;
+            var txtRel_Dt_Bc =document.getElementById("txtRel_Dt_Bc").value;
+            var txtStatus =document.getElementById("txtStatus").value;
+
+            if (v_B_Type())
+            {
+                if (txtBO_No == "")
+                {
+                    alert("Enter W/O Number");
+                    document.getElementById("txtBO_No").focus();
+                    return false;
+                }
+            }
+
+            if (txtB_Type != "Z" && txtEp_Type == "")
+            {
+
+                document.getElementById("txtEp_Type").value="";
+                alert("Enter EPC!! Empty not allowed.");
+                document.getElementById("txtEp_Type").focus();
+                return false;
+            }
+
+            if (txtB_Type != "Z" && txtB_Expl_Dt == "" && txtB_Type == "O" && !InList(txtEp_Type, "D", "Y"))
+            {
+                
+                document.getElementById("txtB_Expl_Dt").value="";
+                GenFunCls.Msg_alert(this.Page, "Enter Batch explosion date.");
+                document.getElementById("txtB_Expl_Dt").focus();
+                return false;
+            }
+            if (txtRel_Date == "" && txtRel_Dt_Bc != "")
+                txtRel_Date = txtRel_Dt_Bc;
+
+            if (txtRel_Date == "")
+            {
+                alert("Enter Batch Release Date.");
+                document.getElementById("txtRel_Date").focus();
+                return false;
+            }
+            
+            if (txtB_Type != "Z" &&  txtB_Type == "O" )  
+            {
+                alert("Wrong Dates!! Please check.");
+                return false;
+            }
+            if (txtRel_Date != "")
+                txtStatus = "R";
+
+            if (txtB_Close_dt != "")
+                txtStatus = "C";
+        return true;
+    }
+
+
+    function funExcelReport()
+    {
+        
+        window.open("/batchaddition_bowiseexcel/?bono="+$('#txtBO_No').val()+'&_blank');
+    }
+    function funPdfReport()
+    {
+        
+        window.open("/batchaddition_bowisepdf/?bono="+$('#txtBO_No').val()+'&_blank');
+    }
+    //////////////////////////////////////////////////////////////////////////
+
+    
+    function autocomplete(inp, arr) {
+      /*the autocomplete function takes two arguments,
+      the text field element and an array of possible autocompleted values:*/
+      var currentFocus;
+      /*execute a function when someone writes in the text field:*/
+      inp.addEventListener("input", function(e) {
+          var a, b, i, val = this.value;
+          /*close any already open lists of autocompleted values*/
+          closeAllLists();
+          if (!val) { return false;}
+          currentFocus = -1;
+          /*create a DIV element that will contain the items (values):*/
+          a = document.createElement("DIV");
+          a.setAttribute("id", this.id + "autocomplete-list");
+          a.setAttribute("class", "autocomplete-items");
+          /*append the DIV element as a child of the autocomplete container:*/
+          this.parentNode.appendChild(a);
+          /*for each item in the array...*/
+          for (i = 0; i < arr.length; i++) {
+            /*check if the item starts with the same letters as the text field value:*/
+            if (arr[i].substr(0, val.length).toUpperCase() == val.toUpperCase()) {
+              /*create a DIV element for each matching element:*/
+              b = document.createElement("DIV");
+              /*make the matching letters bold:*/
+              b.innerHTML = "<strong>" + arr[i].substr(0, val.length) + "</strong>";
+              b.innerHTML += arr[i].substr(val.length);
+              /*insert a input field that will hold the current array item's value:*/
+              b.innerHTML += "<input type='hidden' value='" + arr[i] + "'>";
+              /*execute a function when someone clicks on the item value (DIV element):*/
+              b.addEventListener("click", function(e) {
+                  /*insert the value for the autocomplete text field:*/
+                  inp.value = this.getElementsByTagName("input")[0].value;
+                  /*close the list of autocompleted values,
+                  (or any other open lists of autocompleted values:*/
+                  editModal("txtBO_No");
+                  closeAllLists();
+              });
+              a.appendChild(b);
+            }
+          }
+      });
+      /*execute a function presses a key on the keyboard:*/
+      inp.addEventListener("keydown", function(e) {
+          var x = document.getElementById(this.id + "autocomplete-list");
+          if (x) x = x.getElementsByTagName("div");
+          if (e.keyCode == 40) {
+            /*If the arrow DOWN key is pressed,
+            increase the currentFocus variable:*/
+            currentFocus++;
+            /*and and make the current item more visible:*/
+            addActive(x);
+          } else if (e.keyCode == 38) { //up
+            /*If the arrow UP key is pressed,
+            decrease the currentFocus variable:*/
+            currentFocus--;
+            /*and and make the current item more visible:*/
+            addActive(x);
+          } else if (e.keyCode == 13) {
+            /*If the ENTER key is pressed, prevent the form from being submitted,*/
+            e.preventDefault();
+            if (currentFocus > -1) {
+              /*and simulate a click on the "active" item:*/
+              if (x) x[currentFocus].click();
+            }
+          }
+      });
+      function addActive(x) {
+        /*a function to classify an item as "active":*/
+        if (!x) return false;
+        /*start by removing the "active" class on all items:*/
+        removeActive(x);
+        if (currentFocus >= x.length) currentFocus = 0;
+        if (currentFocus < 0) currentFocus = (x.length - 1);
+        /*add class "autocomplete-active":*/
+        x[currentFocus].classList.add("autocomplete-active");
+      }
+      function removeActive(x) {
+        /*a function to remove the "active" class from all autocomplete items:*/
+        for (var i = 0; i < x.length; i++) {
+          x[i].classList.remove("autocomplete-active");
+        }
+      }
+      function closeAllLists(elmnt) {
+        /*close all autocomplete lists in the document,
+        except the one passed as an argument:*/
+        var x = document.getElementsByClassName("autocomplete-items");
+        for (var i = 0; i < x.length; i++) {
+          if (elmnt != x[i] && elmnt != inp) {
+            x[i].parentNode.removeChild(x[i]);
+          }
+        }
+      }
+      /*execute a function when someone clicks in the document:*/
+      document.addEventListener("click", function (e) {
+          closeAllLists(e.target);
+          
+      });
+    }
+    
+    autocomplete(document.getElementById("txtBO_No"), countries1);
+
+</script>
+
+    </div>
+
+    <footer class="navbar-dark bg-dark" style="margin-bottom:0;">
+        <div class="row">
+            
+            <div class="col-6">
+                <marquee scrollamount="5" onmouseover="this.stop();" onmouseout="this.start();">
+                    <a style="color:yellow; " href="/feedback_report/"><strong>CLICK HERE TO SUBMIT YOUR VALUABLE SUGGESTION OR PROBLEM THROUGH FEEDBACK FORM PROVIDED</strong></a>
+                </marquee>
+            </div>
+            <div class="col-6"> <span style="color:white;text-align: center;">Copyright &copy; Cris 2024 - Your Current IP is 117.214.64.54</span></div>
+
+        </div>
+       
+    </footer>
+    
+  
+
+
+    <script type='text/javascript'>
+        function foo() {
+            var user_choice = window.confirm('Would you like to Logout?');
+            if (user_choice == true) {
+                window.location.href = '/logout/';
+                // $.ajax({
+                //     type: 'POST',
+                //     url: '/logout/',
+                //     dataType: 'json',
+                //     data: {
+                //         csrfmiddlewaretoken: 'fqXz4Q6Y2lm3r8cG3mIeGo9YTuw7IU6kEXoO0MwOJO5h4DuljaR3tGY3XpRw4OgI'
+                //     },
+                //     success: function(json) {
+                //         window.location = '/';
+                //     },
+                //     error: function(data, err) {}
+                // });
+            } else {}
+        }
+        // $(document).ready(function() {
+
+        //     setTimeout(myFunc, 270 * 1000);
+
+           
+        //     var myinter = setInterval(mfunc, 250 * 1000);
+
+
+        //     function myFunc() {
+        //         alert('Session Over: Login Again!');
+        //         window.location = '/';
+        //     }
+
+        //     function mfunc() {
+        //         alert('Session about to get over, Refresh to stay logged in');
+        //         clearInterval(myinter);
+        //     }
+        // })
+
+
+        $(document).ready(function() 
+        {
+            StartTimers();  
+        });
+
+        var sdig=0;
+        var timoutWarning = 570000; 
+        var timoutNow = 600000; 
+        var warningTimer;
+        var timeoutTimer;
+        // Start timers.
+        function StartTimers() 
+        {
+            warningTimer = setTimeout("IdleWarning()", timoutWarning);
+            timeoutTimer = setTimeout("IdleTimeout()", timoutNow);
+        }
+        // Reset timers.
+        function ResetTimers() 
+        {
+            clearTimeout(warningTimer);
+            clearTimeout(timeoutTimer);
+            StartTimers();
+            
+        }
+        // Show idle timeout warning dialog.
+        function IdleWarning() 
+        {
+            alert('Session about to get over, Refresh to stay logged in');
+        }
+        // Logout the user.
+        function IdleTimeout() 
+        {
+            window.location ="/";
+        }
+
+
+        $(document).click(function(){
+            ResetTimers();
+        });
+        $(document).mousemove(function()
+        {
+            ResetTimers();
+        });
+        
+        $(document).keydown(function(event){
+      
+      ResetTimers();   
+  });
+
+  $(window).scroll(function(event){
+      ResetTimers();  
+  });
+
+    </script>
+<!-- right click diasable script -->
+<script>
+    
+    document.addEventListener('contextmenu', function(event) {
+        if (event.button === 2) {
+        event.preventDefault();
+    }
+    });
+    </script>
+</body>
+
+</html>

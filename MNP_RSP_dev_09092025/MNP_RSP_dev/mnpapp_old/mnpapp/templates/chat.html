@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expandable Divs with Show More/Less</title>
+    <style>
+
+        .expandable-container-moreless {
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .content-moreless {
+            padding: 10px;
+            background-color: #f9f9f9;
+            max-height: 100px; /* Limit height initially */
+            overflow: hidden; /* Hide overflowing content */
+            transition: max-height 0.5s ease; /* Smooth transition */
+        }
+
+        .toggle-link-moreless {
+            display: none; /* Hide by default */
+            text-align: right; /* Align to the right */
+            padding: 10px;
+            background-color: #e0e0e0; /* Grey background */
+            color: #3498db; /* Link color */
+            text-decoration: none; /* No underline */
+            cursor: pointer; /* Pointer cursor for interactivity */
+        }
+
+        /* Show the toggle link if the content exceeds the max height */
+        .content-moreless:has(:nth-child(n+6)) + .toggle-link-moreless {
+            display: block; /* Show when there are enough children */
+        }
+
+        /* Expand content when link is clicked */
+        .expandable-container-moreless.open .content-moreless {
+            max-height: none; /* Allow full height when expanded */
+        }
+
+        .expandable-container-moreless.open .toggle-link-moreless::before {
+            content: "Show Less"; /* Change text to 'Show Less' */
+        }
+
+        .expandable-container-moreless:not(.open) .toggle-link-moreless::before {
+            content: "Show More"; /* Show 'Show More' when not expanded */
+        }
+    </style>
+</head>
+<body>
+
+<h2>Expandable Content Example</h2>
+
+<div class="expandable-container-moreless"  onclick="this.classList.toggle('open')">
+    <div class="content-moreless">
+        <p>This is the content of the first section. It might be short or long.</p>
+        <p>This is more content that will be shown or hidden.</p>
+        <p>Additional content here.</p>
+        <p>This content is just to fill space and test the show more/less feature.</p>
+        <p>One more line for good measure.</p>
+        <p>Yet another line to increase height.</p>
+<p>This is the content of the first section. It might be short or long.</p>
+        <p>This is more content that will be shown or hidden.</p>
+        <p>Additional content here.</p>
+        <p>This content is just to fill space and test the show more/less feature.</p>
+        <p>One more line for good measure.</p>
+        <p>Yet another line to increase height.</p>
+
+<p>This is the content of the first section. It might be short or long.</p>
+        <p>This is more content that will be shown or hidden.</p>
+        <p>Additional content here.</p>
+        <p>This content is just to fill space and test the show more/less feature.</p>
+        <p>One more line for good measure.</p>
+        <p>Yet another line to increase height.</p>
+
+<p>This is the content of the first section. It might be short or long.</p>
+        <p>This is more content that will be shown or hidden.</p>
+        <p>Additional content here.</p>
+        <p>This content is just to fill space and test the show more/less feature.</p>
+        <p>One more line for good measure.</p>
+        <p>Yet another line to increase height.</p>
+
+<p>This is the content of the first section. It might be short or long.</p>
+        <p>This is more content that will be shown or hidden.</p>
+        <p>Additional content here.</p>
+        <p>This content is just to fill space and test the show more/less feature.</p>
+        <p>One more line for good measure.</p>
+        <p>Yet another line to increase height.</p>
+
+<p>This is the content of the first section. It might be short or long.</p>
+        <p>This is more content that will be shown or hidden.</p>
+        <p>Additional content here.</p>
+        <p>This content is just to fill space and test the show more/less feature.</p>
+        <p>One more line for good measure.</p>
+        <p>Yet another line to increase height.</p>
+
+<p>This is the content of the first section. It might be short or long.</p>
+        <p>This is more content that will be shown or hidden.</p>
+        <p>Additional content here.</p>
+        <p>This content is just to fill space and test the show more/less feature.</p>
+        <p>One more line for good measure.</p>
+        <p>Yet another line to increase height.</p>
+
+<p>This is the content of the first section. It might be short or long.</p>
+        <p>This is more content that will be shown or hidden.</p>
+        <p>Additional content here.</p>
+        <p>This content is just to fill space and test the show more/less feature.</p>
+        <p>One more line for good measure.</p>
+        <p>Yet another line to increase height.</p>
+
+<p>This is the content of the first section. It might be short or long.</p>
+        <p>This is more content that will be shown or hidden.</p>
+        <p>Additional content here.</p>
+        <p>This content is just to fill space and test the show more/less feature.</p>
+        <p>One more line for good measure.</p>
+        <p>Yet another line to increase height.</p>
+
+<p>This is the content of the first section. It might be short or long.</p>
+        <p>This is more content that will be shown or hidden.</p>
+        <p>Additional content here.</p>
+        <p>This content is just to fill space and test the show more/less feature.</p>
+        <p>One more line for good measure.</p>
+        <p>Yet another line to increase height.</p>
+
+<p>This is the content of the first section. It might be short or long.</p>
+        <p>This is more content that will be shown or hidden.</p>
+        <p>Additional content here.</p>
+        <p>This content is just to fill space and test the show more/less feature.</p>
+        <p>One more line for good measure.</p>
+        <p>Yet another line to increase height.</p>
+
+<p>This is the content of the first section. It might be short or long.</p>
+        <p>This is more content that will be shown or hidden.</p>
+        <p>Additional content here.</p>
+        <p>This content is just to fill space and test the show more/less feature.</p>
+        <p>One more line for good measure.</p>
+        <p>Yet another line to increase height.</p>
+
+<p>This is the content of the first section. It might be short or long.</p>
+        <p>This is more content that will be shown or hidden.</p>
+        <p>Additional content here.</p>
+        <p>This content is just to fill space and test the show more/less feature.</p>
+        <p>One more line for good measure.</p>
+        <p>Yet another line to increase height.</p>
+
+<p>This is the content of the first section. It might be short or long.</p>
+        <p>This is more content that will be shown or hidden.</p>
+        <p>Additional content here.</p>
+        <p>This content is just to fill space and test the show more/less feature.</p>
+        <p>One more line for good measure.</p>
+        <p>Yet another line to increase height.</p>
+<p>This is the content of the first section. It might be short or long.</p>
+        <p>This is more content that will be shown or hidden.</p>
+        <p>Additional content here.</p>
+        <p>This content is just to fill space and test the show more/less feature.</p>
+        <p>One more line for good measure.</p>
+        <p>Yet another line to increase height.</p>
+
+
+    </div>
+    <span class="toggle-link-moreless"></span>
+</div>
+
+<div class="expandable-container-moreless"  onclick="this.classList.toggle('open')">
+    <div class="content-moreless">
+        <p>This is the second expandable section.</p>
+        <p>It contains some more content.</p>
+        <p>Shorter than the previous one.</p>
+    </div>
+    <span class="toggle-link-moreless"></span>
+</div>
+
+<div class="expandable-container-moreless" onclick="this.classList.toggle('open')">
+    <div class="content-moreless">
+        <p>This is the third section.</p>
+        <p>It has just enough content to be interesting.</p>
+<p>This is the third section.</p>
+        <p>It has just enough content to be interesting.</p>
+
+<p>This is the third section.</p>
+        <p>It has just enough content to be interesting.</p>
+    </div>
+    <span class="toggle-link-moreless"></span>
+</div>
+
+<script>
+    // This script toggles the 'open' class on click, enabling the expand/collapse functionality.
+    document.querySelectorAll('.expandable-container-moreless').forEach(container => {
+        container.onclick = () => container.classList.toggle('open');
+    });
+</script>
+
+</body>
+</html>

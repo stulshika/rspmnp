@@ -1,0 +1,157 @@
+{% extends 'base1.html' %} {% block content %}
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>File Movement</title>
+    <script type="text/javascript" src="https://unpkg.com/vis-network@9.1.2/dist/vis-network.min.js"></script>
+    <link href="https://unpkg.com/vis-network@9.1.2/styles/vis-network.min.css" rel="stylesheet" type="text/css" />
+    <style>
+        #mynetwork {
+            width: 1000px;
+            height: 800px;
+        }
+    </style>
+    <style>
+        .custom-select {
+            width: 100%;                   /* Full width */
+            padding: 5px 15px;           /* Padding for better touch targets */
+            border: 1px solid #ccc;       /* Border styling */
+            border-radius: 5px;           /* Rounded corners */
+            background-color: #f8f9fa;    /* Light background color */
+            color: #495057;                /* Text color */
+            transition: border-color 0.3s; /* Transition for border color on focus */
+        }
+
+        .custom-select:focus {
+            border-color: #007bff;        /* Change border color on focus */
+            outline: none;                /* Remove outline */
+        }
+
+        .custom-select option {
+            padding: 5px;                /* Padding for options */
+        }
+.page-heading {
+    font-family: 'Arial', sans-serif; /* Choose a clean font */
+    font-size: 1em; /* Large size for prominence */
+    color: #2c3e50; /* Dark color for contrast */
+    text-align: center; /* Center the heading */
+    margin: 20px 0; /* Space above and below */
+    text-transform: uppercase; /* Uppercase for emphasis */
+    letter-spacing: 2px; /* Space between letters for readability */
+    position: relative; /* For pseudo-elements */
+}
+
+/* Optional: Add an underline effect */
+.page-heading::after {
+    content: '';
+    display: block;
+    width: 10%; /* Width of the underline */
+    height: 4px; /* Thickness of the underline */
+    background-color: #3498db; /* Color of the underline */
+    margin: 10px auto; /* Center the underline */
+    border-radius: 2px; /* Rounded edges */
+}
+    </style>
+ 
+ 
+
+</head>
+<body>
+
+
+<center>
+<h4 class="page-heading" style="margin-top: 10%;">Default File Movement</h4>
+<br>
+<form method="post">
+    {% csrf_token %}
+<select class="custom-select" style="width:300px" name="select-type" onchange="funPostBtn()">
+    <option selected disabled hidden value="">Select Workflow type</option>
+    {% for i in all_type_id %}
+    <option {% if type_id == i.type_id %} selected {% endif %} value="{{i.type_id}}">{{i.type_name}}</option>
+    {% endfor %}
+</select>
+<button type="post" id="post-btn" hidden></button>
+</form>
+<div style="margin-left: 13%;margin-top:10px;border: 1px solid #ffcccc; border-radius: 5px; padding: 15px; background-color: #fff3f3; color: #a60000; font-family: Arial, sans-serif;">
+    <strong>Note:</strong>
+    <p>
+        This will only display the default file movement based on the internal and external forwarding set by the officer. 
+        Actual file movement may differ.
+    </p>
+</div>
+<div id="mynetwork" style="padding-left: 10%;width: 1000px; height: 800px;"></div>
+
+
+</center>
+<script type="text/javascript">
+    function funPostBtn(){
+        document.getElementById('post-btn').click();
+    }
+    function truncateLabel(name) {
+        return name.length > 10 ? name.substring(0, 10) + '...' : name;
+    }
+    const data_json = JSON.parse('{{list_node|safe}}');
+    const scroll_data = '{{scroll|safe}}';
+    if(scroll_data == 'YES'){
+        window.scrollTo(0, document.body.scrollHeight / 3);
+    }
+    let final_data = []
+    for(let i=0;i<data_json.length;i++)
+    {
+        let a = {id: data_json[i].id, 
+         label: truncateLabel(data_json[i].label), 
+         title: 'Designation:- '+data_json[i].title +'\n'+'Rly/Type:- '+ data_json[i].rly, 
+         color: data_json[i].color, 
+         shape: 'box',
+         level: data_json[i].level }
+         final_data.push(a)
+    }
+    console.log(final_data)
+    var nodes = new vis.DataSet(final_data);
+    var edges = new vis.DataSet(JSON.parse('{{list_arrow|safe}}'));
+    var container = document.getElementById('mynetwork');
+    var data = {
+        nodes: nodes,
+        edges: edges
+    };
+    
+    var options = {
+        nodes: {
+            shape: 'box',
+            font: {
+                size: 14
+            },
+            margin: 10,  
+        },
+        edges: {
+            arrows: {
+            to: { enabled: true, scaleFactor: 1 },   
+            from: { enabled: true, scaleFactor: 1 } 
+        },
+            smooth: true,
+            width: 3
+        },
+        physics: {
+            enabled: false, 
+        },
+        layout: {
+            hierarchical: {
+                direction: 'UD', 
+                nodeSpacing: 200, 
+                levelSeparation: 150
+            }
+        },
+        interaction: {
+            tooltipDelay: 100
+        }
+    };
+
+    // Create the network graph
+    var network = new vis.Network(container, data, options);
+</script>
+
+</body>
+</html>
+
+{% endblock content %}

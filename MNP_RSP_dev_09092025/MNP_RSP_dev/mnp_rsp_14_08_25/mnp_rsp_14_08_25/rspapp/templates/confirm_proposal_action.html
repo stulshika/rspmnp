@@ -1,0 +1,21 @@
+{% extends 'base1.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center" style="margin-top: 150px;">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-body">
+                    <h2 class="text-center mb-4">Proposal Exists</h2>
+                    <p class="text-center">Data for the financial year {{ financial_year }} already exists. What would you like to do?</p>
+                    <div class="text-center">
+                        <a href="{% url 'existing_proposal_data' financial_year=financial_year %}" class="btn btn-primary">Add Item in Existing Proposal</a>
+                        <a href="{% url 'create_new_proposal' financial_year=financial_year %}" class="btn btn-secondary">Create New Proposal</a>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

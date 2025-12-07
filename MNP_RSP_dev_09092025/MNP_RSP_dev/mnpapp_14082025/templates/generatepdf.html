@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.7.2/font/bootstrap-icons.css">
+
+    <style>
+        html,
+        body {
+            overflow-x: hidden;
+        }
+
+        .topnav {
+            overflow: hidden;
+            background-color: #ffffff;
+        }
+
+        .topnav input[type=text] {
+            border: 1px solid #090909;
+        }
+
+        .search {
+            text-align: right;
+        }
+
+        .table-data {
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.2);
+            transition: 0.3s;
+        }
+
+        .table-data th {
+            background: #b32400;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .table-data td {
+            color: #000;
+            font-weight: 500;
+        }
+
+        .data-parent {
+            padding: 1rem;
+        }
+
+        .rly-head {
+            font-weight: 700;
+            font-size: 1.6rem;
+            color: #4d4d4d;
+            text-transform: uppercase;
+        }
+
+        .rprt-head {
+            font-weight: 600;
+            font-size: 1.4rem;
+            color: #000;
+        }
+
+        .left-align {
+            text-align: left;
+        }
+        .proposal-separator {
+        border: none;
+        height: 2px;
+        background-color: #000; /* You can change the color as needed */
+        margin: 10px 0; /* Adjust the margin to control the spacing between proposals */
+    }
+    </style>
+</head>
+
+<body style="background: linear-gradient(-135deg, #ffffff, #fbfbfb);">
+
+    <div class="container-fluid data-parent">
+        <center>
+            <h5 class="rly-head">Southern Railway</h5>
+            <h5 class="rprt-head">Machinery & Plant Program: 2023 - 2024</h5>
+        </center>
+        <hr />
+
+        <div style="text-align: left; float: left;">
+            <input value="Print" class="btn btn-warning" type="button" onclick="handlePrint()" />
+        </div>
+        <div style="text-align: right; float: right;">
+            <button class="btn btn-primary" onclick="nextProposal()">Next Proposal</button>
+            <button class="btn btn-info" onclick="previousProposal()">Previous Proposal</button>
+        </div>
+       
+
+        
+        
+        <div class="proposal-container">
+            {% for proposal in proposals %}
+            <div class="proposal-data">
+            <table class="table table-bordered table-data">
+                <thead>
+                    <tr>
+                        <th>Proposal Number</th>
+                        <th>Version Number</th>
+                        <th>Type</th>
+                        <th>Replacement/Addition</th>
+                        <th>Day and Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>{{ proposal.MAVPRSLNO }}</td>
+                        <td>{{ proposal.MANVRSNNO }}</td>
+                        <td>{{ proposal.MAVPRSLTYPE }}</td>
+                        <td>{{ proposal.MAVADDNRPLC }}</td>
+                        <td id="currentDateAndDay"></td>
+                    </tr>
+                </tbody>
+
+            </table>
+        </div>
+        <hr class="proposal-separator">
+        {% endfor %}
+        </div>
+
+            <table class="table table-striped table-bordered table-hover table-data" id="table1">
+                <thead>
+                    <tr>
+                        <th style="display: none;">Proposal Number</th>
+                        <th colspan="5">Particulars of Existing M/C</th>
+                        <th colspan="3">Particulars of Proposed M/C</th>
+                        <th rowspan="2">Difference in Cost</th>
+                        <th rowspan="2">Consignee</th>
+                        <th rowspan="2">Location</th>
+                        <th rowspan="2">Railway </th>
+                        <th rowspan="2">Department </th>
+                    </tr>
+                    <tr>
+                        <th>Plant No.</th>
+                        <th>Description</th>
+                        <th>Category</th>
+                        <th>Age(yrs)</th>
+                        <th>Cost</th>
+                        <th>Qty</th>
+                        <th>Allocation</th>
+                        <th>Cost</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for data in obj10 %}
+                        {% if item.MAVPRSLNO == proposal.MAVPRSLNO %}
+                            <tr>
+                                <td style="display: none;">{{ data.MAVPRSLNO }}</td>
+                                <td>{{ data.MAVITEMCODE }}</td>
+                                <td>{{ data.MAVHIDESC }}</td>
+                                <td>{{ data.MAV_ITEMNAME }}</td>
+                                <td>{{ data.MAIEXPLIFE }}</td>
+                                <td>{{ data.MAICOST }}</td>
+                                <td>{{ data.MANQTY }}</td>
+                                <td>{{ data.MAVALCNCODE__MAVALCN }}</td>
+                                <td>{{ data.MANCOST }}</td>
+                                <td>{{ data.DIFFERENCE|floatformat:"2" }}</td>
+                                <td>{{ data.MAVCNSN }}</td>
+                                <td>{{ data.MAVLOCN }}</td>
+                                <td>{{ data.MAVSHRTDESC }}</td>
+                                <td>{{ data.MAVDEPTCODE_id__MAVDEPTNAME }}</td>
+                            </tr>
+                        {% endif %}
+                            {% empty %}
+                            <tr>
+                                <td colspan="14">No data available</td>
+                            </tr>
+                      
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <table class="table table-striped table-bordered table-hover table-data" id="table2">
+                <thead>
+                    <tr>
+                        <th style="display: none;">Proposal Number</th>
+                        <th>Basic Cost</th>
+                        <th>Optional Accessories</th>
+                        <th>Eng Sub Estimate</th>
+                        <th>D&G</th>
+                        <th>Excise Duty</th>
+                        <th>CST</th>
+                        <th>Freight</th>
+                        <th>Insurance</th>
+                        <th>Contingencies</th>
+                        <th>Mech. Sub Estimate</th>
+                        <th>Electrical Sub Estimate</th>
+                        <th>S % T Sub Estimate</th>
+                        <th>Other Charges</th>
+                        <th>GST</th>
+                        <th>Total Cost</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for cost in cost_data %}
+                    <tr>
+                        <td style="display: none;">{{ proposal.MAVPRSLNO }}</td>
+                        <td>{{ cost.MANBASCCOST }}</td>
+                        <td>{{ cost.MANCPAMNT }}</td>
+                        <td>{{ cost.MANCPAMNT }}</td>
+                        <td>{{ cost.MANCPAMNT }}</td>
+                        <td>{{ cost.MANCPAMNT }}</td>
+                        <td>{{ cost.MANCPAMNT }}</td>
+                        <td>{{ cost.MANCPAMNT }}</td>
+                        <td>{{ cost.MANCPAMNT }}</td>
+                        <td>{{ cost.MANCPAMNT }}</td>
+                        <td>{{ cost.MANCPAMNT }}</td>
+                        <td>{{ cost.MANCPAMNT }}</td>
+                        <td>{{ cost.MANCPAMNT }}</td>
+                        <td>{{ cost.MANCPAMNT }}</td>
+                        <td>{{ cost.MANCPAMNT }}</td>
+                        <td>{{ cost.MANTTLCOST }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="14">No data available</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <table class="table table-striped table-bordered table-hover table-data" id="table3">
+                <thead>
+                    <tr>
+                        <th style="display: none;">Proposal Number</th>
+                        <th>Sr.No.</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for data in obj %}
+                    <tr>
+                        <td style="display: none;">{{ data.MAVPRSLNO }}</td>
+                        <td>{{ forloop.counter }}</td>
+                        <td>{{ data.MATJSFN }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="2">No data available</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <table class="table table-striped table-bordered table-hover table-data" id="table4">
+                <thead>
+                    <tr>
+                        <th style="display: none;">Proposal Number</th>
+                        <th>ROR %</th>
+                        <th>ROR Details</th>
+                        <th>(a) Jobs loaded on load centre</th>
+                        <th>(b) Workload in hours/ months</th>
+                        <th>(c) Total number of similar machines in load centre</th>
+                        <th>(d) Capacity Shortfall</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for data in combined_data %}
+                    <tr>
+                        <td style="display: none;">{{ data.MAVPRSLNO }}</td>
+                        <td>{{ data.obj1.MARRORPER }}</td>
+                        <td>{{ data.obj1.MATRORDETL }}</td>
+                        <td>{{ data.obj2.MAVJOBLOAD }}</td>
+                        <td>{{ data.obj2.MAVWORKLOAD }}</td>
+                        <td>{{ data.obj2.MAVTOTLSMLRMACN }}</td>
+                        <td>{{ data.obj2.MAVCAPSHRTFALL }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6">No data available</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <table class="table table-striped table-bordered table-hover table-data" id="table5">
+                <thead>
+                    <tr>
+                        <th style="display: none;">Proposal Number</th>
+                        <th>No. of shifts machines working regularly</th>
+                        <th>Jobs loaded on load centre</th>
+                        <th>Workload in hours</th>
+                        <th>Total number of similar machines in load center</th>
+                        <th>Capacity Shortfall</th>
+                        <th>Frequency of Breakdown</th>
+                        <th>Percentage/hours of Breakdown</th>
+                        <th>Accuracy requirement of Jobs</th>
+                        <th>Actual capability of old machines</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for data in obj12 %}
+                    <tr>
+                        <td style="display: none;">{{ data.MAVPRSLNO }}</td>
+                        <td>{{ data.MANSIFTNO }}</td>
+                        <td>{{ data.MAVJOBLOAD }}</td>
+                        <td>{{ data.MAVWORKLOAD }}</td>
+                        <td>{{ data.MAVTOTLSMLRMACN }}</td>
+                        <td>{{ data.MAVCAPSHRTFALL }}</td>
+                        <td>{{ data.MAVBREKDWNFRQN }}</td>
+                        <td>{{ data.MAVBREKDWNVLUE }}</td>
+                        <td>{{ data.MAVACCRRQRM }}</td>
+                        <td>{{ data.MAACTLCAPB }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="14">No data available</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <table class="table table-striped table-bordered table-hover table-data" id="table6">
+                <thead>
+                    <tr>
+                        <th style="display: none;">Proposal Number</th>
+                        <th>Sr.No.</th>
+                        <th>Title</th>
+                        <th>Documents</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    {% for data in obj3 %}
+                    <tr>
+                        <td style="display: none;">{{ data.MAVPRSLNO }}</td>
+                        <td>{{ forloop.counter }}</td>
+                        <td>{{ data.MAVPDFNAME }}</td>
+                        <td>
+                            {% if data.MAVORGPDFNAME %}
+                            <a href="{{ data.MAVORGPDFNAME }}" target="_blank">{{ data.MAVORGPDFNAME }}</a>
+                            {% else %}
+                            No document available
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="3">No data available</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <table class="table table-striped table-bordered table-hover table-data" id="table7">
+                <thead>
+                    <tr>
+                        <th style="display: none;">Proposal Number</th>
+                        <th>Sr.No.</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>vetting Remark</th>
+                        <th>Reply</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for data in proposals %}
+                    <tr>
+                        <td style="display: none;">{{ data.MAVPRSLNO }}</td>
+                        <td>{{ forloop.counter }}</td>
+                        <td>{{ data.MADVRSNDATETIME }}</td>
+                        <td>{{ data.status_flag1 }}</td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="14">No data available</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+
+    <script>
+    // Initialize the proposal index
+    let proposalIndex = 0;
+    const proposalDataContainers = document.querySelectorAll('.proposal-data');
+
+    // Function to show a specific proposal by index
+    function showProposal(index) {
+        // Hide all proposals
+        proposalDataContainers.forEach((container) => {
+            container.style.display = 'none';
+        });
+
+        // Show the selected proposal
+        proposalDataContainers[index].style.display = 'block';
+    }
+
+    // Function to navigate to the previous proposal
+    function previousProposal() {
+        proposalIndex = (proposalIndex - 1 + {{ proposals|length }}) % {{ proposals|length }};
+        showProposal(proposalIndex);
+    }
+
+    // Function to navigate to the next proposal
+    function nextProposal() {
+        proposalIndex = (proposalIndex + 1) % {{ proposals|length }};
+        showProposal(proposalIndex);
+    }
+
+    // Show the first proposal initially
+    showProposal(proposalIndex);
+</script>
+
+
+    
+
+    <script>
+        // Function to get the current date and day
+        function getCurrentDateAndDay() {
+            const currentDate = new Date();
+            const daysOfWeek = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+            const day = daysOfWeek[currentDate.getDay()];
+            const date = currentDate.toLocaleDateString();
+
+            return day + ", " + date;
+        }
+
+        // Update the table cell with the current date and day when the page loads
+        document.addEventListener("DOMContentLoaded", function () {
+            const currentDateAndDayCell = document.getElementById("currentDateAndDay");
+            currentDateAndDayCell.textContent = getCurrentDateAndDay();
+        });
+
+
+
+// function loadProposalData() {
+//     const selectedProposal = document.getElementById("proposalSelect").value;
+
+//     // Check if a proposal number is selected
+//     if (selectedProposal) {
+//         // Send an Ajax request to fetch data for the selected proposal
+//         fetch(`/path/to/your/api?proposal=${selectedProposal}`)
+//             .then((response) => response.text()) // Assuming the server returns HTML
+//             .then((htmlData) => {
+//                 // Replace the content of the proposal container with the fetched HTML
+//                 const proposalContainer = document.querySelector('.proposal-container');
+//                 proposalContainer.innerHTML = htmlData;
+//             })
+//             .catch((error) => {
+//                 console.error('Error fetching data:', error);
+//             });
+//     }
+// }
+
+
+$(document).ready(function() {
+        $('#proposal-selector').on('change', function() {
+            var selectedProposal = $(this).val();
+            if (selectedProposal) {
+                $.ajax({
+                    url: '/filter-proposal/',
+                    type: 'GET',
+                    data: { proposal_number: selectedProposal },
+                    success: function(data) {
+                        $('#proposal-details').html(data);
+                    },
+                    error: function() {
+                        console.log('Error fetching proposal details.');
+                    }
+                });
+            } else {
+                $('#proposal-details').empty();
+            }
+        });
+    });
+
+</script>
+
+</body>
+
+</html>

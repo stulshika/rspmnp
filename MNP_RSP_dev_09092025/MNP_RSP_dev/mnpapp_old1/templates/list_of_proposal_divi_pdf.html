@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    <title>Procurement_Progress</title>
+
+
+        <style type="text/css">
+            @page{
+                size:landscape;
+                height: 50vh;
+                overflow: auto;
+                width:60vh ;
+                margin-top: 30px;
+                margin-left: 15px;
+                margin-bottom: 10px;
+                margin-right: 15px;
+            }
+            th {
+            /* background-color:rgb(49, 49, 107); */
+            background-color: #0066cc;
+            color:white;
+            /* color:white; */
+        }
+            .title {
+                font-size: 22px;
+                font-weight: 100;
+                color: black;
+               /*  text-align: right; */
+                padding: 10px 20px 0px 20px;  
+            }
+            td {
+            word-wrap: break-word;
+             }
+
+             table.b {
+                empty-cells: hide;
+              }
+              
+              td.c { 
+                height: 30px;
+                text-align:center;
+                vertical-align: middle;
+                transition: all .5s;
+                max-width:120px;
+                min-height:500px;
+                text-overflow:ellipsis;
+                word-break:break-all;
+                padding-top: 2px;
+
+
+                white-space: -o-pre-wrap; 
+                word-wrap: break-word;
+                white-space: pre-wrap; 
+                white-space: -moz-pre-wrap; 
+                white-space: -pre-wrap; 
+                
+            }
+            td.b { 
+                height: 50px;
+                text-align:center;
+                vertical-align: bottom;
+                transition: all .5s;
+                max-width:120px;
+                min-height:500px;
+                text-overflow:ellipsis;
+                word-break:break-all;
+
+
+                white-space: -o-pre-wrap; 
+                word-wrap: break-word;
+                white-space: pre-wrap; 
+                white-space: -moz-pre-wrap; 
+                white-space: -pre-wrap; 
+                
+            }
+            table.b {
+                width:  100%;
+                border-collapse: collapse;
+            }
+            th.b { 
+                height: 50px;
+                text-align:center;
+                vertical-align: bottom;
+            } 
+             
+        </style>
+ 
+<style>
+    td{
+        padding: 3px;
+    }
+ 
+    #officer_id{
+        margin-left: 50px;
+    }
+
+    @page{
+        size: A4;
+        margin: 1cm;
+
+    /* @frame footer_frame {          
+        -pdf-frame-content: footer_content;
+        left: 270pt; top: 800pt; */
+        
+    }
+    /* } */
+    #logo {
+            width: 100px; /* Adjust the width as needed */
+            height: auto; /* Maintain aspect ratio */
+
+        }
+        
+        .heading {
+            margin-left: 10px; /* Adjust the spacing between logo and heading */
+            display: inline-block;
+            vertical-align: top;
+        }
+        .header {
+            display: flex;
+            align-items: center;
+        }
+        .emblem {
+        width: 100px; /* Adjust the width as desired */
+        height: auto; /* Maintain aspect ratio */
+        /* position:left; */
+        /* top: 10px; */
+        /* right: 10px; */
+    }
+</style>
+</head>
+<body>
+    <div class="header">
+        <center>
+        <img src="C:\Users\SHATAVDI AVASTHI\Desktop\MNP_28032023\MNP\Project\mnpusers\Report\static\images\pdflogo.png" width="900px" height="120px">  
+    </center>
+        <b><h2 style="text-align: center; font-size: 18px; padding-top: 0px; color:cornflowerblue"><u>Procurement Progress Report</u></h2></b>
+    <!-- <b><h2 style="text-align: center; font-size: 18px; padding-top: 0px;">Procurement Progress Report</h2></b> -->
+    <!-- <center><button class="button" onclick="window.print()" style="height:40px; width:90px;"></button></center> -->
+   <b><h3 style="text-align: center; font-size: 18px; padding-top: 0px;"></h3></b>
+    <div>
+        <table border="1">
+            <thead>
+                <tr>
+                  
+                    <!-- <th>Edit</th> -->
+                    <th style="width: 8%; padding-top: 3;">Fin.year</th>
+                    <th style="width: 10%;padding-top: 3;">Desc</th>
+                    <th style="width: 10%;padding-top: 3;">Consignee</th>
+                    <th style="width: 7%;padding-top: 3;">Qty</th>
+                    <th style="width: 10%;padding-top: 3;">Procured Through</th>
+                    <th style="width: 9%;padding-top: 3;">Sanc. Cost(Rs.)</th>
+                    <th style="width: 8%;padding-top: 3;">Above 2.5 Crore</th>
+                    <th style="width: 9.5%;padding-top:3;">Latest Anticipated</th>
+                    <th style="width: 9%;padding-top: 3;">Balance Complete Work</th>
+                    <th style="width: 9%;padding-top: 3;">Remarks</th>
+                    <th style="width: 10%;padding-top: 3;">Status</th>
+                    <th style="width: 12%;padding-top: 3;">Total Expenditure incurred</th>
+                    <th style="width: 11%;padding-top: 3;">Allocation</th>
+                </tr>
+            </thead>
+            
+                
+                <tbody>
+                  {% for data in obj%}
+                  <tr style="background-color: {% cycle  '#fff'  '#E4E9F7'  %}">
+                        <!-- <td><button class="btn btn-primary" data-toggle="modal" data-target="#exampleModal" onclick="editview('{{data.proposal_no}}')">Edit</button></td> -->
+                        <td>{{data.f_year}}</td>
+                        <td>{{data.Des}}</td>
+                        <td>{{data.consinee}}</td>
+                        <td>{{data.quantity}}</td>
+                        <td>{{data.Purchase_from}}</td>
+                        <td>{{data.sanc_cost}}</td>
+                        <td>{{data.above}}</td>
+                        <td>{{data.anticipated}}</td>
+                        <td>{{data.balance_complete_work}}</td>
+                        <td>{{ data.remark}}</td>
+                        <td>{{ data.status}}</td> 
+                        <td>{{ data.total_expendt_incurred}}</td> 
+                        <td>{{ data.allo}}</td> 
+                      </tr>
+                      {% empty %}
+                    <tr>
+                        <td colspan="10">No data available for the selected year.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>    
+
+    </div>
+</body>
+</html>

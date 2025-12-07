@@ -1,0 +1,191 @@
+{% extends 'base1.html' %}
+{% load static %}
+{% block header %}
+  <style>
+   
+    .sel-list
+        {
+            height:35px !important;
+        }
+  </style>
+{% endblock header %}
+{% block content %}
+<section class="home-section">
+    <center>
+        <h5 class="heading" style="margin-top:9%;">Railway : Southern Railway</h5>
+        <!-- <h5>Procurement Progress Under PH-41</h5>
+            Railways/ PUs should Confirm that all the machines are covered in the proforma given, which are pending or under process for procurement with the railway or PU</h5> -->
+        <hr />
+    </center>
+    <div class="1">
+        <div class="container">
+            <div class="card" style="width:120%">
+              
+                <div class="card-header header-rmrk buttons"><center>Procurement Progress : Deletion of Zonal Railway (Item)</div>
+                <div class="card-body">
+                <div class="modal-body">
+                    <table class="table table-striped table-bordered table-data">
+                    <tr>
+                        <td>
+                            <div class="form-group">
+                                <label for="complno">Financial Year</label>
+                                <select class="form-control sel-list">
+                                    <option>  Select</option>
+                                    <option>Air Compressor</option>
+                                    <option>Axle Shop Machine</option>
+                                    <option>Band Saw</option>
+                                    <option>Boring Machine</option>
+                                    <option>Cleaning and Washing Plants</option>
+                                </select>
+                            </div>                       
+                        </td>
+                        <td>
+                            <div class="form-group" >                           
+                                <label>Description</label>
+                                <input type="text" class="form-control" name="rcvdonz" id="rcvdonz">
+                            </div>                       
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="form-group">
+                            <label for="">Quantity</label>
+                            <input type="text" class="form-control" name="cmname" id="cmname">
+                            </div>
+                        </td>
+                        <td>
+                            <div class="form-group">                        
+                            <label>Procured Though</label>
+                                <select class="form-control sel-list">
+                                    <option>  Select</option>
+                                    <option>Air Compressor</option>
+                                    <option>Axle Shop Machine</option>
+                                    <option>Band Saw</option>
+                                    <option>Boring Machine</option>
+                                    <option>Cleaning and Washing Plants</option>
+                                </select>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="form-group">
+                            <label for="">Allocation</label>
+                            <select class="form-control sel-list">
+                                <option>  Select</option>
+                                <option>Air Compressor</option>
+                                <option>Axle Shop Machine</option>
+                                <option>Band Saw</option>
+                                <option>Boring Machine</option>
+                                <option>Cleaning and Washing Plants</option>
+                            </select>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="form-group">                        
+                            <label>Current Staus</label>
+                                <select class="form-control sel-list">
+                                    <option>  Select</option>
+                                    <option>Air Compressor</option>
+                                    <option>Axle Shop Machine</option>
+                                    <option>Band Saw</option>
+                                    <option>Boring Machine</option>
+                                    <option>Cleaning and Washing Plants</option>
+                                </select>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="form-group">
+                            <label for="">Consignee</label>
+                            <input type="text" class="form-control" name="cmname" id="cmname">
+                            </div>
+                        </td>
+                        <td>
+                            <div class="form-group">                        
+                            <label>Sanctioned Cost (Rs.)</label>
+                                <select class="form-control sel-list">
+                                    <option>  Select</option>
+                                    <option>Air Compressor</option>
+                                    <option>Axle Shop Machine</option>
+                                    <option>Band Saw</option>
+                                    <option>Boring Machine</option>
+                                    <option>Cleaning and Washing Plants</option>
+                                </select>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="form-group">
+                            <label for="">Above 2.5 Crore</label>
+                            <input type="text" class="form-control" name="cmname" id="cmname">
+                            </div>
+                        </td>
+                        <td>
+                            <div class="form-group">                        
+                            <label>Latest Anticipated(Rs.)</label>
+                            <input type="text" class="form-control" name="cmname" id="cmname">
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="form-group">
+                            <label for="">Total Expenditure incurred(Rs.)</label>
+                            <input type="text" class="form-control" name="cmname" id="cmname">
+                            </div>
+                        </td>
+                        <td>
+                            <div class="form-group">                        
+                            <label>Balance to Complete Work(Rs.)</label>
+                            <input type="text" class="form-control" name="cmname" id="cmname">
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="form-group">
+                            <label for="">Remarks</label>
+                            <input type="text" class="form-control" name="cmname" id="cmname">
+                            </div>
+                        </td>
+                        <td>
+                            <div class="form-group">                        
+                            <label>Status :</label>
+                            <select class="form-control sel-list">
+                                <option>  Select</option>
+                                <option>Under Progress</option>
+                                <option>Completed</option>
+                                <option>Dropped</option>
+                                
+                            </select>
+                            </div>
+                        </td>
+                    </tr>
+                    </table>
+                    <br>
+                    <div class="card-footer">You can select the item from Frequently used item list, or click on
+                        Create Proposal button to select item not present in the list.
+                    </div>
+                <br>
+                <br>
+    
+                <center>
+                    <button type="button" class="btn btn-success">Save</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Back</button>
+                </center>
+                <br>
+    
+        </div>
+                </div>
+            </div>
+        </div>
+    </div>
+  </section>
+
+
+
+  
+{% endblock content %}

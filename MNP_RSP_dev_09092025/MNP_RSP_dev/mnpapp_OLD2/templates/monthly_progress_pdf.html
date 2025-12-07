@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    <title>Monthly Progress Report</title>
+
+
+    <style type="text/css">
+        @page{
+            size:landscape;
+            height: 50vh;
+            overflow: auto;
+            width:60vh ;
+            margin-top: 30px;
+            margin-left: 15px;
+            margin-bottom: 10px;
+            margin-right: 15px;
+        }
+        th {
+        /* background-color:rgb(49, 49, 107); */
+        background-color: #0066cc;
+        color:white;
+        /* color:white; */
+    }
+        .title {
+            font-size: 22px;
+            font-weight: 100;
+            color: black;
+           /*  text-align: right; */
+            padding: 10px 20px 0px 20px;  
+        }
+        td {
+        word-wrap: break-word;
+         }
+
+         table.b {
+            empty-cells: hide;
+          }
+          
+          td.c { 
+            height: 30px;
+            text-align:center;
+            vertical-align: middle;
+            transition: all .5s;
+            max-width:120px;
+            min-height:500px;
+            text-overflow:ellipsis;
+            word-break:break-all;
+            padding-top: 2px;
+
+
+            white-space: -o-pre-wrap; 
+            word-wrap: break-word;
+            white-space: pre-wrap; 
+            white-space: -moz-pre-wrap; 
+            white-space: -pre-wrap; 
+            
+        }
+        td.b { 
+            height: 50px;
+            text-align:center;
+            vertical-align: bottom;
+            transition: all .5s;
+            max-width:120px;
+            min-height:500px;
+            text-overflow:ellipsis;
+            word-break:break-all;
+
+
+            white-space: -o-pre-wrap; 
+            word-wrap: break-word;
+            white-space: pre-wrap; 
+            white-space: -moz-pre-wrap; 
+            white-space: -pre-wrap; 
+            
+        }
+        table.b {
+            width:  100%;
+            border-collapse: collapse;
+        }
+        th.b { 
+            height: 50px;
+            text-align:center;
+            vertical-align: bottom;
+        } 
+         
+    </style>
+
+<style>
+td{
+    padding: 3px;
+}
+
+#officer_id{
+    margin-left: 50px;
+}
+
+@page{
+    size: A4;
+    margin: 1cm;
+
+/* @frame footer_frame {          
+    -pdf-frame-content: footer_content;
+    left: 270pt; top: 800pt; */
+    
+}
+/* } */
+#logo {
+        width: 100px; /* Adjust the width as needed */
+        height: auto; /* Maintain aspect ratio */
+
+    }
+    
+    .heading {
+        margin-left: 10px; /* Adjust the spacing between logo and heading */
+        display: inline-block;
+        vertical-align: top;
+    }
+    .header {
+        display: flex;
+        align-items: center;
+    }
+    .emblem {
+    width: 100px; /* Adjust the width as desired */
+    height: auto; /* Maintain aspect ratio */
+    /* position:left; */
+    /* top: 10px; */
+    /* right: 10px; */
+}
+</style>
+</head>
+<body>
+    <div class="header">
+    <img src="{{abs_path}}" width="900px" height="120px">
+    <!-- <img src="{{abs_path1}}" width="100px" height="100px" > -->
+    <b><h1 style="text-align: center; font-size: 18px; padding-top: 0px;">Monthly Progress Report </h1></b> 
+    </div>
+    <!-- <center><button class="button" onclick="window.print()" style="height:40px; width:90px;"></button></center> -->
+   <b><h3 style="text-align: center; font-size: 18px; padding-top: 0px;"></h3></b>
+    <div>
+        <table border="1">
+            <thead>
+                <tr>
+                    <th style="width:10%;text-align: center; background-color:#0066cc ;color:#fff; padding-top:8px;">Financial Year</th>
+                    <th style="width:14%;text-align: center;background-color:#0066cc ;color:#fff; padding-top:8px;">No.of machines to be supplied by COFMOW</th>
+                    <th style="width:12%;text-align: center; background-color:#0066cc ;color:#fff; padding-top:8px;">Expendt. on COFMOW M/cs. (Rs. in lakhs)</th>
+                    <th style="width:13%;text-align: center;background-color:#0066cc ;color:#fff; padding-top:8px;">No.of machines supplied by COFMOW</th>
+                    <th style="width:13%;text-align: center;background-color:#0066cc ;color:#fff; padding-top:8px;">Expendt. on COFMOW M/cs. (Rs. in lakhs)</th>
+                    <th style="width:13%;text-align: center;background-color:#0066cc ;color:#fff; padding-top:8px;">No.of machines to be supplied by COS</th>
+                    <th style="width:12%;text-align: center;background-color:#0066cc ;color:#fff; padding-top:8px;">Expendt. on COS M/cs. (Rs. in lakhs)</th>
+                    <th style="width:15%;text-align: center;background-color:#0066cc ;color:#fff; padding-top:8px;">No.of machines supplied by COFMOW</th>
+                    <th style="width:15%;text-align: center;background-color:#0066cc ;color:#fff; padding-top:8px;">Expendt. on COFMOW M/cs. (Rs. in lakhs)</th>
+                    <th style="width:15%;text-align: center;background-color:#0066cc ;color:#fff; padding-top:8px;">Total No. of machines received (3+7)</th>
+                    <th style="width:15%;text-align: center;background-color:#0066cc ;color:#fff; padding-top:8px;">Total Expendt. booked (Rs. in lakhs) (4+8)</th>   
+                </tr>
+         
+            </thead>          
+                <tbody>
+                   
+                    {% for data in obj%}
+                    
+                  <tr style="background-color: {% cycle  '#fff'  '#E4E9F7'  %}">
+                    <td>{{data.MAVFINYEAR}}</td>
+                    <!-- <td>{{forloop.counter}}</td> -->
+                    <td>{{data.MAIMACCFMW}}</td>
+                    <td>{{data.MAIMACCFMWEXPD}}</td>
+                    <td>{{data.MAISUPPCFMW}}</td>
+                    <td>{{data.MAIMACSUPPCOFEXPD}}</td>
+                    <td>{{data.MAIMACCOS}}</td>
+                    <td>{{data.MAIMACCOSEXPD}}</td>
+                    <td>{{data.MAIMACSUPPCOS}}</td>
+                    <td>{{data.MAIMACSUPPCOSEXPD}}</td>
+                    <td>{{ data.MAISUPPCFMW|add:data.MAIMACSUPPCOS }}</td> <!-- Add column 3 and 7 -->
+                    <td>{{ data.MAIMACSUPPCOFEXPD|add:data.MAIMACSUPPCOSEXPD }}</td> <!-- Add column 4 and 8 -->
+                   
+                      </tr>          
+                    {% endfor %}
+              
+                    
+                </tbody>
+            </table>    
+
+    </div>
+</body>
+</html>

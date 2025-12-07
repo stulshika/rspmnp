@@ -1,0 +1,158 @@
+{%extends 'base1.html'%}
+{%load static%}
+{%block header%}
+   <link rel="stylesheet" href="styles.css">
+   <script src="script.js" defer></script>
+ 
+
+
+<style>
+   .container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+th, td {
+    padding: 8px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+th {
+    background-color: #f2f2f2;
+}
+</style>
+{%endblock header %}
+{%block content %}
+    <body>
+    
+      <center>
+         <h3 style="margin-top: 8%;">INTEGRAL COACH FACTORY</h3>
+         <h3>Machinery Plant Program 2023-2024</h3>
+         <h3>Program No.-1 Program Type-R Date Of Submission-Saturday, June 10 2023</h3>
+
+         <br>
+         <h6>Figures in Thousands</h6>
+        </center>
+         
+        <div class="container-fluid data-parent">
+         <div class="table-responsive col-md-12" style="margin-left: 12%;width:88%">
+         <table class="table table-striped table-bordered table-hover table-data" id="table">
+ 
+           <thead>
+            <tr>
+             <th>S.No.</th>
+             <th>Proposal(s)</th>
+             <th>Department</th>
+             <th>Description</th>
+             <th>Cost</th>
+             <th>Allocation</th>
+             <th>Location</th>
+             <th>Qty</th>
+             <th>Priority</th>
+            </tr>
+           </thead>
+         
+             
+           <tbody>
+             <tr>
+             <td>1</td>
+             <td>816</td>
+             <td>Mech</td>
+             <td>Mech Diesel Utility Vehicle</td>
+             <td>1884</td>
+             <td>DRF</td>
+             <td>PCSC</td>
+             <td>1</td>
+             <td>3</td>            
+         </tbody>
+         <tbody>
+            <tr>
+            <td>2</td>
+            <td>818</td>
+            <td>Mech</td>
+            <td>X Ray Baggage Scanner</td>
+            <td>10072</td>
+            <td>CAP</td>
+            <td>Shell, Furnishing & LHB</td>
+            <td>3</td>
+            <td>4</td>
+        </tbody>
+        <tbody>
+         <tr>
+         <td>3</td>
+         <td>819</td>
+         <td>Mech</td>
+         <td>Inverter Based MIG MAG Synergic Pulse Welding Plant 400 A</td>
+         <td>29842</td>
+         <td>DRF</td>
+         <td>B - Shed</td>
+         <td>50</td>
+         <td>5</td>
+     </tbody>
+     <tbody>
+      <tr>
+         <td>4</td>	 
+         <td>825</td>	 
+         <td>Mech</td>	 
+         <td>CNC Laser Cutting Machine 4 KW, Thickness- 20mm(MS), 15mm(Corten steel), 8mm(Stainless steel) Sheet size - 4000mmX2000mm</td>	 
+         <td>154281</td> 	
+         <td>DRF</td>	
+         <td>Shop 10</td>	
+         <td>1</td> 	 
+         <td>6</td> 	
+      </tr>
+     </tbody>
+     <tbody>
+      <tr>
+         <td>5</td>	 
+         <td>826</td>	 
+         <td>Mech</td>	 
+         <td> CNC Press Brake Hydraulic 400 T</td>
+         <td>154281</td> 	
+         <td>DRF</td>	
+         <td>Shop 10</td>	
+         <td>1</td> 	 
+         <td>6</td> 	
+      </tr>
+     </tbody>
+     <tbody>
+      <tr>
+         <td>6</td>	 
+         <td>829</td>	 
+         <td>Mech</td>	 
+         <td>CNC Press Brake Hydraulic 200 Ton</td>	 
+         <td>154281</td> 	
+         <td>DRF</td>	
+         <td>Shop 10</td>	
+         <td>1</td> 	 
+         <td>6</td> 	
+      </tr>
+     </tbody>
+         </table>
+         </div>
+        </div>
+        <p><b>Break-up of Cost:</p>
+        <p><b>CAP(	????? )	    Rs.  	255678</b></p>
+        <p><b>DRF(	मूआनि)	    Rs.  	344896</b></p>
+        <p><b>Total Cost		    Rs.  	600574</b></p>
+        <div class="btn-group" role="group">
+         <button type="print" class="btn btn-success btn-sm" onclick='handlePrint()'>Print</button>
+         <button type="close" class="btn btn-info btn-sm"><a href="/printtdocuments">Close</a></button>
+     </div>
+      </body>
+      <script type="text/javascript">
+         const handlePrint = () => {
+            var actContents = document.body.innerHTML;
+            document.body.innerHTML = actContents;
+            window.print();
+         }
+      </script> 
+{%endblock content %}

@@ -1,0 +1,605 @@
+{% load static %}
+{% block header %}
+<script src="{%static '/js/code.jquery.com_jquery-3.3.1.slim.min24.js'%}"
+  integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
+<script src="{%static '/js/cdn.jsdelivr.net_npm_chart24.js'%}"></script>
+<link href="{%static '/css/cdn.jsdelivr.net_npm_bootstrap@5.0.2_dist_css_bootstrap.min24.css'%}" rel="stylesheet">
+
+<style>
+  .card {
+    margin-left: 50px;
+    width: 400px;
+    height: 380px;
+    background-color: #F5F5F5;
+  }
+
+  #piechart,
+  {
+  max-width: 450px;
+  max-height: 450px;
+  /* margin: 0 auto; */
+  }
+
+  .chart-container {
+    position: relative;
+    width: 100%;
+    height: 300px;
+    /* Adjust the height as needed */
+    overflow: hidden;
+  }
+
+  .dropdowncontainer {
+    margin-left: auto;
+    margin-top: 4px;
+    float: left;
+    padding: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+  }
+
+  .table-container {
+    /* Existing styles... */
+    position: relative;
+    /* Added to make the position of children relative to this container */
+  }
+
+  .search {
+    margin-right: auto;
+    margin-top: 4px;
+    float: right;
+    padding: 5px;
+  }
+
+  .rly-head {
+    font-weight: 700;
+    font-size: 1.9rem;
+    color: #4d4d4d;
+    text-transform: uppercase;
+  }
+
+  .rprt-head {
+    font-weight: 600;
+    font-size: 1.7rem;
+    color: #000;
+  }
+
+  .pagination {
+    display: flex;
+    justify-content: flex-start;
+    margin-right: 20px;
+    margin-top: -15px;
+    float: right;
+  }
+
+  .monthly-heading {
+    margin-left: 50px;
+  }
+
+  .dropdown-container {
+    text-align: center;
+    margin-top: 20px;
+  }
+
+  .dropdown-container label {
+    margin-right: 10px;
+  }
+
+  .dropdown {
+    width: 200px;
+    padding: 5px;
+    height: 35px;
+  }
+
+  .table-container {
+    display: none;
+    margin-top: 50px;
+  }
+
+  .table {
+    border: 1px solid #000;
+    border-collapse: collapse;
+    background-color: #edebeb;
+    width: 96%;
+    margin-left: 80px;
+  }
+
+  .table th,
+  .table td {
+    padding: 8px;
+    text-align: center;
+    border: 1px solid black;
+  }
+
+  .table thead tr:nth-child(1) th {
+    background-color: #b32400;
+    color: white;
+  }
+
+  .table thead tr:nth-child(2) th {
+    background-color: #b32400;
+    color: white;
+  }
+
+  .table thead tr:nth-child(3) th {
+    background-color: #fcc8bd;
+  }
+
+  .table tbody tr:nth-child(even) {
+    background-color: #f2f2f2;
+  }
+
+  .table tbody tr:nth-child(odd) {
+    background-color: white;
+  }
+
+  .monthly-heading {
+    margin-left: 90px;
+  }
+
+  .scrollable-content {
+    height: 680px;
+    /* Set the desired height of the scrollable area */
+    overflow: auto;
+    /* Enable scrolling when content exceeds the height */
+  }
+</style>
+{% endblock header %}
+{% block content %}
+
+<body>
+
+  <div class="container-fluid data-parent">
+    <center>
+      <h5 class="rly-head"><b>Southern Railway</b></h5>
+      <h5 class="rprt-head"><b>Machinery & Plant Program: 2023 - 2024</b></h5>
+      <!-- <h5 class="rprt-head">Monthly Progress Report</h5>            -->
+      <h6 class="monthly-heading"><b>Monthly Progress Report</b></h6>
+      <!-- <br> -->
+    </center>
+    <hr />
+    <!-- Card 2 -->
+    <div class="col-md-4">
+      <div class="card">
+        <div class="card-header">
+          <center>Year wise data </center>
+          <i class="fa fa-table"></i>
+        </div>
+        <div class="card-body">
+          <div class="chart-container">
+            <canvas id="piechart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- <br>
+    <br>
+    <br>
+    <br> -->
+
+    <div class="1" id="myDIV"></div>
+    <div class="scrollable-content">
+      <div class="dropdown-container">
+        <form method="GET">
+          <label for="year-dropdown">Year:</label>
+          <select id="year-dropdown" name="year" style="width: 200px; height:35px;">
+            <option value="">Select Year</option>
+            {% for year in years %}
+            <option value="{{ year }}">{{ year }}</option>
+            {% endfor %}
+          </select>
+
+          <!-- <label for="month-dropdown">Month:</label>
+      <select id="month-dropdown" name="month">
+        <option value="">Select Month</option>
+        {% for month in months %}
+          <option value="{{ month }}">{{ month }}</option>
+        {% endfor %}
+      </select> -->
+          <label for="month-dropdown">Month:</label>
+          <select id="month-dropdown" class="dropdown">
+            <option value="">Select Month</option>
+            <option value="January">January</option>
+            <option value="February">February</option>
+            <option value="March">March</option>
+            <option value="April">April</option>
+            <option value="May">May</option>
+            <option value="June">June</option>
+            <option value="July">July</option>
+            <option value="August">August</option>
+            <option value="September">September</option>
+            <option value="October">October</option>
+            <option value="November">November</option>
+            <option value="December">December</option>
+          </select>
+          &nbsp;
+          &nbsp;
+          &nbsp;
+          <script src="app.js"></script>
+          <!-- <div style="margin-left: 80px;"> -->
+          <a type="button" class="btn btn-danger btn" style="margin-right:3px; margin-top: 8px;" target="_blank"
+            href="{% url 'monthly_progress_pdf'%}">pdf</a>
+          <a href="{% url 'monthly_progress_excel' %}" class="btn btn-success"
+            style="margin-right: 10px;  margin-top: 8px;">Excel</a>
+
+          <!-- </div> -->
+      </div>
+      <div class="table-container">
+        <table class="table" id="myTable">
+          <!-- <div class="table-container">
+    <table class="table" id="program"> -->
+          <thead>
+            <!-- <tr><h6>Monthly Progress Report</h6></tr> -->
+            <tr>
+              <td colspan="11">
+                <input type="text" class="search" id="search-input" placeholder="Search...">
+                <div class="dropdowncontainer">
+                  <label for="show-dropdown">Show</label>
+                  <select id="show-dropdown" class="dropdown">
+                    <option value="Select">Select</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                  </select>
+                  <label for="Entries">Entries</label>
+                </div>
+
+              </td>
+            </tr>
+            <thead>
+              <tr>
+                <th colspan="1">Year</th>
+                <th colspan="2">Yearly Target</th>
+                <th colspan="2">Actual upto April' 23</th>
+                <th colspan="2">Yearly Target</th>
+                <th colspan="2">Actual upto April' 23</th>
+                <th colspan="2">Actual upto April' 23</th>
+                <!-- <th colspan="2">RB Finance</th> -->
+              </tr>
+              <tr>
+                <th></th>
+                <th>No.of machines to be supplied by COFMOW</th>
+                <th>Expendt. on COFMOW M/cs. (Rs. in lakhs)</th>
+                <th>No.of machines supplied by COFMOW</th>
+                <th>Expendt. on COFMOW M/cs. (Rs. in lakhs)</th>
+                <th>No.of machines to be supplied by COS</th>
+                <th>Expendt. on COS M/cs. (Rs. in lakhs)</th>
+                <th>No.of machines supplied by COFMOW</th>
+                <th>Expendt. on COFMOW M/cs. (Rs. in lakhs)</th>
+                <th>Total No. of machines received (3+7)</th>
+                <th>Total Expendt. booked (Rs. in lakhs) (4+8)</th>
+              </tr>
+              <tr>
+                <th>1</th>
+                <th>2</th>
+                <th>3</th>
+                <th>4</th>
+                <th>5</th>
+                <th>6</th>
+                <th>7</th>
+                <th>8</th>
+                <th>9</th>
+                <th>10</th>
+                <th>11</th>
+              </tr>
+            </thead>
+          <tbody>
+            {% for data in obj%}
+
+            <tr>
+              <td>{{data.MAVFINYEAR}}</td>
+              <!-- <td>{{forloop.counter}}</td> -->
+              <td>{{data.MAIMACCFMW}}</td>
+              <td>{{data.MAIMACCFMWEXPD}}</td>
+              <td>{{data.MAISUPPCFMW}}</td>
+              <td>{{data.MAIMACSUPPCOFEXPD}}</td>
+              <td>{{data.MAIMACCOS}}</td>
+              <td>{{data.MAIMACCOSEXPD}}</td>
+              <td>{{data.MAIMACSUPPCOS}}</td>
+              <td>{{data.MAIMACSUPPCOSEXPD}}</td>
+              <td>{{ data.MAISUPPCFMW|add:data.MAIMACSUPPCOS }}</td> <!-- Add column 3 and 7 -->
+              <td>{{ data.MAIMACSUPPCOFEXPD|add:data.MAIMACSUPPCOSEXPD }}</td> <!-- Add column 4 and 8 -->
+
+            </tr>
+            {% empty %}
+            <tr>
+              <td colspan="10">No data available for the selected year.</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+
+          <!-- Add your table body rows here -->
+        </table>
+      </div>
+
+      <nav aria-label="Page navigation example">
+        <ul class="pagination">
+          <li class="page-item"><a class="page-link" href="#">Previous</a></li>
+          <li class="page-item"><a class="page-link" href="#">Next</a></li>
+        </ul>
+      </nav>
+    </div>
+
+
+
+    <script>
+      var data_arr2 = {{ list2 | safe }};
+      var label_array2 = {{ list1 | safe }};
+      var color_array2 = ["#FFD700", "#3cba9f", "#fc466b", "#1e549f", "#d1e994", "#00d4ff", "#f0e68c", "#c09999", "#fe6f5e", "#bd33a4"];
+      var ctx2 = document.getElementById("piechart").getContext('2d');
+      var myChart2 = new Chart(ctx2, {
+        type: 'pie',
+        data: {
+          labels: label_array2,
+          datasets: [{
+            backgroundColor: color_array2,
+            data: data_arr2
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              display: true,
+              position: 'bottom',
+              labels: {
+                usePointStyle: true,
+                generateLabels: function (chart) {
+                  var data = chart.data;
+                  if (data.labels.length && data.datasets.length) {
+                    return data.labels.map(function (label, index) {
+                      var meta = chart.getDatasetMeta(0);
+                      var style = meta.controller.getStyle(index);
+                      var value = data.datasets[0].data[index];
+
+                      return {
+                        text: label + ': ' + value.toFixed(2),
+                        fillStyle: style.backgroundColor,
+                        hidden: !chart.getDataVisibility(index),
+                        lineDash: style.borderDash,
+                        lineWidth: style.borderWidth,
+                        strokeStyle: style.borderColor,
+                        pointStyle: style.pointStyle,
+                        datasetIndex: 0,
+                        index: index
+                      };
+                    });
+                  }
+                  return [];
+                }
+              }
+            },
+            tooltip: {
+              callbacks: {
+                label: function (context) {
+                  var label = context.label || '';
+                  if (label) {
+                    label += ': ';
+                  }
+                  if (context.parsed && context.parsed.toFixed) {
+                    label += context.parsed.toFixed(2);
+                  }
+                  return label;
+                }
+              }
+            }
+          }
+        }
+
+      });
+    </script>
+
+
+    <script>
+      // Function to handle the selection change event
+      function handleSelectionChange() {
+        var selectedYear = document.getElementById('year-dropdown').value;
+        var selectedMonth = document.getElementById('month-dropdown').value;
+        var tableContainer = document.getElementsByClassName('table-container')[0];
+
+        if (selectedYear && selectedMonth) {
+          tableContainer.style.display = 'block';
+        } else {
+          tableContainer.style.display = 'none';
+        }
+      }
+
+      // Add event listeners to the dropdowns
+      var yearDropdown = document.getElementById('year-dropdown');
+      yearDropdown.addEventListener('change', handleSelectionChange);
+
+      var monthDropdown = document.getElementById('month-dropdown');
+      monthDropdown.addEventListener('change', handleSelectionChange);
+    </script>
+
+    <script type="text/javascript">
+      const handlePrint = () => {
+        var actContents = document.body.innerHTML;
+        //  document.body.innerHTML = actContents;
+        window.print();
+      }
+    </script>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+      $(document).ready(function () {
+        // Function to handle the search functionality
+        function performSearch() {
+          var searchValue = $('#search-input').val().toLowerCase();
+
+          $('#program tbody tr').each(function () {
+            var rowVisible = false;
+
+            $(this).find('td').each(function () {
+              var cellText = $(this).text().toLowerCase();
+
+              if (cellText.includes(searchValue)) {
+                rowVisible = true;
+                return false; // Break out of the inner loop
+              }
+            });
+
+            if (rowVisible) {
+              $(this).show();
+            } else {
+              $(this).hide();
+            }
+          });
+        }
+
+        // Event listener for search input
+        $('#search-input').on('input', performSearch);
+      });
+    </script>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+      $(document).ready(function () {
+        // Function to handle the search functionality
+        function performSearch() {
+          var searchValue = $('#search-input').val().toLowerCase();
+
+          $('#program tbody tr').each(function () {
+            var rowVisible = false;
+
+            $(this).find('td').each(function () {
+              var cellText = $(this).text().toLowerCase();
+
+              if (cellText.includes(searchValue)) {
+                rowVisible = true;
+                return false; // Break out of the inner loop
+              }
+            });
+
+            if (rowVisible) {
+              $(this).show();
+            } else {
+              $(this).hide();
+            }
+          });
+        }
+
+        // Event listener for search input
+        $('#search-input').on('input', performSearch);
+
+        // Function to handle the selection change event for "Show Entries" dropdown
+        function handleShowEntries() {
+          var showValue = parseInt($('#show-dropdown').val());
+          $('#program tbody tr').hide();
+          $('#program tbody tr:lt(' + showValue + ')').show();
+        }
+
+        // Event listener for "Show Entries" dropdown
+        $('#show-dropdown').on('change', handleShowEntries);
+      });
+    </script>
+    <!-- 
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+  $(document).ready(function() {
+    var itemsPerPage = 10; // Set the desired number of items per page
+    var $tableRows = $('#program tbody tr');
+    var totalRows = $tableRows.length;
+    var totalPages = Math.ceil(totalRows / itemsPerPage);
+    var currentPage = 1;
+
+    // Function to show the desired page
+    function showPage(page) {
+      var start = (page - 1) * itemsPerPage;
+      var end = start + itemsPerPage;
+
+      $tableRows.hide(); // Hide all rows
+      $tableRows.slice(start, end).show(); // Show the rows for the current page
+    }
+
+    // Function to handle the pagination links
+    function handlePaginationClick(e) {
+      e.preventDefault();
+      var targetPage = parseInt($(this).attr('data-page'));
+
+      if (targetPage !== currentPage) {
+        showPage(targetPage);
+        currentPage = targetPage;
+
+        // Update the active class for the pagination links
+        $('.pagination-link').removeClass('active');
+        $(this).addClass('active');
+      }
+    }
+
+    // Generate the pagination links
+    var paginationHTML = '<nav aria-label="Page navigation example"><ul class="pagination">';
+
+    for (var i = 1; i <= totalPages; i++) {
+      paginationHTML += '<li class="page-item"><a class="page-link pagination-link';
+      if (i === currentPage) {
+        paginationHTML += ' active'; // Add active class for the current page
+      }
+      paginationHTML += '" href="#" data-page="' + i + '">' + i + '</a></li>';
+    }
+
+    paginationHTML += '</ul></nav>';
+
+    // Append the pagination links to the container
+    $('#scrollable-content').after(paginationHTML);
+
+    // Add event listener for the pagination links
+    $('.pagination-link').on('click', handlePaginationClick);
+
+    // Show the first page initially
+    showPage(currentPage);
+  });
+</script> -->
+
+    <!-- 
+</script>
+<script>
+  function increment() {
+     document.getElementById('demoInput').stepUp();
+  }
+  function decrement() {
+     document.getElementById('demoInput').stepDown();
+  }
+</script>
+<script>
+$(document).ready(function () {
+      $("#myDIV").hide();
+      
+  });
+function showasset() {
+  var x = document.getElementById("myDIV");
+  if (x.style.display === "none") {
+    x.style.display = "block";
+  } else {
+    x.style.display = "none";
+  }
+}
+</script>
+<script>
+$(document).ready(function(){
+  $('#program').dataTable();
+});
+</script>
+<script>
+  $(document).ready(function () {
+      setDataTablePlugin();
+  });
+
+  function setDataTablePlugin() {
+      $('#program').DataTable({
+          'scrollX': true,
+          "scrollY": "65vh",
+        //   "scrollCollapse": true,
+
+          "pagingType": "full_numbers"
+
+      });
+  }
+</script> -->
+
+
+
+    {% endblock content %}

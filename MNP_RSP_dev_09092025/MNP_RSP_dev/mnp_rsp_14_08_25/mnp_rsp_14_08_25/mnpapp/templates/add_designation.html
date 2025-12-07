@@ -1,0 +1,1332 @@
+{% extends 'base1_msg.html' %}
+{% block content %}
+{% load static %}
+
+<head>
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.10/js/select2.min.js"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.10/css/select2.min.css" rel="stylesheet" />
+
+
+  <style>
+    html,
+    body {
+      overflow-x: clip !important;
+      position: relative;
+    }
+
+    .select2-selection__rendered {
+      line-height: 31px !important;
+    }
+
+    .select2-container .select2-selection--single {
+      height: 35px !important;
+
+    }
+
+    .select2-selection__arrow {
+      height: 34px !important;
+
+    }
+
+    h3.report_heading {
+      position: relative;
+      padding-bottom: 10px;
+      font-weight: 600;
+      color: #262626 !important;
+      text-transform: uppercase;
+      font-size: 18px;
+      /* margin-left: 2rem; */
+      text-align: center;
+    }
+
+    .report_heading::after {
+      position: absolute;
+      content: "";
+      background: #C20E39;
+      height: 3px;
+      width: 64px;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      margin: 0 auto;
+    }
+  </style>
+    <style>
+        /* HTML: <div class="loader"></div> */
+   .loader123 {
+     --c1: #673b14;
+     --c2: #f8b13b;
+     width: 40px;
+     height: 80px;
+     border-top: 4px solid var(--c1);
+     border-bottom: 4px solid var(--c1);
+     background: linear-gradient(90deg, var(--c1) 2px, var(--c2) 0 5px, var(--c1) 0) 50%/7px 8px no-repeat;
+     display: grid;
+     overflow: hidden;
+     animation: l5-0 2s infinite linear;
+ }
+
+ .loader123::before,
+ .loader123::after {
+     content: "";
+     grid-area: 1/1;
+     width: 75%;
+     height: calc(50% - 4px);
+     margin: 0 auto;
+     border: 2px solid var(--c1);
+     border-top: 0;
+     box-sizing: content-box;
+     border-radius: 0 0 40% 40%;
+     -webkit-mask:
+         linear-gradient(#000 0 0) bottom/4px 2px no-repeat,
+         linear-gradient(#000 0 0);
+       mask: inset 0 0 6px rgba(0, 0, 0, 0.1);
+     -webkit-mask-composite: destination-out;
+     mask-composite: exclude;
+     background:
+         linear-gradient(var(--d, 0deg), var(--c2) 50%, #0000 0) bottom /100% 205%,
+         linear-gradient(var(--c2) 0 0) center/0 100%;
+     background-repeat: no-repeat;
+     animation: inherit;
+     animation-name: l5-1;
+ }
+
+ .loader123::after {
+     transform-origin: 50% calc(100% + 2px);
+     transform: scaleY(-1);
+     --s: 3px;
+     --d: 180deg;
+ }
+
+ @keyframes l5-0 {
+     80% {
+         transform: rotate(0)
+     }
+
+     100% {
+         transform: rotate(0.5turn)
+     }
+ }
+
+ @keyframes l5-1 {
+
+     10%,
+     70% {
+         background-size: 100% 205%, var(--s, 0) 100%
+     }
+
+     70%,
+     100% {
+         background-position: top, center
+     }
+ }
+
+ .loader1234 {
+     width: fit-content;
+     font-weight: bold;
+     font-family: monospace;
+     font-size: 15px;
+     color: #0000;
+     background: linear-gradient(90deg, #000 calc(50% - 0.5ch), #C02942 0 calc(50% + 0.5ch), #000 0) right/calc(200% + 1ch) 100%;
+     -webkit-background-clip: text;
+     background-clip: text;
+     animation: l8 2s infinite steps(25);
+ }
+
+ .loader1234:before {
+     content: "Loading..."
+ }
+
+ @keyframes l8 {
+     to {
+         background-position: left
+     }
+ }
+   </style>
+
+  <title>Add Designation</title>
+  <script>
+    $(document).ready(function () {
+      setDataTablePlugin();
+      $('#post').select2();
+      $('#rltype2').select2();
+      $('#rltype').select2();
+      $('#pre_station').select2();
+      $('#pre_reporting_officer').select2();
+      $('#category').select2();
+      $('#depart1').select2();
+    });
+
+    function setDataTablePlugin() {
+      $('#table2').DataTable({
+        "pagingType": "full_numbers",
+      });
+    }
+
+  </script>
+</head>
+<div style="margin-top: 8%;">
+  <h3 class="report_heading" style="font-family: 'Lato', sans-serif; ">Add Designation</h3>
+</div>
+
+<center>
+  <div class="container">
+    {% if messages %}
+    {% for message in messages %}
+    {% if message.tags == 'success' %}
+    <div class="alert1 alert-success" id="alert1">
+      <strong>Success </strong>{{ message }}
+    </div>
+    {% elif message.tags == 'error' %}
+    <div class="alert alert-danger">
+      <strong>Error </strong>{{ message }}
+    </div>
+    {% elif message.tags == 'info' %}
+    <div class="alert alert-info">
+      <strong>Info </strong>{{ message }}
+    </div>
+    {% else %}
+    {% endif %}
+    {% endfor %}
+    {% endif %}
+  </div>
+</center>
+
+<div id="initialloader" style="margin: 10% 50%;">
+  <div class="loader123"></div>
+  <div class="loader1234" style="margin-top: 5%;"></div>
+</div>
+<div id="mainloader" style="display: none;">
+
+<br>
+<center>
+  <form method="POST">{%csrf_token%}
+    <div class="container">
+      <table class="table table-borderless">
+        <div class="row">
+          <div class="col-md-1"></div>
+          <div class="col-md-2" style="text-align: left;">
+            <label>Post</label><span style="color:red;font-weight:bold;">*</span>
+          </div>
+          <div class="col-md-3">
+            <select class="form-control" name="post" id="post" style="width:100%;" onchange=" cal_desig();createDesignation();">
+              <option disabled selected value=""> Select post</option>
+              {% for i in post %}
+              <option> {{i.post_code}} </option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="col-md-1"></div>
+          <div class="col-md-2" style="text-align: left;">
+            <label>Work Area1</label>
+          </div>
+          <div class="col-md-3">
+            <input class="form-control" id="work12" name="work12" maxlength="20" placeholder="Enter work"
+              onkeyup="createDesignation()" />
+          </div>
+
+
+        </div>
+
+    </div>
+    <br>
+
+    <div class="row">
+
+      <div class="col-md-1"></div>
+      <div class="col-md-2" style="text-align: left;">
+        <label>Railway/ Division</label><span style="color:red;font-weight:bold">*</span>
+      </div>
+      <div class="col-md-3">
+
+        <select id="rltype2" style="width:100%;" required class="form-control" onchange="getstationName(this.value);createDesignation()">
+          <option value="" selected disabled hidden>Railway/ Division</option>
+
+          {% for i in all_railway %}
+          <option value="{{i.rly_unit_code}}">{{i.location_code}}/
+            {{i.location_description}}/ {{i.location_type}}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-1"></div>
+      <div class="col-md-2" style="text-align: left;">
+        <label for="rly">Station</label><span style="color:red;font-weight:bold">*</span>
+      </div>
+      <div class="col-md-3">
+        <select class="form-control" id="pre_station" style="width:100%;" placeholder="Select Station">
+          <option value="" selected disabled hidden>Select Station</option>
+          {%for j in all_station%}
+          <option value="{{j.station_name}}">{{j.station_name}} </option>
+          {%endfor%}
+        </select>
+      </div>
+    </div>
+    <br>
+    <div class="row">
+
+
+      <div class="col-md-1"></div>
+      <div class="col-md-2" style="text-align: left;">
+        <label>Work Area2</label>
+      </div>
+      <div class="col-md-3">
+        <input class="form-control" id="work" name="work" maxlength="20" placeholder="Enter work"
+          onkeyup="createDesignationWork()" />
+      </div>
+      <div class="col-md-1"></div>
+      <div class="col-md-2" style="text-align: left;">
+        <label>Reporting Officer</label><span style="color:red;font-weight:bold">*</span>
+      </div>
+      <div class="col-md-3">
+
+        <select class="form-control" id="pre_reporting_officer" style="width:100%;"
+          placeholder="Select Reporting Officer">
+          <option value="" selected disabled hidden>Select Reporting Officer</option>
+          {%for j in rly_emp_designation%}
+          <option value="{{j}}">{{j}} </option>
+          {%endfor%}
+        </select>
+
+      </div>
+
+
+    </div>
+    <br>
+    <div class="row">
+
+
+
+      <div class="col-md-1"></div>
+      <div class="col-md-2" style="text-align: left;">
+        <label>Official Contact No.</label><span style="color:red;font-weight:bold">*</span>
+      </div>
+      <div class="col-md-3">
+        <input class="form-control" type="text" id="contact" autocomplete="off" onkeypress="return isNumber(event)"
+          placeholder="Enter Contact number" maxlength="10">
+      </div>
+
+
+      <div class="col-md-1"></div>
+      <div class="col-md-2" style="text-align: left;">
+        <label>Official Email ID</label><span style="color:red;font-weight:bold">*</span>
+      </div>
+      <div class="col-md-3">
+        <input type="email" class="form-control" id="email" maxlength="50" onchange="ValidateEmail(this)"
+          autocomplete="off" onkeyup="emailToLowerCase();" name="email" placeholder="Enter Email ID" />
+      </div>
+
+    </div><br>
+    <div class="row">
+      <div class="col-md-1"></div>
+      <div class="col-md-2" style="text-align: left;">
+        <label style="text-align: left;">Designation</label><span style="color:red;font-weight:bold">*</span>
+      </div>
+      <div class="col-md-3">
+        <input class="form-control" id="desig" name="desig" placeholder="Enter designation" required readonly />
+      </div>
+    </div>
+
+
+
+    <br>
+    <div class="row">
+      <div class="col-md-3">
+        <label>Similar Designations</label>
+      </div>
+      <textarea style="margin-left:90px;width:1200px;height:100px;" id="designation_data" readonly></textarea>
+    </div>
+
+
+    <br>
+    <input type="checkbox" id="check" name="check">
+    <label for="check">I assure the uniqueness of designation made by me.</label><br>
+    <button type="button" value="submit" name="submit" class="btn btn-success" id="savedesig" disabled> Submit</button>
+
+
+
+    <br><br>
+    <div class="col-md-4">
+      <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModal"> Add Post</button>
+
+    </div>
+
+
+  </form>
+</center>
+
+
+
+<div style="width: 100%;">
+  <table class="table table-striped table-bordered" width="100%" id="table2">
+
+    <thead style="background-color: #0066cc;white-space: nowrap;font-size: 1rem; color:white;text-align: center;">
+      <tr>
+        <th>Sr no.</th>
+        <th>Designation</th>
+        <th>Department</th>
+        <th>Railway/Division</th>
+        <th>Contact No.</th>
+        <th>Email ID</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for g in datatable %}
+      <tr>
+        <td>{{forloop.counter}}</td>
+        <td>{{g.MAVDESG}}</td>
+        <td>{{g.MAVDEPT}}</td>
+        <td>{{g.MAIRLYUNIT.location_code}}</td>
+        <td>{{g.MAVCONTNUM}}</td>
+        <td>{{g.MAVOFCLMAILID}}</td>
+        <td>
+          <input {% if g.MABDELTFLAG != False %} disabled {% endif %} type="button" name="action_1"
+            id="Disable@{{g.MAADESGCODE}}" class="btn btn-danger btn-sm float-center" value="Disable"
+            onclick="details_desig(this.id)">
+          <input {% if g.MABDELTFLAG != True %} disabled {% endif %} type="button" name="action_1"
+            id="Enable@{{g.MAADESGCODE}}" class="btn btn-success btn-sm float-center" value="Enable"
+            onclick="details_desig(this.id)">
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+</div>
+
+
+<!-- department add -->
+<div class="modal fade" id="exampleModal1" tabindex="-1" aria-labelledby="exampleModal1Label" aria-hidden="true">
+  <div class="modal-dialog ">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModal1Label">Add New Department</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"
+          onclick="window.location.href = window.location.href;">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          {% csrf_token %}
+          <div class="row">
+            <div class="col-md-6">
+              <label><b>Department Name</b></label>
+            </div>
+            <div class="col-md-6">
+              <input type="text" id="department" name="department" list="productName" autocomplete="off"
+                placeholder="Enter Department" class="form-control">
+              <datalist id="productName">
+                <option selected disabled hidden></option>
+                {% for i in unit %}
+                <option value={{i.MAVDEPTNAME}}>{{i.MAVDEPTNAME}}</option>
+                {% endfor %}
+              </datalist>
+            </div>
+          </div>
+
+          <br>
+
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-dismiss="modal"
+            onclick="window.location.href = window.location.href;">Close</button>
+          <button type="button" class="btn btn-primary" id="btn">Save
+            changes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal fade" id="exampleModal2" tabindex="-1" aria-labelledby="exampleModal2Label" aria-hidden="true">
+  <div class="modal-dialog ">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModal2Label">Add Area</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"
+          onclick="window.location.href = window.location.href;">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          {% csrf_token %}
+          <div class="row">
+            <div class="col-md-6">
+              <label><b>Department</b></label>
+            </div>
+            <div class="col-md-6">
+              <select class="form-control" name="dept3" id="dept3">
+                <option disabled selected value=""> Select department</option>
+                {% for i in unit %}
+                <option value="{{i.MAVDEPTNAME}}"> {{i.MAVDEPTNAME}} </option>
+                {% endfor %}
+              </select>
+            </div>
+          </div> <br>
+
+          <div class="row">
+            <div class="col-md-6">
+              <label><b>Area</b></label>
+            </div>
+            <div class="col-md-6">
+              <input type="text" id="shop2" name="shop2" list="shopname" autocomplete="off" class="form-control"
+                placeholder="Enter Area name">
+              <datalist id="shopname">
+                <option selected disabled hidden></option>
+                <!-- {% for i in shop_code %}
+                <option value = {{i.shop_code}}>{{i.shop_code}}</option>
+            {% endfor %} -->
+              </datalist>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal"
+          onclick="window.location.href = window.location.href;">Close</button>
+        <button type="button" class="btn btn-primary" id="btn1">Save
+          changes</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- section add -->
+<div class="modal fade" id="exampleModal3" tabindex="-1" aria-labelledby="exampleModal3Label" aria-hidden="true">
+  <div class="modal-dialog ">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModal3Label">Add Subarea</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"
+          onclick="window.location.href = window.location.href;">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          {% csrf_token %}
+          <div class="row">
+            <div class="col-md-6">
+              <label><b>Department Name</b></label>
+            </div>
+            <div class="col-md-6">
+              <select class="form-control" name="dept1" id="dept1">
+                <option disabled selected value=""> Select department</option>
+                {% for i in unit %}
+                <option value="{{i.MAVDEPTNAME}}">{{i.MAVDEPTNAME}} </option>
+                {% endfor %}
+              </select>
+            </div>
+          </div> <br>
+
+          <div class="row">
+            <div class="col-md-6">
+              <label>
+                <b>Area Code</b></label>
+            </div>
+            <div class="col-md-6">
+
+              <select name="sectiondept" id="sectiondept" class="form-control" placeholder="Choose Area">
+                <option disabled selected value=""> Select Area</option>
+              </select>
+
+            </div>
+          </div><br>
+          <div class="row">
+            <div class="col-md-6">
+              <label><b>Subarea Description</b></label>
+            </div>
+            <div class="col-md-6">
+              <input type="text" id="sec" name="sec" list="section" autocomplete="off" class="form-control"
+                placeholder="Enter Subarea">
+              <datalist id="section">
+                <option selected disabled hidden></option>
+
+              </datalist>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal"
+          onclick="window.location.href = window.location.href;">Close</button>
+        <button type="button" class="btn btn-primary" id="btn2">Save
+          changes</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- Modal add post -->
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">Add New Post</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="row">
+          <div class="col-md-1"></div>
+          <div class="col-md" style="text-align: left;">
+            <label>Post Full Description</label><span style="color:red;font-weight:bold">*</span>
+          </div>
+          <div class="col-md">
+            <input type="text" autocomplete="off" class="form-control" id="postname" maxlength="95" name="postname"
+              placeholder="Enter post description" required />
+          </div>
+        </div><br>
+        <div class="row">
+          <div class="col-md-1"></div>
+          <div class="col-md" style="text-align: left;">
+            <label>Post Short Code</label><span style="color:red;font-weight:bold">*</span>
+          </div>
+          <div class="col-md">
+            <input type="text" style="text-transform: uppercase" autocomplete="off" class="form-control" id="postcode"
+              name="postcode" maxlength="25" placeholder="Enter post code" required
+              onchange="checkPostCode(this.value)" />
+          </div>
+        </div>
+        </br>
+        <div class="row">
+
+          <div class="col-md-1"></div>
+          <div class="col-md" style="text-align: left;">
+            <label>Category</label><span style="color:red;font-weight:bold">*</span>
+          </div>
+          <div class="col-md">
+            <select class="form-control" style="width: 200px;" name="category" id="category">
+              <option disabled selected value=""> Select category</option>
+              {% for i in cat %}
+              <option> {{i.category}} </option>
+              {% endfor %}
+            </select>
+          </div>
+        </div>
+        </br>
+        <div class="row">
+          <div class="col-md-1"></div>
+          <div class="col-md" style="text-align: left;">
+            <label>Pay Level Max</label><span style="color:red;font-weight:bold">*</span>
+          </div>
+          <div class="col-md">
+
+            <select class="form-control" id="paymax" name="paymax" style="width:100%;" onchange="chkLevel(this.id)">
+              <option value="" selected disabled hidden>Select Max Level</option>
+              {%for j in level%}
+              <option value="{{j}}">{{j}} </option>
+              {%endfor%}
+            </select>
+            <!-- <input type="number" min="0" class="form-control" id="paymax" maxlength="2" name="paymax" placeholder="Enter maximum pay level" required/> -->
+          </div>
+        </div></br>
+
+        <div class="row">
+          <div class="col-md-1"></div>
+          <div class="col-md" style="text-align: left;">
+            <label>Pay Level Min</label><span style="color:red;font-weight:bold">*</span>
+          </div>
+          <div class="col-md">
+            <select class="form-control" id="paymin" name="paymin" style="width:100%;" onchange="chkLevel(this.id)">
+              <option value="" selected disabled hidden>Select Min Level</option>
+              {%for j in level%}
+              <option value="{{j}}">{{j}} </option>
+              {%endfor%}
+            </select>
+            <!-- <input type="number" min="0" maxlength="2" class="form-control" id="paymin" name="paymin" placeholder="Enter minimum pay level" required/> -->
+          </div>
+        </div>
+
+        <br>
+
+        <div class="row">
+          <div class="col-md-1"></div>
+          <div class="col-md" style="text-align: left;">
+            <label>Department</label><span style="color:red;font-weight:bold">*</span>
+          </div>
+          <div class="col-md">
+            <select class="form-control" style="width: 200px;" name="depart1" id="depart1">
+              <option disabled selected value=""> Select department</option>
+              {% for i in unit %}
+              <option value="{{i.MAVDEPTNAME}}"> {{i.MAVDEPTNAME}} </option>
+              {% endfor %}
+            </select>
+          </div>
+        </div>
+
+        <br>
+
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal" id="postModalClose">Close</button>
+        <button type="button" class="btn btn-primary" id="btnn">Save Changes</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<script>
+  var $ = jQuery.noConflict();
+        $('#mainloader').hide();
+        $('#initialloader').show();
+        $(document).ready(function() {
+            $('#mainloader').show();
+            $('#initialloader').hide();
+        });
+        
+  function checkPostCode(val) {
+    let data = {
+      post_type: 'PostCode',
+      postcode: val,
+      csrfmiddlewaretoken: '{{ csrf_token }}',
+      op: "add_postajax"
+    };
+    $.ajax({
+      url: "{% url 'add_designation' %}",
+      method: "POST",
+      dataType: "JSON",
+      data: data,
+      success: function (response) {
+        if (response == 'Exists') {
+          alert('Post Code Already Present');
+          $('#postcode').val('');
+        }
+      },
+      error: function (err) {
+        alert('Some error occured');
+      }
+    });
+  }
+  function chkLevel(id) {
+    let val = $('#' + id).val();
+    let min = $('#paymin').val();
+    let max = $('#paymax').val();
+
+    if (min != '' && max != '') {
+      min = parseInt(min);
+      max = parseInt(max);
+      if (min > max) {
+        alert('Min Level Cannot Be Greater Then Max Level');
+        $('#paymin').val('');
+        $('#paymax').val('');
+        $('#' + id).val(val);
+      }
+    }
+
+  }
+  function ValidateEmail(mail) {
+    if (/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/.mail.value) {
+      return (true)
+    }
+    alert("You have entered an invalid email address!")
+    return (false)
+  }
+  $(function () {
+    $('#design').on('keypress', function (e) {
+      if (e.which == 32) {
+        return false;
+      }
+    });
+  });
+  function alphanumeric(e) {
+    var code = ('charcode' in e) ? e.charCode : e.keyCode;
+    if (
+      !(code > 47 && code < 58) && !(code > 64 && code < 91) && !(code > 96 && code < 123)
+    ) {
+      e.preventDefault();
+    }
+  }
+</script>
+
+<script>
+  $(document).ready(function () {
+    $("#shop").change(function (e) {
+      var shop = $("#shop").val();
+      var op = 'getsection_byshop'
+      var data = { shop, op };
+      $.ajax({
+        type: 'GET',
+        url: "{% url 'add_designation' %}",
+        dataType: 'json',
+        data: data,
+        success: function (response) {
+          var elementsadded = document.querySelectorAll(".newelestaff");
+          if (elementsadded.length > 0) {
+            var elementsaddedarr = Array.from(elementsadded);
+            elementsaddedarr.forEach((el) => el.remove());
+            document.querySelector("#empno").selected = true;
+          }
+          var brarr, mystr, html;
+          brarr = response.shop;
+          mystr = "";
+
+          $("#section").empty();
+          html = `<option  class="newelecdno" value="" disabled hidden>Select Subarea</option>`;
+          mystr = html.concat(mystr);
+          brarr.forEach((el, index) => {
+            html = `<option class="newelecdno">${brarr[index]}</option>`
+
+            mystr = html.concat(mystr);
+          });
+          html = "";
+          document.querySelector("#section").insertAdjacentHTML('beforeend', mystr);
+          mystr = "";
+        }
+      })
+    })
+    $("#dept1").change(function () {
+      var dept1 = $("#dept1").val();
+      var op = "post_bydept"
+      var data = { dept1, op };
+      $.ajax({
+        type: 'GET',
+        url: "{% url 'add_designation' %}",
+        dataType: 'json',
+        data: data,
+        success: function (response) {
+          console.log(response)
+          let htm = ''
+          for (i in response.post_desc) {
+            htm = '<option>' + response.post_desc[i].post_desc + '</option>'
+            $('#productName').append(htm)
+          }
+
+        }
+      })
+    })
+  })
+  function details_desig(el) {
+    var _id = el;
+    data = { '_id': _id, 'op': "details_desig" }
+    $.ajax({
+      type: 'GET',
+      dataType: 'json',
+      url: '{% url "add_designation" %}',
+      data: data,
+      success: function (response) {
+        alert(response);
+        $('#mainloader').hide();
+        $('#initialloader').show();
+        window.location.reload();
+      },
+      error: function(err)
+      {
+        alert('Some error exists');
+      }
+    })
+  }
+  
+  var select = '';
+  for (i = 1; i <= 18; i++) {
+
+    select += '<option val=' + i + '>' + i + '</option>';
+  }
+  $('#level').html(select);
+
+</script>
+<script>
+  $(document).ready(function () {
+
+    $('#btnn').click(function () {
+
+      if ($("#postname").val() == null || $("#postcode").val() == null || $("#category").val() == null || $("#paymax").val() == null || $("#paymin").val() == null || $("#depart1").val() == null) {
+        alert("Enter values");
+        return false
+      }
+      else {
+        if (confirm("Are you sure you want to add the post?")) {
+          $.ajax({
+            url: "{% url 'add_designation' %}",
+            type: 'POST',
+            dataType: 'json',
+            data: {
+              op: 'add_post',
+              postname: $('#postname').val(),
+              postcode: $('#postcode').val(),
+              depart1: $('#depart1').val(),
+              category: $('#category').val(),
+              pc7_levelmax: $('#paymax').val(),
+              pc7_levelmin: $('#paymin').val(),
+
+              csrfmiddlewaretoken: $('input[name=csrfmiddlewaretoken]').val()
+            },
+            success: function (response) {
+              alert('Post added successfully.')
+              $('#postModalClose').click();
+              $('#mainloader').hide();
+              $('#initialloader').show();
+              location.reload();
+            },
+            error: function (response) {
+              alert('some error')
+            }
+          })
+        }
+      }
+    });
+
+
+
+    $('#savedesig').click(function () {
+      if ($('#post').val() == null) {
+        alert('Post cannot be blank');
+        return false;
+      }
+      if ($('#rltype2').val() == null) {
+        alert('Railway/Division cannot be blank');
+        return false;
+      }
+      if ($('#pre_station').val() == null) {
+        alert('Station cannot be blank');
+        return false;
+      }
+
+      // if($('#contact').val() == '')
+      // {
+      //   alert('Contact cannot be blank');
+      //   $("#contact").focus();
+      //   return false;
+      // }
+      if ($('#contact').val().length < 10) {
+            alert('Contact number should contain 10 digits');
+            $("#contact").focus();
+            return false;
+        }
+      if ($('#email').val() == '') {
+        alert('e-Mail cannot be blank');
+        $("#email").focus();
+        return false;
+      }
+      new_email = $('#email').val();
+      var mailformat = /^([A-Za-z0-9_\-\.])+\@([A-Za-z0-9_\-\.])+\.([A-Za-z]{2,4})$/;
+      if (!new_email.match(mailformat)) {
+        alert("Invalid email address.");
+        $("#email").focus();
+        return false;
+      }
+
+
+      if (confirm("Are you sure you want to add the designation?")) {
+        $.ajax({
+          url: "{% url 'add_designation' %}",
+          type: 'POST',
+          dataType: 'json',
+          data: {
+            op: 'save_designation',
+            post: $('#post').val(),
+            designation: $('#desig').val(),
+            contact: $('#contact').val(),
+            email: $('#email').val(),
+            rly: $('#rltype2').val(),
+            station: $('#pre_station').val(),
+            reporting_officer: $('#pre_reporting_officer').val(),
+            csrfmiddlewaretoken: $('input[name=csrfmiddlewaretoken]').val()
+          },
+          success: function (response) {
+
+            if (response.msg == 'Success') {
+
+              alert('Designation added successfully ' + response.msg_1);
+              $('#mainloader').hide();
+        $('#initialloader').show();
+              location.reload();
+            }
+            else
+              alert(response.msg)
+          },
+          error: function (response) {
+            alert('some error occured')
+          }
+        })
+      }
+
+
+    }
+    );
+
+
+    $("#dept1").change(function () {
+      var dept = $("#dept1").val();
+      var op = "shop_bydept";
+      var data = { dept, op };
+
+      $.ajax({
+        type: 'GET',
+        url: "{% url 'add_designation' %}",
+        dataType: 'json',
+        data: data,
+
+        success: function (response) {
+
+          // $("#sectiondept").find("option").remove()
+          for (i in response.shop_code) {
+            var option = document.createElement("option");
+            option.text = response.shop_code[i].shop_code;
+            option.value = response.shop_code[i].shop_code;
+            var select = document.getElementById("sectiondept");
+            select.appendChild(option);
+          }
+
+        }
+      })
+
+
+      $("#sectiondept").change(function () {
+        var dept = $("#dept1").val();
+        var sectiondept = $("#sectiondept").val();
+        var op = "section_bydept";
+        var data = { sectiondept, dept, op };
+
+        $.ajax({
+          type: 'GET',
+          url: "{% url 'add_designation' %}",
+          dataType: 'json',
+          data: data,
+
+          success: function (response) {
+            console.log(response)
+            let htm = ''
+            $('#section').empty();
+            for (i in response.section_desc) {
+
+              htm = '<option>' + response.section_desc[i].section_desc + '</option>'
+              $('#section').append(htm)
+            }
+
+          }
+        })
+      })
+
+    })
+
+
+
+    $("#dept").change(function () {
+
+      var dept = $("#dept").val();
+      var op = 'shop_bydept';
+      var data = { dept, op };
+
+      $.ajax({
+        type: 'GET',
+        url: "{% url 'add_designation' %}",
+        dataType: 'json',
+        data: data,
+
+        success: function (response) {
+          console.log(response)
+          let htm = ''
+          for (i in response.shop_code) {
+            htm = '<option>' + response.shop_code[i].shop_code + '</option>'
+            $('#shopname').append(htm)
+          }
+
+        }
+      })
+    })
+  })
+
+
+
+
+
+</script>
+</script>
+<script type="text/javascript">
+  $(function () {
+    $("#check").click(function () {
+      if ($(this).is(":checked")) {
+        document.getElementById("savedesig").disabled = false;
+      }
+      else {
+        document.getElementById("savedesig").disabled = true;
+      }
+    })
+  });
+</script>
+<script>
+
+  $('#btn').click(function () {
+    if (confirm("Are you sure you want to add this department?")) {
+      $.ajax({
+        url: "{% url 'add_designation' %}",
+        type: 'POST',
+        dataType: 'json',
+        data: {
+          op: "dept_data",
+          department: $('#department').val(),
+
+          csrfmiddlewaretoken: $('input[name=csrfmiddlewaretoken]').val()
+        },
+        success: function (response) {
+
+          location.reload();
+        },
+        error: function (response) {
+          alert('some error')
+        }
+      })
+    }
+  });
+
+
+
+  $('#btn1').click(function () {
+    if (confirm("Are you sure you want to add this shop?")) {
+
+      $.ajax({
+        url: "{% url 'add_designation' %}",
+        type: 'POST',
+        dataType: 'json',
+        data: {
+          op: 'shop_data',
+          dept: $('#dept3').val(),
+          shop: $('#shop2').val(),
+
+          csrfmiddlewaretoken: $('input[name=csrfmiddlewaretoken]').val()
+        },
+        success: function (response) {
+
+          location.reload();
+        },
+        error: function (response) {
+          alert('some error')
+        }
+      })
+    }
+  });
+
+
+  function cal_desig() {
+    var post = document.getElementById('post').value;
+    data = {
+      'post': post,
+      'op': 'cal_desig',
+    }
+    $.ajax({
+      url: "{% url 'add_designation' %}",
+      method: "GET",
+      dataType: "JSON",
+      async: false,
+      data: data,
+      
+      success: function (response) {
+        $('#designation_data').empty();
+        for (i in response.desig) {
+          var design = response.desig[i].MAVDESG.split('/')[0]
+          if (post == design) {
+            $('#designation_data').append(response.desig[i].MAVDESG + '  ,  ')
+          }
+        }
+      }
+    })
+  }
+
+  function railwaytype() {
+    var rltype = document.getElementById('rltype2').value;
+    if (rltype == 'DIRECTORATE' | rltype == 'DIVISION' | rltype == 'Coach Depot' | rltype == 'WORKSHOP' | rltype == 'STORE' | rltype == 'CONSTRUCTION') {
+      document.getElementById('div').disabled = false;
+      document.getElementById('rly').disabled = false;
+    }
+    else if (rltype == 'RAILWAY BOARD' | rltype == 'RDSO' | rltype == 'PSU' | rltype == 'OFFICE' | rltype == 'HEAD QUATER' | rltype == 'INSTITUTE' | rltype == 'PRODUCTION UNIT') {
+      document.getElementById('rly').disabled = false;
+      document.getElementById('div').disabled = true;
+    }
+    data = {
+      'rltype': rltype,
+      'op': 'railwaytype',
+    }
+
+    $.ajax({
+      url: "{% url 'add_designation' %}",
+      method: "GET",
+      dataType: "JSON",
+      async: false,
+      data: data,
+      success: function (response) {
+        $("#rly option").remove();
+        $("#rly").append(`<option disabled selected  value=""> Enter railway/Organisation</option>`);
+
+        for (i in response.railway) {
+          $("#rly").append(`<option>${response.railway[i].location_code}</option>`);
+        }
+
+      }
+    }
+    )
+  }
+
+  $('#btn2').click(function () {
+    if (confirm("Are you sure you want to add this section?")) {
+      $.ajax({
+        url: "{% url 'add_designation' %}",
+        type: 'POST',
+        dataType: 'json',
+        data: {
+          op: 'section_data',
+          dept1: $('#dept1').val(),
+          sectiondept: $('#sectiondept').val(),
+          sec: $('#sec').val(),
+          csrfmiddlewaretoken: $('input[name=csrfmiddlewaretoken]').val()
+        },
+        success: function (response) {
+
+          location.reload();
+        },
+        error: function (response) {
+          alert('some error')
+        }
+      })
+    }
+  })
+  function getstationName(val) {
+
+    let data = {
+      post_type: 'station',
+      val: val,
+      csrfmiddlewaretoken: '{{ csrf_token }}'
+    };
+    $.ajax({
+      url: "{% url 'addPostAjax' %}",
+      method: "POST",
+      dataType: "JSON",
+      data: data,
+      success: function (response) {
+
+        let rep_officer = response.rep_officer;
+        let row = '<option value="" selected disabled hidden>Select Reporting Officer</option>';
+        $('#pre_reporting_officer').empty();
+        for (let i = 0; i < rep_officer.length; i++) {
+          row += `<option value="${rep_officer[i]}">${rep_officer[i]}</option>`;
+        }
+        $('#pre_reporting_officer').append(row);
+        response = response.all_station;
+        if (response.length > 0) {
+          let row = '<option value="" selected disabled hidden>Select station</option>';
+          $('#pre_station').empty();
+          for (let i = 0; i < response.length; i++) {
+            row += `<option value="${response[i].station_name}">${response[i].station_name}</option>`;
+          }
+          $('#pre_station').append(row);
+        }
+        else {
+          alert('Station is not present in master')
+        }
+      },
+      error: function (err) {
+        alert('Some error occured');
+      }
+    });
+  }
+
+  function createDesignation() {
+
+    let designation = '';
+    let post = $('#post').val();
+    let rly = $('#rltype2').val();
+    let work = $('#work').val();
+    let work1 = $('#work12').val();
+    if (post == null || post == '') {
+      alert('Select Post First');
+      $('#post').focus();
+      return false;
+    }
+    if (work1 != '') {
+      post = post + '/' + work1;
+    }
+    designation = post;
+    designation = post;
+
+    if (rly != null) {
+      let data = {
+        post_type: 'checkRlyType',
+        rly: rly,
+        post: post,
+        csrfmiddlewaretoken: '{{ csrf_token }}'
+      };
+      $.ajax({
+        url: "{% url 'addPostAjax' %}",
+        method: "POST",
+        dataType: "JSON",
+        data: data,
+        success: function (response) {
+          response = response.createdDesignation;
+          if (work != '') {
+            response = response + work;
+          }
+
+          $('#desig').val(response);
+        },
+        error: function (err) {
+          alert('Error in Designation Creation');
+        }
+      });
+    }
+    else {
+      if (work != '') {
+        designation = designation + work;
+      }
+      $('#desig').val(designation);
+    }
+  }
+
+  function createDesignationWork() {
+    let post = $('#post').val();
+    let rly = $('#rltype2').val();
+    let work = $('#work').val();
+    if (post == null || post == '') {
+      alert('Select Post First');
+      $('#post').focus();
+      $('#work').val('');
+      return false;
+    }
+    if (rly == null || rly == '') {
+      alert('Select Railway/Division First');
+      $('#rltype2').focus();
+      $('#work').val('');
+      return false;
+    }
+    createDesignation();
+  }
+  function emailToLowerCase() {
+    let email = $('#email').val();
+    email = email.toLowerCase();
+    $('#email').val(email);
+
+  }
+  function isNumber(evt) {
+    evt = (evt) ? evt : window.event;
+    var charCode = (evt.which) ? evt.which : evt.keyCode;
+    if (charCode > 31 && (charCode < 48 || charCode > 57)) {
+      return false;
+    }
+    return true;
+  }
+  setTimeout(function () {
+    if ($('#msg').length > 0) {
+      $('#msg').remove();
+    }
+  }, 9000);
+</script>
+<script>
+
+  $(document).ready(function () {
+    setTimeout(function () {
+      $('#alert1').fadeOut(9000);
+    })
+  })     </script>
+{% endblock content %}

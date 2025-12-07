@@ -1,0 +1,878 @@
+{% extends 'base1_msg.html' %}
+{% load static %}
+{% block content %}
+<head>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.10/js/select2.min.js"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.10/css/select2.min.css" rel="stylesheet" />
+  <style>
+     html,
+    body {
+      overflow-x: clip !important;
+      position: relative;
+    }
+    .select2-selection__rendered {
+      line-height: 31px !important;
+    }
+
+    .select2-container .select2-selection--single {
+      height: 35px !important;
+
+    }
+
+    .select2-selection__arrow {
+      height: 34px !important;
+
+    }
+    h3.report_heading {
+     position: relative;
+     padding-bottom: 10px;
+     font-weight: 600;
+     color: #262626 !important;
+     text-transform: uppercase;
+     font-size: 18px;
+     /* margin-left: 2rem; */
+     text-align: center;
+   }
+
+   .report_heading::after {
+     position: absolute;
+     content: "";
+     background: #C20E39;
+     height: 3px;
+     width: 64px;
+     left: 0;
+     right: 0;
+     bottom: 0;
+     margin: 0 auto;
+   }
+ </style>
+    <style>
+      /* HTML: <div class="loader"></div> */
+ .loader123 {
+   --c1: #673b14;
+   --c2: #f8b13b;
+   width: 40px;
+   height: 80px;
+   border-top: 4px solid var(--c1);
+   border-bottom: 4px solid var(--c1);
+   background: linear-gradient(90deg, var(--c1) 2px, var(--c2) 0 5px, var(--c1) 0) 50%/7px 8px no-repeat;
+   display: grid;
+   overflow: hidden;
+   animation: l5-0 2s infinite linear;
+}
+
+.loader123::before,
+.loader123::after {
+   content: "";
+   grid-area: 1/1;
+   width: 75%;
+   height: calc(50% - 4px);
+   margin: 0 auto;
+   border: 2px solid var(--c1);
+   border-top: 0;
+   box-sizing: content-box;
+   border-radius: 0 0 40% 40%;
+   -webkit-mask:
+       linear-gradient(#000 0 0) bottom/4px 2px no-repeat,
+       linear-gradient(#000 0 0);
+     mask: inset 0 0 6px rgba(0, 0, 0, 0.1);
+   -webkit-mask-composite: destination-out;
+   mask-composite: exclude;
+   background:
+       linear-gradient(var(--d, 0deg), var(--c2) 50%, #0000 0) bottom /100% 205%,
+       linear-gradient(var(--c2) 0 0) center/0 100%;
+   background-repeat: no-repeat;
+   animation: inherit;
+   animation-name: l5-1;
+}
+
+.loader123::after {
+   transform-origin: 50% calc(100% + 2px);
+   transform: scaleY(-1);
+   --s: 3px;
+   --d: 180deg;
+}
+
+@keyframes l5-0 {
+   80% {
+       transform: rotate(0)
+   }
+
+   100% {
+       transform: rotate(0.5turn)
+   }
+}
+
+@keyframes l5-1 {
+
+   10%,
+   70% {
+       background-size: 100% 205%, var(--s, 0) 100%
+   }
+
+   70%,
+   100% {
+       background-position: top, center
+   }
+}
+
+.loader1234 {
+   width: fit-content;
+   font-weight: bold;
+   font-family: monospace;
+   font-size: 15px;
+   color: #0000;
+   background: linear-gradient(90deg, #000 calc(50% - 0.5ch), #C02942 0 calc(50% + 0.5ch), #000 0) right/calc(200% + 1ch) 100%;
+   -webkit-background-clip: text;
+   background-clip: text;
+   animation: l8 2s infinite steps(25);
+}
+
+.loader1234:before {
+   content: "Loading..."
+}
+
+@keyframes l8 {
+   to {
+       background-position: left
+   }
+}
+ </style>
+  <script>
+    $(document).ready(function () {
+     
+      $('#table2 thead tr')       
+            .clone(true)
+            .addClass('filters123')
+            .appendTo('#table2 thead');
+      })
+  </script>
+  
+    <script>
+        $(document).ready(function(){ 
+          $("#formbutton").click(function(){
+              $("#Form1").toggle();
+            });
+            $('#buttontoggle').click(function(){
+              $('#Form2').toggle();
+            });
+        });
+    </script>
+    
+    <title>Railway Location Master</title>
+    <h3 class="report_heading" style="margin-top: 10%;">Railway Location Master</h2>
+
+</head>
+  
+  
+  
+<body>
+  <br>
+  <center>
+    
+<div id="initialloader" style="margin: 10% 50%;">
+  <div class="loader123"></div>
+  <div class="loader1234" style="margin-top: 5%;"></div>
+</div>
+<div id="mainloader" style="display: none;">
+<div class="container-fluid" style="margin-left: 5%;">
+  <div class="row" >                                            
+    <div class="col-md-3"><b><label for="rtype">Add Railway Unit</label></b>
+    </div>
+    <!-- <input type="text" id="rtype"> -->
+    <div class="col-md-3">
+      <select id="rtype" name="rtype" class="custom-select" onchange="able_rlyorg()" >
+        <option value="" >--Select Railway Type--</option>
+        <option value="Railwayunit">Add railway unit</option>
+        <option value="DIRECTORATE">Directorate</option>
+        <option value="DIVISION">Division</option>
+        <option value="RAILWAY BOARD">Railway Board</option>
+        <option value="INSTITUTE">Institute</option>
+        <option value="OFFICE">Office</option>
+        <option value="PRODUCTION UNIT">Production Unit</option>
+        <option value="PSU">PSU</option>
+        <option value="WORKSHOP">Workshop</option>
+        <option value="HEAD QUATER">Zonal Railway</option>          
+      </select>
+    </div>
+  </div>    
+  <br>
+  <div class="row" id="unit" style="padding-left: 5px;">
+      <div class="col-md-3">
+        <b><label for="rtype">Add Unit</label></b>
+      </div>
+      <div class="col-md-3">
+        <select id="hashunit" name="hashunit" class="custom-select"  >
+            <option value="" >--Select Unit--</option>
+            {% for i in unit %}
+            <option value=""> {{i.Unit_description}} </option>
+            {% endfor %}
+        </select>
+      </div>
+  </div><br>
+   
+  <div id="Form1" style="margin-left: 20px;border: 2px solid black;padding: 10px;">
+    <form >
+      <div class="row">
+        <div class="col-md-6">
+          <b>Railway unit parent code  </b><span style="color:red;font-weight:bold">*</span>
+            <!-- <input type="text" name="parentcode" id="parentcode" placeholder="Parent code"><br> <br> -->
+          <select  class="form-control" name="parentcode" id="parentcode" onchange="able()" style="width: 100%;">
+            <option disabled selected  value=""> Select Parent Code</option>          
+            {% for i in parent %}
+              <option> {{i.parent_location_code}} </option>
+            {% endfor %}
+          </select>
+        </div>    
+      </div>
+      <br>
+      <div class="row">
+        <div class="col-md-6">
+          <b>Rly unit short code</b><span style="color:red;font-weight:bold">*</span>
+          <input type="text" maxlength="20" name="shortcode" id="shortcode" placeholder='loction code' class="form-control"><br><br>
+        </div>
+      </div>
+      
+      <div class="row">
+        <div class="col-md-6">
+          <b>Rly unit description </b><span style="color:red;font-weight:bold">*</span>
+          <input type="text" maxlength="100" name="description" id="description" placeholder="location decription" class="form-control"><br> <br> 
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-6">
+          <!-- <b><label for="station">Station Code</label></b> -->
+          <b>Station Code </b><span style="color:red;font-weight:bold">*</span>
+          <input type="text" name="station" id="station" list="stationlist" class="form-control" style="width: 100%;" >
+          <datalist id="stationlist">            
+            {% for i in station %}
+              <option> {{i.stnshortcode}}-{{i.station_name}} </option>
+            {% endfor %}
+          </datalist>
+        </div>
+      </div>
+      <br>
+      <button type="button" class="btn btn-primary" id="savediv" onclick="fun_savediv()">Save</button> 
+      <button type="reset" class="btn btn-secondary" data-dismiss="modal" onclick="window.location.href=window.location.href;">Close</button>
+    </form>
+  </div>
+    
+  <div id="Form2"  style="margin-left: 20px;border: 2px solid black;padding: 10px;">
+    <form >
+      <div class="row">
+        <div class="col-md-6">
+          <b>Rly unit short code</b><span style="color:red;font-weight:bold">*</span>
+          <input type="text" name="shortcode1" id="shortcode1" placeholder='loction code' class="form-control"><br>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-6">
+          <b>Rly unit description </b><span style="color:red;font-weight:bold">*</span>
+          <input type="text" name="description1" id="description1" placeholder="location decription" class="form-control"><br>
+        </div>
+      </div>
+        <!-- <input type="text" name="station" id="station1" placeholder="Station Code"><br> <br> -->
+      <div class="row">
+        <div class="col-md-6">
+          <b>Station Code </b><span style="color:red;font-weight:bold">*</span>
+          <input type="text" name="station1" id="station1" list="stationlist" class="form-control">          
+        </div>
+      </div><br>
+
+        <button type="button" class="btn btn-primary" id="savehq" onclick="fun_savehq()">Save</button> 
+        <button type="reset" class="btn btn-secondary" data-dismiss="modal"
+        onclick="window.location.href=window.location.href;">Close</button>
+    </form>
+  </div>
+  <br>
+  <div class="table-responsive col-md-12" style=" margin-right: 2%; margin-bottom: 5%;font-family:'Lato', sans-serif">  
+    <table class="table table-striped table-bordered table-sm" width="100%" id="table2">
+      <!-- <thead class="thead-dark"> -->
+      <thead style="background-color: #0066cc;white-space: nowrap;font-size: 1rem; color:white;text-align: center;">
+        <tr>
+          <th>S.No.</th>
+          <th>Rly. Code</th>
+          <th>Description</th>
+          <th>Rly. Type</th>
+          <th>Parent Rly. Code</th>
+          <th>Station</th>
+          <th>Action</th>
+          <!-- <th>Delete Action</th> -->
+        </tr>
+      </thead> 
+      <tbody>
+        {% for g in datatable %}
+        <tr>
+          <td>{{forloop.counter}}</td>
+          <td>{{g.location_code}}</td>
+          
+          <td>{{g.location_description}}</td>
+          <td>{{g.location_type}}</td>
+          <td>{{g.parent_location_code}}</td>
+          <td>{{g.station_code|default:'' }}</td>
+          <td>
+            {% comment %} <input {% if g.delete_flag != False %} disabled {% endif %} type="button" name="action_1" id="Disable@{{g.rly_unit_code}}" class="btn btn-danger btn-sm float-center" value="Disable" onclick="details(this.id)" >
+            <input {% if g.delete_flag != True %} disabled {% endif %} type="button" name="action_1" id="Enable@{{g.rly_unit_code}}" class="btn btn-success btn-sm float-center" value="Enable" onclick="details(this.id)" > {% endcomment %}
+            {%if g.delete_flag == True%}
+              <span id="delbut{{g.rly_unit_code}}"><button type="button"  class="btn btn-success" onclick="deleteedata('{{g.rly_unit_code}}','enable')">Enable</button></span>
+            {%else%}
+              <span id="delbut{{g.rly_unit_code}}"><button type="button"  class="btn btn-danger" onclick="deleteedata('{{g.rly_unit_code}}','disable')">Disable</button></span>
+            {%endif%}
+          </td>
+          <!-- <td>
+            <input type="button" name="action_1" id="Deleted@{{g.rly_unit_code}}" class="btn btn-outline-danger btn-sm" value="Delete" onclick="details(this.id)" >
+          </td>  -->
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>    
+</div>
+</center>
+<script>  
+ var $ = jQuery.noConflict();
+        $('#mainloader').hide();
+        $('#initialloader').show();
+        $(document).ready(function() {
+            $('#mainloader').show();
+            $('#initialloader').hide();
+        });
+$('#parentcode').select2();
+  $('#shortcode').keyup(function() {
+        this.value = this.value.toUpperCase();
+      });
+      $('#shortcode1').keyup(function() {
+        this.value = this.value.toUpperCase();
+      });
+  $(document).ready(function(){
+    $('#unit').hide();
+    $('#formbutton').hide();
+    $('#Form2').hide();
+    $('#Form1').hide();
+    document.getElementById('station').disabled=true;
+    document.getElementById('description').disabled=true;
+    document.getElementById('shortcode').disabled=true;
+    
+    $('#table2 thead tr:eq(1) th').each( function () {
+                var title = $('#table2 thead tr:eq(0) th').eq( $(this).index() ).text();
+                $(this).html( '<input type="text" class="form-control ll" placeholder="Search '+title+'" />' );
+            } );
+          
+            var table = $('#table2').DataTable({
+                orderCellsTop: true,
+                searching:true,
+                "lengthChange":false,
+                // dom: 'Bfrtip',
+                // buttons: [
+                //      'pdf','excel', 'print'
+                // ],
+            });
+          
+            // Apply the search
+            table.columns().every(function (index) {
+                $('#table2 thead tr:eq(1) th:eq(' + index + ') input').on('keyup change', function () {
+                    table.column($(this).parent().index() + ':visible')
+                        .search(this.value)
+                        .draw();
+                });
+            });
+        
+          // $('#table2').DataTable();
+          $("#altno,#ealtno,#jfdn,#ejfdn").keyup(function () {  
+              $(this).val($(this).val().toUpperCase());  
+            });
+  })
+  
+  function details(el)
+          {
+              var _id = el;
+              data={
+                  '_id':_id,
+              }
+              $.ajax({
+                      type:'GET',
+                      dataType:'json',
+                      url:'{% url "details" %}',
+                      data:data,
+                      success : function(response){
+                        if(op=[]){
+                        window.location.href = window.location.href;
+                        }
+                      }
+                  })
+          }
+  
+          
+ function fun_savediv() 
+ {
+    var rlytype = $("#rtype").val();
+    var shortcode=$('#shortcode').val()
+    var description=$('#description').val()
+    var parentcode=$('#parentcode').val()
+    var station=$('#station').val()
+    var rlyunit=$('#hashunit').val()
+    console.log(rlytype,shortcode,description,parentcode,station,rlyunit)
+    if(rlytype == '')
+    {
+      alert('Select Add Railway Unit');
+      $("#rtype").focus();
+      return false;
+    }
+    if(rlytype == 'Railwayunit')
+    {
+      if(parentcode == null)
+      {
+        alert('Select Parent Code');
+        $("#parentcode").focus();
+        return false;
+      }
+      if(rlyunit == null)
+      {
+        alert('Select Add unit');
+        $("#hashunit").focus();
+        return false;
+      }
+      if(shortcode == '')
+      {
+        alert('Enter Short Code');
+        $("#shortcode").focus();
+        return false;
+      }
+      if(description == '')
+      {
+        alert('Enter Description');
+        $("#description").focus();
+        return false;
+      }
+      
+    }
+    if(rlytype == 'DIRECTORATE')
+    {
+      if(parentcode == null)
+      {
+        alert('Select Parent Code');
+        $("#parentcode").focus();
+        return false;
+      }
+      if(shortcode == '')
+      {
+        alert('Enter Short Code');
+        $("#shortcode").focus();
+        return false;
+      }
+      if(description == '')
+      {
+        alert('Enter Description');
+        $("#description").focus();
+        return false;
+      }
+      
+    }
+    if(rlytype == 'DIVISION')
+    {
+      if(parentcode == null)
+      {
+        alert('Select Parent Code');
+        $("#parentcode").focus();
+        return false;
+      }
+      if(shortcode == '')
+      {
+        alert('Enter Short Code');
+        $("#shortcode").focus();
+        return false;
+      }
+      if(description == '')
+      {
+        alert('Enter Description');
+        $("#description").focus();
+        return false;
+      }
+      
+    }
+    
+    if(rlytype == 'OFFICE')
+    {
+      if(parentcode == null)
+      {
+        alert('Select Parent Code');
+        $("#parentcode").focus();
+        return false;
+      }
+      if(shortcode == '')
+      {
+        alert('Enter Short Code');
+        $("#shortcode").focus();
+        return false;
+      }
+      if(description == '')
+      {
+        alert('Enter Description');
+        $("#description").focus();
+        return false;
+      }
+      
+    }
+    
+    
+    if(rlytype == 'WORKSHOP')
+    {
+      if(parentcode == null)
+      {
+        alert('Select Parent Code');
+        $("#parentcode").focus();
+        return false;
+      }
+      if(shortcode == '')
+      {
+        alert('Enter Short Code');
+        $("#shortcode").focus();
+        return false;
+      }
+      if(description == '')
+      {
+        alert('Enter Description');
+        $("#description").focus();
+        return false;
+      }
+      
+    }
+    
+    $.ajax({
+      type:'GET',
+      dataType:'json',
+      url:'{% url "savediv" %}',
+      data:{shortcode,description,parentcode,station,rlytype,rlyunit},
+      success : function(response){
+        if(response.o_id == '0')
+        {
+          alert(response.msg);
+        }
+        else
+        {
+          alert(response.msg);
+          window.location.reload();
+        }
+      }
+  
+   })
+  
+  }
+  
+  function fun_savehq()
+  {
+    var rlytype = $("#rtype").val();
+    var shortcode1=$('#shortcode1').val()
+    var description1=$('#description1').val()
+    var station1=$('#station1').val()
+
+    
+    if(rlytype == '')
+    {
+      alert('Select Add Railway Unit');
+      $("#rtype").focus();
+      return false;
+    } 
+    if(rlytype == 'RAILWAY BOARD')
+    {
+      
+      if(shortcode1 == '')
+      {
+        alert('Enter Short Code');
+        $("#shortcode1").focus();
+        return false;
+      }
+      if(description1 == '')
+      {
+        alert('Enter Description');
+        $("#description1").focus();
+        return false;
+      }
+      
+    }
+    if(rlytype == 'INSTITUTE')
+    {
+      
+      if(shortcode1 == '')
+      {
+        alert('Enter Short Code');
+        $("#shortcode1").focus();
+        return false;
+      }
+      if(description1 == '')
+      {
+        alert('Enter Description');
+        $("#description1").focus();
+        return false;
+      }
+      
+    }
+    
+    if(rlytype == 'PRODUCTION UNIT')
+    {
+      
+      if(shortcode1 == '')
+      {
+        alert('Enter Short Code');
+        $("#shortcode1").focus();
+        return false;
+      }
+      if(description1 == '')
+      {
+        alert('Enter Description');
+        $("#description1").focus();
+        return false;
+      }
+      
+    }
+    
+    if(rlytype == 'PSU')
+    {
+      
+      if(shortcode1 == '')
+      {
+        alert('Enter Short Code');
+        $("#shortcode1").focus();
+        return false;
+      }
+      if(description1 == '')
+      {
+        alert('Enter Description');
+        $("#description1").focus();
+        return false;
+      }
+      
+    }
+    
+    if(rlytype == 'HEAD QUATER')
+    {
+      
+      if(shortcode1 == '')
+      {
+        alert('Enter Short Code');
+        $("#shortcode1").focus();
+        return false;
+      }
+      if(description1 == '')
+      {
+        alert('Enter Description');
+        $("#description1").focus();
+        return false;
+      }
+      
+    }
+    
+    
+    $.ajax({
+      type:'GET',
+      dataType:'json',
+      url:'{% url "savehq" %}',
+      data:{shortcode1,description1,station1,rlytype},
+      success : function(response){
+        if(response.o_id == '0')
+        {
+          alert(response.msg);
+        }
+        else
+        {
+          alert(response.msg);
+          window.location.reload();
+        }
+        
+  
+      }
+  
+   })
+  
+  }
+  
+  $(document).ready(function(){
+    if($('#result') != null){
+        Read();
+    }
+    $('#create').on('click', function(){
+        $firstname = $('#firstname').val();
+        $lastname = $('#lastname').val();
+  
+        if($firstname == "" || $lastname == ""){
+            alert("Please complete the required field");
+        }else{
+            $.ajax({
+                url: 'create',
+                type: 'POST',
+                data: {
+                    firstname: $firstname,
+                    lastname: $lastname,
+                    csrfmiddlewaretoken: $('input[name=csrfmiddlewaretoken]').val()
+                },
+                success: function(){
+                    Read();
+                    $('#firstname').val('');
+                    $('#lastname').val('');
+                }
+            });
+        }
+    });
+  
+  
+         
+  
+    $(document).on('click', '.edit', function(){
+        $id = $(this).attr('name');
+        window.location = "edit/" + $id;
+    });
+  
+    $('#update').on('click', function(){
+        $firstname = $('#firstname').val();
+        $lastname = $('#lastname').val();
+  
+        if($firstname == "" || $lastname == ""){
+            alert("Please complete the required field");
+        }else{
+            $id = $('#member_id').val();
+            $.ajax({
+                url: 'update/' + $id,
+                type: 'POST',
+                data: {
+                    firstname: $firstname,
+                    lastname: $lastname,
+                    csrfmiddlewaretoken: $('input[name=csrfmiddlewaretoken]').val()
+                },
+                success: function(){
+                    window.location = '/';
+                    alert('Updated!');
+                }
+            });
+        }
+  
+    });
+  
+    $(document).on('click', '.delete', function(){
+        $id = $(this).attr('name');
+        $.ajax({
+            url: 'delete/' + $id,
+            type: 'POST',
+            data: {
+              csrfmiddlewaretoken: $('input[name=csrfmiddlewaretoken]').val()
+              },
+              success: function(){
+                  Read();
+                  alert("Deleted!");
+              }
+          });
+      });
+   
+  });
+   
+  function Read(){
+      $.ajax({
+          url: 'read',
+          type: 'POST',
+          async: false,
+          data:{
+              res: 1,
+              csrfmiddlewaretoken: $('input[name=csrfmiddlewaretoken]').val()
+          },
+          success: function(response){
+              $('#result').html(response);
+      }
+    });
+  }
+  </script>
+  <script>
+  function able() {
+    var par = $("#parentcode").val();
+    if(par!=null){
+      document.getElementById('shortcode').disabled=false;
+      document.getElementById('description').disabled=false;
+      document.getElementById('station').disabled=false;
+
+    }
+  }
+  
+  function able_rlyorg() 
+  { 
+        var rlytype = $("#rtype").val();
+      //  window.location.reload();
+        if (rlytype == "DIVISION" || rlytype == "OFFICE" ||rlytype == "WORKSHOP" || rlytype == "DIRECTORATE") {
+          // $('#formbutton').show();
+          // window.location.reload();
+          $('#unit').hide();
+          $('#Form1').show();
+          $('#Form2').hide();
+        } 
+        else if(rlytype == "INSTITUTE" || rlytype == "PSU" ||rlytype == "PRODUCTION UNIT" || rlytype=="HEAD QUATER" || rlytype=="RAILWAY BOARD"){
+        // window.location.reload();
+        $('#unit').hide();
+        $('#Form2').show();
+        $('#Form1').hide();
+        }
+
+        else if(rlytype == "Railwayunit"){
+          $('#unit').show();
+          $('#Form1').show();
+          $('#Form2').hide();
+        }
+
+
+        $.ajax({
+      
+        type : 'GET',
+        url : "{% url 'able_rlyorg' %}",
+        dataType : 'json',
+        data : {rlytype},
+  
+        success : function(response){
+        $('#parentcode option').remove();
+        var row='<option disabled selected  value=""> Select Parent Code</option>';
+        for(let i=0;i<response.parent.length;i++)
+        {
+          row+='<option value="'+response.parent[i].parent_location_code+'">'+response.parent[i].parent_location_code+' </option>';
+        }
+        
+        $('#parentcode').append(row);
+
+        $('#hashunit option').remove();
+        var row1='<option disabled selected value="" >--Select Unit--</option>';
+        for(let j=0;j<response.unit.length;j++)
+        {
+          row1+='<option value="'+response.unit[j].Unit_shortcode+'">'+response.unit[j].Unit_description+' </option>';
+        }
+        
+        $('#hashunit').append(row1);
+      
+            
+        }
+          });
+  }
+  function deleteedata(PostCode,key) {
+    $.ajax({
+        url: '{% url "details" %}',
+        dataType: 'JSON',
+        method: "GET",
+        data: {"post_id": PostCode,"op": "delete","key":key},
+        success: function (response) {
+          if (response.data=='1') {
+            alert("Railway Location Disabled Successfully.")
+            var a="delbut"+PostCode
+            $('#'+a).html('<button type="button"  class="btn btn-success" onclick="deleteedata(`'+PostCode+'`,`enable`)">Enable</button>')
+                 
+          } 
+          else 
+          {
+            alert("Railway Location Enabled Successfully.")
+            var a="delbut"+PostCode
+            $('#'+a).html('<button type="button"  class="btn btn-danger" onclick="deleteedata(`'+PostCode+'`,`disable`)">Disable</button>')
+            
+          }
+        }
+    })
+  
+    return false;
+  }
+</script>
+</body>
+{% endblock content %}
+  
+  

@@ -1,0 +1,182 @@
+<html>
+
+<head>
+    <style>
+        table {
+            border-collapse: collapse;
+            /* Collapses borders to remove spacing */
+            width: 100%;
+            /* Optional: Adjust table width */
+        }
+
+        th,
+        td {
+            border: 1px solid grey;
+            /* Optional: Add borders for visibility */
+            padding: 2px;
+            /* Removes padding inside cells */
+            margin: 0;
+            /* Removes margin if any (not commonly needed) */
+            text-align: center;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            letter-spacing: 0.03em;
+        }
+
+        h4 {
+            letter-spacing: 0.05em;
+        }
+
+        .tbl-background {
+            background-color: #bfd1d7;
+        }
+    </style>
+</head>
+
+<body>
+    
+    <div align="center">
+        <h4 style="margin-top: 20px; color: rgb(29, 29, 126);text-align: left;">Bulk Indent for F.Y.: {{financial_year}}</h4>
+        <table id="main" style="width: 100%;border: 1px solid black;">
+            <tbody>
+                <tr class="tbl-background">
+                    <th>Proposal No.</th>
+                    <th>Created By</th>
+                    <th>Created Date</th>
+                    <th>Total Item</th>
+                    <th>Total Cost</th>
+                </tr>
+                <tr>
+                    <td>{{proposal_id}}</td>
+                    <td>{{created_by}}</td>
+                    <td>{{created_date|date:'d-m-Y'}}</td>
+                    <td>{{no_of_items}}</td>
+                    <td>{{total_cost}}</td>
+                </tr>
+            </tbody>
+
+        </table>
+
+        <h4 style="margin-top: 20px; color: rgb(29, 29, 126);text-align: left;">Item Details</h4>
+        {% for i in all_proposals %}
+        <table id="item" style="width: 100%;border: hidden;">
+           <tbody>
+            <tr style="border: hidden;">
+                <td style="width:20%; color:rgb(29, 29, 126);text-align: left;border: hidden;"><b>Sl.No:-</b> {{forloop.counter}}</td>
+                <td style="width:80%;color: rgb(29, 29, 126);text-align: left;border: hidden;"><b>Description:-</b> {{i.desc}}</td>
+            </tr>
+           </tbody>
+        </table>
+        
+        <table id="item" style="width: 100%;border: 1px solid black;margin-bottom: 20px;">
+            <tbody>
+                <tr class="tbl-background">
+                    <th>Quantity</th>
+                    <th>Unit</th>
+                    <th>RS Type</th>
+                    <th>RSP Category</th>
+                    <th>Allocation</th>
+                </tr>
+                <tr>
+                    <td>{{ i.quantity }}</td>
+                    <td>{{ i.unit }}</td>
+                    <td>{{ i.rs_type }}</td>
+                    <td>{{ i.category.desc }}</td>
+                    <td>{{ i.alloc }}</td>
+                    
+                </tr>
+                <tr class="tbl-background"></tr>
+                    <th>Cost</th>
+                    <th colspan="3">Justification</th>
+                    <th>Attachement</th>
+                    
+                </tr>
+                <tr>
+                    <td>{{ i.cost }}</td>
+                    <td colspan="3">{{ i.justification }}</td>
+                    <td>{{ i.attachement }}</td>
+                  
+                </tr>
+                
+            </tbody>
+
+        </table>
+        {% endfor %}
+
+            {% if len_vetted_details > 0 %}
+        <h4 style="margin-top: 20px; color: rgb(29, 29, 126);text-align: left;">Vetting Details</h4>
+<table id="cost1" style="width: 100%;border: 1px solid black;text-align: left;padding-left: 10px;" repeat="1">
+            <thead>
+                <tr class="tbl-background">
+                    <th>Vetted By</th>
+                    <th>Vetted On</th>
+                    <th>Vetted Quantity</th>
+                    <th>Vetted Cost</th>
+                    <th>Remarks</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in vetted_details %}
+                <tr>
+                    <td>{{i.vetted_by}}</td>
+                    <td >{{i.vetted_on | date:'d-m-Y H:i:s'}}</td>
+                    <td>{{i.vetted_qty | default:'-'}}</td>
+                    <td>{{i.vetted_cost | default:'-'}}</td>
+                    <td>{{i.remarks|safe}}</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+
+
+        </table>
+        {% endif %}
+
+                {% if workflow_len > 0 %}
+            <h4 style="margin-top: 20px; color: rgb(29, 29, 126);text-align: left;">Workflow Details</h4>
+            {% for i in workflow_data %}
+            <table id="doc" style="width: 100%;">
+                <thead >
+                            <tr class="tbl-background">   
+                                <th style="width: 5%;">Slno.</th>
+                                <th style="width: 10%;">Refrence No.</th>
+                                <th style="width: 10%;">Date and Time</th>
+                                <th style="width: 20%;">By Officer</th>
+                                <th style="width: 20%;">To Officer</th>
+                                <th style="width: 15%;">Status</th>
+                                <th style="width: 15%;">Attachement No.</th>
+                            </tr> 
+                </thead>
+                <tbody >
+                                <tr> 
+                                    <td >{{forloop.counter}}</td>
+                                    <td >{{i.trans_id}}</td>
+                                    <td >{{i.date | date:'d-m-Y H:i:s'}}</td>
+                                    <td >{{i.by_user_id__MAV_userdesig}}</td>
+                                    <td >{{i.to_user_id__MAV_userdesig}}</td>
+                                    <td >{{i.status_id__status_name|safe}}{{i.ref_no}}</td>
+                                    <td >{{i.attachement}}</td>                              
+                                </tr>
+                </tbody>
+            </table>
+            <div>
+            {% if i.remarks != '' %}
+            <h4 style="text-align: left;font-weight: bold;color: rgb(160, 55, 55);text-decoration: underline;">Remarks/Comment Given:-</h4>
+            {{i.remarks|safe}}
+            <hr >
+            {% endif %}
+            </div>
+            <br><br>
+            {% endfor %}
+        {% endif %}
+
+      
+    </div>
+
+
+</body>
+
+</html>

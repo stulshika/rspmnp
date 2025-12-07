@@ -1,0 +1,19 @@
+<html>
+    <head>
+
+    </head>
+<body>
+    <div>
+        <ul>
+          {% for node in tree %}
+            <li>
+              {{ node.data.name }}
+              {% if node.children %}
+                {% include "tree.html" with tree=node.children %}
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      </div> 
+</body>
+</html>
